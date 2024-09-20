@@ -1,0 +1,40 @@
+body {
+  font-family: "sans-serif";
+}
+
+input::-webkit-datetime-edit-day-field:focus,
+input::-webkit-datetime-edit-month-field:focus,
+input::-webkit-datetime-edit-year-field:focus {
+  background-color: rgb(198, 198, 198);
+  color: white;
+  outline: none;
+}
+
+input[type="time"]::-webkit-datetime-edit-hour-field:focus,
+input[type="time"]::-webkit-datetime-edit-minute-field:focus,
+input[type="time"]::-webkit-datetime-edit-text:focus {
+  background-color: rgb(198, 198, 198);
+  color: white;
+  outline: none;
+}
+
+option {
+  color: black;
+}
+
+/* //role dialog */
+[role="dialog"] {
+  z-index: 99999 !important;
+}
+.time-picker-mui {
+  flex: 1;
+  .MuiInputBase-colorPrimary {
+    color: var(--chakra-colors-chakra-body-text);
+  }
+  .MuiOutlinedInput-notchedOutline,
+  .MuiOutlinedInput-notchedOutline:hover,
+  .MuiOutlinedInput-notchedOutline {
+    border-width: 1px !important;
+    border-color: inherit !important;
+  }
+}
