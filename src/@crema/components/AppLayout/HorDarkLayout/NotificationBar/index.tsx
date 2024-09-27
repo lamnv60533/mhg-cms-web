@@ -1,9 +1,10 @@
-import IconButton from "@mui/material/IconButton";
-import Collapse from "@mui/material/Collapse";
+import { useSidebarContext } from "@crema/context/AppContextProvider/SidebarContextProvider";
+import CloseIcon from "@mui/icons-material/Close";
 import { alpha, Box } from "@mui/material";
 import Alert from "@mui/material/Alert";
-import CloseIcon from "@mui/icons-material/Close";
-import { useSidebarContext } from "@crema/context/AppContextProvider/SidebarContextProvider";
+import Collapse from "@mui/material/Collapse";
+import IconButton from "@mui/material/IconButton";
+import React from "react";
 
 const NotificationBar = () => {
   const [open, setOpen] = React.useState(true);

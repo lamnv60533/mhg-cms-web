@@ -1,9 +1,11 @@
 import FusionCharts from "fusioncharts";
 import Charts from "fusioncharts/fusioncharts.charts";
-import ReactFC from "react-fusioncharts";
 import FusionTheme from "fusioncharts/themes/fusioncharts.theme.fusion";
+import { ComponentType } from "react";
+import ReactFC from "react-fusioncharts";
 import { simpleChartData } from "./data";
-
+const ReactFusioncharts: ComponentType<any> =
+  ReactFC as unknown as ComponentType<any>;
 ReactFC.fcRoot(FusionCharts, Charts, FusionTheme);
 
 const chartConfigs = {
@@ -15,7 +17,7 @@ const chartConfigs = {
 };
 
 const SimpleChart = () => {
-  return <ReactFC {...chartConfigs} />;
+  return <ReactFusioncharts {...chartConfigs} />;
 };
 
 export default SimpleChart;

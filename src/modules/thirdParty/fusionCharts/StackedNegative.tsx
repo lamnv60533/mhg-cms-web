@@ -1,7 +1,9 @@
 import FusionCharts from "fusioncharts";
 import charts from "fusioncharts/fusioncharts.charts";
-import ReactFusioncharts from "react-fusioncharts";
-import { stackNegChartData } from "./data";
+import { ComponentType } from "react";
+import ReactFC from "react-fusioncharts";
+const ReactFusioncharts: ComponentType<any> =
+  ReactFC as unknown as ComponentType<any>;
 
 charts(FusionCharts);
 

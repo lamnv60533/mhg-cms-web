@@ -1,11 +1,12 @@
 import FusionCharts from "fusioncharts";
 import Maps from "fusioncharts/fusioncharts.maps";
-import World from "fusioncharts/maps/fusioncharts.world";
-import ReactFC from "react-fusioncharts";
 import FusionTheme from "fusioncharts/themes/fusioncharts.theme.fusion";
+import { ComponentType } from "react";
+import ReactFC from "react-fusioncharts";
 import { worldMapData } from "./data";
-
-ReactFC.fcRoot(FusionCharts, Maps, World, FusionTheme);
+const ReactFusioncharts: ComponentType<any> =
+  ReactFC as unknown as ComponentType<any>;
+ReactFC.fcRoot(FusionCharts, Maps, FusionTheme);
 
 const chartConfigs = {
   type: "world",
@@ -16,7 +17,7 @@ const chartConfigs = {
 };
 
 const WorldMap = () => {
-  return <ReactFC {...chartConfigs} />;
+  return <ReactFusioncharts {...chartConfigs} />;
 };
 
 export default WorldMap;

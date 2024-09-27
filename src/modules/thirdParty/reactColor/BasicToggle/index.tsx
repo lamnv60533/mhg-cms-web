@@ -1,3 +1,4 @@
+import React from "react";
 import { CompactPicker } from "react-color";
 
 class BasicToggle extends React.Component {

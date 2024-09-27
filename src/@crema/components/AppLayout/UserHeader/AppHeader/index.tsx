@@ -1,21 +1,22 @@
+import MenuIcon from "@mui/icons-material/Menu";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import AppBar from "@mui/material/AppBar";
-import Toolbar from "@mui/material/Toolbar";
-import AppLngSwitcher from "../../../AppLngSwitcher";
 import Box from "@mui/material/Box";
-import AppSearchBar from "../../../AppSearchBar";
 import Hidden from "@mui/material/Hidden";
 import IconButton from "@mui/material/IconButton";
-import MenuIcon from "@mui/icons-material/Menu";
-import AppMessages from "../../../AppMessages";
-import AppNotifications from "../../../AppNotifications";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
-import AppTooltip from "../../../AppTooltip";
 import { alpha } from "@mui/material/styles";
+import Toolbar from "@mui/material/Toolbar";
+import React from "react";
+import { allowMultiLanguage } from "../../../../constants/AppConst";
+import AppLngSwitcher from "../../../AppLngSwitcher";
+import AppMessages from "../../../AppMessages";
+import AppNotifications from "../../../AppNotifications";
+import AppSearchBar from "../../../AppSearchBar";
+import AppTooltip from "../../../AppTooltip";
 import AppLogo from "../../components/AppLogo";
 import UserInfo from "../../components/UserInfo";
-import { allowMultiLanguage } from "../../../../constants/AppConst";
 
 type Props = {
   toggleNavCollapsed: () => void;
