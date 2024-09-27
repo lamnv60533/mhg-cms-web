@@ -1,14 +1,14 @@
-import { BrowserRouter } from "react-router-dom";
-import CssBaseline from "@mui/material/CssBaseline";
-import AppContextProvider from "@crema/context/AppContextProvider";
-import AppThemeProvider from "@crema/context/AppThemeProvider";
-import AppStyleProvider from "@crema/context/AppStyleProvider";
-import AppLocaleProvider from "@crema/context/AppLocaleProvider";
-import InfoViewContextProvider from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import AuthRoutes from "@crema/components/AuthRoutes";
-import AppLayout from "@crema/core/AppLayout";
+import AppContextProvider from "@crema/context/AppContextProvider";
+import InfoViewContextProvider from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import AppLocaleProvider from "@crema/context/AppLocaleProvider";
+import AppStyleProvider from "@crema/context/AppStyleProvider";
+import AppThemeProvider from "@crema/context/AppThemeProvider";
 import AppAuthProvider from "@crema/core/AppAuthProvider";
+import AppLayout from "@crema/core/AppLayout";
 import "@crema/mockapi";
+import CssBaseline from "@mui/material/CssBaseline";
+import { BrowserRouter } from "react-router-dom";
 import "./styles/index.css";
 
 function App() {

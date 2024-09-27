@@ -8,17 +8,17 @@ import ecommerceData, {
   productCategory,
   ProductColors,
   recentOrders,
-} from './ecommerceData';
+} from "./ecommerceData";
 
 export {
-  ecommerceData,
   addresses,
   brandData,
   cartItems,
   customersData,
   discountList,
+  ecommerceData,
   idealFor,
+  productCategory,
   ProductColors,
   recentOrders,
-  productCategory,
 };

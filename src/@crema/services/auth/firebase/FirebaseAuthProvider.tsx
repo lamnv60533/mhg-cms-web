@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 import { AuthUserType } from "@crema/types/models/AuthUser";
 import React, {
   createContext,
