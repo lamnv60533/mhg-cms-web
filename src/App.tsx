@@ -1,46 +1,39 @@
-import { ChakraProvider, createStandaloneToast } from "@chakra-ui/react";
-import "@preact/signals-react/auto";
-import "@src/assets/css/App.scss";
-import Dialog from "@src/components/modal/AlertDialog";
-import AdminLayout from "@src/layouts/admin/index";
-import AuthLayout from "@src/layouts/auth/index";
-import { AuthProvider } from "@src/providers/Auth";
-import { ProtectedRoute } from "@src/providers/ProtectedRoute";
-import { dialogRef } from "@src/ref";
-import initialTheme from "@src/theme/theme"; //  { themeGreen }
-import { useState } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
-// Chakra imports
-const { ToastContainer } = createStandaloneToast();
+import { BrowserRouter } from "react-router-dom";
+import CssBaseline from "@mui/material/CssBaseline";
+import AppContextProvider from "@crema/context/AppContextProvider";
+import AppThemeProvider from "@crema/context/AppThemeProvider";
+import AppStyleProvider from "@crema/context/AppStyleProvider";
+import AppLocaleProvider from "@crema/context/AppLocaleProvider";
+import InfoViewContextProvider from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import AuthRoutes from "@crema/components/AuthRoutes";
+import AppLayout from "@crema/core/AppLayout";
+import AppAuthProvider from "@crema/core/AppAuthProvider";
+import "@crema/mockapi";
+import "./styles/index.css";
 
-export default function Main(): JSX.Element {
-  const [currentTheme, setCurrentTheme] = useState(initialTheme);
+function App() {
   return (
-    <ChakraProvider
-      theme={currentTheme}
-      toastOptions={{
-        defaultOptions: {
-          position: "top",
-          duration: 4000,
-        },
-      }}
-    >
-      <AuthProvider>
-        <Routes>
-          <Route path="auth/*" element={<AuthLayout />} />
-          <Route
-            path="admin/*"
-            element={
-              <ProtectedRoute>
-                <AdminLayout theme={currentTheme} setTheme={setCurrentTheme} />
-              </ProtectedRoute>
-            }
-          />
-          <Route path="/" element={<Navigate to="admin" replace />} />
-        </Routes>
-      </AuthProvider>
-      <Dialog ref={dialogRef} />
-      <ToastContainer />
-    </ChakraProvider>
+    <>
+      <AppContextProvider>
+        <AppThemeProvider>
+          <AppStyleProvider>
+            <AppLocaleProvider>
+              <BrowserRouter>
+                <InfoViewContextProvider>
+                  <AppAuthProvider>
+                    <AuthRoutes>
+                      <CssBaseline />
+                      <AppLayout />
+                    </AuthRoutes>
+                  </AppAuthProvider>
+                </InfoViewContextProvider>
+              </BrowserRouter>
+            </AppLocaleProvider>
+          </AppStyleProvider>
+        </AppThemeProvider>
+      </AppContextProvider>
+    </>
   );
 }
+
+export default App;
