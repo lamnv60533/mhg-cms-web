@@ -1,7 +1,7 @@
-import React, { CSSProperties, ReactNode } from 'react';
-import { useBottomScrollListener } from 'react-bottom-scroll-listener';
-import { useTheme } from '@mui/material';
-import AppAnimateGroup from '../AppAnimateGroup';
+import { useTheme } from "@mui/material";
+import React, { CSSProperties, ReactNode } from "react";
+import { useBottomScrollListener } from "react-bottom-scroll-listener";
+import AppAnimateGroup from "../AppAnimateGroup";
 
 type ListViewProps = {
   border?: boolean;
@@ -35,15 +35,16 @@ const getFooterContainer = (ListFooterComponent: any) => {
     );
   return null;
 };
+
 const ListView = ({
   renderRow,
-  onEndReached,
-  data,
-  animation,
-  delay,
-  duration,
+  onEndReached = () => {},
+  data = [],
+  animation = "transition.slideUpIn",
+  delay = 0,
+  duration = 200,
   containerStyle,
-  border,
+  border = false,
   ListFooterComponent,
   ListEmptyComponent,
   ...rest
@@ -53,7 +54,7 @@ const ListView = ({
     border: `1px solid ${theme.palette.divider}`,
     backgroundColor: theme.palette.background.paper,
     borderRadius: 4,
-    overflow: 'hidden',
+    overflow: "hidden",
   };
 
   if (!onEndReached) {
@@ -80,11 +81,3 @@ const ListView = ({
 };
 
 export default ListView;
-ListView.defaultProps = {
-  border: false,
-  animation: 'transition.slideUpIn',
-  data: [],
-  delay: 0,
-  duration: 200,
-  onEndReached: () => {},
-};

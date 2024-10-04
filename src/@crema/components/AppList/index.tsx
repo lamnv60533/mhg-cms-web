@@ -1,8 +1,8 @@
-import React, { CSSProperties, ReactNode } from 'react';
-import ListView from './ListView';
-import ListFooter from './ListFooter';
-import { SxProps } from '@mui/system';
-import { Theme } from '@mui/material';
+import { Theme } from "@mui/material";
+import { SxProps } from "@mui/system";
+import React, { CSSProperties, ReactNode } from "react";
+import ListFooter from "./ListFooter";
+import ListView from "./ListView";
 
 type AppListProps = {
   border?: boolean;
@@ -40,7 +40,3 @@ const AppList: React.FC<AppListProps> = ({ footerProps, ...props }) => {
 };
 
 export default AppList;
-AppList.defaultProps = {
-  border: false,
-  data: [],
-};

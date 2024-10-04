@@ -1,18 +1,18 @@
-import Box from "@mui/material/Box";
-import { Fonts } from "@crema/constants/AppEnums";
-import AppGridContainer from "@crema/components/AppGridContainer";
-import Grid from "@mui/material/Grid";
 import AppCard from "@crema/components/AppCard";
-import AppSelect from "@crema/components/AppSelect";
-import { useIntl } from "react-intl";
+import AppGridContainer from "@crema/components/AppGridContainer";
 import AppList from "@crema/components/AppList";
-import Avatar from "@mui/material/Avatar";
-import MixBarChart from "./MixBarChart";
+import AppSelect from "@crema/components/AppSelect";
+import { Fonts } from "@crema/constants/AppEnums";
+import IntlMessages from "@crema/helpers/IntlMessages";
 import {
   SalesChartDaumType,
   SalesStateType,
 } from "@crema/types/models/dashboards/Analytics";
-import IntlMessages from "@crema/helpers/IntlMessages";
+import Avatar from "@mui/material/Avatar";
+import Box from "@mui/material/Box";
+import Grid from "@mui/material/Grid";
+import { useIntl } from "react-intl";
+import MixBarChart from "./MixBarChart";
 
 type Props = {
   salesState: SalesStateType[];

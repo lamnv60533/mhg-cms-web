@@ -1,9 +1,5 @@
-import notification from './notifications';
-import messages from './messages';
-import photos from './gallery/photos';
-import accountData from './account';
-import countries from './account/countries';
-import { aboutUsData } from './extraPages/aboutUs';
+import accountData from "./account";
+import countries from "./account/countries";
 import ecommerce, {
   addresses,
   brandData,
@@ -13,26 +9,28 @@ import ecommerce, {
   idealFor,
   ProductColors,
   recentOrders,
-} from './ecommerce/ecommerceData';
-import cryptoData from './dashboard/crypto';
-import reactSlickData from './thirdParty/reactSlick';
+} from "./ecommerce/ecommerceData";
+import { aboutUsData } from "./extraPages/aboutUs";
+import photos from "./gallery/photos";
+import messages from "./messages";
+import notification from "./notifications";
+import reactSlickData from "./thirdParty/reactSlick";
 
 export {
-  reactSlickData,
-  notification,
-  messages,
-  photos,
-  accountData,
-  countries,
   aboutUsData,
+  accountData,
   addresses,
   brandData,
-  ProductColors,
-  idealFor,
-  discountList,
   cartItems,
-  recentOrders,
+  countries,
   customersData,
+  discountList,
   ecommerce,
-  cryptoData,
+  idealFor,
+  messages,
+  notification,
+  photos,
+  ProductColors,
+  reactSlickData,
+  recentOrders,
 };

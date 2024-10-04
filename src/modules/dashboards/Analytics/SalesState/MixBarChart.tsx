@@ -1,5 +1,5 @@
-import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis } from "recharts";
 import { SalesChartDaumType } from "@crema/types/models/dashboards/Analytics";
+import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis } from "recharts";
 
 type Props = {
   data: SalesChartDaumType[];

@@ -1,31 +1,29 @@
+import AppAnimate from "@crema/components/AppAnimate";
 import AppGridContainer from "@crema/components/AppGridContainer";
-import Grid from "@mui/material/Grid";
+import AppLoader from "@crema/components/AppLoader";
+import { Fonts } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
+import { useGetDataApi } from "@crema/hooks/APIHooks";
 import Box from "@mui/material/Box";
 import { blue, grey, indigo, red } from "@mui/material/colors";
-import { Fonts } from "@crema/constants/AppEnums";
-import AppAnimate from "@crema/components/AppAnimate";
+import Grid from "@mui/material/Grid";
 import { useIntl } from "react-intl";
-import AppLoader from "@crema/components/AppLoader";
-import { useGetDataApi } from "@crema/hooks/APIHooks";
-import StatsCardWithGraph from "./StatsCardWithGraph";
-import ComparisonCard from "./ComparisonCard";
-import Sales from "./Sales";
-import YourAccount from "./YourAccount";
-import EarningInMonth from "./EarningInMonth";
-import MetricTitleLineGraphCard from "./MetricTitleLineGraphCard";
-import FloatingGraphs from "./FloatingGraphs";
-import Visits from "./Visits";
-import ProfileViews from "./ProfileViews";
-import WorkViews from "./WorkViews";
-import Stats from "./Stats";
-import SocialVisitors from "./SocialVisitors";
-import Subscriptions from "./Subscriptions";
+import VisitorPageView from "../Analytics/VisitorPageView";
 import { StatsDirCard, StatsItemCard } from "../CommonComponents";
 import ReportCard from "../ECommerce/ReportCard";
-import VisitorPageView from "../Analytics/VisitorPageView";
-import HeartRate from "../HealthCare/HeartRate";
-import YourActivity from "../HealthCare/YourActivity";
+import ComparisonCard from "./ComparisonCard";
+import EarningInMonth from "./EarningInMonth";
+import FloatingGraphs from "./FloatingGraphs";
+import MetricTitleLineGraphCard from "./MetricTitleLineGraphCard";
+import ProfileViews from "./ProfileViews";
+import Sales from "./Sales";
+import SocialVisitors from "./SocialVisitors";
+import Stats from "./Stats";
+import StatsCardWithGraph from "./StatsCardWithGraph";
+import Subscriptions from "./Subscriptions";
+import Visits from "./Visits";
+import WorkViews from "./WorkViews";
+import YourAccount from "./YourAccount";
 
 import { MetricsType } from "@crema/types/models/dashboards/Metrics";
 
@@ -267,13 +265,6 @@ const Metrics = () => {
 
           <Grid item xs={12} md={6} lg={3}>
             <WorkViews data={metricsData.workViewsData} />
-          </Grid>
-
-          <Grid item xs={12} sm={6} md={3}>
-            <HeartRate data={metricsData.heartCard} />
-          </Grid>
-          <Grid item xs={12} sm={6} md={3}>
-            <YourActivity data={metricsData.yourActivity} />
           </Grid>
 
           {/* <Grid item xs={12} md={6} lg={3}>

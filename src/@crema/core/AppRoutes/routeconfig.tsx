@@ -1,22 +1,19 @@
-import { FaRegCalendarAlt, FaRegHospital } from "react-icons/fa";
-import { FiMap, FiUsers } from "react-icons/fi";
-import { HiOutlineAcademicCap, HiOutlineChartSquareBar } from "react-icons/hi";
-import {
-  RiCustomerService2Line,
-  RiDashboardLine,
-  RiFileUploadLine,
-  RiShieldUserLine,
-  RiTodoLine,
-} from "react-icons/ri";
+import { RoutePermittedRole } from "@crema/constants/AppEnums";
+import HomeOutlined from "@mui/icons-material/HomeOutlined";
+import { AiOutlineEdit, AiOutlineUnorderedList } from "react-icons/ai";
 import { BiCarousel, BiCartAlt, BiErrorAlt, BiTask } from "react-icons/bi";
 import {
   BsBriefcase,
   BsCart4,
   BsChatDots,
-  BsCurrencyBitcoin,
   BsQuestionDiamond,
 } from "react-icons/bs";
+import { CgFeed } from "react-icons/cg";
 import { DiHtml5Multimedia } from "react-icons/di";
+import { FaRegCalendarAlt } from "react-icons/fa";
+import { FiMap, FiUsers } from "react-icons/fi";
+import { GrUserAdmin } from "react-icons/gr";
+import { HiOutlineAcademicCap, HiOutlineChartSquareBar } from "react-icons/hi";
 import {
   MdOutlineAnalytics,
   MdOutlineContactPhone,
@@ -24,28 +21,24 @@ import {
   MdOutlineDns,
   MdOutlineManageAccounts,
 } from "react-icons/md";
-import { CgFeed } from "react-icons/cg";
-import { GrUserAdmin } from "react-icons/gr";
-import { AiOutlineEdit, AiOutlineUnorderedList } from "react-icons/ai";
-import { RoutePermittedRole } from "@crema/constants/AppEnums";
+import {
+  RiCustomerService2Line,
+  RiDashboardLine,
+  RiFileUploadLine,
+  RiShieldUserLine,
+  RiTodoLine,
+} from "react-icons/ri";
 import { TbFileInvoice } from "react-icons/tb";
 
 const routesConfig = [
   {
     id: "app",
-    title: "Application",
+    title: "Dashboard",
     messageId: "sidebar.application",
+    icon: <HomeOutlined />,
     type: "group",
+    url: "/dashboards",
     children: [
-      {
-        id: "crypto",
-        title: "Crypto",
-        messageId: "sidebar.app.dashboard.crypto",
-        type: "item",
-        permittedRole: [RoutePermittedRole.Admin, RoutePermittedRole.User],
-        icon: <BsCurrencyBitcoin />,
-        url: "/dashboards/crypto",
-      },
       {
         id: "crm",
         title: "CRM",
@@ -63,15 +56,6 @@ const routesConfig = [
         permittedRole: [RoutePermittedRole.User],
         icon: <MdOutlineAnalytics />,
         url: "/dashboards/analytics",
-      },
-      {
-        id: "healthCare",
-        title: "Health Care",
-        messageId: "sidebar.healthCare",
-        type: "item",
-        permittedRole: [RoutePermittedRole.User],
-        icon: <FaRegHospital />,
-        url: "/dashboards/health-care",
       },
       {
         id: "e-commerce",

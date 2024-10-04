@@ -1,7 +1,7 @@
-import React, { ReactNode } from 'react';
-import { Box, Button, CircularProgress, Typography } from '@mui/material';
-import IntlMessages from '@crema/helpers/IntlMessages';
-import { Fonts } from '@crema/constants/AppEnums';
+import { Fonts } from "@crema/constants/AppEnums";
+import IntlMessages from "@crema/helpers/IntlMessages";
+import { Box, Button, CircularProgress, Typography } from "@mui/material";
+import React, { ReactNode } from "react";
 
 type ListEmptyResultProps = {
   title?: string | ReactNode;
@@ -17,7 +17,7 @@ const ListEmptyResult: React.FC<ListEmptyResultProps> = ({
   loader,
   placeholder,
   loading,
-  title,
+  title = <IntlMessages id="common.noRecordFound" />,
   actionTitle,
   content,
   onClick,
@@ -30,21 +30,21 @@ const ListEmptyResult: React.FC<ListEmptyResultProps> = ({
         ) : (
           <Box
             sx={{
-              flexDirection: 'row',
-              minHeight: '450px',
-              height: '100%',
+              flexDirection: "row",
+              minHeight: "450px",
+              height: "100%",
               flex: 1,
-              display: 'flex',
+              display: "flex",
               p: 5,
-              justifyContent: 'center',
-              alignItems: 'center',
-              borderColor: 'transparent',
-              borderRadius: '4px',
-              textAlign: 'center',
+              justifyContent: "center",
+              alignItems: "center",
+              borderColor: "transparent",
+              borderRadius: "4px",
+              textAlign: "center",
             }}
           >
             <CircularProgress size={16} />
-            <Box component='span' sx={{ ml: 2 }}>
+            <Box component="span" sx={{ ml: 2 }}>
               Loading...
             </Box>
           </Box>
@@ -55,18 +55,18 @@ const ListEmptyResult: React.FC<ListEmptyResultProps> = ({
     return (
       <Box
         sx={{
-          flexDirection: 'column',
-          minHeight: '450px',
-          height: '100%',
+          flexDirection: "column",
+          minHeight: "450px",
+          height: "100%",
           flex: 1,
-          display: 'flex',
+          display: "flex",
           p: 5,
-          justifyContent: 'center',
-          alignItems: 'center',
+          justifyContent: "center",
+          alignItems: "center",
           border: 1,
-          borderColor: 'transparent',
-          borderRadius: '4px',
-          textAlign: 'center',
+          borderColor: "transparent",
+          borderRadius: "4px",
+          textAlign: "center",
         }}
       >
         {title ? (
@@ -77,8 +77,8 @@ const ListEmptyResult: React.FC<ListEmptyResultProps> = ({
               fontWeight: Fonts.MEDIUM,
               mb: 2,
             }}
-            component='h4'
-            variant='h4'
+            component="h4"
+            variant="h4"
           >
             {title}
           </Typography>
@@ -94,8 +94,8 @@ const ListEmptyResult: React.FC<ListEmptyResultProps> = ({
 
         {actionTitle ? (
           <Button
-            color='primary'
-            variant='contained'
+            color="primary"
+            variant="contained"
             sx={{ mt: 7.5, height: 45, minWidth: 150 }}
             onClick={onClick}
           >
@@ -105,9 +105,6 @@ const ListEmptyResult: React.FC<ListEmptyResultProps> = ({
       </Box>
     );
   }
-};
-ListEmptyResult.defaultProps = {
-  title: <IntlMessages id='common.noRecordFound' />,
 };
 
 export default ListEmptyResult;

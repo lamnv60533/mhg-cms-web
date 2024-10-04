@@ -1,27 +1,18 @@
-import React from "react";
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
+import React from "react";
 
-const HealthCare = React.lazy(
-  () => import("../../../modules/dashboards/HealthCare"),
-);
 const ECommerce = React.lazy(
-  () => import("../../../modules/dashboards/ECommerce"),
+  () => import("../../../modules/dashboards/ECommerce")
 );
 const CRM = React.lazy(() => import("../../../modules/dashboards/CRM"));
-const Crypto = React.lazy(() => import("../../../modules/dashboards/Crypto"));
 const Analytics = React.lazy(
-  () => import("../../../modules/dashboards/Analytics"),
+  () => import("../../../modules/dashboards/Analytics")
 );
 const Academy = React.lazy(() => import("../../../modules/dashboards/Academy"));
 const Metrics = React.lazy(() => import("../../../modules/dashboards/Metrics"));
 const Widgets = React.lazy(() => import("../../../modules/dashboards/Widgets"));
 
 export const dashBoardConfigs = [
-  {
-    permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
-    path: "/dashboards/crypto",
-    element: <Crypto />,
-  },
   {
     permittedRole: RoutePermittedRole.User,
     path: "/dashboards/academy",
@@ -42,11 +33,7 @@ export const dashBoardConfigs = [
     path: "/dashboards/crm",
     element: <CRM />,
   },
-  {
-    permittedRole: RoutePermittedRole.User,
-    path: "/dashboards/health-care",
-    element: <HealthCare />,
-  },
+
   {
     permittedRole: RoutePermittedRole.User,
     path: "/dashboards/metrics",
