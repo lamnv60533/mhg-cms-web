@@ -40,13 +40,13 @@ const routesConfig = [
     url: "/dashboards",
     children: [
       {
-        id: "crm",
-        title: "CRM",
-        messageId: "sidebar.app.dashboard.crm",
+        id: "dashboard",
+        title: "Dashboard",
+        messageId: "sidebar.app.dashboard.dashboard",
         type: "item",
-        permittedRole: [RoutePermittedRole.User],
+        permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
         icon: <RiCustomerService2Line />,
-        url: "/dashboards/crm",
+        url: "/dashboards/dashboard",
       },
       {
         id: "analytics",

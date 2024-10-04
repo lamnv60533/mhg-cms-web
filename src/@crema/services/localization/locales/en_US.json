@@ -862,5 +862,6 @@
   "sidebar.mui.lab.trapFocus": "Trap Focus",
   "sidebar.mui.lab.treeView": "Tree View",
   "sidebar.fusionCharts": "Fusion Charts",
-  "sidebar.froalaEditor": "Froala Editor"
+  "sidebar.froalaEditor": "Froala Editor",
+  "sidebar.app.dashboard.dashboard": "Dashboard"
 }

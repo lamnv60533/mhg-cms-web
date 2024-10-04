@@ -1,6 +1,10 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import React from "react";
 
+const Dashboard = React.lazy(
+  () => import("../../../modules/dashboards/Dashboard")
+);
+
 const ECommerce = React.lazy(
   () => import("../../../modules/dashboards/ECommerce")
 );
@@ -11,6 +15,11 @@ const Metrics = React.lazy(() => import("../../../modules/dashboards/Metrics"));
 const Widgets = React.lazy(() => import("../../../modules/dashboards/Widgets"));
 
 export const dashBoardConfigs = [
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "/dashboards/dashboard",
+    element: <Dashboard />,
+  },
   {
     permittedRole: RoutePermittedRole.User,
     path: "/dashboards/analytics",
