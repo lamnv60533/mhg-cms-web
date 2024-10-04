@@ -22,9 +22,6 @@ export const GET_ANALYTICS_DATA = "get_analytics_data";
 //ECOMMERCE-DASHBOARD
 export const GET_ECOMMERCE_DATA = "get_ecommerce_data";
 
-//ACADEMY-DASHBOARD
-export const GET_ACADEMY_DATA = "get_academy_data";
-
 //CRM-DASHBOARD
 export const GET_CRM_DATA = "get_crm_data";
 

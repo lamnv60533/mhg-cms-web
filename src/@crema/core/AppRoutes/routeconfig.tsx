@@ -13,7 +13,7 @@ import { DiHtml5Multimedia } from "react-icons/di";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import { FiMap, FiUsers } from "react-icons/fi";
 import { GrUserAdmin } from "react-icons/gr";
-import { HiOutlineAcademicCap, HiOutlineChartSquareBar } from "react-icons/hi";
+import { HiOutlineChartSquareBar } from "react-icons/hi";
 import {
   MdOutlineAnalytics,
   MdOutlineContactPhone,
@@ -65,15 +65,6 @@ const routesConfig = [
         permittedRole: [RoutePermittedRole.User],
         icon: <BsCart4 />,
         url: "/dashboards/e-commerce",
-      },
-      {
-        id: "academy",
-        title: "Academy",
-        messageId: "sidebar.app.dashboard.academy",
-        type: "item",
-        permittedRole: [RoutePermittedRole.User],
-        icon: <HiOutlineAcademicCap />,
-        url: "/dashboards/academy",
       },
       {
         id: "metrics",
