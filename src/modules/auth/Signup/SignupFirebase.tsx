@@ -1,23 +1,19 @@
-import { Form, Formik } from "formik";
-import * as yup from "yup";
 import AppTextField from "@crema/components/AppFormComponents/AppTextField";
+import AppInfoView from "@crema/components/AppInfoView";
+import { Fonts } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import { useAuthMethod } from "@crema/hooks/AuthHooks";
 import Box from "@mui/material/Box";
-import Checkbox from "@mui/material/Checkbox";
 import Button from "@mui/material/Button";
-import IconButton from "@mui/material/IconButton";
-import AppInfoView from "@crema/components/AppInfoView";
-import { Fonts } from "@crema/constants/AppEnums";
-import { Link } from "react-router-dom";
-import { AiOutlineGoogle, AiOutlineTwitter } from "react-icons/ai";
-import { BsGithub } from "react-icons/bs";
-import { FaFacebookF } from "react-icons/fa";
+import Checkbox from "@mui/material/Checkbox";
+import { Form, Formik } from "formik";
 import { useIntl } from "react-intl";
+import { Link } from "react-router-dom";
+import * as yup from "yup";
 import AuthWrapper from "../AuthWrapper";
 
 const SignupFirebase = () => {
-  const { registerUserWithEmailAndPassword, logInWithPopup } = useAuthMethod();
+  const { registerUserWithEmailAndPassword } = useAuthMethod();
   const { messages } = useIntl();
 
   const validationSchema = yup.object({
@@ -49,7 +45,7 @@ const SignupFirebase = () => {
               registerUserWithEmailAndPassword(data);
               console.log(
                 "registerUserWithEmailAndPassword",
-                registerUserWithEmailAndPassword,
+                registerUserWithEmailAndPassword
               );
               setSubmitting(false);
             }}
@@ -185,72 +181,6 @@ const SignupFirebase = () => {
             <Link to="/signIn">
               <IntlMessages id="common.signIn" />
             </Link>
-          </Box>
-        </Box>
-
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            backgroundColor: (theme) => theme.palette.background.default,
-            mx: { xs: -5, lg: -10 },
-            mb: { xs: -6, lg: -11 },
-            mt: "auto",
-            py: 2,
-            px: { xs: 5, lg: 10 },
-          }}
-        >
-          <Box
-            sx={{
-              color: (theme) => theme.palette.text.secondary,
-            }}
-          >
-            <IntlMessages id="common.orLoginWith" />
-          </Box>
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-            }}
-          >
-            <IconButton
-              aria-label="Google"
-              sx={{ p: 2, "& svg": { fontSize: 20 } }}
-              onClick={() => logInWithPopup("google")}
-            >
-              <AiOutlineGoogle />
-            </IconButton>
-            <IconButton
-              aria-label="Facebook"
-              sx={{
-                p: 1.5,
-                "& svg": { fontSize: 20 },
-              }}
-              onClick={() => logInWithPopup("facebook")}
-            >
-              <FaFacebookF />
-            </IconButton>
-            <IconButton
-              aria-label="Github"
-              sx={{
-                p: 1.5,
-                "& svg": { fontSize: 20 },
-              }}
-              onClick={() => logInWithPopup("github")}
-            >
-              <BsGithub />
-            </IconButton>
-            <IconButton
-              aria-label="Twitter"
-              sx={{
-                p: 1.5,
-                "& svg": { fontSize: 20 },
-              }}
-              onClick={() => logInWithPopup("twitter")}
-            >
-              <AiOutlineTwitter />
-            </IconButton>
           </Box>
         </Box>
 

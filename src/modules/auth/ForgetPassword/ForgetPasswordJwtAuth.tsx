@@ -1,16 +1,15 @@
-import Button from "@mui/material/Button";
-import { Form, Formik } from "formik";
-import * as yup from "yup";
-import { Link } from "react-router-dom";
-import AppInfoView from "@crema/components/AppInfoView";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import IntlMessages from "@crema/helpers/IntlMessages";
 import AppTextField from "@crema/components/AppFormComponents/AppTextField";
+import AppInfoView from "@crema/components/AppInfoView";
 import { Fonts } from "@crema/constants/AppEnums";
-import AuthWrapper from "../AuthWrapper";
-import AppLogo from "@crema/components/AppLayout/components/AppLogo";
+import IntlMessages from "@crema/helpers/IntlMessages";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import { Form, Formik } from "formik";
 import { useIntl } from "react-intl";
+import { Link } from "react-router-dom";
+import * as yup from "yup";
+import AuthWrapper from "../AuthWrapper";
 
 const ForgetPasswordJwtAuth = () => {
   const { messages } = useIntl();
@@ -26,15 +25,6 @@ const ForgetPasswordJwtAuth = () => {
     <AuthWrapper>
       <Box sx={{ width: "100%" }}>
         <Box sx={{ mb: { xs: 8, xl: 10 } }}>
-          <Box
-            sx={{
-              mb: 5,
-              display: "flex",
-              alignItems: "center",
-            }}
-          >
-            <AppLogo />
-          </Box>
           <Typography
             variant="h2"
             component="h2"

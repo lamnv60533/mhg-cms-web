@@ -1,17 +1,16 @@
-import React, { useEffect, useState } from 'react';
-import clsx from 'clsx';
-import AppContentView from '../../AppContentView';
-import AppFixedFooter from './AppFixedFooter';
-import AppHeader from './AppHeader';
-import { useLayoutContext } from '@crema/context/AppContextProvider/LayoutContextProvider';
-import AppThemeSetting from '../../AppThemeSetting';
-import DefaultLayoutWrapper from './DefaultLayoutWrapper';
-import MainContent from './MainContent';
-import { LayoutType } from '@crema/constants/AppEnums';
-import AppSidebar from './AppSidebar';
-import DefaultLayoutContainer from './DefaultLayoutContainer';
-import { useLocation } from 'react-router-dom';
-import { RouterConfigData } from '@crema/types/models/Apps';
+import { LayoutType } from "@crema/constants/AppEnums";
+import { useLayoutContext } from "@crema/context/AppContextProvider/LayoutContextProvider";
+import { RouterConfigData } from "@crema/types/models/Apps";
+import clsx from "clsx";
+import React, { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import AppContentView from "../../AppContentView";
+import AppFixedFooter from "./AppFixedFooter";
+import AppHeader from "./AppHeader";
+import AppSidebar from "./AppSidebar";
+import DefaultLayoutContainer from "./DefaultLayoutContainer";
+import DefaultLayoutWrapper from "./DefaultLayoutWrapper";
+import MainContent from "./MainContent";
 
 type Props = {
   routes: React.ReactElement | null;
@@ -36,10 +35,10 @@ const DefaultLayout = ({ routes, routesConfig }: Props) => {
       })}
     >
       <DefaultLayoutWrapper
-        className={clsx('defaultLayoutWrapper', {
-          appMainFooter: footer && footerType === 'fluid',
-          appMainFixedFooter: footer && footerType === 'fixed',
-          appMainFixedHeader: headerType === 'fixed',
+        className={clsx("defaultLayoutWrapper", {
+          appMainFooter: footer && footerType === "fluid",
+          appMainFixedFooter: footer && footerType === "fixed",
+          appMainFixedHeader: headerType === "fixed",
         })}
       >
         <AppSidebar
@@ -53,7 +52,6 @@ const DefaultLayout = ({ routes, routesConfig }: Props) => {
           <AppContentView routes={routes} />
           <AppFixedFooter />
         </MainContent>
-        <AppThemeSetting />
       </DefaultLayoutWrapper>
     </DefaultLayoutContainer>
   );

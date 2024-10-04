@@ -1,30 +1,25 @@
-import { useEffect } from "react";
-import { useUrlSearchParams } from "use-url-search-params";
 import AppContentView from "@crema/components/AppContentView";
-import generateRoutes from "@crema/helpers/RouteGenerator";
 import { Layouts } from "@crema/components/AppLayout";
-import { useAuthUser } from "@crema/hooks/AuthHooks";
-import {
-  useLayoutActionsContext,
-  useLayoutContext,
-} from "@crema/context/AppContextProvider/LayoutContextProvider";
+import { initialUrl } from "@crema/constants/AppConst";
+import { useLayoutActionsContext } from "@crema/context/AppContextProvider/LayoutContextProvider";
 import { useSidebarActionsContext } from "@crema/context/AppContextProvider/SidebarContextProvider";
+import generateRoutes from "@crema/helpers/RouteGenerator";
+import { useAuthUser } from "@crema/hooks/AuthHooks";
+import { useEffect } from "react";
+import { useRoutes } from "react-router-dom";
+import { useUrlSearchParams } from "use-url-search-params";
 import {
   anonymousStructure,
   authorizedStructure,
   publicStructure,
 } from "../AppRoutes";
-import { useRoutes } from "react-router-dom";
 import routesConfig from "../AppRoutes/routeconfig";
-import { initialUrl } from "@crema/constants/AppConst";
 
 const AppLayout = () => {
-  const { navStyle } = useLayoutContext();
-
   const { user, isAuthenticated } = useAuthUser();
   const { updateNavStyle } = useLayoutActionsContext();
   const { updateMenuStyle, setSidebarBgImage } = useSidebarActionsContext();
-  const AppLayout = Layouts[navStyle];
+  const AppLayout = Layouts["default"];
   const [params] = useUrlSearchParams();
 
   const initURL = params?.redirect ? params?.redirect : initialUrl;

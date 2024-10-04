@@ -1,5 +1,5 @@
-import React, { ReactNode } from "react";
 import { alpha, Box } from "@mui/material";
+import React, { ReactNode } from "react";
 
 type AccountTabsWrapperProps = {
   children: ReactNode;
@@ -20,7 +20,7 @@ const AccountTabsWrapper: React.FC<AccountTabsWrapperProps> = ({
           backgroundImage: (theme) =>
             `linear-gradient(${alpha(
               theme.palette.common.white,
-              0.05,
+              0.05
             )}, ${alpha(theme.palette.common.white, 0.05)})`,
           boxShadow: "0px 10px 10px 4px rgba(0, 0, 0, 0.04)",
           borderRadius: 4,
@@ -61,7 +61,7 @@ const AccountTabsWrapper: React.FC<AccountTabsWrapperProps> = ({
           backgroundImage: (theme) =>
             `linear-gradient(${alpha(
               theme.palette.common.white,
-              0.05,
+              0.05
             )}, ${alpha(theme.palette.common.white, 0.05)})`,
           boxShadow: "0px 10px 10px 4px rgba(0, 0, 0, 0.04)",
           borderRadius: 4,

@@ -2,7 +2,6 @@ import AuthRoutes from "@crema/components/AuthRoutes";
 import AppContextProvider from "@crema/context/AppContextProvider";
 import InfoViewContextProvider from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import AppLocaleProvider from "@crema/context/AppLocaleProvider";
-import AppStyleProvider from "@crema/context/AppStyleProvider";
 import AppThemeProvider from "@crema/context/AppThemeProvider";
 import AppAuthProvider from "@crema/core/AppAuthProvider";
 import AppLayout from "@crema/core/AppLayout";
@@ -16,20 +15,18 @@ function App() {
     <>
       <AppContextProvider>
         <AppThemeProvider>
-          <AppStyleProvider>
-            <AppLocaleProvider>
-              <BrowserRouter>
-                <InfoViewContextProvider>
-                  <AppAuthProvider>
-                    <AuthRoutes>
-                      <CssBaseline />
-                      <AppLayout />
-                    </AuthRoutes>
-                  </AppAuthProvider>
-                </InfoViewContextProvider>
-              </BrowserRouter>
-            </AppLocaleProvider>
-          </AppStyleProvider>
+          <AppLocaleProvider>
+            <BrowserRouter>
+              <InfoViewContextProvider>
+                <AppAuthProvider>
+                  <AuthRoutes>
+                    <CssBaseline />
+                    <AppLayout />
+                  </AuthRoutes>
+                </AppAuthProvider>
+              </InfoViewContextProvider>
+            </BrowserRouter>
+          </AppLocaleProvider>
         </AppThemeProvider>
       </AppContextProvider>
     </>

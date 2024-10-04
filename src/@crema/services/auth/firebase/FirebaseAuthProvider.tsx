@@ -1,4 +1,3 @@
- 
 import { AuthUserType } from "@crema/types/models/AuthUser";
 import React, {
   createContext,
@@ -11,13 +10,8 @@ import { useInfoViewActionsContext } from "../../../context/AppContextProvider/I
 import {
   auth,
   createUserWithEmailAndPassword,
-  facebookAuthProvider,
-  githubAuthProvider,
-  googleAuthProvider,
   sendEmailVerification,
   signInWithEmailAndPassword,
-  signInWithPopup,
-  twitterAuthProvider,
   updateProfile,
 } from "./firebase";
 
@@ -41,7 +35,6 @@ interface SignInProps {
 interface FirebaseActionsProps {
   registerUserWithEmailAndPassword: (data: SignUpProps) => void;
   logInWithEmailAndPassword: (data: SignInProps) => void;
-  logInWithPopup: (type: string) => void;
   logout: () => void;
 }
 
@@ -53,7 +46,6 @@ const FirebaseContext = createContext<FirebaseContextProps>({
 const FirebaseActionsContext = createContext<FirebaseActionsProps>({
   registerUserWithEmailAndPassword: () => {},
   logInWithEmailAndPassword: () => {},
-  logInWithPopup: () => {},
   logout: () => {},
 });
 
@@ -108,45 +100,6 @@ const FirebaseAuthProvider: React.FC<FirebaseAuthProviderProps> = ({
       getAuthUser();
     };
   }, [firebaseData.user]);
-
-  const getProvider = (providerName: string) => {
-    switch (providerName) {
-      case "google": {
-        return googleAuthProvider;
-      }
-      case "facebook": {
-        return facebookAuthProvider;
-      }
-      case "twitter": {
-        return twitterAuthProvider;
-      }
-      case "github": {
-        return githubAuthProvider;
-      }
-      default:
-        return googleAuthProvider;
-    }
-  };
-
-  const logInWithPopup = async (providerName: string) => {
-    fetchStart();
-    try {
-      const { user } = await signInWithPopup(auth, getProvider(providerName));
-      setFirebaseData({
-        user: user as AuthUserType,
-        isAuthenticated: true,
-        isLoading: false,
-      });
-      fetchSuccess();
-    } catch (error: any) {
-      setFirebaseData({
-        ...firebaseData,
-        isAuthenticated: false,
-        isLoading: false,
-      });
-      fetchError(error.message as string);
-    }
-  };
 
   const logInWithEmailAndPassword = async ({
     email,
@@ -233,7 +186,6 @@ const FirebaseAuthProvider: React.FC<FirebaseAuthProviderProps> = ({
         value={{
           logInWithEmailAndPassword,
           registerUserWithEmailAndPassword,
-          logInWithPopup,
           logout,
         }}
       >

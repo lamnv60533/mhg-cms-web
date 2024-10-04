@@ -1,50 +1,40 @@
-import React, { useState } from 'react';
-import { Form, Formik } from 'formik';
-import * as yup from 'yup';
-import ReactCodeInput from 'react-code-input';
-import { useIntl } from 'react-intl';
-import { Fonts } from '@crema/constants/AppEnums';
-import AppTextField from '@crema/components/AppFormComponents/AppTextField';
-import IntlMessages from '@crema/helpers/IntlMessages';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
-import AppInfoView from '@crema/components/AppInfoView';
-import AuthWrapper from '../AuthWrapper';
-import AppLogo from '@crema/components/AppLayout/components/AppLogo';
-import { useInfoViewActionsContext } from '@crema/context/AppContextProvider/InfoViewContextProvider';
+import AppTextField from "@crema/components/AppFormComponents/AppTextField";
+import AppInfoView from "@crema/components/AppInfoView";
+import { Fonts } from "@crema/constants/AppEnums";
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import IntlMessages from "@crema/helpers/IntlMessages";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import { Form, Formik } from "formik";
+import { useState } from "react";
+import ReactCodeInput from "react-code-input";
+import { useIntl } from "react-intl";
+import * as yup from "yup";
+import AuthWrapper from "../AuthWrapper";
 
-const ResetPasswordAwsCognito = () => {
+const ResetPassword = () => {
   const infoViewActionsContext = useInfoViewActionsContext();
 
-  const [pin, setPin] = useState('');
+  const [pin, setPin] = useState("");
 
   const { messages } = useIntl();
 
   const validationSchema = yup.object({
     newPassword: yup
       .string()
-      .required(String(messages['validation.enterNewPassword'])),
+      .required(String(messages["validation.enterNewPassword"])),
     confirmPassword: yup
       .string()
-      .required(String(messages['validation.reTypePassword'])),
+      .required(String(messages["validation.reTypePassword"])),
   });
 
   return (
     <AuthWrapper>
-      <Box sx={{ width: '100%' }}>
-        <Box
-          sx={{
-            mb: 5,
-            display: 'flex',
-            alignItems: 'center',
-          }}
-        >
-          <AppLogo />
-        </Box>
+      <Box sx={{ width: "100%" }}>
         <Typography
-          variant='h2'
-          component='h2'
+          variant="h2"
+          component="h2"
           sx={{
             mb: 1.5,
             color: (theme) => theme.palette.text.primary,
@@ -52,26 +42,26 @@ const ResetPasswordAwsCognito = () => {
             fontSize: { xs: 14, xl: 16 },
           }}
         >
-          <IntlMessages id='common.resetPassword' />
+          <IntlMessages id="common.resetPassword" />
         </Typography>
 
         <Formik
           validateOnChange={true}
           initialValues={{
-            oldPassword: '',
-            newPassword: '',
-            confirmPassword: '',
+            oldPassword: "",
+            newPassword: "",
+            confirmPassword: "",
           }}
           validationSchema={validationSchema}
           onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
             if (pin.length !== 6) {
               infoViewActionsContext.fetchError(
-                messages['validation.pinLength'] as string,
+                messages["validation.pinLength"] as string
               );
             } else if (data.newPassword !== data.confirmPassword) {
               setErrors({
                 confirmPassword: String(
-                  <IntlMessages id='validation.passwordMisMatch' />,
+                  <IntlMessages id="validation.passwordMisMatch" />
                 ),
               });
             } else {
@@ -82,7 +72,7 @@ const ResetPasswordAwsCognito = () => {
           }}
         >
           {({ isSubmitting }) => (
-            <Form noValidate autoComplete='off'>
+            <Form noValidate autoComplete="off">
               <Box
                 sx={{
                   mb: 6,
@@ -90,7 +80,7 @@ const ResetPasswordAwsCognito = () => {
                 }}
               >
                 <Typography>
-                  <IntlMessages id='common.verificationMessage' />
+                  <IntlMessages id="common.verificationMessage" />
                 </Typography>
               </Box>
               <Box
@@ -99,9 +89,9 @@ const ResetPasswordAwsCognito = () => {
                 }}
               >
                 <ReactCodeInput
-                  name='password'
-                  type='password'
-                  inputMode='numeric'
+                  name="password"
+                  type="password"
+                  inputMode="numeric"
                   value={pin}
                   fields={6}
                   onChange={(value) => setPin(value)}
@@ -114,13 +104,13 @@ const ResetPasswordAwsCognito = () => {
                 }}
               >
                 <AppTextField
-                  name='newPassword'
-                  label={<IntlMessages id='common.newPassword' />}
+                  name="newPassword"
+                  label={<IntlMessages id="common.newPassword" />}
                   sx={{
-                    width: '100%',
+                    width: "100%",
                   }}
-                  variant='outlined'
-                  type='password'
+                  variant="outlined"
+                  type="password"
                 />
               </Box>
 
@@ -130,29 +120,29 @@ const ResetPasswordAwsCognito = () => {
                 }}
               >
                 <AppTextField
-                  name='confirmPassword'
-                  label={<IntlMessages id='common.retypePassword' />}
+                  name="confirmPassword"
+                  label={<IntlMessages id="common.retypePassword" />}
                   sx={{
-                    width: '100%',
+                    width: "100%",
                   }}
-                  variant='outlined'
-                  type='password'
+                  variant="outlined"
+                  type="password"
                 />
               </Box>
 
               <Button
-                variant='contained'
+                variant="contained"
                 disabled={isSubmitting}
-                color='primary'
-                type='submit'
+                color="primary"
+                type="submit"
                 sx={{
                   fontWeight: Fonts.REGULAR,
-                  textTransform: 'capitalize',
+                  textTransform: "capitalize",
                   fontSize: 16,
                   minWidth: 160,
                 }}
               >
-                <IntlMessages id='common.resetMyPassword' />
+                <IntlMessages id="common.resetMyPassword" />
               </Button>
             </Form>
           )}
@@ -163,4 +153,4 @@ const ResetPasswordAwsCognito = () => {
   );
 };
 
-export default ResetPasswordAwsCognito;
+export default ResetPassword;

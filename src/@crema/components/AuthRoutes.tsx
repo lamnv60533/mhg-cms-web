@@ -1,6 +1,6 @@
-import React, { ReactNode } from 'react';
-import AppLoader from './AppLoader';
-import { useAuthUser } from '@crema/hooks/AuthHooks';
+import { useAuthUser } from "@crema/hooks/AuthHooks";
+import React, { ReactNode } from "react";
+import AppLoader from "./AppLoader";
 
 type AuthRoutesProps = {
   children: ReactNode;
