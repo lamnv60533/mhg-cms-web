@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
-import MenuItem from '@mui/material/MenuItem';
-import Box from '@mui/material/Box';
-import { useIntl } from 'react-intl';
-import { StyledSelect } from './index.style';
-import { SelectChangeEvent } from '@mui/material';
+import { SelectChangeEvent } from "@mui/material";
+import Box from "@mui/material/Box";
+import MenuItem from "@mui/material/MenuItem";
+import { useEffect, useState } from "react";
+import { useIntl } from "react-intl";
+import { StyledSelect } from "./index.style";
 
 type Props = {
   checkedTasks: number[];
@@ -28,48 +28,48 @@ const SelectTasksDropdown = ({ checkedTasks, onSelectTasks }: Props) => {
       sx={{
         mr: { xs: 2, xl: 4 },
       }}
-      component='span'
+      component="span"
     >
       <StyledSelect value={selectedItems} onChange={onChangeSelectValue}>
         <MenuItem
           value={1}
           sx={{
             padding: 2,
-            cursor: 'pointer',
-            minHeight: 'auto',
+            cursor: "pointer",
+            minHeight: "auto",
           }}
         >
-          {messages['common.none'] as string}
+          {messages["common.none"] as string}
         </MenuItem>
         <MenuItem
           value={0}
           sx={{
             padding: 2,
-            cursor: 'pointer',
-            minHeight: 'auto',
+            cursor: "pointer",
+            minHeight: "auto",
           }}
         >
-          {messages['common.all'] as string}
+          {messages["common.all"] as string}
         </MenuItem>
         <MenuItem
           value={2}
           sx={{
             padding: 2,
-            cursor: 'pointer',
-            minHeight: 'auto',
+            cursor: "pointer",
+            minHeight: "auto",
           }}
         >
-          {messages['common.starred'] as string}
+          {messages["common.starred"] as string}
         </MenuItem>
         <MenuItem
           value={3}
           sx={{
             padding: 2,
-            cursor: 'pointer',
-            minHeight: 'auto',
+            cursor: "pointer",
+            minHeight: "auto",
           }}
         >
-          {messages['common.attachments'] as string}
+          {messages["common.attachments"] as string}
         </MenuItem>
       </StyledSelect>
     </Box>

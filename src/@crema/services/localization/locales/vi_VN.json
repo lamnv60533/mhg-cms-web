@@ -1,5 +1,7 @@
 {
   "button.click_me": "Nhấn vào tôi",
+  "common.watchReport": "Xem báo cáo",
+  "dashboard.salesDashboard": "Dữ liệu bán hàng",
   "dashboard.quickStats": "Thống kê nhanh",
   "dashboard.totalClients": "Tổng số khách hàng",
   "dashboard.paidInvoices": "Hóa đơn đã thanh toán",

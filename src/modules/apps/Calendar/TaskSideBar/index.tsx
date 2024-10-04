@@ -1,24 +1,24 @@
-import React from "react";
+import AppList from "@crema/components/AppList";
+import ListEmptyResult from "@crema/components/AppList/ListEmptyResult";
+import AppScrollbar from "@crema/components/AppScrollbar";
+import SidebarPlaceholder from "@crema/components/AppSkeleton/SidebarListSkeleton";
+import AppsSideBarFolderItem from "@crema/components/AppsSideBarFolderItem";
+import { Fonts } from "@crema/constants/AppEnums";
+import IntlMessages from "@crema/helpers/IntlMessages";
+import AddIcon from "@mui/icons-material/Add";
+import { Zoom } from "@mui/material";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import List from "@mui/material/List";
-import AddNewTask from "../AddNewTask";
-import IntlMessages from "@crema/helpers/IntlMessages";
-import AppScrollbar from "@crema/components/AppScrollbar";
-import AppsSideBarFolderItem from "@crema/components/AppsSideBarFolderItem";
-import { Fonts } from "@crema/constants/AppEnums";
-import AppList from "@crema/components/AppList";
-import ListEmptyResult from "@crema/components/AppList/ListEmptyResult";
-import SidebarPlaceholder from "@crema/components/AppSkeleton/SidebarListSkeleton";
-import AddIcon from "@mui/icons-material/Add";
-import { Zoom } from "@mui/material";
 import { styled } from "@mui/material/styles";
-import FilterItem from "./FilterItem";
-import TaskLabelItem from "./LabelItem";
+import React from "react";
 import {
   useCalendarActionsContext,
   useCalendarContext,
 } from "../../context/CalendarContextProvider";
+import AddNewTask from "../AddNewTask";
+import FilterItem from "./FilterItem";
+import TaskLabelItem from "./LabelItem";
 
 const ListWrapper = styled(List)(({ theme }) => ({
   marginBottom: 8,

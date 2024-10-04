@@ -11,7 +11,6 @@ import Toolbar from "@mui/material/Toolbar";
 import React from "react";
 import { allowMultiLanguage } from "../../../../constants/AppConst";
 import AppLngSwitcher from "../../../AppLngSwitcher";
-import AppMessages from "../../../AppMessages";
 import AppNotifications from "../../../AppNotifications";
 import AppSearchBar from "../../../AppSearchBar";
 import AppTooltip from "../../../AppTooltip";
@@ -123,13 +122,6 @@ const AppHeader = ({ toggleNavCollapsed }: Props) => {
               >
                 <AppNotifications />
               </Box>
-              <Box
-                sx={{
-                  px: 1.85,
-                }}
-              >
-                <AppMessages />
-              </Box>
             </Box>
           </Hidden>
 
@@ -185,9 +177,6 @@ const AppHeader = ({ toggleNavCollapsed }: Props) => {
           >
             <MenuItem>
               <AppNotifications isMenu />
-            </MenuItem>
-            <MenuItem>
-              <AppMessages isMenu />
             </MenuItem>
             <MenuItem>Setting</MenuItem>
           </Menu>

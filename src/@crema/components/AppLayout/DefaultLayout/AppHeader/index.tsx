@@ -1,21 +1,19 @@
-import React from "react";
+import { allowMultiLanguage } from "@crema/constants/AppConst";
+import MenuIcon from "@mui/icons-material/Menu";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import AppBar from "@mui/material/AppBar";
-import Toolbar from "@mui/material/Toolbar";
-import AppLngSwitcher from "../../../AppLngSwitcher";
 import Box from "@mui/material/Box";
-import AppSearchBar from "../../../AppSearchBar";
 import Hidden from "@mui/material/Hidden";
 import IconButton from "@mui/material/IconButton";
-import MenuIcon from "@mui/icons-material/Menu";
-import AppMessages from "../../../AppMessages";
-import AppNotifications from "../../../AppNotifications";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
-import AppTooltip from "../../../AppTooltip";
 import { alpha } from "@mui/material/styles";
-import AppLogo from "../../components/AppLogo";
-import { allowMultiLanguage } from "@crema/constants/AppConst";
+import Toolbar from "@mui/material/Toolbar";
+import React from "react";
+import AppLngSwitcher from "../../../AppLngSwitcher";
+import AppNotifications from "../../../AppNotifications";
+import AppSearchBar from "../../../AppSearchBar";
+import AppTooltip from "../../../AppTooltip";
 
 type Props = {
   toggleNavCollapsed: () => void;
@@ -73,14 +71,13 @@ const AppHeader = ({ toggleNavCollapsed }: Props) => {
             />
           </IconButton>
         </Hidden>
-        <AppLogo />
 
+        <AppSearchBar iconPosition="right" placeholder="Search…" />
         <Box
           sx={{
             flexGrow: 1,
           }}
         />
-        <AppSearchBar iconPosition="right" placeholder="Search…" />
         {allowMultiLanguage && (
           <AppLngSwitcher iconOnly={true} tooltipPosition="bottom" />
         )}
@@ -102,13 +99,6 @@ const AppHeader = ({ toggleNavCollapsed }: Props) => {
                 }}
               >
                 <AppNotifications />
-              </Box>
-              <Box
-                sx={{
-                  px: 1.85,
-                }}
-              >
-                <AppMessages />
               </Box>
             </Box>
           </Hidden>
@@ -165,9 +155,6 @@ const AppHeader = ({ toggleNavCollapsed }: Props) => {
           >
             <MenuItem>
               <AppNotifications isMenu />
-            </MenuItem>
-            <MenuItem>
-              <AppMessages isMenu />
             </MenuItem>
             <MenuItem>Setting</MenuItem>
           </Menu>

@@ -18,13 +18,12 @@ import {
   MdOutlineAnalytics,
   MdOutlineContactPhone,
   MdOutlineContactSupport,
-  MdOutlineDns,
   MdOutlineManageAccounts,
 } from "react-icons/md";
 import {
-  RiCustomerService2Line,
   RiDashboardLine,
   RiFileUploadLine,
+  RiHome2Line,
   RiShieldUserLine,
   RiTodoLine,
 } from "react-icons/ri";
@@ -45,7 +44,7 @@ const routesConfig = [
         messageId: "sidebar.app.dashboard.dashboard",
         type: "item",
         permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
-        icon: <RiCustomerService2Line />,
+        icon: <RiHome2Line />,
         url: "/dashboards/dashboard",
       },
       {
@@ -139,15 +138,6 @@ const routesConfig = [
         permittedRole: [RoutePermittedRole.User],
         icon: <BsChatDots />,
         url: "/apps/chat",
-      },
-      {
-        id: "scrum-board",
-        title: "Scrum Board",
-        messageId: "sidebar.apps.scrumboard",
-        type: "item",
-        permittedRole: [RoutePermittedRole.User],
-        icon: <MdOutlineDns />,
-        url: "/apps/scrum-board",
       },
       {
         id: "wall",

@@ -1,7 +1,7 @@
-import { Box, inputBaseClasses, lighten, Theme } from "@mui/material";
 import { Fonts } from "@crema/constants/AppEnums";
-import { styled } from "@mui/material/styles";
+import { Box, inputBaseClasses, lighten, Theme } from "@mui/material";
 import InputBase from "@mui/material/InputBase";
+import { styled } from "@mui/material/styles";
 
 type SearchWrapperProps = {
   theme?: Theme;
@@ -46,7 +46,7 @@ export const SearchInputBase = styled(InputBase)(({ theme }) => ({
     padding: theme.spacing(2, 2, 2, 0),
     paddingLeft: `calc(1em + ${theme.spacing(6)})`,
     transition: theme.transitions.create("width"),
-    width: 200,
+    width: 300,
     height: 40,
     boxSizing: "border-box",
     [theme.breakpoints.down("md")]: {
@@ -54,7 +54,7 @@ export const SearchInputBase = styled(InputBase)(({ theme }) => ({
     },
     "&:focus": {
       backgroundColor: lighten(theme.palette.background.default, 0.25),
-      width: 240,
+      width: 440,
       [theme.breakpoints.down("md")]: {
         width: 162,
       },
@@ -101,7 +101,7 @@ export const SearchIconBox = styled("div")(
         },
       },
     },
-  }),
+  })
 );
 export const SearchIconWrapper = styled("div")(({ theme }) => ({
   height: "100%",

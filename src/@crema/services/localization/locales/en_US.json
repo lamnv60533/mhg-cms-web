@@ -1,5 +1,7 @@
 {
   "button.click_me": "Click Me",
+  "common.watchReport": "Watch Report",
+  "dashboard.salesDashboard": "Sales Dashboard",
   "dashboard.quickStats": "Quick Statistics",
   "dashboard.totalClients": "Total Clients",
   "dashboard.paidInvoices": "Paid Invoices",
