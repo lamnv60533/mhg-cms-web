@@ -11,6 +11,7 @@ const ButtonSquare = ({
     <Button
       color="inherit"
       sx={{
+        height: 40,
         padding: "8px 28px",
         border: defaultConfig.border,
         "& .MuiSvgIcon-root": {

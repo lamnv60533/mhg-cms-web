@@ -19,7 +19,8 @@
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "@crema/*": ["./src/@crema/*"]
+      "@crema/*": ["./src/@crema/*"],
+      "@csm/*": ["./src/@csm/*"]
     }
   },
   "include": ["src"],

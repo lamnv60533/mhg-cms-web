@@ -16,6 +16,10 @@ export default defineConfig({
         find: "@crema",
         replacement: fileURLToPath(new URL("./src/@crema", import.meta.url)),
       },
+      {
+        find: "@csm",
+        replacement: fileURLToPath(new URL("./src/@csm", import.meta.url)),
+      },
     ],
   },
 });

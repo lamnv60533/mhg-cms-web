@@ -9,6 +9,7 @@ const StyledSelect = styled(Select)(({ theme }) => ({
   maxWidth: 200,
   cursor: "pointer",
   width: "auto",
+  height: 40,
   "& .MuiOutlinedInput-input": {
     paddingBottom: 10,
     paddingTop: 10,

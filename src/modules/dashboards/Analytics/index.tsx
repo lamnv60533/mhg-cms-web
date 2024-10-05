@@ -1,25 +1,25 @@
-import { Grid } from "@mui/material";
-import AppGridContainer from "@crema/components/AppGridContainer";
 import AppAnimate from "@crema/components/AppAnimate";
+import AppGridContainer from "@crema/components/AppGridContainer";
 import { useGetDataApi } from "@crema/hooks/APIHooks";
-import TicketsSupport from "./TicketsSupport";
+import { Grid } from "@mui/material";
+import ActiveVisitors from "./ActiveVisitors";
 import InfoWidget from "./InfoWidget";
-import PageVisits from "./PageVisits";
 import OrderNTransaction from "./OrderNTransaction";
-import TrafficSource from "./TrafficSource";
-import TopSelling from "./TopSelling";
-import VisitorPageView from "./VisitorPageView";
+import PageVisits from "./PageVisits";
 import SalesState from "./SalesState";
 import StateCard from "./StateCards";
+import TicketsSupport from "./TicketsSupport";
+import TopSelling from "./TopSelling";
+import TrafficSource from "./TrafficSource";
+import VisitorPageView from "./VisitorPageView";
 import WelcomeCard from "./WelcomeCard";
-import ActiveVisitors from "./ActiveVisitors";
 
 import AppLoader from "@crema/components/AppLoader";
 import type { AnalyticsType } from "@crema/types/models/dashboards/Analytics";
 
 const Analytics = () => {
   const [{ apiData: analyticsData, loading }] = useGetDataApi<AnalyticsType>(
-    "/dashboard/analytics",
+    "/dashboard/analytics"
   );
 
   return (

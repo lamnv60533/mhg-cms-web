@@ -1,9 +1,6 @@
 import AppAnimate from "@crema/components/AppAnimate";
-import AppCard from "@crema/components/AppCard";
 import AppGridContainer from "@crema/components/AppGridContainer";
 import AppLoader from "@crema/components/AppLoader";
-import { Fonts } from "@crema/constants/AppEnums";
-import IntlMessages from "@crema/helpers/IntlMessages";
 import { useGetDataApi } from "@crema/hooks/APIHooks";
 import { AnalyticsType } from "@crema/types/models/dashboards/Analytics";
 import { BarChartRounded } from "@mui/icons-material";
@@ -12,11 +9,13 @@ import Grid from "@mui/material/Grid";
 import { BsTagFill } from "react-icons/bs";
 import { HiDocument } from "react-icons/hi";
 import { IoPeopleCircleSharp } from "react-icons/io5";
-import ButtonSquare from "../../../@csm/components/Button/ButtonSquare";
 import CartValue from "../../../@csm/components/Card/CartValue";
-import SelectionDropdown from "../../../@csm/components/Selection/SelectionDropdown";
+import HorizontalBarChart from "./Chart/BarChart";
 import FoodChart from "./Chart/FoodChart";
 import PaidChart from "./Chart/PaidChart";
+import MyStackedBarChart from "./Chart/StackBarChart";
+import CircularProgressValue from "./CircularProgressValue/CircularProgressValue";
+import ContainerBox from "./ContainerBox";
 
 const Dashboard = () => {
   //TODO: replace this with dashboard data
@@ -31,115 +30,140 @@ const Dashboard = () => {
       ) : (
         <AppAnimate animation="transition.slideUpIn" delay={200}>
           <AppGridContainer>
-            <Grid item xs>
-              <AppCard
-                sxStyle={{
-                  height: 1,
-                  textAlign: "left",
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
-                <Box display="flex" justifyContent="space-between">
-                  <Box
-                    sx={{
-                      fontSize: 20,
-                      fontWeight: Fonts.BOLD,
-                      mb: { xs: 4, md: 6 },
-                    }}
-                  >
-                    <IntlMessages id="dashboard.salesDashboard" />
-                  </Box>
-                  <Box display="flex" gap={3}>
-                    <SelectionDropdown
-                      options={[
-                        { value: 1, label: "Ngày hôm nay" },
-                        { value: 2, label: "Tháng" },
-                        { value: 3, label: "Năm" },
-                      ]}
-                      selectedItem={1}
-                      onChangeSelectValue={() => {}}
-                    />
-                    <ButtonSquare>Xem báo cáo</ButtonSquare>
-                  </Box>
+            <Grid item xs={12}>
+              <ContainerBox title="dashboard.salesDashboard">
+                <Box display="flex" flexWrap="wrap" gap={"1.5em"}>
+                  <CartValue
+                    value={"$1K"}
+                    icon={
+                      <Box
+                        width="20px"
+                        height="20px"
+                        borderRadius="3px"
+                        display="flex"
+                        alignSelf="center"
+                        sx={{
+                          backgroundColor: "white",
+                        }}
+                      >
+                        <BarChartRounded
+                          style={{
+                            width: "20px",
+                          }}
+                          color="inherit"
+                        />
+                      </Box>
+                    }
+                    name="Tổng doanh số"
+                    colorScheme="red"
+                  />
+                  <CartValue
+                    value={"300"}
+                    icon={
+                      <HiDocument
+                        style={{
+                          width: "20px",
+                          height: "20px",
+                          alignSelf: "center",
+                        }}
+                        color="white"
+                      />
+                    }
+                    name="Tổng đơn hàng"
+                    colorScheme="yellow"
+                  />
+                  <CartValue
+                    value={"5"}
+                    icon={
+                      <BsTagFill
+                        style={{
+                          width: "20px",
+                          height: "20px",
+                          alignSelf: "center",
+                        }}
+                        color="white"
+                      />
+                    }
+                    name="Tổng số sản phẩm"
+                    colorScheme="green"
+                  />
+                  <CartValue
+                    value={"5"}
+                    icon={
+                      <IoPeopleCircleSharp
+                        style={{
+                          width: "20px",
+                          height: "20px",
+                          alignSelf: "center",
+                        }}
+                        color="white"
+                      />
+                    }
+                    name="Tổng khách đặt"
+                    colorScheme="purple"
+                  />
                 </Box>
-
-                <Box display="flex" flexWrap="wrap" paddingY="30px">
-                  <Box display="flex" flexWrap="wrap" gap={"1.5em"}>
-                    <CartValue
-                      value={"$1K"}
-                      icon={
-                        <Box
-                          width="20px"
-                          height="20px"
-                          borderRadius="3px"
-                          display="flex"
-                          alignSelf="center"
-                          sx={{
-                            backgroundColor: "white",
-                          }}
-                        >
-                          <BarChartRounded
-                            style={{
-                              width: "20px",
-                            }}
-                            color="inherit"
-                          />
-                        </Box>
-                      }
-                      name="Tổng doanh số"
-                      colorScheme="red"
-                    />
-                    <CartValue
-                      value={"300"}
-                      icon={
-                        <HiDocument
-                          style={{
-                            width: "20px",
-                            height: "20px",
-                            alignSelf: "center",
-                          }}
-                          color="white"
-                        />
-                      }
-                      name="Tổng đơn hàng"
-                      colorScheme="yellow"
-                    />
-                    <CartValue
-                      value={"5"}
-                      icon={
-                        <BsTagFill
-                          style={{
-                            width: "20px",
-                            height: "20px",
-                            alignSelf: "center",
-                          }}
-                          color="white"
-                        />
-                      }
-                      name="Tổng số sản phẩm"
-                      colorScheme="green"
-                    />
-                    <CartValue
-                      value={"5"}
-                      icon={
-                        <IoPeopleCircleSharp
-                          style={{
-                            width: "20px",
-                            height: "20px",
-                            alignSelf: "center",
-                          }}
-                          color="white"
-                        />
-                      }
-                      name="Tổng khách đặt"
-                      colorScheme="purple"
-                    />
-                  </Box>
+                <PaidChart />
+                <FoodChart />
+              </ContainerBox>
+            </Grid>
+            <Grid item xs={12} lg={6}>
+              <ContainerBox title="Số người tham gia đào tạo">
+                <HorizontalBarChart
+                  data={[
+                    { name: "Chiến dịch đào tạo A", value: 400 },
+                    { name: "Chiến dịch đào tạo B", value: 300 },
+                    { name: "Chiến dịch đào tạo C", value: 300 },
+                  ]}
+                />
+              </ContainerBox>
+            </Grid>
+            <Grid item xs={12} lg={6}>
+              <ContainerBox title="Số người tham gia khảo sát">
+                <HorizontalBarChart
+                  data={[
+                    { name: "Chiến dịch khảo sát A", value: 1 },
+                    { name: "Chiến dịch khảo sát B", value: 2 },
+                    { name: "Chiến dịch khảo sát C", value: 3 },
+                  ]}
+                  color="#F68D2B"
+                />
+              </ContainerBox>
+            </Grid>
+            <Grid item xs={12} lg={6}>
+              <ContainerBox title="Số điểm đào tạo và khảo sát">
+                <Box
+                  flexDirection="column"
+                  justifyContent="space-between"
+                  display="flex"
+                >
+                  <CircularProgressValue
+                    value={80}
+                    valuePercent={80}
+                    label="Điểm đào tạo"
+                    color="primary"
+                  />
+                  <CircularProgressValue
+                    value={50}
+                    valuePercent={50}
+                    label="Điểm khảo sát"
+                    color="orange"
+                  />
+                </Box>
+                <Box
+                  flex={1}
+                  display="flex"
+                  alignItems="center"
+                  justifyContent="center"
+                >
                   <PaidChart />
-                  <FoodChart />
                 </Box>
-              </AppCard>
+              </ContainerBox>
+            </Grid>
+            <Grid item xs={12} lg={6}>
+              <ContainerBox showFilter={false} title="Độ phủ ngành hàng con">
+                <MyStackedBarChart />
+              </ContainerBox>
             </Grid>
 
             {/* <Grid item xs={12} sm={6}> */}
