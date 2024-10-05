@@ -38,8 +38,8 @@ const BankInfoCreate = () => {
           <IntlMessages id="settings.bank.title" />
         </Box>
         <Box display={"flex"} gap={2}>
-          <UIButton  content={"Hủy"}/>
-          <UIButton  content={"Lưu"}/>
+          <UIButton content={"Hủy"} />
+          <UIButton content={"Lưu"} />
         </Box>
       </Box>
       <Box
@@ -49,7 +49,6 @@ const BankInfoCreate = () => {
         bgcolor={"#fff"}
         borderRadius={2}
       >
-       
         
       </Box>
     </>
