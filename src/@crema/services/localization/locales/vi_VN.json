@@ -860,5 +860,6 @@
   "sidebar.mui.lab.treeView": "Chế độ xem cây",
   "sidebar.fusionCharts": "Biểu đồ Fusion",
   "sidebar.froalaEditor": "Trình chỉnh sửa Froala",
-  "sidebar.app.dashboard.dashboard": "Dashboard"
+  "sidebar.app.dashboard.dashboard": "Dashboard",
+  "settings.bank.title": "Thông tin ngân hàng"
 }

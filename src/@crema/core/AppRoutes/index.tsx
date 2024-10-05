@@ -12,6 +12,7 @@ import { ecommerceConfig } from "./EcommerceRoutes";
 import { thirdPartyConfigs } from "./ThirdPartyRoutes";
 import { accountPagesConfigs } from "./AccountRoutes";
 import { invoiceConfig } from "./InvoiceRoutes";
+import { settingPagesConfigs } from "./SettingRoutes";
 
 const authorizedStructure = (loginUrl: string) => {
   return {
@@ -27,6 +28,7 @@ const authorizedStructure = (loginUrl: string) => {
       ...extraPagesConfigs,
       ...userPagesConfig,
       ...userListConfig,
+      ...settingPagesConfigs
     ],
   };
 };
