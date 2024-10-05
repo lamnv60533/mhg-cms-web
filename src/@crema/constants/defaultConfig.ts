@@ -238,10 +238,10 @@ const defaultConfig = {
   rtAnim: RouteTransition.NONE,
   footer: false,
   locale: {
-    languageId: "english",
-    locale: "en",
-    name: "English",
-    icon: "us",
+    languageId: "vietnamese",
+    locale: "vi",
+    name: "Việt Nam",
+    icon: "vi",
   },
   rtlLocale: ["ar"],
 };
