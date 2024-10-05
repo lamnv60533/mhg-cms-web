@@ -9,7 +9,7 @@ import { blue, grey, indigo, red } from "@mui/material/colors";
 import Grid from "@mui/material/Grid";
 import { useIntl } from "react-intl";
 import VisitorPageView from "../Analytics/VisitorPageView";
-import { StatsDirCard, StatsItemCard } from "../CommonComponents";
+import { StatsItemCard } from "../CommonComponents";
 import ReportCard from "../ECommerce/ReportCard";
 import ComparisonCard from "./ComparisonCard";
 import EarningInMonth from "./EarningInMonth";
@@ -56,11 +56,6 @@ const Metrics = () => {
             </Grid>
           ))}
 
-          {metricsData.stateData.map((data) => (
-            <Grid key={data.id} item xs={12} sm={6} lg={3}>
-              <StatsDirCard data={data} />
-            </Grid>
-          ))}
           {metricsData.reportData.map((data) => (
             <Grid key={data.id} item xs={12} sm={6} lg={3}>
               <ReportCard data={data} />

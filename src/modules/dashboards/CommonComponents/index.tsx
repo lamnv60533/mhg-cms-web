@@ -1,4 +1,3 @@
-import StatsItemCard from './StatsItemCard';
-import StatsDirCard from './StatsDirCard';
+import StatsItemCard from "./StatsItemCard";
 
-export { StatsItemCard, StatsDirCard };
+export { StatsItemCard };
