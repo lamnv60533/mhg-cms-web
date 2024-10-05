@@ -21,6 +21,7 @@ type AppsContainerProps = {
   children: ReactNode;
   sxStyle?: SxProps<Theme>;
   cardStyle?: CSSProperties;
+  titleStyle?: CSSProperties;
 };
 
 const AppsContainer: React.FC<AppsContainerProps> = (props) => {
@@ -92,6 +93,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
               fontSize: 16,
               color: 'text.primary',
               fontWeight: Fonts.SEMI_BOLD,
+              ...props.titleStyle,
             }}
           >
             {title}

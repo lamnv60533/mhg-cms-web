@@ -88,3 +88,8 @@ export enum RoutePermittedRole {
   Admin = 'admin',
   User = 'user',
 }
+
+export enum adminStatus {
+  running = 'Đang hoạt động',
+  stop = 'Ngưng hoạt động'
+}
