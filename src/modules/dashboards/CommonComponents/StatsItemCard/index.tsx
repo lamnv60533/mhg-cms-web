@@ -1,9 +1,9 @@
 import AppCard from "@crema/components/AppCard";
-import Box from "@mui/material/Box";
-import Avatar from "@mui/material/Avatar";
 import { Fonts } from "@crema/constants/AppEnums";
-import type { MetricStatsType } from "@crema/types/models/dashboards/Metrics";
 import { getAssetsUrl } from "@crema/helpers/UrlHelper";
+import type { MetricStatsType } from "@crema/types/models/dashboards/Metrics";
+import Avatar from "@mui/material/Avatar";
+import Box from "@mui/material/Box";
 
 type Props = {
   stats: MetricStatsType;
