@@ -1,6 +1,10 @@
 import { Fonts } from "@crema/constants/AppEnums"
 import IntlMessages from "@crema/helpers/IntlMessages"
 import { Box, Button } from "@mui/material"
+import { bankList } from "../../../utils/constant"
+import UIInput from "../components/UIInput"
+import UISelect from "../components/UISelect"
+import UISelectSearch from "../components/UISelectSearch"
 
 const UIButton = ({ content }) => {
   return (
@@ -25,7 +29,7 @@ const UIButton = ({ content }) => {
 const BankInfoCreate = () => {
   return (
     <>
-      <Box display={"flex"} justifyContent={"space-between"}>
+      <Box display={"flex"} justifyContent={"space-between"} mb={9}>
         <Box
           component="h2"
           sx={{
@@ -43,13 +47,25 @@ const BankInfoCreate = () => {
         </Box>
       </Box>
       <Box
-        display={"flex"}
-        gap={6}
-        padding={6}
+        display={"grid"}
+        gridTemplateColumns={"repeat(3, 1fr)"}
+        gap={5}
+        padding={"40px 28px 80px"}
         bgcolor={"#fff"}
         borderRadius={2}
       >
-        
+        <UISelectSearch
+          label={"Ngân hàng (*)"}
+          placeholder="Ngân hàng"
+          options={bankList}
+        />
+        <UIInput label={"Số tài khoản (*)"} placeholder="Số tài khoản" />
+        <UIInput
+          label={"Tên chủ tài khoản (*)"}
+          placeholder="Tên chủ tài khoản"
+        />
+        <UISelect label="Trạng thái (*)" />
+        <UIInput label={"Ghi chú"} placeholder="Ghi chú" />
       </Box>
     </>
   )

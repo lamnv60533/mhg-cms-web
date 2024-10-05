@@ -4,7 +4,7 @@ import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline"
 import { Box } from "@mui/material"
 import { useNavigate } from "react-router-dom"
 import BankCard from "../../../assets/bank/bank-card.png"
-import UIMenu from "../UIMenu"
+import UIMenu from "../components/UIMenu"
 
 const BankInfo = () => {
   const navigate = useNavigate()
@@ -57,7 +57,6 @@ const BankInfo = () => {
           gap={"10px"}
           sx={{
             color: "#191B1C",
-            mb: { xs: 4, sm: 4, xl: 6 },
             fontSize: 14,
             fontWeight: Fonts.BOLD,
             cursor: "pointer",
