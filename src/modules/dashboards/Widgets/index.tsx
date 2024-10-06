@@ -1,35 +1,34 @@
+import AppAnimate from "@crema/components/AppAnimate";
 import AppGridContainer from "@crema/components/AppGridContainer";
-import Grid from "@mui/material/Grid";
-import { FiFacebook, FiTwitter } from "react-icons/fi";
+import AppLoader from "@crema/components/AppLoader";
+import { Fonts } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
+import { useGetDataApi } from "@crema/hooks/APIHooks";
+import type { WidgetsType } from "@crema/types/models/dashboards/Widgets";
 import Box from "@mui/material/Box";
 import { blue, indigo } from "@mui/material/colors";
-import { Fonts } from "@crema/constants/AppEnums";
-import AppAnimate from "@crema/components/AppAnimate";
-import AppLoader from "@crema/components/AppLoader";
-import { useGetDataApi } from "@crema/hooks/APIHooks";
-import WallPaper from "./WallPaper";
+import Grid from "@mui/material/Grid";
+import { FiFacebook, FiTwitter } from "react-icons/fi";
+import AddTags from "./AddTags";
+import BirthdayCard from "./BirthdayCard";
+import Categories from "./Categories";
+import CityInfo from "./CityInfo";
+import Colors from "./Colors";
+import CremaCard from "./CremaCard";
+import DateSelector from "./DatePicker";
+import Formats from "./Formats";
+import Header from "./Header";
+import HollywoodMovie from "./HollywoodMovie";
+import IllustrationDesign from "./IllustrationDesign";
+import Price from "./Price";
+import Profile from "./Profile";
+import RecentActivity from "./RecentActivity";
+import Reviews from "./Reviews";
+import Subscribe from "./Subscribe";
+import TaskList from "./TaskList";
 import TemperatureCard from "./TemperatureCard";
 import VisitorAnalysis from "./VisitorAnalysis";
-import BirthdayCard from "./BirthdayCard";
-import RecentActivity from "./RecentActivity";
-import IllustrationDesign from "./IllustrationDesign";
-import Categories from "./Categories";
-import Header from "./Header";
-import Subscribe from "./Subscribe";
-import Profile from "./Profile";
-import Messages from "./Messages";
-import TaskList from "./TaskList";
-import HollywoodMovie from "./HollywoodMovie";
-import Colors from "./Colors";
-import AddTags from "./AddTags";
-import Reviews from "./Reviews";
-import CremaCard from "./CremaCard";
-import Formats from "./Formats";
-import Price from "./Price";
-import CityInfo from "./CityInfo";
-import DateSelector from "./DatePicker";
-import type { WidgetsType } from "@crema/types/models/dashboards/Widgets";
+import WallPaper from "./WallPaper";
 
 const Widgets = () => {
   const [{ apiData: widgetsData, loading }] =
@@ -85,10 +84,6 @@ const Widgets = () => {
 
               <Grid item xs={12} md={4}>
                 <Profile data={widgetsData.profile} />
-              </Grid>
-
-              <Grid item xs={12} md={4}>
-                <Messages data={widgetsData.messages} />
               </Grid>
 
               <Grid item xs={12} md={4}>
