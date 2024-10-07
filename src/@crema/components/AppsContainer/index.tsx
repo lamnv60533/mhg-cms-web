@@ -64,7 +64,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
           },
         }}
       >
-        {fullView ? null : (
+        {fullView || !sidebarContent ? null : (
           <Hidden lgUp>
             <IconButton
               edge="start"

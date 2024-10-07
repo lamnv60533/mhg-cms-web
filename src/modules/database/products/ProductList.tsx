@@ -3,16 +3,16 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
+import { FilterDataType } from "@crema/types/models/ecommerce/EcommerceApp";
 import {
-  FilterDataType,
-  RecentOrdersType,
-} from "@crema/types/models/ecommerce/EcommerceApp";
+  Category,
+  ProductDataInterface,
+} from "@crema/types/models/products/Products";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
-import { Hidden, Table, TableBody, TableHead } from "@mui/material";
+import CoreTable from "@csm/components/Table/CoreTable";
+import { Box, Hidden, Link } from "@mui/material";
 import { useState } from "react";
 import { useIntl } from "react-intl";
-import TableItem from "../../ecommerce/Orders/OrderTable/TableItem";
-import TableHeading from "../../invoice/InvoiceTable/TableHeading";
 
 const ProductList = () => {
   const { messages } = useIntl();
@@ -24,15 +24,17 @@ const ProductList = () => {
     color: [],
     rating: [],
   });
-  const orderData: RecentOrdersType[] = [
+  const orderData: ProductDataInterface[] = [
     {
-      id: "1",
-      customer: "John Doe",
-      product: "Apple iPhone 11 Pro Max",
-      date: "2023-10-01",
-      status: "Delivered",
-      price: "1,099",
-      paymentType: "",
+      id: 1,
+      name: "Sản phẩm 1",
+      stockNumber: "123456",
+      SKU: "SP-01",
+      description: "Apple iPhone 11 Pro Max",
+      price: (20000).toLocaleString(),
+      category: Category.BanhMi,
+      subCategory: "Đồ ăn nhanh",
+      unit: "Gói",
     },
   ];
   return (
@@ -46,7 +48,7 @@ const ProductList = () => {
             throw new Error("Function not implemented.");
           }}
           viewType={""}
-          list={orderData}
+          listLength={orderData.length}
           totalProducts={1}
           page={0}
           setViewType={function (data: string): void {
@@ -61,16 +63,46 @@ const ProductList = () => {
         }}
       >
         <AppTableContainer>
-          <Table stickyHeader className="table">
-            <TableHead>
-              <TableHeading />
-            </TableHead>
-            <TableBody>
-              {orderData.map((data: RecentOrdersType) => (
-                <TableItem data={data} key={data.id} />
-              ))}
-            </TableBody>
-          </Table>
+          <CoreTable
+            tableName="productList"
+            tableData={orderData}
+            defaultValue={{
+              name: "",
+              SKU: "",
+              stockNumber: "",
+              unit: "",
+              category: Category.BanhMi,
+              subCategory: "",
+              note: "",
+            }}
+            customColumns={{
+              name: {
+                cell: (info) => (
+                  <Box
+                    display="flex"
+                    alignItems="center"
+                    sx={{
+                      cursor: "pointer",
+                    }}
+                  >
+                    <img
+                      width={43}
+                      src={"https://d11xfkb8em09wa.cloudfront.net/h5.png"}
+                      alt="Product"
+                    />
+                    <Link
+                      sx={{
+                        textDecoration: "none",
+                      }}
+                    >
+                      {info.getValue()}
+                    </Link>
+                  </Box>
+                ), // Capitalize first letter of the column name
+                enableSorting: true,
+              },
+            }}
+          />
         </AppTableContainer>
       </AppsContent>
 

@@ -1,6 +1,5 @@
 import AppSearchBar from "@crema/components/AppSearchBar";
 import AppsPagination from "@crema/components/AppsPagination";
-import { RecentOrdersType } from "@crema/types/models/ecommerce/EcommerceApp";
 import { alpha, Box, Hidden } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import { styled } from "@mui/material/styles";
@@ -27,7 +26,7 @@ type CardTableHeaderProps = {
   onSearch: (e: string) => void;
   onPageChange: (event: any, value: number) => void;
   viewType: string;
-  list: RecentOrdersType[];
+  listLength: number;
   totalProducts: number;
   page: number;
   setViewType: (data: string) => void;
@@ -36,7 +35,7 @@ type CardTableHeaderProps = {
 const CardTableHeader: React.FC<CardTableHeaderProps> = ({
   onSearch,
   viewType,
-  list,
+  listLength,
   page,
   totalProducts,
   onPageChange,
@@ -60,7 +59,7 @@ const CardTableHeader: React.FC<CardTableHeaderProps> = ({
       </Box>
 
       <Hidden smDown>
-        {list?.length > 0 ? (
+        {listLength > 0 ? (
           <Box
             component="span"
             sx={{
