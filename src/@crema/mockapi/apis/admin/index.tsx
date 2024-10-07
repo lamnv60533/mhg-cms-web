@@ -1,15 +1,16 @@
 import { AxiosRequestConfig } from "axios";
 import mock from "../MockConfig";
 import ecommerceData, {
-  brandData,
-  cartItems,
   recentOrders,
 } from "../../fakedb/ecommerce/ecommerceData";
 import { ProductDataType } from "@crema/types/models/ecommerce/EcommerceApp";
 import { multiPropsFilter } from "@crema/helpers/Common";
 import { usersData } from "@crema/mockapi/fakedb/admin";
+import {
+  rolesData,
+  ScreenData,
+} from "@crema/mockapi/fakedb/admin/adminData.tsx";
 
-let cartItemsData = cartItems;
 let ecommerceListingData = ecommerceData;
 
 mock.onGet("/api/ecommerce/list").reply((request: AxiosRequestConfig) => {
@@ -96,45 +97,44 @@ mock.onGet("/api/admin/users").reply((request: AxiosRequestConfig) => {
   ];
 });
 
-mock.onGet("/api/cart/get").reply(() => {
-  return [200, cartItemsData];
-});
+mock.onGet("/api/admin/roles").reply((request: AxiosRequestConfig) => {
+  const { search, page } = request.params;
 
-mock.onPost("/api/cart/add").reply((request) => {
-  const { product } = JSON.parse(request.data);
-  if (cartItemsData.some((item) => +item.id === +product.id)) {
-    cartItemsData = cartItemsData.map((item) => {
-      if (+item.id === +product.id) {
-        item.count = +item.count + 1;
-      }
-      return item;
-    });
-    return [200, cartItemsData];
-  } else {
-    const filteredBrand = brandData.find((brand) => brand.id === product.brand);
-    cartItemsData = cartItemsData.concat({
-      id: product.id,
-      brand: filteredBrand!.name,
-      discount: product.discount,
-      image: product.image[0].src,
-      mrp: product.mrp,
-      title: product.title,
-      count: 1,
-    });
-    return [200, cartItemsData];
+  let roles = [...rolesData];
+
+  if (search) {
+    roles = roles.filter(
+      (role) =>
+        role.roleName.toLowerCase().includes(search.toLowerCase()) ||
+        role.roleDescription.toLowerCase().includes(search.toLowerCase()),
+    );
   }
+
+  return [
+    200,
+    {
+      roleCount: roles.length,
+      roles: roles.splice(page * 10, (page + 1) * 10),
+    },
+  ];
 });
 
-mock.onPut("/api/cart/update").reply((request) => {
-  const { product } = JSON.parse(request.data);
-  cartItemsData = cartItemsData.map((item) =>
-    item.id === product.id ? product : item,
-  );
-  return [200, cartItemsData];
-});
+mock.onGet("/api/admin/addFunction").reply((request: AxiosRequestConfig) => {
+  const { search, page } = request.params;
 
-mock.onPost("/api/cart/remove").reply((request) => {
-  const { product } = JSON.parse(request.data);
-  cartItemsData = cartItemsData.filter((item) => item.id !== product.id);
-  return [200, cartItemsData];
+  let screenData = [...ScreenData];
+
+  if (search) {
+    screenData = screenData.filter((screen) =>
+      screen.functionScreen.toLowerCase().includes(search.toLowerCase()),
+    );
+  }
+
+  return [
+    200,
+    {
+      screenCount: screenData.length,
+      screenDataList: screenData.splice(page * 10, (page + 1) * 10),
+    },
+  ];
 });

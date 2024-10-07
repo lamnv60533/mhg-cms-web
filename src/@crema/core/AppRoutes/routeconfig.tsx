@@ -113,7 +113,7 @@ const routesConfig = [
             messageId: "sidebar.admin.role",
             type: "item",
             permittedRole: [RoutePermittedRole.User],
-            url: "/ecommerce/add-products",
+            url: "/admin/role",
           },
         ],
       },

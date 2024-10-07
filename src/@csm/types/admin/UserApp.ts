@@ -118,6 +118,19 @@ export type UserDataType = {
   creationDate: string;
 };
 
+export type RoleDataType = {
+  id: number;
+  roleName: string;
+  roleDescription: string;
+  creator: string;
+  creationDate: string;
+};
+
+export type AddFunctionDataType = {
+  id: number;
+  functionScreen: string;
+};
+
 export enum VIEW_TYPE {
   LIST = 1,
   GRID = 2,

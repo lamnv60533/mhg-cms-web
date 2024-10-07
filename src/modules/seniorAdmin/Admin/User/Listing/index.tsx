@@ -1,41 +1,27 @@
-import React, { useEffect, useState } from "react";
-import AppsContainer from "@crema/components/AppsContainer";
+import React, { useCallback, useEffect, useState } from "react";
 import { useIntl } from "react-intl";
-import { Button, Hidden, styled, useMediaQuery, useTheme } from "@mui/material";
+import { Hidden, Stack, useMediaQuery, useTheme } from "@mui/material";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
 import Box from "@mui/material/Box";
 import AppSearchBar from "@crema/components/AppSearchBar";
 import { useGetDataApi } from "@crema/hooks/APIHooks";
-import CustomerTable from "./CustomerTable";
-import { Fonts } from "@crema/constants/AppEnums.ts";
 import plusIcon from "/assets/images/Plus.svg";
 import ExcelFileIcon from "/assets/images/ExcelFile_Icon.svg";
-import { UserDataType } from "@crema/types/models/admin/UserApp.ts";
+import Container from "@csm/components/Container";
+import { UserDataType } from "@csm/types/admin/UserApp.ts";
+import { ButtonAdmin } from "@csm/components/Button/ButtonAdmin.tsx";
+import ListingTable from "@csm/components/ListingTable";
+import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import { ListingTableData } from "@csm/constants/AppInterfaces.ts";
+import { adminStatus } from "@crema/constants/AppEnums.ts";
 
-const AdminButton = styled(Button)(({ theme, sx }) => ({
-  fontSize: "14px",
-  marginRight: "50px",
-  borderRadius: "30px",
-  height: "40px",
-  fontWeight: Fonts.SEMI_BOLD,
-  color: "#FFFFFF",
-  [theme.breakpoints.down("md")]: {
-    fontSize: "10px",
-    marginRight: "10px",
-  },
-  [theme.breakpoints.down("sm")]: {
-    marginRight: "5px",
-  },
-  sx,
-}));
-
-type CustomerType = {
+type UserType = {
   userCount: number;
   users: UserDataType[];
 };
-const Customers = () => {
+const Users = () => {
   const { messages } = useIntl();
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.up("sm"));
@@ -44,18 +30,89 @@ const Customers = () => {
       apiData: { users, userCount },
     },
     { setQueryParams },
-  ] = useGetDataApi<CustomerType>(
+  ] = useGetDataApi<UserType>(
     "/api/admin/users",
     {
       users: [],
       userCount: 0,
-    } as CustomerType,
+    } as UserType,
     {},
     false,
   );
-
   const [page, setPage] = useState(0);
   const [search, setSearchQuery] = useState("");
+
+  const tableData = useCallback((data?: UserDataType) => {
+    return [
+      {
+        title: "seniorAdmin.user.tableHeader.fullName",
+        tableCellProps: {
+          component: "th",
+          scope: "row",
+        },
+        content: (
+          <Box
+            sx={{
+              color: "primary.main",
+              borderBottom: (theme) =>
+                `1px solid ${theme.palette.primary.main}`,
+              display: "inline-block",
+            }}
+          >
+            {data?.fullName}
+          </Box>
+        ),
+      },
+      {
+        title: "seniorAdmin.user.tableHeader.userName",
+        content: data?.userName,
+      },
+      {
+        title: "seniorAdmin.user.tableHeader.email",
+        content: data?.email,
+      },
+      {
+        title: "seniorAdmin.user.tableHeader.phoneNumber",
+        content: data?.phoneNumber,
+      },
+      {
+        title: "seniorAdmin.user.tableHeader.birthDay",
+        content: data?.birthDay,
+      },
+      {
+        title: "seniorAdmin.user.tableHeader.role",
+        content: data?.role,
+      },
+      {
+        title: "seniorAdmin.user.tableHeader.status",
+        content: (
+          <Stack
+            alignItems="center"
+            justifyContent="center"
+            sx={{
+              borderRadius: "10px",
+              width: "140px",
+              height: "40px",
+              backgroundColor:
+                data?.status === adminStatus.running ? "#E9FFDB" : "#FFF0EC",
+              color:
+                data?.status === adminStatus.running ? "#0A8A30" : "#F35F4C",
+            }}
+          >
+            {data?.status}
+          </Stack>
+        ),
+      },
+      {
+        title: "seniorAdmin.user.tableHeader.creator",
+        content: data?.creator,
+      },
+      {
+        title: "seniorAdmin.user.tableHeader.creationDate",
+        content: data?.creationDate,
+      },
+    ] as ListingTableData[];
+  }, []);
 
   const onPageChange = (event: any, value: number) => {
     setPage(value);
@@ -72,9 +129,8 @@ const Customers = () => {
   };
 
   return (
-    <AppsContainer
+    <Container
       title={messages["sidebar.ecommerce.users"] as string}
-      fullView
       titleStyle={{
         fontSize: 20,
       }}
@@ -102,7 +158,7 @@ const Customers = () => {
               ml: "auto",
             }}
           >
-            <AdminButton
+            <ButtonAdmin
               variant="contained"
               sx={{
                 backgroundColor: "#0A8A30",
@@ -117,11 +173,13 @@ const Customers = () => {
               }}
               startIcon={<img src={ExcelFileIcon} alt={"ExcelFile icon"} />}
             >
-              {matches
-                ? (messages["seniorAdmin.user.exportExcel"] as string)
-                : ""}
-            </AdminButton>
-            <AdminButton
+              {matches ? (
+                <IntlMessages id="seniorAdmin.user.exportExcel" />
+              ) : (
+                ""
+              )}
+            </ButtonAdmin>
+            <ButtonAdmin
               variant="contained"
               sx={{
                 backgroundColor: "#005CE8",
@@ -132,8 +190,8 @@ const Customers = () => {
               }}
               startIcon={<img src={plusIcon} alt={"plus icon"} />}
             >
-              {matches ? (messages["seniorAdmin.user.create"] as string) : ""}
-            </AdminButton>
+              {matches ? <IntlMessages id="seniorAdmin.user.create" /> : ""}
+            </ButtonAdmin>
             <Hidden smDown>
               <AppsPagination
                 rowsPerPage={10}
@@ -152,7 +210,7 @@ const Customers = () => {
           paddingBottom: 2.5,
         }}
       >
-        <CustomerTable users={users} />
+        <ListingTable data={users} tableConfig={tableData} isOrder />
       </AppsContent>
 
       <Hidden smUp>
@@ -163,8 +221,8 @@ const Customers = () => {
           onPageChange={onPageChange}
         />
       </Hidden>
-    </AppsContainer>
+    </Container>
   );
 };
 
-export default Customers;
+export default Users;

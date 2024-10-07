@@ -6,17 +6,19 @@ import IconButton from "@mui/material/IconButton";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Box from "@mui/material/Box";
 import { useNavigate } from "react-router-dom";
-import { useIntl } from "react-intl";
 import editIcon from "/assets/images/NotePencil.svg";
 import Trash from "/assets/images/Trash.svg";
 import FileX from "/assets/images/FileX.svg";
+import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 
-const OrderActions = () => {
+type OrderActionProps = {
+  isStop?: boolean;
+};
+
+const OrderActions = ({ isStop = true }: OrderActionProps) => {
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
-
-  const { messages } = useIntl();
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
@@ -32,6 +34,14 @@ const OrderActions = () => {
         aria-controls="alpha-menu"
         aria-haspopup="true"
         onClick={handleClick}
+        sx={{
+          width: "40px",
+          height: "40px",
+          ":hover": {
+            backgroundColor: "#005CE8",
+            color: "white",
+          },
+        }}
       >
         <MoreVertIcon />
       </IconButton>
@@ -48,22 +58,24 @@ const OrderActions = () => {
           onClick={() => navigate("/ecommerce/orders")}
         >
           <img src={editIcon} alt="edit icon" style={{ marginRight: "8px" }} />
-          {messages["seniorAdmin.user.tableHeader.edit"] as string}
+          <IntlMessages id="seniorAdmin.user.tableHeader.edit" />
         </MenuItem>
         <MenuItem
           style={{ fontSize: 14, color: "#E84646" }}
           onClick={handleClose}
         >
           <img src={Trash} alt="trash icon" style={{ marginRight: "8px" }} />
-          {messages["seniorAdmin.user.tableHeader.delete"] as string}
+          <IntlMessages id="seniorAdmin.user.tableHeader.delete" />
         </MenuItem>
-        <MenuItem
-          style={{ fontSize: 14, color: "#777D7F" }}
-          onClick={handleClose}
-        >
-          <img src={FileX} alt="file icon" style={{ marginRight: "8px" }} />
-          {messages["seniorAdmin.user.tableHeader.stop"] as string}
-        </MenuItem>
+        {isStop && (
+          <MenuItem
+            style={{ fontSize: 14, color: "#777D7F" }}
+            onClick={handleClose}
+          >
+            <img src={FileX} alt="file icon" style={{ marginRight: "8px" }} />
+            <IntlMessages id="seniorAdmin.user.tableHeader.stop" />
+          </MenuItem>
+        )}
       </Menu>
     </Box>
   );

@@ -1,15 +1,17 @@
 import {
+  AddFunctionDataType,
   AddressesType,
   BrandDataType,
   CartItemsType,
-  UserDataType,
   DiscountListType,
   IdealForType,
   ProductColorsType,
   ProductDataType,
   ProductInfoType,
   RecentOrdersType,
-} from "@crema/types/models/admin/UserApp";
+  RoleDataType,
+  UserDataType,
+} from "@csm/types/admin/UserApp";
 
 export const productCategory = [
   {
@@ -1147,4 +1149,43 @@ export const usersData: UserDataType[] = [
   // },
 ];
 
-export default adminData;
+export const rolesData: RoleDataType[] = [
+  {
+    id: 1,
+    roleName: "Admin",
+    roleDescription: "Admin",
+    creator: "System",
+    creationDate: "01/01/2024",
+  },
+  {
+    id: 2,
+    roleName: "Admin",
+    roleDescription: "Admin",
+    creator: "System",
+    creationDate: "01/01/2024",
+  },
+  {
+    id: 3,
+    roleName: "Admin",
+    roleDescription: "Admin",
+    creator: "System",
+    creationDate: "01/01/2024",
+  },
+];
+
+export const ScreenData: AddFunctionDataType[] = [
+  {
+    id: 1,
+    functionScreen: "Dashboard",
+  },
+  {
+    id: 2,
+    functionScreen: "Dashboard",
+  },
+  {
+    id: 3,
+    functionScreen: "Dashboard",
+  },
+];
+
+export default usersData;
