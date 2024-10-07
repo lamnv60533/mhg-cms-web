@@ -1,69 +1,78 @@
-import React, { useEffect, useState } from 'react';
-import AppsContainer from '@crema/components/AppsContainer';
-import { useIntl } from 'react-intl';
-import { Button, Hidden } from '@mui/material';
-import AppsHeader from '@crema/components/AppsContainer/AppsHeader';
-import AppsContent from '@crema/components/AppsContainer/AppsContent';
-import AppsPagination from '@crema/components/AppsPagination';
-import Box from '@mui/material/Box';
-import AppSearchBar from '@crema/components/AppSearchBar';
-import { useGetDataApi } from '@crema/hooks/APIHooks';
-import { RecentOrdersType } from '@crema/types/models/ecommerce/EcommerceApp';
-import OrderTable from '../../ecommerce/Orders/OrderTable';
+import AppsContainer from "@crema/components/AppsContainer"
+import AppsContent from "@crema/components/AppsContainer/AppsContent"
+import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
+import AppSearchBar from "@crema/components/AppSearchBar"
+import AppsPagination from "@crema/components/AppsPagination"
+import { useGetDataApi } from "@crema/hooks/APIHooks"
+import { RecentOrdersType } from "@crema/types/models/ecommerce/EcommerceApp"
+import { Box, Hidden } from "@mui/material"
+import { useEffect, useMemo, useState } from "react"
+import { useIntl } from "react-intl"
+import IndustryTable from "../components/IndustryTable"
 
-type OrderType = {
-  count: number;
-  data: RecentOrdersType[];
-};
+type IndustryType = {
+  count: number
+  data: RecentOrdersType[]
+}
 
 const IndustryPage = () => {
-  const { messages } = useIntl();
-  const [{ apiData }, { setQueryParams }] = useGetDataApi<OrderType>(
-    '/api/ecommerce/orders',
+  const { messages } = useIntl()
+  const [{ apiData }, { setQueryParams }] = useGetDataApi<IndustryType>(
+    "/api/ecommerce/orders",
     {
       count: 0,
       data: [],
-    } as OrderType,
+    } as IndustryType,
     {},
-    false,
-  );
-  const [page, setPage] = useState(0);
-  const [search, setSearchQuery] = useState('');
+    false
+  )
+  const [page, setPage] = useState(0)
+  const [search, setSearchQuery] = useState("")
+
+  const industryData = useMemo(() => {
+    if (!apiData || !apiData.data) return []
+    return apiData.data.map((item) => ({
+      id: item.id, // Order ID
+      levelName: item.customer, // Level Name
+      levelCategory: item.date, // Level Category (assumed)
+      levelCode: item.paymentType, // Level Code
+      levelValue: item.price, // Level Value
+      parentLevel: item.product, // Parent Level (assumed)
+      notes: item.status, // Notes
+    }))
+  }, [apiData])
 
   const onPageChange = (event: any, value: number) => {
-    setPage(value);
-  };
+    setPage(value)
+  }
   useEffect(() => {
-    setQueryParams({ search, page });
-  }, [search, page]);
+    setQueryParams({ search, page })
+  }, [search, page])
 
   const onSearchOrder = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchQuery(e.target.value);
-    setPage(0);
-  };
+    setSearchQuery(e.target.value)
+    setPage(0)
+  }
 
   return (
-    <AppsContainer
-      title={"Phân cấp ngành hàng"}
-      fullView
-    >
+    <AppsContainer title={"Phân cấp ngành hàng"} fullView>
       <AppsHeader>
         <Box
-          display='flex'
-          flexDirection='row'
-          alignItems='center'
+          display="flex"
+          flexDirection="row"
+          alignItems="center"
           width={1}
-          justifyContent='space-between'
+          justifyContent="space-between"
         >
           <AppSearchBar
-            iconPosition='right'
+            iconPosition="right"
             overlap={false}
             onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
               onSearchOrder(event)
             }
-            placeholder={messages['common.searchHere'] as string}
+            placeholder={messages["common.searchHere"] as string}
           />
-          <Box display='flex' flexDirection='row' alignItems='center'>
+          <Box display="flex" flexDirection="row" alignItems="center">
             <Hidden smDown>
               <AppsPagination
                 rowsPerPage={10}
@@ -78,11 +87,11 @@ const IndustryPage = () => {
 
       <AppsContent
         sx={{
-          paddingTop: 2.5,
-          paddingBottom: 2.5,
+          paddingTop: 10,
+          paddingBottom: 10,
         }}
       >
-        <OrderTable orderData={apiData?.data || []} />
+        <IndustryTable orderData={industryData || []} />
       </AppsContent>
 
       <Hidden smUp>
@@ -94,7 +103,7 @@ const IndustryPage = () => {
         />
       </Hidden>
     </AppsContainer>
-  );
-};
+  )
+}
 
-export default IndustryPage;
+export default IndustryPage

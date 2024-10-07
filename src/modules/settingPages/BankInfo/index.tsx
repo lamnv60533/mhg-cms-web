@@ -66,7 +66,11 @@ const BankInfo = () => {
           }}
           onClick={handleClick}
         >
-          <AddCircleOutlineIcon />
+          <AddCircleOutlineIcon sx={{
+            fontSize: 36,
+            color: "#4A8DF6",
+            fontWeight: "500",
+          }}/>
           Thêm tài khoản ngân hàng
         </Box>
       </Box>
