@@ -26,7 +26,7 @@ const MyStackedBarChartWithMUI = () => {
   const [showProductB, setShowProductB] = useState(true);
 
   return (
-    <Box sx={{ width: "100%", height: 400 }}>
+    <Box sx={{ width: "100%", height: 300 }}>
       {/* MUI Checkbox Legend */}
 
       {/* Responsive Chart */}

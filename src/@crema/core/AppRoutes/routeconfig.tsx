@@ -3,9 +3,11 @@ import HomeOutlined from "@mui/icons-material/HomeOutlined";
 import { AiOutlineEdit, AiOutlineUnorderedList } from "react-icons/ai";
 import { BiCarousel, BiCartAlt, BiErrorAlt, BiTask } from "react-icons/bi";
 import {
+  BsBox2,
   BsBriefcase,
   BsCart4,
   BsChatDots,
+  BsDatabaseDash,
   BsQuestionDiamond,
 } from "react-icons/bs";
 import { CgFeed } from "react-icons/cg";
@@ -82,6 +84,34 @@ const routesConfig = [
         permittedRole: [RoutePermittedRole.User],
         icon: <RiDashboardLine />,
         url: "/dashboards/widgets",
+      },
+    ],
+  },
+  {
+    id: "data",
+    title: "Dữ liệu nền",
+    messageId: "Dữ liệu nền",
+    icon: <BsDatabaseDash />,
+    type: "group",
+    url: "/data",
+    children: [
+      {
+        id: "products",
+        title: "Products",
+        messageId: "Sản phẩm",
+        icon: <BsBox2 />,
+        type: "collapse",
+        url: "/products",
+        children: [
+          {
+            id: "product-list",
+            title: "Thông tin sản phẩm",
+            messageId: "Thông tin sản phẩm",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/products/product-info",
+          },
+        ],
       },
     ],
   },

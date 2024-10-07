@@ -1,17 +1,18 @@
 import { Navigate } from "react-router-dom";
 
-import { authRouteConfig } from "./AuthRoutes";
 import Error403 from "../../../modules/errorPages/Error403";
-import { errorPagesConfigs } from "./ErrorPagesRoutes";
+import { accountPagesConfigs } from "./AccountRoutes";
+import { appsConfig } from "./AppsRoutes";
+import { authRouteConfig } from "./AuthRoutes";
 import { dashBoardConfigs } from "./DashboardsRoutes";
+import { ecommerceConfig } from "./EcommerceRoutes";
+import { errorPagesConfigs } from "./ErrorPagesRoutes";
 import { extraPagesConfigs } from "./ExtraPagesRoutes";
+import { invoiceConfig } from "./InvoiceRoutes";
+import { productsConfigs } from "./ProductRoutes";
+import { thirdPartyConfigs } from "./ThirdPartyRoutes";
 import { userListConfig } from "./UserListRoutes";
 import { userPagesConfig } from "./UserPagesRoutes";
-import { appsConfig } from "./AppsRoutes";
-import { ecommerceConfig } from "./EcommerceRoutes";
-import { thirdPartyConfigs } from "./ThirdPartyRoutes";
-import { accountPagesConfigs } from "./AccountRoutes";
-import { invoiceConfig } from "./InvoiceRoutes";
 
 const authorizedStructure = (loginUrl: string) => {
   return {
@@ -19,6 +20,7 @@ const authorizedStructure = (loginUrl: string) => {
     unAuthorizedComponent: <Error403 />,
     routes: [
       ...dashBoardConfigs,
+      ...productsConfigs,
       ...accountPagesConfigs,
       ...invoiceConfig,
       ...appsConfig,
@@ -52,4 +54,4 @@ const anonymousStructure = (initialUrl: string) => {
   };
 };
 
-export { authorizedStructure, publicStructure, anonymousStructure };
+export { anonymousStructure, authorizedStructure, publicStructure };
