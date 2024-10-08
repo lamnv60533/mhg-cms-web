@@ -4,10 +4,8 @@ import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
 import { FilterDataType } from "@crema/types/models/ecommerce/EcommerceApp";
-import {
-  Category,
-  ProductDataInterface,
-} from "@crema/types/models/products/Products";
+import { ProductDataInterface } from "@crema/types/models/products/Products";
+import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Box, Hidden, Link } from "@mui/material";
@@ -28,11 +26,12 @@ const ProductList = () => {
     {
       id: 1,
       name: "Sản phẩm 1",
-      stockNumber: "123456",
+      source: "Vũng tàu - Việt Nam",
       SKU: "SP-01",
       description: "Apple iPhone 11 Pro Max",
       price: (20000).toLocaleString(),
-      category: Category.BanhMi,
+      category: "Bánh mì",
+      status: "Đang sử dụng",
       subCategory: "Đồ ăn nhanh",
       unit: "Gói",
     },
@@ -69,10 +68,10 @@ const ProductList = () => {
             defaultValue={{
               name: "",
               SKU: "",
-              stockNumber: "",
-              unit: "",
-              category: Category.BanhMi,
+              source: "",
               subCategory: "",
+              category: "",
+              status: "",
               note: "",
             }}
             customColumns={{
@@ -98,8 +97,14 @@ const ProductList = () => {
                       {info.getValue()}
                     </Link>
                   </Box>
-                ), // Capitalize first letter of the column name
-                enableSorting: true,
+                ),
+              },
+              status: {
+                cell: (info) => {
+                  return (
+                    <BadgeCustom color={"#0A8A30"} value={info.getValue()} />
+                  );
+                },
               },
             }}
           />

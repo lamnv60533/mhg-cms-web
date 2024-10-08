@@ -1,11 +1,19 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import React from "react";
-import ProductStock from "../../../modules/database/products/ProductStock";
 
 const ProductList = React.lazy(
   () => import("../../../modules/database/products/ProductList")
 );
+const ProductStock = React.lazy(
+  () => import("../../../modules/database/products/ProductStock")
+);
 
+const ProductUnits = React.lazy(
+  () => import("../../../modules/database/products/ProductUnits")
+);
+const ProductPrice = React.lazy(
+  () => import("../../../modules/database/products/ProductPrice")
+);
 export const productsConfigs = [
   {
     permittedRole: RoutePermittedRole.User,
@@ -16,5 +24,15 @@ export const productsConfigs = [
     permittedRole: RoutePermittedRole.User,
     path: "/products/product-stock",
     element: <ProductStock />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "/products/unit",
+    element: <ProductUnits />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "/products/price",
+    element: <ProductPrice />,
   },
 ];
