@@ -1,32 +1,22 @@
 import { Fonts } from "@crema/constants/AppEnums"
 import IntlMessages from "@crema/helpers/IntlMessages"
-import { Box, Button } from "@mui/material"
+import ButtonRound from "@csm/components/Button/ButtonRound"
+import { Box } from "@mui/material"
+import { useIntl } from "react-intl"
+import { useNavigate } from "react-router-dom"
 import { bankList } from "../../../utils/constant"
 import UIInput from "../components/UIInput"
 import UISelect from "../components/UISelect"
 import UISelectSearch from "../components/UISelectSearch"
 
-const UIButton = ({ content }) => {
-  return (
-    <Button
-      sx={{
-        minWidth: 142,
-        height: 40,
-        padding: "5px 24px",
-        borderRadius: "160px",
-        border: "1px solid #005CE8",
-        color: "#005CE8",
-        fontSize: 14,
-        fontWeight: Fonts.MEDIUM,
-        backgroundColor: "#F5F7FE",
-      }}
-    >
-      {content}
-    </Button>
-  )
-}
-
 const BankInfoCreate = () => {
+  const { messages } = useIntl()
+  const navigate = useNavigate()
+
+  const handleBack = () => {
+    navigate(-1) // Navigate back to the previous page
+  }
+
   return (
     <>
       <Box display={"flex"} justifyContent={"space-between"} mb={9}>
@@ -39,11 +29,15 @@ const BankInfoCreate = () => {
             fontWeight: Fonts.BOLD,
           }}
         >
-          <IntlMessages id="settings.bank.title" />
+          <IntlMessages id="settings.bank.create" onBack={handleBack} />
         </Box>
         <Box display={"flex"} gap={2}>
-          <UIButton content={"Hủy"} />
-          <UIButton content={"Lưu"} />
+          <ButtonRound onClick={() => {}} customVariant="secondary">
+            {messages["common.cancel"] as string}
+          </ButtonRound>
+          <ButtonRound onClick={() => {}} customVariant="primary">
+            {messages["common.save"] as string}
+          </ButtonRound>
         </Box>
       </Box>
       <Box
@@ -55,17 +49,23 @@ const BankInfoCreate = () => {
         borderRadius={2}
       >
         <UISelectSearch
-          label={"Ngân hàng (*)"}
-          placeholder="Ngân hàng"
+          label={`${messages["settings.bank.bank"] as string} (*)`}
+          placeholder={messages["settings.bank.bank"] as string}
           options={bankList}
         />
-        <UIInput label={"Số tài khoản (*)"} placeholder="Số tài khoản" />
         <UIInput
-          label={"Tên chủ tài khoản (*)"}
-          placeholder="Tên chủ tài khoản"
+          label={`${messages["settings.bank.accountNumber"] as string} (*)`}
+          placeholder={messages["settings.bank.accountNumber"] as string}
         />
-        <UISelect label="Trạng thái (*)" />
-        <UIInput label={"Ghi chú"} placeholder="Ghi chú" />
+        <UIInput
+          label={`${messages["settings.bank.accountName"] as string} (*)`}
+          placeholder={messages["settings.bank.accountName"] as string}
+        />
+        <UISelect label={`${messages["settings.bank.status"] as string} (*)`} />
+        <UIInput
+          label={`${messages["settings.bank.note"] as string} (*)`}
+          placeholder={messages["settings.bank.note"] as string}
+        />
       </Box>
     </>
   )

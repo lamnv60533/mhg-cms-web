@@ -6,7 +6,14 @@ import Button from "@mui/material/Button"
 import Menu, { MenuProps } from "@mui/material/Menu"
 import MenuItem from "@mui/material/MenuItem"
 import { alpha, styled } from "@mui/material/styles"
-import * as React from "react"
+import { CSSProperties, useState } from "react"
+
+interface UIMenuProps {
+  style: CSSProperties
+  onEdit: () => void
+  onDelete: () => void
+  onStop: () => void
+}
 
 const StyledMenu = styled((props: MenuProps) => (
   <Menu
@@ -51,14 +58,15 @@ const StyledMenu = styled((props: MenuProps) => (
   },
 }))
 
-const UIMenu = ({ style }) => {
-  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null)
+const UIMenu = ({ style, onEdit, onDelete, onStop }: UIMenuProps) => {
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
   const open = Boolean(anchorEl)
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget)
   }
-  const handleClose = () => {
+  const handleClose = (onClick: () => void) => {
     setAnchorEl(null)
+    onClick()
   }
 
   return (
@@ -93,15 +101,30 @@ const UIMenu = ({ style }) => {
         open={open}
         onClose={handleClose}
       >
-        <MenuItem onClick={handleClose} disableRipple>
+        <MenuItem
+          onClick={() => {
+            handleClose(onEdit)
+          }}
+          disableRipple
+        >
           <EditIcon />
           Chỉnh sửa
         </MenuItem>
-        <MenuItem onClick={handleClose} disableRipple>
+        <MenuItem
+          onClick={() => {
+            handleClose(onDelete)
+          }}
+          disableRipple
+        >
           <DeleteIcon />
           Xóa
         </MenuItem>
-        <MenuItem onClick={handleClose} disableRipple>
+        <MenuItem
+          onClick={() => {
+            handleClose(onStop)
+          }}
+          disableRipple
+        >
           <DescriptionIcon />
           Ngưng hoạt động
         </MenuItem>

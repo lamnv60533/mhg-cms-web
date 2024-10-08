@@ -7,10 +7,21 @@ import BankCard from "../../../assets/bank/bank-card.png"
 import UIMenu from "../components/UIMenu"
 
 const BankInfo = () => {
+  const numberCard = Array.from({ length: 1 })
   const navigate = useNavigate()
 
   const handleClick = () => {
     navigate("/bank-info/create")
+  }
+
+  const handleEdit = () => {
+    console.log("Edit")
+  }
+  const handleDelete = () => {
+    console.log("Delete")
+  }
+  const handleStop = () => {
+    console.log("Stop")
   }
 
   return (
@@ -29,21 +40,33 @@ const BankInfo = () => {
       <Box
         display={"flex"}
         gap={6}
+        flexWrap={"wrap"}
         padding={6}
         bgcolor={"#fff"}
         borderRadius={2}
       >
-        <Box position={"relative"} width={382} height={218} borderRadius={1}>
-          <img src={BankCard} alt="" />
+        {numberCard.map((item, index) => (
+          <Box
+            key={index}
+            position={"relative"}
+            width={382}
+            height={218}
+            borderRadius={1}
+          >
+            <Box component={"img"} src={BankCard} alt="" />
+            <UIMenu
+              onEdit={handleEdit}
+              onDelete={handleDelete}
+              onStop={handleStop}
+              style={{
+                position: "absolute",
+                bottom: 15,
+                right: 22,
+              }}
+            />
+          </Box>
+        ))}
 
-          <UIMenu
-            style={{
-              position: "absolute",
-              bottom: 15,
-              right: 22,
-            }}
-          />
-        </Box>
         <Box
           display={"flex"}
           justifyContent={"center"}
@@ -66,11 +89,13 @@ const BankInfo = () => {
           }}
           onClick={handleClick}
         >
-          <AddCircleOutlineIcon sx={{
-            fontSize: 36,
-            color: "#4A8DF6",
-            fontWeight: "500",
-          }}/>
+          <AddCircleOutlineIcon
+            sx={{
+              fontSize: 36,
+              color: "#4A8DF6",
+              fontWeight: "500",
+            }}
+          />
           Thêm tài khoản ngân hàng
         </Box>
       </Box>
