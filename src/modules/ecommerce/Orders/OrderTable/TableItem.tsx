@@ -1,9 +1,9 @@
+import { RecentOrdersType } from "@crema/types/models/ecommerce/EcommerceApp";
+import Box from "@mui/material/Box";
+import { styled } from "@mui/material/styles";
 import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
-import Box from "@mui/material/Box";
 import OrderActions from "./OrderActions";
-import { styled } from "@mui/material/styles";
-import { RecentOrdersType } from "@crema/types/models/ecommerce/EcommerceApp";
 
 const StyledTableCell = styled(TableCell)(() => ({
   fontSize: 14,
@@ -52,7 +52,6 @@ const TableItem: React.FC<TableItemProps> = ({ data }) => {
       <StyledTableCell align="left">{data.customer}</StyledTableCell>
       <StyledTableCell align="left">{data.date}</StyledTableCell>
       <StyledTableCell align="left">{data.price}</StyledTableCell>
-      <StyledTableCell align="left">{data.paymentType}</StyledTableCell>
       <StyledTableCell align="left">
         <Box
           sx={{

@@ -39,7 +39,6 @@ const AppLayout = () => {
     if (params.sidebarImage) setSidebarBgImage(true);
   }, [params, setSidebarBgImage, updateNavStyle, updateMenuStyle]);
 
-  console.log("AppLayout", initURL, initialUrl, loginUrl, isAuthenticated);
   return (
     <>
       {isAuthenticated ? (

@@ -1,18 +1,19 @@
-import { Navigate } from "react-router-dom";
+import { Navigate } from "react-router-dom"
 
-import { authRouteConfig } from "./AuthRoutes";
-import Error403 from "../../../modules/errorPages/Error403";
-import { errorPagesConfigs } from "./ErrorPagesRoutes";
-import { dashBoardConfigs } from "./DashboardsRoutes";
-import { extraPagesConfigs } from "./ExtraPagesRoutes";
-import { userListConfig } from "./UserListRoutes";
-import { userPagesConfig } from "./UserPagesRoutes";
-import { appsConfig } from "./AppsRoutes";
-import { ecommerceConfig } from "./EcommerceRoutes";
-import { thirdPartyConfigs } from "./ThirdPartyRoutes";
-import { accountPagesConfigs } from "./AccountRoutes";
-import { invoiceConfig } from "./InvoiceRoutes";
-import { settingPagesConfigs } from "./SettingRoutes";
+import Error403 from "../../../modules/errorPages/Error403"
+import { accountPagesConfigs } from "./AccountRoutes"
+import { appsConfig } from "./AppsRoutes"
+import { authRouteConfig } from "./AuthRoutes"
+import { dashBoardConfigs } from "./DashboardsRoutes"
+import { ecommerceConfig } from "./EcommerceRoutes"
+import { errorPagesConfigs } from "./ErrorPagesRoutes"
+import { extraPagesConfigs } from "./ExtraPagesRoutes"
+import { invoiceConfig } from "./InvoiceRoutes"
+import { productsConfigs } from "./ProductRoutes"
+import { thirdPartyConfigs } from "./ThirdPartyRoutes"
+import { userListConfig } from "./UserListRoutes"
+import { userPagesConfig } from "./UserPagesRoutes"
+import { settingPagesConfigs } from "./SettingRoutes"
 
 const authorizedStructure = (loginUrl: string) => {
   return {
@@ -20,6 +21,7 @@ const authorizedStructure = (loginUrl: string) => {
     unAuthorizedComponent: <Error403 />,
     routes: [
       ...dashBoardConfigs,
+      ...productsConfigs,
       ...accountPagesConfigs,
       ...invoiceConfig,
       ...appsConfig,
@@ -28,17 +30,17 @@ const authorizedStructure = (loginUrl: string) => {
       ...extraPagesConfigs,
       ...userPagesConfig,
       ...userListConfig,
-      ...settingPagesConfigs
+      ...settingPagesConfigs,
     ],
-  };
-};
+  }
+}
 
 const publicStructure = (initialUrl: string) => {
   return {
     fallbackPath: initialUrl,
     routes: authRouteConfig,
-  };
-};
+  }
+}
 const anonymousStructure = (initialUrl: string) => {
   return {
     routes: errorPagesConfigs.concat([
@@ -51,7 +53,7 @@ const anonymousStructure = (initialUrl: string) => {
         element: <Navigate to="/error-pages/error-404" />,
       },
     ]),
-  };
-};
+  }
+}
 
-export { authorizedStructure, publicStructure, anonymousStructure };
+export { anonymousStructure, authorizedStructure, publicStructure }
