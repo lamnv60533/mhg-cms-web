@@ -887,5 +887,12 @@
   "seniorAdmin.user.tableHeader.creationDate": "Ngày tạo",
   "seniorAdmin.user.tableHeader.edit": "Chỉnh sửa",
   "seniorAdmin.user.tableHeader.delete": "Xóa",
-  "seniorAdmin.user.tableHeader.stop": "Ngưng hoạt động"
+  "seniorAdmin.user.tableHeader.stop": "Ngưng hoạt động",
+  "seniorAdmin.user.add.userCreate": "Tạo mới người dùng",
+  "seniorAdmin.user.add.userInfo": "Thông tin người dùng",
+  "seniorAdmin.user.add.moreInfo": "Thông tin thêm",
+  "seniorAdmin.user.add.roleAssign": "Gán vai trò",
+  "seniorAdmin.user.add.customerACategoryAssign": "Gán khách hàng & ngành hàng",
+  "seniorAdmin.user.add.notifySetting": "Cài đặt nhận thông báo"
+
 }

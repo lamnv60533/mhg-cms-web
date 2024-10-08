@@ -10,12 +10,20 @@ const Role = React.lazy(
 const AddRole = React.lazy(
   () => import("../../../modules/seniorAdmin/Admin/Role/Add"),
 );
+const AddUser = React.lazy(
+  () => import("../../../modules/seniorAdmin/Admin/User/Add"),
+);
 
 export const seniorAdminConfig = [
   {
     permittedRole: RoutePermittedRole.User,
     path: "/admin/user",
     element: <User />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "/admin/user/add",
+    element: <AddUser />,
   },
   {
     permittedRole: RoutePermittedRole.User,

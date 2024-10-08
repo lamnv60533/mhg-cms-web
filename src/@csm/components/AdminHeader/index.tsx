@@ -1,0 +1,121 @@
+import React from "react";
+
+import { Box, BoxProps, Hidden, useMediaQuery, useTheme } from "@mui/material";
+import { ButtonAdmin } from "@csm/components/Button/ButtonAdmin.tsx";
+import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import { ADD_USER } from "@csm/constants/AppConstant.ts";
+import AppsPagination from "@crema/components/AppsPagination";
+import { useNavigate } from "react-router-dom";
+import { useIntl } from "react-intl";
+import ExcelFileIcon from "/assets/images/ExcelFile_Icon.svg";
+import plusIcon from "/assets/images/Plus.svg";
+import SearchBar from "@csm/components/SearchBar";
+
+type AdminHeaderProps = {
+  page: number;
+  pageCount: number;
+  handlePageChange: (
+    event: React.MouseEvent<HTMLButtonElement> | null,
+    page: number,
+  ) => void;
+  handleSearch?: (
+    event: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>,
+  ) => void;
+};
+
+const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
+  page,
+  pageCount,
+  handlePageChange,
+  handleSearch,
+  ...rest
+}) => {
+  const { messages } = useIntl();
+
+  const theme = useTheme();
+  const navigate = useNavigate();
+  const matches = useMediaQuery(theme.breakpoints.up("sm"));
+
+  return (
+    <Box
+      sx={{
+        height: 60,
+        display: "flex",
+        alignItems: "center",
+        borderBottom: (theme) => `1px solid ${theme.palette.divider}`,
+        padding: {
+          xs: "4px 10px",
+          xl: "12px 10px",
+        },
+        ...rest,
+      }}
+      className="apps-header"
+    >
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+          width: 1,
+          paddingLeft: matches ? "30px" : "0",
+        }}
+      >
+        <SearchBar
+          overlap={false}
+          onChange={handleSearch}
+          placeholder={messages["common.searchHere"] as string}
+        />
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            ml: "auto",
+          }}
+        >
+          <ButtonAdmin
+            variant="contained"
+            sx={{
+              backgroundColor: "var(--text-color)",
+              "&:hover": {
+                backgroundColor: "var(--bg-color3)",
+                borderColor: "var(--bg-color3)",
+              },
+              ".MuiButton-icon": {
+                marginRight: matches ? "8px" : "0",
+                marginLeft: matches ? "-4px" : "0",
+              },
+            }}
+            startIcon={<img src={ExcelFileIcon} alt={"ExcelFile icon"} />}
+          >
+            {matches ? <IntlMessages id="seniorAdmin.user.exportExcel" /> : ""}
+          </ButtonAdmin>
+          <ButtonAdmin
+            variant="contained"
+            onClick={() => navigate(ADD_USER)}
+            sx={{
+              backgroundColor: "var(--bg-color4)",
+              ".MuiButton-icon": {
+                marginRight: matches ? "8px" : "0",
+                marginLeft: matches ? "-4px" : "0",
+              },
+            }}
+            startIcon={<img src={plusIcon} alt={"plus icon"} />}
+          >
+            {matches ? <IntlMessages id="seniorAdmin.user.create" /> : ""}
+          </ButtonAdmin>
+          <Hidden smDown>
+            <AppsPagination
+              rowsPerPage={10}
+              page={page}
+              count={pageCount}
+              onPageChange={handlePageChange}
+            />
+          </Hidden>
+        </Box>
+      </Box>
+    </Box>
+  );
+};
+
+export default AdminHeader;

@@ -892,5 +892,11 @@
   "seniorAdmin.user.tableHeader.creationDate": "creation date",
   "seniorAdmin.user.tableHeader.edit": "Edit",
   "seniorAdmin.user.tableHeader.delete": "Delete",
-  "seniorAdmin.user.tableHeader.stop": "Suspend"
+  "seniorAdmin.user.tableHeader.stop": "Suspend",
+  "seniorAdmin.user.add.userCreate": "User create",
+  "seniorAdmin.user.add.moreInfo": "More information",
+  "seniorAdmin.user.add.roleAssign": "Role assign",
+  "seniorAdmin.user.add.customerACategoryAssign": "Customer and category assign",
+  "seniorAdmin.user.add.notifySetting": "Notify setting",
+  "seniorAdmin.user.add.userInfo": "User information"
 }

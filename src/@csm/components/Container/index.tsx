@@ -1,8 +1,6 @@
 import React, { CSSProperties, ReactNode, useEffect, useState } from "react";
 import { Box, Button, Slide, Stack, Theme, Zoom } from "@mui/material";
 import Card from "@mui/material/Card";
-
-import Sidebar from "./Sidebar.tsx";
 import { useLayoutContext } from "@crema/context/AppContextProvider/LayoutContextProvider";
 import { Fonts, NavStyle } from "@crema/constants/AppEnums.ts";
 import ContainerWrapper from "./ContainerWrapper.tsx";
@@ -10,12 +8,10 @@ import { SxProps } from "@mui/system";
 import { useLocation, useNavigate } from "react-router-dom";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import backIcon from "/assets/images/Arrow_left.svg";
-import AppInfoView from "@crema/components/AppInfoView";
+import { AdminTab } from "@csm/containers/admin/tab";
 
 type AppsContainerProps = {
   title: string | ReactNode;
-
-  sidebarContent?: ReactNode;
   children: ReactNode;
   sxStyle?: SxProps<Theme>;
   cardStyle?: CSSProperties;
@@ -27,16 +23,13 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [isNavCollapsed, setNavCollapsed] = useState(false);
-  const toggleNavCollapsed = () => {
-    setNavCollapsed(!isNavCollapsed);
-  };
   useEffect(() => {
     if (isNavCollapsed) setNavCollapsed(!isNavCollapsed);
   }, [pathname]);
 
   const { footer } = useLayoutContext();
   const { navStyle } = useLayoutContext();
-  const { title, sidebarContent, children } = props;
+  const { title, children } = props;
 
   return (
     <Box
@@ -55,6 +48,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
           marginTop: 0,
           display: "flex",
           alignItems: "center",
+          minWidth: 1070,
           mb: {
             xs: 4,
             lg: 4,
@@ -133,17 +127,11 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
           </Box>
         </Zoom>
       </Box>
+      <Box>
+        <AdminTab />
+      </Box>
 
       <ContainerWrapper navStyle={navStyle as NavStyle} footer={footer}>
-        {sidebarContent ? (
-          <Sidebar
-            isAppDrawerOpen={isNavCollapsed}
-            footer={footer}
-            sidebarContent={sidebarContent}
-            toggleNavCollapsed={toggleNavCollapsed}
-          />
-        ) : null}
-
         <Box
           sx={{
             display: "flex",
@@ -170,7 +158,6 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
               {children}
             </Card>
           </Slide>
-          <AppInfoView />
         </Box>
       </ContainerWrapper>
     </Box>

@@ -51,9 +51,6 @@ export const SearchInputBase = styled(InputBase)(({ theme }) => ({
     [theme.breakpoints.down("md")]: {
       width: 110,
     },
-    [theme.breakpoints.up("lg")]: {
-      width: 352,
-    },
     "&:focus": {
       backgroundColor: lighten(theme.palette.background.default, 0.25),
       [theme.breakpoints.down("md")]: {

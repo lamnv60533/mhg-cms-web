@@ -1,21 +1,16 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useIntl } from "react-intl";
-import { Hidden, Stack, useMediaQuery, useTheme } from "@mui/material";
-import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import { Hidden, Stack } from "@mui/material";
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
 import Box from "@mui/material/Box";
-import AppSearchBar from "@crema/components/AppSearchBar";
 import { useGetDataApi } from "@crema/hooks/APIHooks";
-import plusIcon from "/assets/images/Plus.svg";
-import ExcelFileIcon from "/assets/images/ExcelFile_Icon.svg";
 import Container from "@csm/components/Container";
 import { UserDataType } from "@csm/types/admin/UserApp.ts";
-import { ButtonAdmin } from "@csm/components/Button/ButtonAdmin.tsx";
 import ListingTable from "@csm/components/ListingTable";
-import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import { ListingTableData } from "@csm/constants/AppInterfaces.ts";
 import { adminStatus } from "@crema/constants/AppEnums.ts";
+import AdminHeader from "@csm/components/AdminHeader";
 
 type UserType = {
   userCount: number;
@@ -23,8 +18,6 @@ type UserType = {
 };
 const Users = () => {
   const { messages } = useIntl();
-  const theme = useTheme();
-  const matches = useMediaQuery(theme.breakpoints.up("sm"));
   const [
     {
       apiData: { users, userCount },
@@ -94,9 +87,13 @@ const Users = () => {
               width: "140px",
               height: "40px",
               backgroundColor:
-                data?.status === adminStatus.running ? "#E9FFDB" : "#FFF0EC",
+                data?.status === adminStatus.running
+                  ? "var(--bg-color)"
+                  : "var(--bg-color2)",
               color:
-                data?.status === adminStatus.running ? "#0A8A30" : "#F35F4C",
+                data?.status === adminStatus.running
+                  ? "var(--text-color)"
+                  : "var(--text-color2)",
             }}
           >
             {data?.status}
@@ -130,79 +127,17 @@ const Users = () => {
 
   return (
     <Container
-      title={messages["sidebar.ecommerce.users"] as string}
+      title={messages["sidebar.admin.users"] as string}
       titleStyle={{
         fontSize: 20,
       }}
     >
-      <AppsHeader>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            width: 1,
-            paddingLeft: matches ? "30px" : "0",
-          }}
-        >
-          <AppSearchBar
-            overlap={false}
-            onChange={onSearchCustomer}
-            placeholder={messages["common.searchHere"] as string}
-          />
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              ml: "auto",
-            }}
-          >
-            <ButtonAdmin
-              variant="contained"
-              sx={{
-                backgroundColor: "#0A8A30",
-                "&:hover": {
-                  backgroundColor: "#097B2AFF",
-                  borderColor: "#097B2AFF",
-                },
-                ".MuiButton-icon": {
-                  marginRight: matches ? "8px" : "0",
-                  marginLeft: matches ? "-4px" : "0",
-                },
-              }}
-              startIcon={<img src={ExcelFileIcon} alt={"ExcelFile icon"} />}
-            >
-              {matches ? (
-                <IntlMessages id="seniorAdmin.user.exportExcel" />
-              ) : (
-                ""
-              )}
-            </ButtonAdmin>
-            <ButtonAdmin
-              variant="contained"
-              sx={{
-                backgroundColor: "#005CE8",
-                ".MuiButton-icon": {
-                  marginRight: matches ? "8px" : "0",
-                  marginLeft: matches ? "-4px" : "0",
-                },
-              }}
-              startIcon={<img src={plusIcon} alt={"plus icon"} />}
-            >
-              {matches ? <IntlMessages id="seniorAdmin.user.create" /> : ""}
-            </ButtonAdmin>
-            <Hidden smDown>
-              <AppsPagination
-                rowsPerPage={10}
-                count={userCount}
-                page={page}
-                onPageChange={onPageChange}
-              />
-            </Hidden>
-          </Box>
-        </Box>
-      </AppsHeader>
+      <AdminHeader
+        page={page}
+        pageCount={userCount}
+        handlePageChange={onPageChange}
+        handleSearch={onSearchCustomer}
+      />
 
       <AppsContent
         sx={{
