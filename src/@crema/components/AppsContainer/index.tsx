@@ -1,20 +1,17 @@
-import React, { CSSProperties, ReactNode, useEffect, useState } from "react";
-import AppInfoView from "../AppInfoView";
-import { Box, Button, Slide, Theme, Zoom } from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu";
+import { Box, Slide, Theme, Zoom } from "@mui/material";
+import Card from "@mui/material/Card";
 import Hidden from "@mui/material/Hidden";
 import IconButton from "@mui/material/IconButton";
-import MenuIcon from "@mui/icons-material/Menu";
-import Card from "@mui/material/Card";
+import React, { CSSProperties, ReactNode, useEffect, useState } from "react";
+import AppInfoView from "../AppInfoView";
 
-import AppSidebar from "./AppSidebar";
+import { Fonts, NavStyle } from "@crema/constants/AppEnums";
 import { useLayoutContext } from "@crema/context/AppContextProvider/LayoutContextProvider";
-import { Fonts, NavStyle } from "@crema/constants/AppEnums.ts";
-import AppContainerWrapper from "./AppContainerWrapper";
 import { SxProps } from "@mui/system";
-import { useLocation, useNavigate } from "react-router-dom";
-import Grid from "@mui/material/Grid";
-import IntlMessages from "@crema/helpers/IntlMessages.tsx";
-import backIcon from "/assets/images/Arrow_left.svg";
+import { useLocation } from "react-router-dom";
+import AppContainerWrapper from "./AppContainerWrapper";
+import AppSidebar from "./AppSidebar";
 
 type AppsContainerProps = {
   title: string | ReactNode;
@@ -24,13 +21,10 @@ type AppsContainerProps = {
   children: ReactNode;
   sxStyle?: SxProps<Theme>;
   cardStyle?: CSSProperties;
-  titleStyle?: CSSProperties;
-  isButton?: boolean;
 };
 
 const AppsContainer: React.FC<AppsContainerProps> = (props) => {
   const { pathname } = useLocation();
-  const navigate = useNavigate();
   const [isNavCollapsed, setNavCollapsed] = useState(false);
   const toggleNavCollapsed = () => {
     setNavCollapsed(!isNavCollapsed);
@@ -70,7 +64,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
           },
         }}
       >
-        {fullView ? null : (
+        {fullView || !sidebarContent ? null : (
           <Hidden lgUp>
             <IconButton
               edge="start"
@@ -93,85 +87,33 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
         )}
         <Zoom in style={{ transitionDelay: "300ms" }}>
           <Box
+            component="h2"
             sx={{
-              width: "100%",
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
-              alignItems: "center",
+              fontSize: 16,
+              color: "text.primary",
+              fontWeight: Fonts.SEMI_BOLD,
             }}
           >
-            <Box
-              component="h2"
-              display="flex"
-              flexDirection="row"
-              alignItems="center"
-              sx={{
-                fontSize: 16,
-                color: "text.primary",
-                fontWeight: Fonts.SEMI_BOLD,
-                ...props.titleStyle,
-              }}
-              onClick={() => props.isButton && navigate(-1)}
-            >
-              {props.isButton && (
-                <img
-                  src={backIcon}
-                  alt="back icon"
-                  style={{ marginRight: 8 }}
-                />
-              )}
-              {title}
-            </Box>
-            {props.isButton && (
-              <Grid item xs={12} md={12}>
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                  }}
-                >
-                  <Button
-                    sx={{
-                      position: "relative",
-                      minWidth: 100,
-                      borderRadius: 30,
-                      borderColor: "#005CE8",
-                    }}
-                    color="primary"
-                    variant="outlined"
-                  >
-                    <IntlMessages id="common.cancel" />
-                  </Button>
-                  <Button
-                    sx={{
-                      position: "relative",
-                      minWidth: 100,
-                      ml: 3,
-                      borderRadius: 30,
-                      backgroundColor: "#005CE8",
-                    }}
-                    variant="contained"
-                    type="submit"
-                  >
-                    <IntlMessages id="common.save" />
-                  </Button>
-                </Box>
-              </Grid>
-            )}
+            {title}
           </Box>
         </Zoom>
       </Box>
 
       <AppContainerWrapper navStyle={navStyle as NavStyle} footer={footer}>
         {sidebarContent ? (
-          <AppSidebar
-            isAppDrawerOpen={isNavCollapsed}
-            footer={footer}
-            fullView={fullView}
-            sidebarContent={sidebarContent}
-            toggleNavCollapsed={toggleNavCollapsed}
-          />
+          <Box
+            pr={{
+              lg: props.fullView ? 0 : 8,
+            }}
+          >
+            <AppSidebar
+              isAppDrawerOpen={isNavCollapsed}
+              footer={footer}
+              fullView={fullView}
+              sidebarContent={sidebarContent}
+              toggleNavCollapsed={toggleNavCollapsed}
+            />
+          </Box>
         ) : null}
 
         <Box
@@ -180,10 +122,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
             flexDirection: "column",
             width: {
               xs: "100%",
-              lg: `calc(100% - ${fullView ? 0 : 280}px)`,
-            },
-            pl: {
-              lg: props.fullView ? 0 : 8,
+              lg: `calc(100% - ${fullView ? 0 : sidebarContent ? 280 : 0}px)`,
             },
           }}
         >
