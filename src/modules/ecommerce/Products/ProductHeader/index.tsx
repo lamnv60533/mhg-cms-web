@@ -1,12 +1,12 @@
-import { alpha, Box, Hidden, Stack } from "@mui/material";
 import AppSearchBar from "@crema/components/AppSearchBar";
-import ListIcon from "@mui/icons-material/List";
+import AppsPagination from "@crema/components/AppsPagination";
+import { ProductDataType } from "@crema/types/models/ecommerce/EcommerceApp";
 import AppsIcon from "@mui/icons-material/Apps";
+import ListIcon from "@mui/icons-material/List";
+import { alpha, Box, Hidden, Stack } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import { styled } from "@mui/material/styles";
 import clsx from "clsx";
-import AppsPagination from "@crema/components/AppsPagination";
-import { ProductDataType } from "@crema/types/models/ecommerce/EcommerceApp";
 import { VIEW_TYPE } from "..";
 
 const IconBtn = styled(IconButton)(({ theme }) => {
@@ -54,7 +54,7 @@ const ProductHeader: React.FC<ProductHeaderProps> = ({
         <AppSearchBar
           placeholder="Search here"
           onChange={(
-            e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>,
+            e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
           ) => onSearch(e.target.value)}
         />
       </Box>

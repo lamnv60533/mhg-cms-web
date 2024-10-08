@@ -3,14 +3,14 @@ import { Fonts } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import ButtonSquare from "@csm/components/Button/ButtonSquare";
 import SelectionDropdown from "@csm/components/Selection/SelectionDropdown";
-import { Box } from "@mui/material";
+import { Box, BoxProps } from "@mui/material";
 import { PropsWithChildren } from "react";
 
 const ContainerBox = ({
   title,
   showFilter = true,
   ...props
-}: PropsWithChildren & { showFilter?: boolean; title?: string }) => {
+}: PropsWithChildren & BoxProps & { showFilter?: boolean; title?: string }) => {
   return (
     <AppCard
       sxStyle={{
@@ -48,7 +48,7 @@ const ContainerBox = ({
         </Box>
       </Box>
 
-      <Box display="flex" flexWrap="wrap" paddingY="30px">
+      <Box display="flex" flexWrap="wrap" paddingY="30px" {...props}>
         {props.children}
       </Box>
     </AppCard>
