@@ -3,57 +3,168 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent"
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
 import AppsPagination from "@crema/components/AppsPagination"
 import AppTableContainer from "@crema/components/AppTableContainer"
-import { FilterDataType } from "@crema/types/models/ecommerce/EcommerceApp"
-import {
-  Category,
-  ProductDataInterface,
-} from "@crema/types/models/products/Products"
+import { IndustryTableType } from "@crema/types/models/setting/Industry"
 import CardTableHeader from "@csm/components/CardHeaderWithSearch"
 import CoreTable from "@csm/components/Table/CoreTable"
-import { Hidden } from "@mui/material"
+import { Hidden, Link } from "@mui/material"
 import { useState } from "react"
 import { useIntl } from "react-intl"
 
 const IndustryPage = () => {
   const { messages } = useIntl()
-  const [filterData, setFilterData] = useState<FilterDataType>({
-    title: "",
-    brand: [],
-    ideaFor: [],
-    discount: [],
-    color: [],
-    rating: [],
-  })
-  const orderData: ProductDataInterface[] = [
+  const [page, setPage] = useState(0)
+  const [viewType, setViewType] = useState("")
+  const [searchQuery, setSearchQuery] = useState("")
+
+  const industryData: IndustryTableType[] = [
     {
-      id: 1,
-      name: "Sản phẩm 1",
-      stockNumber: "123456",
-      SKU: "SP-01",
-      description: "Apple iPhone 11 Pro Max",
-      price: (20000).toLocaleString(),
-      category: Category.BanhMi,
-      subCategory: "Đồ ăn nhanh",
-      unit: "Gói",
+      name: "Ngành hàng",
+      level: "1",
+      code: "Category001",
+      value: "Đồ ăn nhanh",
+      parent: "",
+      note: "",
+    },
+    {
+      name: "Ngành hàng",
+      level: "1",
+      code: "Category001",
+      value: "Đồ ăn nhanh",
+      parent: "",
+      note: "",
+    },
+    {
+      name: "Ngành hàng",
+      level: "1",
+      code: "Category001",
+      value: "Đồ ăn nhanh",
+      parent: "",
+      note: "",
+    },
+    {
+      name: "Ngành hàng",
+      level: "1",
+      code: "Category001",
+      value: "Đồ ăn nhanh",
+      parent: "",
+      note: "",
+    },
+    {
+      name: "Ngành hàng",
+      level: "1",
+      code: "Category001",
+      value: "Đồ ăn nhanh",
+      parent: "",
+      note: "",
+    },
+    {
+      name: "Ngành hàng",
+      level: "1",
+      code: "Category001",
+      value: "Đồ ăn nhanh",
+      parent: "",
+      note: "",
+    },
+    {
+      name: "Ngành hàng",
+      level: "1",
+      code: "Category001",
+      value: "Đồ ăn nhanh",
+      parent: "",
+      note: "",
+    },
+    {
+      name: "Ngành hàng",
+      level: "1",
+      code: "Category001",
+      value: "Đồ ăn nhanh",
+      parent: "",
+      note: "",
+    },
+    {
+      name: "Ngành hàng",
+      level: "1",
+      code: "Category001",
+      value: "Đồ ăn nhanh",
+      parent: "",
+      note: "",
+    },
+    {
+      name: "Ngành hàng",
+      level: "1",
+      code: "Category001",
+      value: "Đồ ăn nhanh",
+      parent: "",
+      note: "",
+    },
+    {
+      name: "Ngành hàng",
+      level: "1",
+      code: "Category001",
+      value: "Đồ ăn nhanh",
+      parent: "",
+      note: "",
+    },
+    {
+      name: "Ngành hàng",
+      level: "1",
+      code: "Category001",
+      value: "Đồ ăn nhanh",
+      parent: "",
+      note: "",
+    },
+    {
+      name: "Ngành hàng",
+      level: "1",
+      code: "Category001",
+      value: "Đồ ăn nhanh",
+      parent: "",
+      note: "",
+    },
+    {
+      name: "Ngành hàng",
+      level: "1",
+      code: "Category001",
+      value: "Đồ ăn nhanh",
+      parent: "",
+      note: "",
+    },
+    {
+      name: "Ngành hàng",
+      level: "1",
+      code: "Category001",
+      value: "Đồ ăn nhanh",
+      parent: "",
+      note: "",
     },
   ]
+
+  const handleSearch = (e: string) => {
+    setSearchQuery(e)
+    // Implement your search logic here
+  }
+
+  const handlePageChange = (event: any, value: number) => {
+    console.log(value)
+    setPage(value + 1)
+  }
+
+  const handleViewTypeChange = (data: string) => {
+    setViewType(data)
+    // Implement your view type change logic here
+  }
+
   return (
     <AppsContainer title={messages["settings.industry.title"] as string}>
       <AppsHeader>
         <CardTableHeader
-          onSearch={function (e: string): void {
-            throw new Error("Function not implemented.")
-          }}
-          onPageChange={function (event: any, value: number): void {
-            throw new Error("Function not implemented.")
-          }}
-          viewType={""}
-          listLength={orderData.length}
-          totalProducts={1}
-          page={0}
-          setViewType={function (data: string): void {
-            throw new Error("Function not implemented.")
-          }}
+          onSearch={handleSearch}
+          onPageChange={handlePageChange}
+          viewType={viewType}
+          listLength={10}
+          totalProducts={industryData.length}
+          page={page}
+          setViewType={handleViewTypeChange}
         />
       </AppsHeader>
       <AppsContent
@@ -64,15 +175,27 @@ const IndustryPage = () => {
       >
         <AppTableContainer>
           <CoreTable
-            tableName="productList"
-            tableData={orderData}
+            tableName="industry"
+            tableData={industryData}
+            customColumns={{
+              name: {
+                cell: (info) => (
+                  <Link
+                    sx={{
+                      textDecoration: "none",
+                    }}
+                  >
+                    {info.getValue()}
+                  </Link>
+                ),
+              },
+            }}
             defaultValue={{
               name: "",
-              SKU: "",
-              stockNumber: "",
-              unit: "",
-              category: Category.BanhMi,
-              subCategory: "",
+              level: "",
+              code: "",
+              value: "",
+              parent: "",
               note: "",
             }}
           />

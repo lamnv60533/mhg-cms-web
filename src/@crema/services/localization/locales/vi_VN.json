@@ -883,5 +883,11 @@
   "table.productList.subCategory": "Ngành hàng con",
   "table.productList.note": "Ghi chú",
   "table.productList.SKU": "Mã sản phẩm",
-  "sidebar.data.productStock": "Tồn kho"
+  "sidebar.data.productStock": "Tồn kho",
+  "table.industry.name": "Tên loại phân cấp",
+  "table.industry.level": "Mức phân cấp",
+  "table.industry.code": "Mã phân cấp",
+  "table.industry.value": "Giá trị phân cấp",
+  "table.industry.parent": "Phân cấp cha",
+  "table.industry.note": "Ghi chú"
 }
