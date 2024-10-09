@@ -1,7 +1,15 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums"
-import BankInfo from "../../../modules/settingPages/BankInfo"
-import BankInfoCreate from "../../../modules/settingPages/BankInfoCreate"
-import IndustryPage from "../../../modules/settingPages/IndustryPage"
+import React from "react"
+
+const BankInfo = React.lazy(
+  () => import("../../../modules/settingPages/BankInfo")
+)
+const BankInfoCreate = React.lazy(
+  () => import("../../../modules/settingPages/BankInfoCreate")
+)
+const IndustryPage = React.lazy(
+  () => import("../../../modules/settingPages/IndustryPage")
+)
 
 export const settingPagesConfigs = [
   {

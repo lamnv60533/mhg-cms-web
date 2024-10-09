@@ -21,7 +21,9 @@ import {
   MdOutlineContactPhone,
   MdOutlineContactSupport,
   MdOutlineManageAccounts,
+  MdOutlinePerson
 } from "react-icons/md";
+// import PersonIcon from '@mui/icons-material/Person';
 import {
   RiDashboardLine,
   RiFileUploadLine,
@@ -84,6 +86,33 @@ const routesConfig = [
         permittedRole: [RoutePermittedRole.User],
         icon: <RiDashboardLine />,
         url: "/dashboards/widgets",
+      },
+    ],
+  },
+  {
+    id: "app",
+    title: "Dashboard",
+    messageId: "sidebar.admin",
+    type: "group",
+    url: "/",
+    children: [
+      {
+        id: "bank-info",
+        title: "Bank Info",
+        messageId: "sidebar.admin.bank",
+        type: "item",
+        permittedRole: [RoutePermittedRole.User],
+        icon: <MdOutlinePerson />,
+        url: "/bank-info/create",
+      },
+      {
+        id: "widgets",
+        title: "Widgets",
+        messageId: "sidebar.admin.industry",
+        type: "item",
+        permittedRole: [RoutePermittedRole.User],
+        icon: <MdOutlinePerson />,
+        url: "/industry",
       },
     ],
   },
