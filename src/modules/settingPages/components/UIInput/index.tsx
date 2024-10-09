@@ -1,10 +1,11 @@
 import { Box, styled } from "@mui/material";
-import { useState } from "react";
+import { ControllerRenderProps, FieldError } from "react-hook-form";
 
 interface UIInputProps {
   label: string;
   placeholder: string;
-  validator?: (value: string) => boolean;
+  field: ControllerRenderProps;
+  fieldState: { error?: FieldError };
 }
 
 const Input = styled("input")(({ theme }) => ({
@@ -26,27 +27,22 @@ const Label = styled("label")({
   fontSize: "14px",
 });
 
-const UIInput = ({ label, placeholder, validator }: UIInputProps) => {
-  const [value, setValue] = useState("");
-  const [isValid, setIsValid] = useState(true);
-
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const newValue = event.target.value;
-    setValue(newValue);
-    if (validator) {
-      setIsValid(validator(newValue));
-    }
-  };
-
+const UIInput = ({ label, placeholder, field, fieldState }: UIInputProps) => {
   return (
     <Box>
       <Label>{label}</Label>
       <Input
         placeholder={placeholder}
-        value={value}
-        onChange={handleChange}
-        style={{ borderColor: isValid ? "#E5E7E8" : "red" }}
+        value={field.value ?? ""}
+        onChange={field.onChange}
+        onBlur={field.onBlur}
+        style={{ borderColor: fieldState.error ? "red" : "#E5E7E8" }}
       />
+      {fieldState.error && (
+        <span style={{ color: "red", fontSize: "12px" }}>
+          {fieldState.error.message}
+        </span>
+      )}
     </Box>
   );
 };
