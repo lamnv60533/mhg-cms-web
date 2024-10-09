@@ -4,10 +4,7 @@ import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
 import { FilterDataType } from "@crema/types/models/ecommerce/EcommerceApp";
-import {
-  Category,
-  ProductDataInterface,
-} from "@crema/types/models/products/Products";
+import { ProductDataInterface } from "@crema/types/models/products/Products";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Box, Hidden, Link } from "@mui/material";
@@ -32,7 +29,7 @@ const ProductStock = () => {
       SKU: "SP-01",
       description: "Apple iPhone 11 Pro Max",
       price: (20000).toLocaleString(),
-      category: Category.BanhMi,
+      category: "Bánh mì",
       subCategory: "Đồ ăn nhanh",
       unit: "Gói",
     },
@@ -71,7 +68,7 @@ const ProductStock = () => {
               SKU: "",
               stockNumber: "",
               unit: "",
-              category: Category.BanhMi,
+              category: "",
               subCategory: "",
               note: "",
             }}

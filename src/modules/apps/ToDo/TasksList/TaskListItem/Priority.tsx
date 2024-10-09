@@ -1,7 +1,7 @@
-import Box from "@mui/material/Box";
 import { Fonts } from "@crema/constants/AppEnums";
-import { alpha } from "@mui/material";
 import { PriorityType } from "@crema/types/models/apps/Todo";
+import { alpha } from "@mui/material";
+import Box from "@mui/material/Box";
 
 type Props = {
   priority: PriorityType;
