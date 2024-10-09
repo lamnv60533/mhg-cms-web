@@ -878,5 +878,19 @@
   "sidebar.data": "Database",
   "sidebar.data.products": "Product",
   "sidebar.data.productInfo": "Products Info",
-  "sidebar.data.productStock": "Product Stock"
+  "sidebar.data.productStock": "Product Stock",
+  "table.industry.name": "Industry Name",
+  "table.industry.level": "Industry Level",
+  "table.industry.code": "Industry Code",
+  "table.industry.value": "Industry Value",
+  "table.industry.parent": "Parent Industry",
+  "table.industry.note": "Note",
+  "settings.bank.title": "Bank Information",
+  "settings.bank.create": "Create New Bank Account",
+  "settings.bank.bank": "Bank",
+  "settings.bank.accountNumber": "Account Number",
+  "settings.bank.accountName": "Account Holder Name",
+  "settings.bank.status": "Status",
+  "settings.bank.note": "Note",
+  "settings.industry.title": "Industry Classification"
 }

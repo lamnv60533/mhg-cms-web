@@ -87,6 +87,7 @@
     "react-dropzone": "^14.2.3",
     "react-froala-wysiwyg": "^4.1.0",
     "react-fusioncharts": "^4.1.0",
+    "react-hook-form": "^7.53.0",
     "react-icons": "^4.10.1",
     "react-intl": "^6.4.4",
     "react-notifications-component": "^4.0.1",
