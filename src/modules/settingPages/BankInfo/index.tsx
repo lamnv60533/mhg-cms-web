@@ -1,10 +1,10 @@
 import { Fonts } from "@crema/constants/AppEnums"
 import IntlMessages from "@crema/helpers/IntlMessages"
+import MenuAction from "@csm/components/MenuAction"
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline"
 import { Box } from "@mui/material"
 import { useNavigate } from "react-router-dom"
 import BankCard from "../../../assets/bank/bank-card.png"
-import UIMenu from "../components/UIMenu"
 
 const BankInfo = () => {
   const numberCard = Array.from({ length: 1 })
@@ -54,7 +54,7 @@ const BankInfo = () => {
             borderRadius={1}
           >
             <Box component={"img"} src={BankCard} alt="" />
-            <UIMenu
+            <MenuAction
               onEdit={handleEdit}
               onDelete={handleDelete}
               onStop={handleStop}

@@ -1,14 +1,14 @@
-import DeleteIcon from "@mui/icons-material/Delete"
-import DescriptionIcon from "@mui/icons-material/Description"
-import EditIcon from "@mui/icons-material/Edit"
 import MoreVertIcon from "@mui/icons-material/MoreVert"
 import Button from "@mui/material/Button"
 import Menu, { MenuProps } from "@mui/material/Menu"
 import MenuItem from "@mui/material/MenuItem"
 import { alpha, styled } from "@mui/material/styles"
 import { CSSProperties, useState } from "react"
+import EditIcon from "/src/assets/icon/edit.svg"
+import StopIcon from "/src/assets/icon/page_stop.svg"
+import TrashIcon from "/src/assets/icon/trash.svg"
 
-interface UIMenuProps {
+interface MenuActionProps {
   style: CSSProperties
   onEdit: () => void
   onDelete: () => void
@@ -40,10 +40,8 @@ const StyledMenu = styled((props: MenuProps) => (
       padding: "4px 0",
     },
     "& .MuiMenuItem-root": {
-      "& .MuiSvgIcon-root": {
-        fontSize: 14,
-        color: theme.palette.text.secondary,
-        marginRight: theme.spacing(1.5),
+      "& img": {
+        marginRight: "8px",
       },
       "&:active": {
         backgroundColor: alpha(
@@ -58,15 +56,19 @@ const StyledMenu = styled((props: MenuProps) => (
   },
 }))
 
-const UIMenu = ({ style, onEdit, onDelete, onStop }: UIMenuProps) => {
+const MenuAction = ({ style, onEdit, onDelete, onStop }: MenuActionProps) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
   const open = Boolean(anchorEl)
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget)
   }
-  const handleClose = (onClick: () => void) => {
+  const handleClose = () => {
     setAnchorEl(null)
-    onClick()
+  }
+
+  const handleAction = (action: () => void) => {
+    setAnchorEl(null)
+    action()
   }
 
   return (
@@ -102,30 +104,39 @@ const UIMenu = ({ style, onEdit, onDelete, onStop }: UIMenuProps) => {
         onClose={handleClose}
       >
         <MenuItem
+          sx={{
+            color: "#328EB2",
+          }}
           onClick={() => {
-            handleClose(onEdit)
+            handleAction(onEdit)
           }}
           disableRipple
         >
-          <EditIcon />
+          <img src={EditIcon} alt="" />
           Chỉnh sửa
         </MenuItem>
         <MenuItem
+          sx={{
+            color: "#E84646",
+          }}
           onClick={() => {
-            handleClose(onDelete)
+            handleAction(onDelete)
           }}
           disableRipple
         >
-          <DeleteIcon />
+          <img src={TrashIcon} alt="" />
           Xóa
         </MenuItem>
         <MenuItem
+          sx={{
+            color: "#777D7F",
+          }}
           onClick={() => {
-            handleClose(onStop)
+            handleAction(onStop)
           }}
           disableRipple
         >
-          <DescriptionIcon />
+          <img src={StopIcon} alt=""  />
           Ngưng hoạt động
         </MenuItem>
       </StyledMenu>
@@ -133,4 +144,4 @@ const UIMenu = ({ style, onEdit, onDelete, onStop }: UIMenuProps) => {
   )
 }
 
-export default UIMenu
+export default MenuAction
