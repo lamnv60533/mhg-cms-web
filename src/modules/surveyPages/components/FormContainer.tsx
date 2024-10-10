@@ -1,8 +1,10 @@
 import { Box, Button, MenuItem, SelectChangeEvent } from "@mui/material"
 import { useState } from "react"
+import { DndProvider } from "react-dnd"
+import { HTML5Backend } from "react-dnd-html5-backend"
 import { v4 as uuidv4 } from "uuid"
+import DraggableFormContainer from "./DraggableFormContainer"
 import {
-  FormContainerStyle,
   SurveyHead,
   SurveyList,
   SurveySelect,
@@ -11,17 +13,23 @@ import {
 import SurveyCheckbox from "./SurveyCheckbox"
 import SurveyRadio from "./SurveyRadio"
 
+const surveyTemplate = {
+  question: "Câu hỏi 1",
+  type: "checkbox",
+  answers: [
+    {
+      title: "Đáp án 1",
+      checked: false,
+    },
+  ],
+}
+
+const answerTemplate = {
+  title: "Đáp án 1",
+  checked: false,
+}
+
 const FormContainer = () => {
-  const surveyTemplate = {
-    question: "Câu hỏi 1",
-    type: "checkbox",
-    answers: [
-      {
-        title: "Đáp án 1",
-        checked: false,
-      },
-    ],
-  }
   const [surveyData, setSurveyData] = useState([
     { ...surveyTemplate, id: uuidv4() },
   ])
@@ -35,11 +43,13 @@ const FormContainer = () => {
       )
     })
   }
+
   const handleAddQuestion = () => {
     setSurveyData((prev) => {
       return [...prev, { ...surveyTemplate, id: uuidv4() }]
     })
   }
+
   const renderQuestion = (type: string) => {
     switch (type) {
       case "checkbox":
@@ -50,36 +60,68 @@ const FormContainer = () => {
         return null
     }
   }
+  const handleAddAnswer = (id: string) => {
+    setSurveyData((prev) => {
+      return prev.map((survey) =>
+        survey.id === id
+          ? {
+              ...survey,
+              answers: [...survey.answers, { ...answerTemplate }],
+            }
+          : survey
+      )
+    })
+  }
+
+  const moveItem = (fromIndex, toIndex) => {
+    const updatedItems = [...surveyData]
+    const [movedItem] = updatedItems.splice(fromIndex, 1)
+    updatedItems.splice(toIndex, 0, movedItem)
+    setSurveyData(updatedItems)
+  }
+
   return (
-    <Box>
-      {surveyData.map((survey, index) => (
-        <FormContainerStyle>
-          <Box key={survey.id}>
-            <SurveyHead>
-              <SurveyTitle
-                value={survey?.question}
-                id="filled-basic"
-                variant="filled"
-              />
-              <SurveySelect
-                value={survey.type}
-                onChange={(event: SelectChangeEvent<string>) =>
-                  handleChange(event, survey.id)
-                }
-                defaultValue="checkbox"
-              >
-                <MenuItem value={"checkbox"}>Checkbox</MenuItem>
-                <MenuItem value={"radio"}>Radio</MenuItem>
-                {/* <MenuItem value={"input"}>Input</MenuItem>
-                <MenuItem value={"img"}>Image</MenuItem> */}
-              </SurveySelect>
-            </SurveyHead>
-            <SurveyList>{renderQuestion(survey?.type)}</SurveyList>
-          </Box>
-        </FormContainerStyle>
-      ))}
-      <Button onClick={handleAddQuestion}>Add</Button>
-    </Box>
+    <DndProvider backend={HTML5Backend}>
+      <Box>
+        {surveyData.map((survey, index) => (
+          <DraggableFormContainer
+            key={survey.id}
+            item={survey}
+            index={index}
+            moveItem={moveItem}
+          >
+            <Box>
+              <SurveyHead>
+                <SurveyTitle
+                  value={survey?.question}
+                  id="filled-basic"
+                  variant="filled"
+                />
+                <SurveySelect
+                  value={survey.type}
+                  onChange={(event: SelectChangeEvent<string>) =>
+                    handleChange(event, survey.id)
+                  }
+                  defaultValue="checkbox"
+                >
+                  <MenuItem value={"checkbox"}>Checkbox</MenuItem>
+                  <MenuItem value={"radio"}>Radio</MenuItem>
+                </SurveySelect>
+              </SurveyHead>
+              <SurveyList>
+                {survey.answers.map((answer, index) => (
+                  <Box key={index}>{renderQuestion(survey.type)}</Box>
+                ))}
+                <Button onClick={() => handleAddAnswer(survey.id)}>
+                  Thêm lựa chọn
+                </Button>
+              </SurveyList>
+            </Box>
+          </DraggableFormContainer>
+        ))}
+        <Button onClick={handleAddQuestion}>Add</Button>
+      </Box>
+    </DndProvider>
   )
 }
 
