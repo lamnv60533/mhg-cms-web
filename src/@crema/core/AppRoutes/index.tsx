@@ -14,6 +14,7 @@ import { thirdPartyConfigs } from "./ThirdPartyRoutes"
 import { userListConfig } from "./UserListRoutes"
 import { userPagesConfig } from "./UserPagesRoutes"
 import { settingPagesConfigs } from "./SettingRoutes"
+import { surveyPagesConfigs } from "./SurveyRoutes"
 
 const authorizedStructure = (loginUrl: string) => {
   return {
@@ -31,6 +32,7 @@ const authorizedStructure = (loginUrl: string) => {
       ...userPagesConfig,
       ...userListConfig,
       ...settingPagesConfigs,
+      ...surveyPagesConfigs
     ],
   }
 }
