@@ -120,6 +120,7 @@
     "typescript": "^5",
     "use-url-search-params": "^2.5.1",
     "util": "^0.12.5",
+    "uuidv4": "^6.2.13",
     "velocity-animate": "^1.5.2",
     "web-vitals": "^3.4.0",
     "yup": "^1.2.0"

@@ -8,7 +8,7 @@ const SurveyForm = React.lazy(
 export const surveyPagesConfigs = [
   {
     permittedRole: RoutePermittedRole.User,
-    path: "/survey-form",
+    path: "/survey/create",
     element: <SurveyForm />,
   },
 ]

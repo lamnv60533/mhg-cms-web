@@ -7,6 +7,7 @@ export const FormContainerStyle = styled(Box)({
   boxShadow: "0px 4px 20px 0px #EEEEEE80",
   borderRadius: "20px",
   border: "1px solid #F8F9FA",
+  marginBottom: "20px",
 })
 
 export const SurveyHead = styled(Box)({
