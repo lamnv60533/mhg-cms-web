@@ -12,6 +12,7 @@ import {
 } from "./Survey.styles"
 import SurveyCheckbox from "./SurveyCheckbox"
 import SurveyRadio from "./SurveyRadio"
+import SurveyFooter from "./SurveyFooter"
 
 const surveyTemplate = {
   question: "Câu hỏi 1",
@@ -117,6 +118,7 @@ const FormContainer = () => {
                 </Button>
               </SurveyList>
             </Box>
+            <SurveyFooter />
           </DraggableFormContainer>
         ))}
         <Button onClick={handleAddQuestion}>Add</Button>
