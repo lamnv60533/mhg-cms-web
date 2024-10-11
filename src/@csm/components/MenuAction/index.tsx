@@ -1,18 +1,20 @@
-import MoreVertIcon from "@mui/icons-material/MoreVert"
-import Button from "@mui/material/Button"
-import Menu, { MenuProps } from "@mui/material/Menu"
-import MenuItem from "@mui/material/MenuItem"
-import { alpha, styled } from "@mui/material/styles"
-import { CSSProperties, useState } from "react"
-import EditIcon from "/src/assets/icon/edit.svg"
-import StopIcon from "/src/assets/icon/page_stop.svg"
-import TrashIcon from "/src/assets/icon/trash.svg"
+import { defaultTheme } from "@crema/constants/defaultConfig";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
+import { Box } from "@mui/material";
+import Button from "@mui/material/Button";
+import Menu, { MenuProps } from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import { alpha, styled } from "@mui/material/styles";
+import { CSSProperties, useState } from "react";
+import EditIcon from "/src/assets/icon/edit.svg";
+import StopIcon from "/src/assets/icon/page_stop.svg";
+import TrashIcon from "/src/assets/icon/trash.svg";
 
 interface MenuActionProps {
-  style: CSSProperties
-  onEdit: () => void
-  onDelete: () => void
-  onStop: () => void
+  style: CSSProperties;
+  onEdit: () => void;
+  onDelete: () => void;
+  onStop: () => void;
 }
 
 const StyledMenu = styled((props: MenuProps) => (
@@ -54,42 +56,38 @@ const StyledMenu = styled((props: MenuProps) => (
       color: theme.palette.grey[300],
     }),
   },
-}))
+}));
 
 const MenuAction = ({ style, onEdit, onDelete, onStop }: MenuActionProps) => {
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
-  const open = Boolean(anchorEl)
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget)
-  }
+    setAnchorEl(event.currentTarget);
+  };
   const handleClose = () => {
-    setAnchorEl(null)
-  }
+    setAnchorEl(null);
+  };
 
   const handleAction = (action: () => void) => {
-    setAnchorEl(null)
-    action()
-  }
+    setAnchorEl(null);
+    action();
+  };
 
   return (
-    <div>
+    <Box>
       <Button
         sx={{
-          bgcolor: "#005CE8",
+          bgcolor: open ? "#005CE8" : "transparent",
           minWidth: "40px",
           height: "40px",
           borderRadius: "50%",
-          ":hover": {
-            opacity: 0.8,
-            backgroundColor: "#005CE8",
-          },
           ...style,
         }}
         onClick={handleClick}
       >
         <MoreVertIcon
           sx={{
-            color: "#fff",
+            color: open ? "#fff" : defaultTheme.theme.palette.primary,
             fontSize: "20px",
           }}
         />
@@ -108,7 +106,7 @@ const MenuAction = ({ style, onEdit, onDelete, onStop }: MenuActionProps) => {
             color: "#328EB2",
           }}
           onClick={() => {
-            handleAction(onEdit)
+            handleAction(onEdit);
           }}
           disableRipple
         >
@@ -120,7 +118,7 @@ const MenuAction = ({ style, onEdit, onDelete, onStop }: MenuActionProps) => {
             color: "#E84646",
           }}
           onClick={() => {
-            handleAction(onDelete)
+            handleAction(onDelete);
           }}
           disableRipple
         >
@@ -132,16 +130,16 @@ const MenuAction = ({ style, onEdit, onDelete, onStop }: MenuActionProps) => {
             color: "#777D7F",
           }}
           onClick={() => {
-            handleAction(onStop)
+            handleAction(onStop);
           }}
           disableRipple
         >
-          <img src={StopIcon} alt=""  />
+          <img src={StopIcon} alt="" />
           Ngưng hoạt động
         </MenuItem>
       </StyledMenu>
-    </div>
-  )
-}
+    </Box>
+  );
+};
 
-export default MenuAction
+export default MenuAction;

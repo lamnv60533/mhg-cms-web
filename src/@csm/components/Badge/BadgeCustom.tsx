@@ -9,7 +9,7 @@ const BadgeCustom = ({
     <Box
       sx={{
         color: color,
-        backgroundColor: color + "44",
+        backgroundColor: color + "30",
         padding: "3px 6px",
         borderRadius: 2,
         fontSize: 14,
