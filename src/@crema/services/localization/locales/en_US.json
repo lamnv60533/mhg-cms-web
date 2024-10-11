@@ -872,6 +872,7 @@
   "table.productList.note": "Note",
   "table.productList.SKU": "SKU",
   "sidebar.data": "Database",
+  "sidebar.data.training": "Training",
   "sidebar.data.products": "Product",
   "sidebar.data.productInfo": "Products Info",
   "sidebar.data.productStock": "Product Stock",

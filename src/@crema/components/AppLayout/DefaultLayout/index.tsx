@@ -5,7 +5,6 @@ import clsx from "clsx";
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import AppContentView from "../../AppContentView";
-import AppFixedFooter from "./AppFixedFooter";
 import AppHeader from "./AppHeader";
 import AppSidebar from "./AppSidebar";
 import DefaultLayoutContainer from "./DefaultLayoutContainer";
@@ -50,7 +49,6 @@ const DefaultLayout = ({ routes, routesConfig }: Props) => {
         <MainContent>
           <AppHeader toggleNavCollapsed={toggleNavCollapsed} />
           <AppContentView routes={routes} />
-          <AppFixedFooter />
         </MainContent>
       </DefaultLayoutWrapper>
     </DefaultLayoutContainer>
