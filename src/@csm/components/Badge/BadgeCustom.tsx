@@ -1,0 +1,25 @@
+import { Box, BoxProps } from "@mui/material";
+
+const BadgeCustom = ({
+  color,
+  value,
+  ...props
+}: { color: string; value?: string | number | boolean } & BoxProps) => {
+  return (
+    <Box
+      sx={{
+        color: color,
+        backgroundColor: color + "44",
+        padding: "3px 6px",
+        borderRadius: 2,
+        fontSize: 14,
+        display: "inline-block",
+        ...props,
+      }}
+    >
+      {value}
+    </Box>
+  );
+};
+
+export default BadgeCustom;

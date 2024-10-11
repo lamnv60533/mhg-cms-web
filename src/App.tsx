@@ -7,6 +7,7 @@ import AppAuthProvider from "@crema/core/AppAuthProvider";
 import AppLayout from "@crema/core/AppLayout";
 import "@crema/mockapi";
 import CssBaseline from "@mui/material/CssBaseline";
+import "@preact/signals-react/auto";
 import { BrowserRouter } from "react-router-dom";
 import "./styles/index.css";
 

@@ -1,16 +1,15 @@
-import { Checkbox, Hidden } from "@mui/material";
-import { useNavigate, useParams } from "react-router-dom";
+import AppsStarredIcon from "@crema/components/AppsStarredIcon";
 import IntlMessages from "@crema/helpers/IntlMessages";
+import { TodoType } from "@crema/types/models/apps/Todo";
+import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import LabelOutlinedIcon from "@mui/icons-material/LabelOutlined";
+import { Checkbox, Hidden } from "@mui/material";
+import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import clsx from "clsx";
-import Labels from "./Labels";
-import Priority from "./Priority";
-import AppsStarredIcon from "@crema/components/AppsStarredIcon";
-import Avatar from "@mui/material/Avatar";
-import LabelOutlinedIcon from "@mui/icons-material/LabelOutlined";
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import { useNavigate, useParams } from "react-router-dom";
 import { ActionWrapper, StyledListItem, TaskInfoWrapper } from "./index.style";
-import { TodoType } from "@crema/types/models/apps/Todo";
+import Labels from "./Labels";
 
 type Props = {
   task: TodoType;
@@ -86,9 +85,7 @@ const TaskListItem = ({
           {task.title}
         </Box>
 
-        <Hidden mdDown>
-          <Priority priority={task.priority} />
-        </Hidden>
+        <Hidden mdDown>{/* <Priority priority={task.priority} /> */}</Hidden>
       </TaskInfoWrapper>
 
       <ActionWrapper>
