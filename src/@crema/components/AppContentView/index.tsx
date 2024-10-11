@@ -1,9 +1,8 @@
-import AppSuspense from "../AppSuspense";
-import AppFooter from "../AppLayout/components/AppFooter";
-import AppErrorBoundary from "../AppErrorBoundary";
 import Box from "@mui/material/Box";
-import AppContentViewWrapper from "./AppContentViewWrapper";
 import { SxProps } from "@mui/system";
+import AppErrorBoundary from "../AppErrorBoundary";
+import AppSuspense from "../AppSuspense";
+import AppContentViewWrapper from "./AppContentViewWrapper";
 
 type AppContentViewProps = {
   sxStyle?: SxProps;
@@ -27,7 +26,6 @@ const AppContentView: React.FC<AppContentViewProps> = ({ routes, sxStyle }) => {
           <AppErrorBoundary>{routes}</AppErrorBoundary>
         </AppSuspense>
       </Box>
-      <AppFooter />
     </AppContentViewWrapper>
   );
 };

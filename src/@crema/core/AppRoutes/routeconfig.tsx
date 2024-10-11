@@ -3,6 +3,7 @@ import HomeOutlined from "@mui/icons-material/HomeOutlined";
 import { AiOutlineEdit, AiOutlineUnorderedList } from "react-icons/ai";
 import { BiCarousel, BiCartAlt, BiErrorAlt, BiTask } from "react-icons/bi";
 import {
+  BsBook,
   BsBox2,
   BsBriefcase,
   BsChatDots,
@@ -125,6 +126,14 @@ const routesConfig = [
             url: "/products/price",
           },
         ],
+      },
+      {
+        id: "training",
+        title: "Training",
+        messageId: "sidebar.data.training",
+        icon: <BsBook />,
+        type: "item",
+        url: "/training",
       },
     ],
   },
