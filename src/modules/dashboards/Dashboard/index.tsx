@@ -1,8 +1,6 @@
 import AppAnimate from "@crema/components/AppAnimate";
 import AppGridContainer from "@crema/components/AppGridContainer";
 import AppLoader from "@crema/components/AppLoader";
-import { useGetDataApi } from "@crema/hooks/APIHooks";
-import { AnalyticsType } from "@crema/types/models/dashboards/Analytics";
 import { BarChartRounded } from "@mui/icons-material";
 import { Box } from "@mui/material";
 import Grid from "@mui/material/Grid";
@@ -18,11 +16,7 @@ import CircularProgressValue from "./CircularProgressValue/CircularProgressValue
 import ContainerBox from "./ContainerBox";
 
 const Dashboard = () => {
-  //TODO: replace this with dashboard data
-  const [{ apiData: analyticsData, loading }] = useGetDataApi<AnalyticsType>(
-    "/dashboard/analytics"
-  );
-
+  const loading = false;
   return (
     <>
       {loading ? (

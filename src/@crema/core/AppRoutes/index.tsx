@@ -13,6 +13,7 @@ import { productsConfigs } from "./ProductRoutes"
 import { settingPagesConfigs } from "./SettingRoutes"
 import { surveyPagesConfigs } from "./SurveyRoutes"
 import { thirdPartyConfigs } from "./ThirdPartyRoutes"
+import { trainingConfigs } from "./TrainingRoutes"
 import { userListConfig } from "./UserListRoutes"
 import { userPagesConfig } from "./UserPagesRoutes"
 
@@ -33,6 +34,7 @@ const authorizedStructure = (loginUrl: string) => {
       ...userListConfig,
       ...settingPagesConfigs,
       ...surveyPagesConfigs,
+      ...trainingConfigs,
     ],
   }
 }
