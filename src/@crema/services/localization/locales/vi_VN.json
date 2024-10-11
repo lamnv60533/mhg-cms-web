@@ -898,5 +898,11 @@
   "table.industry.code": "Mã phân cấp",
   "table.industry.value": "Giá trị phân cấp",
   "table.industry.parent": "Phân cấp cha",
-  "table.industry.note": "Ghi chú"
+  "table.industry.note": "Ghi chú",
+  "survey.create.title": "Tạo mới khảo sát",
+  "survey.create.survey": "Tiêu đề khảo sát",
+  "survey.create.description": "Mô tả",
+  "survey.create.type": "Loại khảo sát",
+  "survey.create.status": "Trạng thái",
+  "survey.create.note": "Ghi chú"
 }

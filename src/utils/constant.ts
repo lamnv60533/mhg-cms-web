@@ -22,3 +22,5 @@ export const bankList = [
   },
   { title: "Ngân hàng TMCP Quân Đội (MB Bank)", value: "MB Bank" },
 ]
+
+

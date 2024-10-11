@@ -1,4 +1,4 @@
-import { Box, Button, MenuItem, SelectChangeEvent } from "@mui/material"
+import { Box, MenuItem, SelectChangeEvent } from "@mui/material"
 import { DndProvider } from "react-dnd"
 import { HTML5Backend } from "react-dnd-html5-backend"
 import useSurvey from "../../../hooks/useSurvey"
@@ -9,14 +9,16 @@ import {
   SurveySelect,
   SurveyTitle,
 } from "./Survey.styles"
+import SurveyAnswer from "./SurveyAnswer"
 import SurveyCheckbox from "./SurveyCheckbox"
 import SurveyFooter from "./SurveyFooter"
+import SurveyImg from "./SurveyImg"
+import SurveyOther from "./SurveyOther"
 import SurveyRadio from "./SurveyRadio"
 import AnswerIcon from "/src/assets/icon/answer_icon.svg"
 import CameraIcon from "/src/assets/icon/camera_icon.svg"
 import CheckBoxIcon from "/src/assets/icon/checkbox_icon.svg"
 import RadioIcon from "/src/assets/icon/radio_icon.svg"
-import SurveyAnswer from "./SurveyAnswer"
 
 const optionSelect = [
   { value: "checkbox", label: "Nhiều lựa chọn", icon: CheckBoxIcon },
@@ -30,7 +32,7 @@ const FormContainer = () => {
     surveyData,
     setSurveyData,
     handleChangeQuestion,
-    handleChange,
+    handleChangeType,
     handleAddAnswer,
     handleChangeAnswer,
     handleAddQuestion,
@@ -70,15 +72,27 @@ const FormContainer = () => {
             }
           />
         )
-        case "input":
-          return (
-            <SurveyAnswer 
-              valueAnswer={valueAnswer}
-              onAnswer={(e: React.ChangeEvent<HTMLInputElement>) =>
-                handleChangeAnswer(e, id, answerId)
-              }
-            />
-          )
+      case "input":
+        return (
+          <SurveyAnswer
+            valueAnswer={valueAnswer}
+            onAnswer={(e: React.ChangeEvent<HTMLInputElement>) =>
+              handleChangeAnswer(e, id, answerId)
+            }
+          />
+        )
+      case "img":
+        return (
+          <SurveyImg
+            onAnswer={(e: SelectChangeEvent<string>) =>
+              handleChangeAnswer(
+                e as React.ChangeEvent<HTMLInputElement>,
+                id,
+                answerId
+              )
+            }
+          />
+        )
       default:
         return null
     }
@@ -106,7 +120,7 @@ const FormContainer = () => {
                 <SurveySelect
                   value={survey.type}
                   onChange={(event: SelectChangeEvent<string>) =>
-                    handleChange(event, survey.id)
+                    handleChangeType(event, survey.id)
                   }
                   defaultValue="checkbox"
                 >
@@ -145,26 +159,24 @@ const FormContainer = () => {
                     })}
                   </Box>
                 ))}
-                <Button onClick={() => handleAddAnswer(survey.id)}>
-                  Thêm lựa chọn
-                </Button>
+                {(survey.type === "checkbox" || survey.type === "radio") && (
+                  <SurveyOther
+                    type={survey.type}
+                    onClick={() => handleAddAnswer(survey.id)}
+                  />
+                )}
               </SurveyList>
             </Box>
             <SurveyFooter
-              onCopy={() => handleCopyQuestion(survey.id)}
+              onAddQuestion={() => handleAddQuestion(index)}
+              onCopy={() => handleCopyQuestion(survey.id, index)}
               onDelete={() => handleDeleteQuestion(survey.id)}
-              onRequired={(value) => handleRequired({ id: survey.id, value })}
+              onRequired={(value: boolean) =>
+                handleRequired({ id: survey.id, value })
+              }
             />
           </DraggableFormContainer>
         ))}
-        <Box display="flex" justifyContent={"center"} gap={3}>
-          <Button onClick={handleAddQuestion} variant="contained">
-            Add
-          </Button>
-          <Button onClick={handleSubmit} variant="contained">
-            Gửi
-          </Button>
-        </Box>
       </Box>
     </DndProvider>
   )

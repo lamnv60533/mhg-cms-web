@@ -3,7 +3,19 @@ import ContentCopyIcon from "@mui/icons-material/ContentCopy"
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline"
 import { Box, FormControlLabel, FormGroup, Switch } from "@mui/material"
 
-const SurveyFooter = ({ onDelete, onRequired, onCopy }) => {
+interface SurveyFooterProps {
+  onDelete: () => void
+  onCopy: () => void
+  onAddQuestion: () => void
+  onRequired: (value: boolean) => void
+}
+
+const SurveyFooter = ({
+  onDelete,
+  onCopy,
+  onAddQuestion,
+  onRequired
+}: SurveyFooterProps) => {
   return (
     <Box
       sx={{
@@ -24,6 +36,7 @@ const SurveyFooter = ({ onDelete, onRequired, onCopy }) => {
         }}
       >
         <AddIcon
+          onClick={onAddQuestion}
           sx={{ fontSize: "18px", color: "#9F9A9A", cursor: "pointer" }}
         />
         <ContentCopyIcon
@@ -37,6 +50,9 @@ const SurveyFooter = ({ onDelete, onRequired, onCopy }) => {
       </Box>
       <FormGroup>
         <FormControlLabel
+          onChange={(e) => {
+            onRequired((e.target as HTMLInputElement).checked)
+          }}
           control={<Switch defaultChecked />}
           labelPlacement="start"
           label="Required"

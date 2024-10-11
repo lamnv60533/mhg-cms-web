@@ -6,6 +6,7 @@ const SurveyRadio = ({ valueAnswer, onAnswer, onDelete }) => {
   return (
     <SurveyItem>
       <Radio
+        disabled={true}
         sx={{
           width: "30px",
           color: "#C5C5C5",
@@ -13,7 +14,7 @@ const SurveyRadio = ({ valueAnswer, onAnswer, onDelete }) => {
       />
       <InputAnswer
         value={valueAnswer}
-        onChange={onAnswer}
+        onChange={(e)=>onAnswer(e.target.value)}
         id="filled-basic"
         variant="filled"
       />

@@ -50,7 +50,6 @@ export const SurveyItem = styled(Box)({
   alignItems: "center",
   gap: "10px",
   paddingBottom: "20px",
-  marginTop: "10px",
   width: "100%",
 })
 
