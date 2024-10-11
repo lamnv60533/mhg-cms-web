@@ -1,80 +1,56 @@
-import { Formik } from "formik";
-import { formRef } from "@csm/components/Container";
-import { Box } from "@mui/material";
+import { Box, Checkbox } from "@mui/material";
 import React from "react";
-import { RoleAssign, RoleAssignForm } from "@csm/constants/AppInterfaces.ts";
-import SearchBar from "@csm/components/SearchBar";
+import { Controller, useFieldArray, useFormContext } from "react-hook-form";
+import AppGridContainer from "@crema/components/AppGridContainer";
+import Grid from "@mui/material/Grid";
+import FormControlLabel from "@mui/material/FormControlLabel";
 import { useIntl } from "react-intl";
-import RoleAssignFormDetail from "@csm/containers/admin/roleAssignTab/RoleAssignFormDetail.tsx";
 
 export const RoleAssignTab = () => {
+  const { control } = useFormContext();
   const { messages } = useIntl();
-  const dataList: RoleAssign[] = [
-    {
-      role: "director",
-      description: "superAdmin.user.addRole.directorDescription",
-      isAssigned: false,
-    },
-    {
-      role: "manager",
-      description: "superAdmin.user.addRole.managerDescription",
-      isAssigned: false,
-    },
-    {
-      role: "assistantManager",
-      description: "superAdmin.user.addRole.assistantManagerDescription",
-      isAssigned: false,
-    },
-    {
-      role: "teamLeader",
-      description: "superAdmin.user.addRole.teamLeaderDescription",
-      isAssigned: false,
-    },
-    {
-      role: "supervisor",
-      description: "superAdmin.user.addRole.supervisorDescription",
-      isAssigned: false,
-    },
-    {
-      role: "salesRepresentive",
-      description: "superAdmin.user.addRole.salesRepresentiveDescription",
-      isAssigned: false,
-    },
-    {
-      role: "other",
-      description: "superAdmin.user.addRole.otherDescription",
-      isAssigned: false,
-    },
-  ];
+  const { fields } = useFieldArray({
+    control,
+    name: "roles",
+  });
 
   return (
-    <Box
-      sx={{
-        position: "relative",
-      }}
-    >
-      <Formik
-        innerRef={formRef}
-        validateOnChange={false}
-        validateOnBlur={false}
-        initialValues={{ roles: dataList }}
-        onSubmit={(data: RoleAssignForm, { setSubmitting }) => {
-          setSubmitting(true);
-          console.log("data: ", data);
-          setSubmitting(false);
-        }}
-      >
-        {({ values }) => (
-          <Box sx={{ p: "32px 20px" }}>
-            <SearchBar
-              overlap={false}
-              // onChange={handleSearch}
-              placeholder={messages["common.searchHere"] as string}
+    <Box sx={{ p: "32px 20px" }}>
+      <AppGridContainer spacing="16px">
+        {fields.map((role, index) => (
+          <Grid key={role.id} item xs={3}>
+            <Controller
+              name={`roles[${index}].isAssigned`}
+              control={control}
+              render={({ field }) => {
+                return (
+                  <FormControlLabel
+                    control={<Checkbox {...field} checked={field.value} />}
+                    label={
+                      <p>
+                        <span
+                          style={{
+                            fontSize: 16,
+                            fontWeight: 500,
+                            display: "block",
+                          }}
+                        >
+                          {
+                            messages[
+                              `superAdmin.user.addRole.${role["role"]}`
+                            ] as string
+                          }
+                        </span>
+                        {messages[role["description"]] as string}
+                      </p>
+                    }
+                  />
+                );
+              }}
             />
-            <RoleAssignFormDetail roleValues={values as RoleAssignForm} />
-          </Box>
-        )}
-      </Formik>
+          </Grid>
+        ))}
+      </AppGridContainer>
     </Box>
   );
 };

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Button } from "@mui/material";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import defaultIcon from "/assets/images/Profile.svg";
 import uploadIcon from "/assets/images/UploadSimple.svg";
@@ -56,12 +56,12 @@ const ImageUpload = () => {
           onChange={handleImageChange}
         />
       </Button>
-      <Typography component="p" mt="24px" fontSize="14px" width="100%">
+      <Box mt="24px" fontSize="14px" width="100%">
         <b>
           <IntlMessages id="seniorAdmin.user.add.note" />
         </b>
         <IntlMessages id="seniorAdmin.user.add.imageNote" />
-      </Typography>
+      </Box>
     </Box>
   );
 };

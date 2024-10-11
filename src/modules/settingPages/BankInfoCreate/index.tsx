@@ -1,27 +1,27 @@
-import { Fonts } from "@crema/constants/AppEnums"
-import IntlMessages from "@crema/helpers/IntlMessages"
-import ButtonRound from "@csm/components/Button/ButtonRound"
-import SelectionSearch from "@csm/components/Selection/SelectionSearch"
-import { Box } from "@mui/material"
-import { Controller, FormProvider, useForm } from "react-hook-form"
-import { useIntl } from "react-intl"
-import { useNavigate } from "react-router-dom"
-import { bankList } from "../../../utils/constant"
-import UIInput from "../components/UIInput"
-import UISelect from "../components/UISelect"
+import { Fonts } from "@crema/constants/AppEnums";
+import IntlMessages from "@crema/helpers/IntlMessages";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import SelectionSearch from "@csm/components/Selection/SelectionSearch";
+import { Box } from "@mui/material";
+import { Controller, FormProvider, useForm } from "react-hook-form";
+import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
+import { bankList } from "../../../utils/constant";
+import UIInput from "../components/UIInput";
+import UISelect from "../components/UISelect";
 
 const BankInfoCreate = () => {
-  const { messages } = useIntl()
-  const navigate = useNavigate()
-  const methods = useForm()
+  const { messages } = useIntl();
+  const navigate = useNavigate();
+  const methods = useForm();
 
   const handleBack = () => {
-    navigate(-1)
-  }
+    navigate(-1);
+  };
 
   const onSubmit = (data) => {
-    console.log(data)
-  }
+    console.log(data);
+  };
 
   return (
     <>
@@ -78,8 +78,9 @@ const BankInfoCreate = () => {
             render={({ field, fieldState }) => (
               <UIInput
                 field={field}
+                isAsterisk
                 fieldState={fieldState}
-                label={`${messages["settings.bank.accountNumber"] as string} (*)`}
+                label={`${messages["settings.bank.accountNumber"] as string}`}
                 placeholder={messages["settings.bank.accountNumber"] as string}
               />
             )}
@@ -90,8 +91,9 @@ const BankInfoCreate = () => {
             render={({ field, fieldState }) => (
               <UIInput
                 field={field}
+                isAsterisk
                 fieldState={fieldState}
-                label={`${messages["settings.bank.accountName"] as string} (*)`}
+                label={`${messages["settings.bank.accountName"] as string}`}
                 placeholder={messages["settings.bank.accountName"] as string}
               />
             )}
@@ -123,7 +125,8 @@ const BankInfoCreate = () => {
               <UIInput
                 field={field}
                 fieldState={fieldState}
-                label={`${messages["settings.bank.note"] as string} (*)`}
+                isAsterisk
+                label={`${messages["settings.bank.note"] as string}`}
                 placeholder={messages["settings.bank.note"] as string}
               />
             )}
@@ -131,7 +134,7 @@ const BankInfoCreate = () => {
         </Box>
       </FormProvider>
     </>
-  )
-}
+  );
+};
 
-export default BankInfoCreate
+export default BankInfoCreate;

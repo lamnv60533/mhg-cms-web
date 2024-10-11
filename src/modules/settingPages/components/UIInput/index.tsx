@@ -4,11 +4,12 @@ import { ControllerRenderProps, FieldError } from "react-hook-form";
 interface UIInputProps {
   label: string;
   placeholder: string;
+  isAsterisk?: boolean;
   field: ControllerRenderProps;
   fieldState: { error?: FieldError };
 }
 
-const Input = styled("input")(({ theme }) => ({
+const Input = styled("input")(() => ({
   width: "100%",
   height: "40px",
   borderRadius: "4px",
@@ -27,10 +28,21 @@ const Label = styled("label")({
   fontSize: "14px",
 });
 
-const UIInput = ({ label, placeholder, field, fieldState }: UIInputProps) => {
+const UIInput = ({
+  label,
+  placeholder,
+  field,
+  fieldState,
+  isAsterisk,
+}: UIInputProps) => {
   return (
     <Box>
-      <Label>{label}</Label>
+      <Label>
+        {label}
+        {isAsterisk && (
+          <span style={{ color: "var(--text-color4)" }}> (*)</span>
+        )}
+      </Label>
       <Input
         placeholder={placeholder}
         value={field.value ?? ""}
