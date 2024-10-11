@@ -3,24 +3,16 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
-import { FilterDataType } from "@crema/types/models/ecommerce/EcommerceApp";
 import { ProductDataInterface } from "@crema/types/models/products/Products";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
-import { Box, Hidden, Link } from "@mui/material";
-import { useState } from "react";
+import { Hidden } from "@mui/material";
 import { useIntl } from "react-intl";
+import ProductCellColumn from "./ProductCellColumn";
 
 const ProductStock = () => {
   const { messages } = useIntl();
-  const [filterData, setFilterData] = useState<FilterDataType>({
-    title: "",
-    brand: [],
-    ideaFor: [],
-    discount: [],
-    color: [],
-    rating: [],
-  });
+
   const orderData: ProductDataInterface[] = [
     {
       id: 1,
@@ -32,6 +24,7 @@ const ProductStock = () => {
       category: "Bánh mì",
       subCategory: "Đồ ăn nhanh",
       unit: "Gói",
+      img: "https://d11xfkb8em09wa.cloudfront.net/h6.png",
     },
   ];
   return (
@@ -74,29 +67,7 @@ const ProductStock = () => {
             }}
             customColumns={{
               name: {
-                cell: (info) => (
-                  <Box
-                    display="flex"
-                    alignItems="center"
-                    sx={{
-                      cursor: "pointer",
-                    }}
-                  >
-                    <img
-                      width={43}
-                      src={"https://d11xfkb8em09wa.cloudfront.net/h5.png"}
-                      alt="Product"
-                    />
-                    <Link
-                      sx={{
-                        textDecoration: "none",
-                      }}
-                    >
-                      {info.getValue()}
-                    </Link>
-                  </Box>
-                ), // Capitalize first letter of the column name
-                enableSorting: true,
+                cell: (info) => <ProductCellColumn data={info.row.original} />,
               },
             }}
           />
