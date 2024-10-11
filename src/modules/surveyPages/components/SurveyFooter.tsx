@@ -1,10 +1,53 @@
-import { Box } from "@mui/material"
-const SurveyFooter = () => {
+import AddIcon from "@mui/icons-material/Add"
+import ContentCopyIcon from "@mui/icons-material/ContentCopy"
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline"
+import { Box, FormControlLabel, FormGroup, Switch } from "@mui/material"
+
+const SurveyFooter = ({ onDelete, onRequired, onCopy }) => {
   return (
-    <Box display={"flex"}>
-      <Box>
-        ADD
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "flex-end",
+        alignItems: "center",
+        gap: "10px",
+        mt: "20px",
+      }}
+    >
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          gap: "20px",
+          paddingRight: "20px",
+          borderRight: "1px solid #e0e0e0",
+        }}
+      >
+        <AddIcon
+          sx={{ fontSize: "18px", color: "#9F9A9A", cursor: "pointer" }}
+        />
+        <ContentCopyIcon
+          onClick={onCopy}
+          sx={{ fontSize: "18px", color: "#9F9A9A", cursor: "pointer" }}
+        />
+        <DeleteOutlineIcon
+          onClick={onDelete}
+          sx={{ fontSize: "18px", color: "#9F9A9A", cursor: "pointer" }}
+        />
       </Box>
+      <FormGroup>
+        <FormControlLabel
+          control={<Switch defaultChecked />}
+          labelPlacement="start"
+          label="Required"
+          sx={{
+            color: "#9F9A9A",
+            "& .MuiFormControlLabel-label": {
+              color: "#9F9A9A",
+            },
+          }}
+        />
+      </FormGroup>
     </Box>
   )
 }

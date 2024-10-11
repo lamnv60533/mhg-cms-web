@@ -1,8 +1,8 @@
-import { Radio, TextField } from "@mui/material"
+import { Radio } from "@mui/material"
 import { CgClose } from "react-icons/cg"
-import { DeleteAnswer, SurveyItem } from "./Survey.styles"
+import { DeleteAnswer, InputAnswer, SurveyItem } from "./Survey.styles"
 
-const SurveyRadio = () => {
+const SurveyRadio = ({ valueAnswer, onAnswer, onDelete }) => {
   return (
     <SurveyItem>
       <Radio
@@ -11,8 +11,13 @@ const SurveyRadio = () => {
           color: "#C5C5C5",
         }}
       />
-      <TextField id="filled-basic" variant="filled" />
-      <DeleteAnswer>
+      <InputAnswer
+        value={valueAnswer}
+        onChange={onAnswer}
+        id="filled-basic"
+        variant="filled"
+      />
+      <DeleteAnswer onClick={onDelete}>
         <CgClose color="#9F9A9A" fontSize={"20px"} />
       </DeleteAnswer>
     </SurveyItem>

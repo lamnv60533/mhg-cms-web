@@ -10,11 +10,11 @@ import { errorPagesConfigs } from "./ErrorPagesRoutes"
 import { extraPagesConfigs } from "./ExtraPagesRoutes"
 import { invoiceConfig } from "./InvoiceRoutes"
 import { productsConfigs } from "./ProductRoutes"
+import { settingPagesConfigs } from "./SettingRoutes"
+import { surveyPagesConfigs } from "./SurveyRoutes"
 import { thirdPartyConfigs } from "./ThirdPartyRoutes"
 import { userListConfig } from "./UserListRoutes"
 import { userPagesConfig } from "./UserPagesRoutes"
-import { settingPagesConfigs } from "./SettingRoutes"
-import { surveyPagesConfigs } from "./SurveyRoutes"
 
 const authorizedStructure = (loginUrl: string) => {
   return {
@@ -32,7 +32,7 @@ const authorizedStructure = (loginUrl: string) => {
       ...userPagesConfig,
       ...userListConfig,
       ...settingPagesConfigs,
-      ...surveyPagesConfigs
+      ...surveyPagesConfigs,
     ],
   }
 }

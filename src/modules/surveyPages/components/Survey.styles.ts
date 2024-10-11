@@ -2,7 +2,7 @@ import styled from "@emotion/styled"
 import { Box, Button, Select, TextField } from "@mui/material"
 
 export const FormContainerStyle = styled(Box)({
-  padding: "70px 45px 42px",
+  padding: "70px 45px 20px",
   backgroundColor: "#fff",
   boxShadow: "0px 4px 20px 0px #EEEEEE80",
   borderRadius: "20px",
@@ -51,7 +51,6 @@ export const SurveyItem = styled(Box)({
   gap: "10px",
   paddingBottom: "20px",
   marginTop: "10px",
-  borderBottom: "1px solid #9F9A9A",
   width: "100%",
 })
 
@@ -62,6 +61,7 @@ export const InputAnswer = styled(TextField)({
     padding: "18px 26px 16px",
     backgroundColor: "#fff",
     fontSize: "16px",
+    borderBottom: "1px solid #9F9A9A",
   },
 })
 

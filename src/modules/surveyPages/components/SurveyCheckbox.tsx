@@ -1,19 +1,18 @@
-import { Checkbox, styled } from "@mui/material"
+import { Checkbox } from "@mui/material"
 import { CgClose } from "react-icons/cg"
 import { DeleteAnswer, InputAnswer, SurveyItem } from "./Survey.styles"
 
-const SurveyCheckbox = () => {
-  const CheckboxStyle = styled(Checkbox)({})
+const SurveyCheckbox = ({valueAnswer,onAnswer,onDelete}) => {
   return (
     <SurveyItem>
       <Checkbox
         sx={{
           width: "30px",
-          color:"#C5C5C5"
+          color: "#C5C5C5",
         }}
       />
-      <InputAnswer id="filled-basic" variant="filled" />
-      <DeleteAnswer>
+      <InputAnswer value={valueAnswer} onChange={onAnswer} id="filled-basic" variant="filled" />
+      <DeleteAnswer onClick={onDelete}>
         <CgClose color="#9F9A9A" fontSize={"20px"} />
       </DeleteAnswer>
     </SurveyItem>
