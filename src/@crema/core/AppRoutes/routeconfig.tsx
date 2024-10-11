@@ -21,7 +21,9 @@ import {
   MdOutlineContactPhone,
   MdOutlineContactSupport,
   MdOutlineManageAccounts,
+  MdOutlinePerson,
 } from "react-icons/md";
+// import PersonIcon from '@mui/icons-material/Person';
 import {
   RiDashboardLine,
   RiFileUploadLine,
@@ -88,6 +90,33 @@ const routesConfig = [
     ],
   },
   {
+    id: "others",
+    title: "Dashboard",
+    messageId: "sidebar.admin",
+    type: "group",
+    url: "/",
+    children: [
+      {
+        id: "bank-info",
+        title: "Bank Info",
+        messageId: "sidebar.admin.bank",
+        type: "item",
+        permittedRole: [RoutePermittedRole.User],
+        icon: <MdOutlinePerson />,
+        url: "/bank-info/create",
+      },
+      {
+        id: "widgets",
+        title: "Widgets",
+        messageId: "sidebar.admin.industry",
+        type: "item",
+        permittedRole: [RoutePermittedRole.User],
+        icon: <MdOutlinePerson />,
+        url: "/industry",
+      },
+    ],
+  },
+  {
     id: "data",
     title: "Dữ liệu nền",
     messageId: "sidebar.data",
@@ -112,12 +141,28 @@ const routesConfig = [
             url: "/products/product-info",
           },
           {
+            id: "product-unit",
+            title: "Đơn vị tính",
+            messageId: "sidebar.data.unitsInfo",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/products/unit",
+          },
+          {
             id: "product-stock",
             title: "Thông tin tồn kho",
             messageId: "sidebar.data.productStock",
             type: "item",
             permittedRole: [RoutePermittedRole.User],
             url: "/products/product-stock",
+          },
+          {
+            id: "product-price",
+            title: "Thông tin giá",
+            messageId: "sidebar.data.productPriceInfo",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/products/price",
           },
         ],
       },

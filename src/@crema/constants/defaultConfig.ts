@@ -19,6 +19,23 @@ export const textLight = {
   active: "#005CE8",
 };
 
+export const variantButton = {
+  primary: {
+    color: "#fff",
+    backgroundColor: "#005CE8",
+    '&:hover': {
+      backgroundColor: "#004BB5",
+    },
+  },
+  secondary: {
+    color: "#005CE8",
+    borderColor: "#005CE8",
+    '&:hover': {
+      backgroundColor: "#E0E0E0",
+    },
+  },
+}
+
 export const textDark = {
   primary: "rgb(255,255,255)",
   secondary: "rgb(229, 231, 235)",
