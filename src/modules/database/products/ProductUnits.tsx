@@ -3,24 +3,14 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
-import { FilterDataType } from "@crema/types/models/ecommerce/EcommerceApp";
 import { ProductDataInterface } from "@crema/types/models/products/Products";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Hidden, Link } from "@mui/material";
-import { useState } from "react";
 import { useIntl } from "react-intl";
 
 const ProductUnits = () => {
   const { messages } = useIntl();
-  const [filterData, setFilterData] = useState<FilterDataType>({
-    title: "",
-    brand: [],
-    ideaFor: [],
-    discount: [],
-    color: [],
-    rating: [],
-  });
   const orderData: ProductDataInterface[] = [
     {
       unitName: "Gói",

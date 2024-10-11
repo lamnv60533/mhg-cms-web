@@ -14,6 +14,7 @@ export type ProductDataInterface = {
   status?: string;
   unitName?: string;
   unitCode?: string;
+  img?: string;
 };
 
 // export enum Category {

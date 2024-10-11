@@ -23,6 +23,7 @@ import {
   MdOutlineContactSupport,
   MdOutlineManageAccounts,
 } from "react-icons/md"
+// import PersonIcon from '@mui/icons-material/Person';
 import {
   RiDashboardLine,
   RiFileUploadLine,
@@ -89,7 +90,7 @@ const routesConfig = [
     ],
   },
   {
-    id: "app",
+    id: "others",
     title: "Dashboard",
     messageId: "sidebar.admin",
     type: "group",
