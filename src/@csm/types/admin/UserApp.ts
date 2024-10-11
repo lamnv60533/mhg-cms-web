@@ -106,7 +106,7 @@ export type FilterDataType = {
 };
 
 export type UserDataType = {
-  id: number;
+  id?: number;
   fullName: string;
   userName: string;
   email: string;
@@ -119,7 +119,7 @@ export type UserDataType = {
 };
 
 export type RoleDataType = {
-  id: number;
+  id?: number;
   roleName: string;
   roleDescription: string;
   creator: string;
@@ -127,8 +127,11 @@ export type RoleDataType = {
 };
 
 export type AddFunctionDataType = {
-  id: number;
+  id?: number;
   functionScreen: string;
+  edit?: boolean;
+  view?: boolean;
+  export?: boolean;
 };
 
 export enum VIEW_TYPE {

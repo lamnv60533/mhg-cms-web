@@ -15,7 +15,7 @@ type OrderActionProps = {
   isStop?: boolean;
 };
 
-const OrderActions = ({ isStop = true }: OrderActionProps) => {
+const Index = ({ isStop = true }: OrderActionProps) => {
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -80,4 +80,4 @@ const OrderActions = ({ isStop = true }: OrderActionProps) => {
     </Box>
   );
 };
-export default OrderActions;
+export default Index;

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useIntl } from "react-intl";
 import { Hidden, useMediaQuery, useTheme } from "@mui/material";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
@@ -8,11 +8,9 @@ import Box from "@mui/material/Box";
 import AppSearchBar from "@crema/components/AppSearchBar";
 import { useGetDataApi } from "@crema/hooks/APIHooks";
 import { AddFunctionDataType } from "@csm/types/admin/UserApp.ts";
-import { useNavigate } from "react-router-dom";
 import Container from "@csm/components/Container";
-import { ListingTableData } from "@csm/constants/AppInterfaces.ts";
-import ListingTable from "@csm/components/ListingTable";
 import { CSMSwitch } from "@csm/components/CSMSwitch";
+import CoreTable from "@csm/components/Table/CoreTable.tsx";
 
 type AddType = {
   screenCount: number;
@@ -23,7 +21,6 @@ const label = { inputProps: { "aria-label": "Switch " } };
 
 const AddRole = () => {
   const { messages } = useIntl();
-  const navigate = useNavigate();
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.up("sm"));
   const [
@@ -43,48 +40,6 @@ const AddRole = () => {
 
   const [page, setPage] = useState(0);
   const [search, setSearchQuery] = useState("");
-  const tableData = useCallback((data?: AddFunctionDataType) => {
-    return [
-      {
-        title: "seniorAdmin.addRole.tableHeader.functionScreen",
-        tableCellProps: {
-          component: "th",
-          scope: "row",
-          style: {
-            paddingLeft: 20,
-          },
-        },
-        content: data?.functionScreen,
-      },
-      {
-        title: "seniorAdmin.addRole.tableHeader.view",
-        tableCellProps: {
-          style: {
-            width: "124px",
-          },
-        },
-        content: <CSMSwitch {...label} />,
-      },
-      {
-        title: "seniorAdmin.addRole.tableHeader.edit",
-        tableCellProps: {
-          style: {
-            width: "124px",
-          },
-        },
-        content: <CSMSwitch {...label} />,
-      },
-      {
-        title: "seniorAdmin.addRole.tableHeader.export",
-        tableCellProps: {
-          style: {
-            width: "124px",
-          },
-        },
-        content: <CSMSwitch {...label} />,
-      },
-    ] as ListingTableData[];
-  }, []);
 
   const onPageChange = (event: any, value: number) => {
     setPage(value);
@@ -150,10 +105,27 @@ const AddRole = () => {
           paddingBottom: 2.5,
         }}
       >
-        <ListingTable
-          data={screenDataList}
-          tableConfig={tableData}
-          isOrder={false}
+        <CoreTable
+          tableName="screenDataList"
+          tableData={screenDataList}
+          isOrderAction={false}
+          defaultValue={{
+            functionScreen: "",
+            view: false,
+            edit: false,
+            export: false,
+          }}
+          customColumns={{
+            view: {
+              cell: () => <CSMSwitch {...label} />,
+            },
+            edit: {
+              cell: () => <CSMSwitch {...label} />,
+            },
+            export: {
+              cell: () => <CSMSwitch {...label} />,
+            },
+          }}
         />
       </AppsContent>
 

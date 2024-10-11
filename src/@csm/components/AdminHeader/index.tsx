@@ -14,6 +14,7 @@ import SearchBar from "@csm/components/SearchBar";
 type AdminHeaderProps = {
   page: number;
   pageCount: number;
+  navigateUrl?: string;
   handlePageChange: (
     event: React.MouseEvent<HTMLButtonElement> | null,
     page: number,
@@ -28,6 +29,7 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
   pageCount,
   handlePageChange,
   handleSearch,
+  navigateUrl = ADD_USER,
   ...rest
 }) => {
   const { messages } = useIntl();
@@ -92,7 +94,7 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
           </ButtonAdmin>
           <ButtonAdmin
             variant="contained"
-            onClick={() => navigate(ADD_USER)}
+            onClick={() => navigate(navigateUrl)}
             sx={{
               backgroundColor: "var(--bg-color4)",
               ".MuiButton-icon": {

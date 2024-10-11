@@ -8,18 +8,33 @@ import { SxProps } from "@mui/system";
 import { useLocation, useNavigate } from "react-router-dom";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import backIcon from "/assets/images/Arrow_left.svg";
-import { AdminTab } from "@csm/containers/admin/tab";
+import { FormikProps } from "formik";
+import {
+  CustomerCategoryAssignForm,
+  MoreInfo,
+  RoleAssignForm,
+  UserForm,
+} from "@csm/constants/AppInterfaces.ts";
 
-type AppsContainerProps = {
+type ContainerProps = {
   title: string | ReactNode;
   children: ReactNode;
   sxStyle?: SxProps<Theme>;
+  wrapperStyle?: SxProps<Theme>;
   cardStyle?: CSSProperties;
   titleStyle?: CSSProperties;
   isButton?: boolean;
+  tabChildren?: ReactNode;
 };
 
-const AppsContainer: React.FC<AppsContainerProps> = (props) => {
+export const formRef =
+  React.createRef<
+    FormikProps<
+      UserForm | MoreInfo | RoleAssignForm | CustomerCategoryAssignForm
+    >
+  >();
+
+const Container: React.FC<ContainerProps & SxProps<Theme>> = (props) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [isNavCollapsed, setNavCollapsed] = useState(false);
@@ -29,7 +44,16 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
 
   const { footer } = useLayoutContext();
   const { navStyle } = useLayoutContext();
-  const { title, children } = props;
+  const {
+    title,
+    children,
+    tabChildren,
+    sxStyle,
+    cardStyle,
+    titleStyle,
+    isButton,
+    ...rest
+  } = props;
 
   return (
     <Box
@@ -40,7 +64,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
         overflow: "hidden",
         margin: -4,
         padding: 4,
-        ...props.sxStyle,
+        ...rest,
       }}
     >
       <Box
@@ -48,7 +72,6 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
           marginTop: 0,
           display: "flex",
           alignItems: "center",
-          minWidth: 1070,
           mb: {
             xs: 4,
             lg: 4,
@@ -57,6 +80,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
             xs: 0,
             lg: 0,
           },
+          ...sxStyle,
         }}
       >
         <Zoom in style={{ transitionDelay: "300ms" }}>
@@ -78,11 +102,11 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
                 fontSize: 16,
                 color: "text.primary",
                 fontWeight: Fonts.SEMI_BOLD,
-                ...props.titleStyle,
+                ...titleStyle,
               }}
-              onClick={() => props.isButton && navigate(-1)}
+              onClick={() => isButton && navigate(-1)}
             >
-              {props.isButton && (
+              {isButton && (
                 <img
                   src={backIcon}
                   alt="back icon"
@@ -91,7 +115,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
               )}
               {title}
             </Box>
-            {props.isButton && (
+            {isButton && (
               <Stack
                 flexWrap="wrap"
                 justifyContent="center"
@@ -118,7 +142,11 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
                     backgroundColor: "#005CE8",
                   }}
                   variant="contained"
-                  type="submit"
+                  onClick={() => {
+                    if (formRef.current) {
+                      formRef.current?.handleSubmit();
+                    }
+                  }}
                 >
                   <IntlMessages id="common.save" />
                 </Button>
@@ -127,9 +155,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
           </Box>
         </Zoom>
       </Box>
-      <Box>
-        <AdminTab />
-      </Box>
+      {tabChildren}
 
       <ContainerWrapper navStyle={navStyle as NavStyle} footer={footer}>
         <Box
@@ -152,7 +178,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
                 display: "flex",
                 flexDirection: "column",
                 position: "relative",
-                ...props.cardStyle,
+                ...cardStyle,
               }}
             >
               {children}
@@ -164,4 +190,4 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
   );
 };
 
-export default AppsContainer;
+export default Container;

@@ -4,11 +4,16 @@ import Tab from "@mui/material/Tab";
 import { useIntl } from "react-intl";
 import { Fonts } from "@crema/constants/AppEnums.ts";
 import userIcon from "/assets/images/user.svg";
+import userIconSelect from "/assets/images/user-select.svg";
 import moreInfoIcon from "/assets/images/dashboardSquare.svg";
+import moreInfoIconSelect from "/assets/images/dashboardSquare-select.svg";
 import roleAssignIcon from "/assets/images/puzzlePiece.svg";
+import roleAssignIconSelect from "/assets/images/puzzlePiece-select.svg";
 import customerAssignIcon from "/assets/images/manageAccounts.svg";
+import customerAssignIconSelect from "/assets/images/manageAccounts-select.svg";
 import notifyIcon from "/assets/images/notification.svg";
-import React, { useState } from "react";
+import notifyIconSelect from "/assets/images/notification-select.svg";
+import React, { useCallback } from "react";
 
 function a11yProps(index: number) {
   return {
@@ -39,13 +44,24 @@ function a11yProps(index: number) {
   };
 }
 
-export const AdminTab = () => {
+type AdminTabProps = {
+  value: number;
+  setValue: (value: number) => void;
+};
+
+export const AdminTab = ({ value, setValue }: AdminTabProps) => {
   const { messages } = useIntl();
-  const [value, setValue] = useState(0);
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
+
+  const getImageSrc = useCallback(
+    (index: number, src: string, selectSrc: string) => {
+      return index === value ? selectSrc : src;
+    },
+    [value],
+  );
 
   return (
     <Box>
@@ -58,26 +74,46 @@ export const AdminTab = () => {
         }}
       >
         <Tab
-          icon={<img src={userIcon} alt="user icon" />}
+          icon={
+            <img
+              src={getImageSrc(0, userIcon, userIconSelect)}
+              alt="user icon"
+            />
+          }
           iconPosition="start"
           label={messages["seniorAdmin.user.add.userInfo"] as string}
           {...a11yProps(0)}
         />
         <Tab
           iconPosition="start"
-          icon={<img src={moreInfoIcon} alt="moreInfoIcon icon" />}
+          icon={
+            <img
+              src={getImageSrc(1, moreInfoIcon, moreInfoIconSelect)}
+              alt="moreInfoIcon icon"
+            />
+          }
           label={messages["seniorAdmin.user.add.moreInfo"] as string}
           {...a11yProps(1)}
         />
         <Tab
           iconPosition="start"
-          icon={<img src={roleAssignIcon} alt="roleAssignIcon icon" />}
+          icon={
+            <img
+              src={getImageSrc(2, roleAssignIcon, roleAssignIconSelect)}
+              alt="roleAssignIcon icon"
+            />
+          }
           label={messages["seniorAdmin.user.add.roleAssign"] as string}
           {...a11yProps(2)}
         />
         <Tab
           iconPosition="start"
-          icon={<img src={customerAssignIcon} alt="customerAssignIcon icon" />}
+          icon={
+            <img
+              src={getImageSrc(3, customerAssignIcon, customerAssignIconSelect)}
+              alt="customerAssignIcon icon"
+            />
+          }
           label={
             messages["seniorAdmin.user.add.customerACategoryAssign"] as string
           }
@@ -85,7 +121,12 @@ export const AdminTab = () => {
         />
         <Tab
           iconPosition="start"
-          icon={<img src={notifyIcon} alt="notifyIcon icon" />}
+          icon={
+            <img
+              src={getImageSrc(4, notifyIcon, notifyIconSelect)}
+              alt="notifyIcon icon"
+            />
+          }
           label={messages["seniorAdmin.user.add.notifySetting"] as string}
           {...a11yProps(2)}
         />

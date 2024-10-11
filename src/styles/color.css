@@ -9,6 +9,9 @@
     --text-color: #0A8A30;
     --text-color2: #F35F4C;
     --text-color3: #757B82;
+    --text-color4: #E12828;
 
     --border-color: #0000001A;
+
+    --hover-color: rgba(0, 0, 0, 0.04)
 }

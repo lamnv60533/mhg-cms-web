@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useIntl } from "react-intl";
 import { Hidden } from "@mui/material";
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
@@ -7,9 +7,9 @@ import Box from "@mui/material/Box";
 import { useGetDataApi } from "@crema/hooks/APIHooks";
 import { RoleDataType } from "@csm/types/admin/UserApp.ts";
 import Container from "@csm/components/Container";
-import { ListingTableData } from "@csm/constants/AppInterfaces.ts";
-import ListingTable from "@csm/components/ListingTable";
 import AdminHeader from "@csm/components/AdminHeader";
+import CoreTable from "@csm/components/Table/CoreTable.tsx";
+import { ADD_ROLE } from "@csm/constants/AppConstant.ts";
 
 type RoleType = {
   roleCount: number;
@@ -34,55 +34,6 @@ const Roles = () => {
 
   const [page, setPage] = useState(0);
   const [search, setSearchQuery] = useState("");
-  const tableData = useCallback((data?: RoleDataType) => {
-    return [
-      {
-        title: "seniorAdmin.role.tableHeader.roleName",
-        tableCellProps: {
-          component: "th",
-          scope: "row",
-          style: {
-            width: "200px",
-          },
-        },
-        content: (
-          <Box
-            sx={{
-              color: "primary.main",
-              borderBottom: (theme) =>
-                `1px solid ${theme.palette.primary.main}`,
-              display: "inline-block",
-            }}
-          >
-            {data?.roleName}
-          </Box>
-        ),
-      },
-      {
-        title: "seniorAdmin.role.tableHeader.roleDescription",
-        content: data?.roleDescription,
-      },
-      {
-        title: "seniorAdmin.user.tableHeader.creator",
-        tableCellProps: {
-          style: {
-            width: "120px",
-          },
-        },
-        content: data?.creator,
-      },
-      {
-        title: "seniorAdmin.user.tableHeader.creationDate",
-        tableCellProps: {
-          style: {
-            width: "120px",
-          },
-        },
-        content: data?.creationDate,
-      },
-    ] as ListingTableData[];
-  }, []);
-
   const onPageChange = (event: any, value: number) => {
     setPage(value);
   };
@@ -109,6 +60,7 @@ const Roles = () => {
         pageCount={roleCount}
         handlePageChange={onPageChange}
         handleSearch={onSearchCustomer}
+        navigateUrl={ADD_ROLE}
       />
 
       <AppsContent
@@ -117,11 +69,33 @@ const Roles = () => {
           paddingBottom: 2.5,
         }}
       >
-        <ListingTable
-          data={roles}
-          tableConfig={tableData}
-          isOrder
+        <CoreTable
+          tableName="roleList"
+          tableData={roles}
           isStop={false}
+          isOrderAction
+          defaultValue={{
+            roleName: "",
+            roleDescription: "",
+            creator: "",
+            creationDate: "",
+          }}
+          customColumns={{
+            roleName: {
+              cell: (info) => (
+                <Box
+                  sx={{
+                    color: "primary.main",
+                    borderBottom: (theme) =>
+                      `1px solid ${theme.palette.primary.main}`,
+                    display: "inline-block",
+                  }}
+                >
+                  {info.getValue()}
+                </Box>
+              ),
+            },
+          }}
         />
       </AppsContent>
 
