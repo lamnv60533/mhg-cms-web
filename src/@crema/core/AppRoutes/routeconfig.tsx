@@ -1,7 +1,7 @@
-import { RoutePermittedRole } from "@crema/constants/AppEnums";
-import HomeOutlined from "@mui/icons-material/HomeOutlined";
-import { AiOutlineEdit, AiOutlineUnorderedList } from "react-icons/ai";
-import { BiCarousel, BiCartAlt, BiErrorAlt, BiTask } from "react-icons/bi";
+import { RoutePermittedRole } from "@crema/constants/AppEnums"
+import HomeOutlined from "@mui/icons-material/HomeOutlined"
+import { AiOutlineEdit, AiOutlineUnorderedList } from "react-icons/ai"
+import { BiCarousel, BiCartAlt, BiErrorAlt, BiTask } from "react-icons/bi"
 import {
   BsBox2,
   BsBriefcase,
@@ -9,29 +9,28 @@ import {
   BsChatDots,
   BsDatabaseDash,
   BsQuestionDiamond,
-} from "react-icons/bs";
-import { CgFeed } from "react-icons/cg";
-import { DiHtml5Multimedia } from "react-icons/di";
-import { FaRegCalendarAlt } from "react-icons/fa";
-import { FiMap, FiUsers } from "react-icons/fi";
-import { GrUserAdmin } from "react-icons/gr";
-import { HiOutlineChartSquareBar } from "react-icons/hi";
+} from "react-icons/bs"
+import { CgFeed } from "react-icons/cg"
+import { DiHtml5Multimedia } from "react-icons/di"
+import { FaRegCalendarAlt } from "react-icons/fa"
+import { FiMap, FiUsers } from "react-icons/fi"
+import { GrUserAdmin } from "react-icons/gr"
+import { HiOutlineChartSquareBar } from "react-icons/hi"
+import { IoSettingsOutline } from "react-icons/io5"
 import {
   MdOutlineAnalytics,
   MdOutlineContactPhone,
   MdOutlineContactSupport,
   MdOutlineManageAccounts,
-  MdOutlinePerson
-} from "react-icons/md";
-// import PersonIcon from '@mui/icons-material/Person';
+} from "react-icons/md"
 import {
   RiDashboardLine,
   RiFileUploadLine,
   RiHome2Line,
   RiShieldUserLine,
   RiTodoLine,
-} from "react-icons/ri";
-import { TbFileInvoice } from "react-icons/tb";
+} from "react-icons/ri"
+import { TbFileInvoice } from "react-icons/tb"
 
 const routesConfig = [
   {
@@ -97,22 +96,30 @@ const routesConfig = [
     url: "/",
     children: [
       {
-        id: "bank-info",
-        title: "Bank Info",
-        messageId: "sidebar.admin.bank",
-        type: "item",
-        permittedRole: [RoutePermittedRole.User],
-        icon: <MdOutlinePerson />,
-        url: "/bank-info/create",
-      },
-      {
-        id: "widgets",
-        title: "Widgets",
-        messageId: "sidebar.admin.industry",
-        type: "item",
-        permittedRole: [RoutePermittedRole.User],
-        icon: <MdOutlinePerson />,
-        url: "/industry",
+        id: "settings",
+        title: "Settings",
+        messageId: "sidebar.setting",
+        icon: <IoSettingsOutline />,
+        type: "collapse",
+        url: "/bank-info",
+        children: [
+          {
+            id: "bank-info",
+            title: "Bank Info",
+            messageId: "sidebar.setting.bank",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/bank-info/",
+          },
+          {
+            id: "widgets",
+            title: "Widgets",
+            messageId: "sidebar.setting.industry",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/industry",
+          },
+        ],
       },
     ],
   },
@@ -867,5 +874,5 @@ const routesConfig = [
       },
     ],
   },
-];
-export default routesConfig;
+]
+export default routesConfig
