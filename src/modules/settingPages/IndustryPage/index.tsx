@@ -1,20 +1,20 @@
-import AppsContainer from "@crema/components/AppsContainer"
-import AppsContent from "@crema/components/AppsContainer/AppsContent"
-import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
-import AppsPagination from "@crema/components/AppsPagination"
-import AppTableContainer from "@crema/components/AppTableContainer"
-import { IndustryTableType } from "@crema/types/models/setting/Industry"
-import CardTableHeader from "@csm/components/CardHeaderWithSearch"
-import CoreTable from "@csm/components/Table/CoreTable"
-import { Hidden, Link } from "@mui/material"
-import { useState } from "react"
-import { useIntl } from "react-intl"
+import AppsContainer from "@crema/components/AppsContainer";
+import AppsContent from "@crema/components/AppsContainer/AppsContent";
+import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import AppsPagination from "@crema/components/AppsPagination";
+import AppTableContainer from "@crema/components/AppTableContainer";
+import { IndustryTableType } from "@crema/types/models/setting/Industry";
+import CardTableHeader from "@csm/components/CardHeaderWithSearch";
+import CoreTable from "@csm/components/Table/CoreTable";
+import { Hidden, Link } from "@mui/material";
+import { useState } from "react";
+import { useIntl } from "react-intl";
 
 const IndustryPage = () => {
-  const { messages } = useIntl()
-  const [page, setPage] = useState(0)
-  const [viewType, setViewType] = useState("")
-  const [searchQuery, setSearchQuery] = useState("")
+  const { messages } = useIntl();
+  const [page, setPage] = useState(0);
+  const [viewType, setViewType] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const industryData: IndustryTableType[] = [
     {
@@ -137,22 +137,22 @@ const IndustryPage = () => {
       parent: "",
       note: "",
     },
-  ]
+  ];
 
   const handleSearch = (e: string) => {
-    setSearchQuery(e)
+    setSearchQuery(e);
     // Implement your search logic here
-  }
+  };
 
   const handlePageChange = (event: any, value: number) => {
-    console.log(value)
-    setPage(value + 1)
-  }
+    console.log(value);
+    setPage(value + 1);
+  };
 
   const handleViewTypeChange = (data: string) => {
-    setViewType(data)
+    setViewType(data);
     // Implement your view type change logic here
-  }
+  };
 
   return (
     <AppsContainer title={messages["settings.industry.title"] as string}>
@@ -206,12 +206,12 @@ const IndustryPage = () => {
           count={1}
           page={0}
           onPageChange={(event: any, value: number) => {
-            throw new Error("Function not implemented.")
+            throw new Error("Function not implemented.");
           }}
         />
       </Hidden>
     </AppsContainer>
-  )
-}
+  );
+};
 
-export default IndustryPage
+export default IndustryPage;

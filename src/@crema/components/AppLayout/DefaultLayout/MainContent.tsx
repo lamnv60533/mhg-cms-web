@@ -18,6 +18,7 @@ const MainContent: React.FC<MainContentProps> = ({ children, ...rest }) => {
         flexDirection: "column",
         position: "relative",
         transition: "all 0.5s ease",
+        overflow: "overlay",
       }}
       className="mainContent"
       {...rest}

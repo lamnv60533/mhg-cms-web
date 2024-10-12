@@ -37,13 +37,9 @@ const ProductPrice = () => {
           onPageChange={function (event: any, value: number): void {
             throw new Error("Function not implemented.");
           }}
-          viewType={""}
           listLength={orderData.length}
           totalProducts={1}
           page={0}
-          setViewType={function (data: string): void {
-            throw new Error("Function not implemented.");
-          }}
         />
       </AppsHeader>
       <AppsContent

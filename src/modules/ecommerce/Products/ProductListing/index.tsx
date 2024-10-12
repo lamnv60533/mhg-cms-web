@@ -1,20 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import AppsHeader from '@crema/components/AppsContainer/AppsHeader';
-import AppsContent from '@crema/components/AppsContainer/AppsContent';
-import { alpha, Box, Hidden } from '@mui/material';
-import { useThemeContext } from '@crema/context/AppContextProvider/ThemeContextProvider';
-import AppsFooter from '@crema/components/AppsContainer/AppsFooter';
-import AppsPagination from '@crema/components/AppsPagination';
-import { useGetDataApi } from '@crema/hooks/APIHooks';
-import ProductHeader from '../ProductHeader';
-import ProductGrid from './ProductGrid';
-import ProductList from './ProductList';
+import AppsContent from "@crema/components/AppsContainer/AppsContent";
+import AppsFooter from "@crema/components/AppsContainer/AppsFooter";
+import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import AppsPagination from "@crema/components/AppsPagination";
+import { useThemeContext } from "@crema/context/AppContextProvider/ThemeContextProvider";
+import { useGetDataApi } from "@crema/hooks/APIHooks";
+import { alpha, Box, Hidden } from "@mui/material";
+import { useEffect, useState } from "react";
+import ProductHeader from "../ProductHeader";
+import ProductGrid from "./ProductGrid";
+import ProductList from "./ProductList";
 
-import { VIEW_TYPE } from '..';
 import {
   FilterDataType,
   ProductDataType,
-} from '@crema/types/models/ecommerce/EcommerceApp';
+} from "@crema/types/models/ecommerce/EcommerceApp";
+import { VIEW_TYPE } from "..";
 
 type EcomType = {
   list: ProductDataType[];
@@ -38,11 +38,11 @@ const ProductListing = ({
   const [page, setPage] = useState(0);
 
   const [{ apiData: ecommerceList, loading }, { setQueryParams }] =
-    useGetDataApi<EcomType>('/api/ecommerce/list', {} as EcomType, {}, false);
+    useGetDataApi<EcomType>("/api/ecommerce/list", {} as EcomType, {}, false);
 
   const { list, total } = ecommerceList;
 
-  console.log('ecommerceList', ecommerceList, list);
+  console.log("ecommerceList", ecommerceList, list);
 
   useEffect(() => {
     setQueryParams({ page, filterData });
@@ -76,14 +76,14 @@ const ProductListing = ({
       >
         <Box
           sx={{
-            width: '100%',
+            width: "100%",
             flex: 1,
-            display: 'flex',
+            display: "flex",
             py: 2,
             px: 4,
             height: 1,
-            '& > div': {
-              width: '100%',
+            "& > div": {
+              width: "100%",
             },
           }}
         >
