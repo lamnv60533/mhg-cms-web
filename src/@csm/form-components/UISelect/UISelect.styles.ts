@@ -7,4 +7,5 @@ export const Label = styled(InputLabel)({
   marginBottom: "8px",
   fontWeight: 400,
   fontSize: "14px",
+  color: "#000",
 });

@@ -2,10 +2,14 @@ import AppAnimate from "@crema/components/AppAnimate";
 import AppLoader from "@crema/components/AppLoader";
 import AppsContainer from "@crema/components/AppsContainer";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import { TrainingType } from "@crema/constants/AppEnums";
+import ButtonRound from "@csm/components/Button/ButtonRound";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
-import { Box, css } from "@mui/material";
+import { Box, css, Typography } from "@mui/material";
 import { useState } from "react";
+import { BsPlusLg } from "react-icons/bs";
 import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
 import CategoryFilter from "./CategoryFilter";
 import TrainingCellItem from "./TrainingCellItem";
 
@@ -26,6 +30,7 @@ const customScrollbar = css`
   }
 `;
 const Training = () => {
+  const navigate = useNavigate();
   const { messages } = useIntl();
   const [selectedItem, setSelectedItem] = useState("Tất cả khoá đào tạo");
 
@@ -48,13 +53,22 @@ const Training = () => {
               onPageChange={function (event: any, value: number): void {
                 throw new Error("Function not implemented.");
               }}
-              viewType={""}
               listLength={5}
               totalProducts={1}
               page={0}
-              setViewType={function (data: string): void {
-                throw new Error("Function not implemented.");
-              }}
+              trailingButton={
+                <ButtonRound onClick={() => navigate("/training/add")}>
+                  <BsPlusLg
+                    style={{
+                      marginRight: 5,
+                      marginTop: 3,
+                    }}
+                  />
+                  <Typography lineHeight={1}>
+                    {messages["common.addNew"] as string}
+                  </Typography>
+                </ButtonRound>
+              }
             />
             <CategoryFilter
               selectedItem={selectedItem}
@@ -68,11 +82,9 @@ const Training = () => {
             overflow: "overlay",
             paddingY: 8,
             paddingX: 8,
-            display: "grid",
-            //add gap between grid items
-            //grid height fit child content
-            gridAutoRows: "min-content",
-            gridTemplateColumns: "repeat(auto-fill, minmax(345px, 1fr))",
+            display: "flex",
+            flexWrap: "wrap",
+
             gap: 10,
           }}
         >
@@ -96,7 +108,9 @@ const Training = () => {
               duration: "3 tháng",
               price: 100,
               rating: 5,
-              status: "Đang mở",
+              status: "inactive",
+              trainingType: TrainingType.ONLINE,
+              youtubeURL: "https://www.youtube.com/watch?v=Ke90Tje7VS0",
             }}
           />
           <TrainingCellItem
@@ -120,6 +134,8 @@ const Training = () => {
               price: 100,
               rating: 5,
               status: "Đang mở",
+              trainingType: TrainingType.ONLINE,
+              youtubeURL: "https://www.youtube.com/watch?v=Ke90Tje7VS0",
             }}
           />
           <TrainingCellItem
@@ -127,7 +143,7 @@ const Training = () => {
               id: "1",
               title: "Khoá học React",
               description:
-                "Mục tiêu khoá đào tạo chiên gà ngon, This is a extensive course for learning",
+                "Mục tiêu khoá đào tạo chiên gà ngon, This is a extensive course for learning , This is a extensive course for learning , This is a extensive course for learning, ",
               images: [
                 "https://via.placeholder.com/150",
                 "https://via.placeholder.com/150",
@@ -143,6 +159,8 @@ const Training = () => {
               price: 100,
               rating: 5,
               status: "Đang mở",
+              trainingType: TrainingType.ONLINE,
+              youtubeURL: "https://www.youtube.com/watch?v=Ke90Tje7VS0",
             }}
           />
           <TrainingCellItem
@@ -150,7 +168,7 @@ const Training = () => {
               id: "1",
               title: "Khoá học React",
               description:
-                "Mục tiêu khoá đào tạo chiên gà ngon, This is a extensive course for learning",
+                "Mục tiêu khoá đào tạo chiên gà ngon, This is a extensive course for learning , This is a extensive course for learning , This is a extensive course for learning, ",
               images: [
                 "https://via.placeholder.com/150",
                 "https://via.placeholder.com/150",
@@ -166,75 +184,8 @@ const Training = () => {
               price: 100,
               rating: 5,
               status: "Đang mở",
-            }}
-          />
-          <TrainingCellItem
-            item={{
-              id: "1",
-              title: "Khoá học React",
-              description:
-                "Mục tiêu khoá đào tạo chiên gà ngon, This is a extensive course for learning",
-              images: [
-                "https://via.placeholder.com/150",
-                "https://via.placeholder.com/150",
-                "https://via.placeholder.com/150",
-              ],
-              videos: [
-                "https://www.youtube.com/watch?v=Ke90Tje7VS0",
-                "https://www.youtube.com/watch?v=Ke90Tje7VS0",
-                "https://www.youtube.com/watch?v=Ke90Tje7VS0",
-              ],
-              category: "React",
-              duration: "3 tháng",
-              price: 100,
-              rating: 5,
-              status: "Đang mở",
-            }}
-          />
-          <TrainingCellItem
-            item={{
-              id: "1",
-              title: "Khoá học React",
-              description:
-                "Mục tiêu khoá đào tạo chiên gà ngon, This is a extensive course for learning",
-              images: [
-                "https://via.placeholder.com/150",
-                "https://via.placeholder.com/150",
-                "https://via.placeholder.com/150",
-              ],
-              videos: [
-                "https://www.youtube.com/watch?v=Ke90Tje7VS0",
-                "https://www.youtube.com/watch?v=Ke90Tje7VS0",
-                "https://www.youtube.com/watch?v=Ke90Tje7VS0",
-              ],
-              category: "React",
-              duration: "3 tháng",
-              price: 100,
-              rating: 5,
-              status: "Đang mở",
-            }}
-          />
-          <TrainingCellItem
-            item={{
-              id: "1",
-              title: "Khoá học React",
-              description:
-                "Mục tiêu khoá đào tạo chiên gà ngon, This is a extensive course for learning",
-              images: [
-                "https://via.placeholder.com/150",
-                "https://via.placeholder.com/150",
-                "https://via.placeholder.com/150",
-              ],
-              videos: [
-                "https://www.youtube.com/watch?v=Ke90Tje7VS0",
-                "https://www.youtube.com/watch?v=Ke90Tje7VS0",
-                "https://www.youtube.com/watch?v=Ke90Tje7VS0",
-              ],
-              category: "React",
-              duration: "3 tháng",
-              price: 100,
-              rating: 5,
-              status: "Đang mở",
+              trainingType: TrainingType.ONLINE,
+              youtubeURL: "https://www.youtube.com/watch?v=Ke90Tje7VS0",
             }}
           />
         </Box>
