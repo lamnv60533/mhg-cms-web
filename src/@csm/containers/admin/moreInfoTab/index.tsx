@@ -26,9 +26,9 @@ export const MoreInfoTab = () => {
               <UIInput
                 field={field}
                 fieldState={fieldState}
-                label={`${messages["seniorAdmin.user.moreInfo.email"] as string} `}
+                label={`${messages["superAdmin.user.moreInfo.email"] as string} `}
                 placeholder={
-                  messages["seniorAdmin.user.moreInfo.email"] as string
+                  messages["superAdmin.user.moreInfo.email"] as string
                 }
               />
             )}
@@ -42,9 +42,9 @@ export const MoreInfoTab = () => {
               <UIInput
                 field={field}
                 fieldState={fieldState}
-                label={`${messages["seniorAdmin.user.moreInfo.gender"] as string} `}
+                label={`${messages["superAdmin.user.moreInfo.gender"] as string} `}
                 placeholder={
-                  messages["seniorAdmin.user.moreInfo.gender"] as string
+                  messages["superAdmin.user.moreInfo.gender"] as string
                 }
               />
             )}
@@ -56,7 +56,7 @@ export const MoreInfoTab = () => {
             control={control}
             render={({ field }) => (
               <Stack>
-                <IntlMessages id="seniorAdmin.user.moreInfo.birthday" />
+                <IntlMessages id="superAdmin.user.moreInfo.birthday" />
 
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                   <DatePicker
@@ -89,9 +89,9 @@ export const MoreInfoTab = () => {
               <UIInput
                 field={field}
                 fieldState={fieldState}
-                label={`${messages["seniorAdmin.user.moreInfo.website"] as string} `}
+                label={`${messages["superAdmin.user.moreInfo.website"] as string} `}
                 placeholder={
-                  messages["seniorAdmin.user.moreInfo.website"] as string
+                  messages["superAdmin.user.moreInfo.website"] as string
                 }
               />
             )}
@@ -103,7 +103,7 @@ export const MoreInfoTab = () => {
             control={control}
             render={({ field }) => (
               <Stack>
-                <IntlMessages id="seniorAdmin.user.moreInfo.note" />
+                <IntlMessages id="superAdmin.user.moreInfo.note" />
                 <TextField
                   type="text"
                   multiline
@@ -113,7 +113,7 @@ export const MoreInfoTab = () => {
                     style: { minHeight: "50px" },
                   }}
                   placeholder={
-                    messages["seniorAdmin.user.moreInfo.note"] as string
+                    messages["superAdmin.user.moreInfo.note"] as string
                   }
                   sx={{
                     pt: "6px",

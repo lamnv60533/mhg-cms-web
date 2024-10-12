@@ -28,7 +28,7 @@ const AddUser = () => {
           }}
         >
           <IntlMessages
-            id="seniorAdmin.user.add.userCreate"
+            id="superAdmin.user.add.userCreate"
             onBack={handleBack}
           />
         </Box>

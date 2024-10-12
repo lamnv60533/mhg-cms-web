@@ -58,14 +58,14 @@ const Index = ({ isStop = true }: OrderActionProps) => {
           onClick={() => navigate("/ecommerce/orders")}
         >
           <img src={editIcon} alt="edit icon" style={{ marginRight: "8px" }} />
-          <IntlMessages id="seniorAdmin.user.tableHeader.edit" />
+          <IntlMessages id="superAdmin.user.tableHeader.edit" />
         </MenuItem>
         <MenuItem
           style={{ fontSize: 14, color: "#E84646" }}
           onClick={handleClose}
         >
           <img src={Trash} alt="trash icon" style={{ marginRight: "8px" }} />
-          <IntlMessages id="seniorAdmin.user.tableHeader.delete" />
+          <IntlMessages id="superAdmin.user.tableHeader.delete" />
         </MenuItem>
         {isStop && (
           <MenuItem
@@ -73,7 +73,7 @@ const Index = ({ isStop = true }: OrderActionProps) => {
             onClick={handleClose}
           >
             <img src={FileX} alt="file icon" style={{ marginRight: "8px" }} />
-            <IntlMessages id="seniorAdmin.user.tableHeader.stop" />
+            <IntlMessages id="superAdmin.user.tableHeader.stop" />
           </MenuItem>
         )}
       </Menu>

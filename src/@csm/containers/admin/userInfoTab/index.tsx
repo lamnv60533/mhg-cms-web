@@ -29,7 +29,7 @@ export const UserInfo = () => {
                   isAsterisk
                   label={`${messages["settings.bank.accountNumber"] as string} `}
                   placeholder={
-                    messages["seniorAdmin.user.add.lastName"] as string
+                    messages["superAdmin.user.add.lastName"] as string
                   }
                 />
               )}
@@ -46,7 +46,7 @@ export const UserInfo = () => {
                   isAsterisk
                   label={`${messages["settings.bank.accountNumber"] as string} `}
                   placeholder={
-                    messages["seniorAdmin.user.add.firstName"] as string
+                    messages["superAdmin.user.add.firstName"] as string
                   }
                 />
               )}
@@ -63,7 +63,7 @@ export const UserInfo = () => {
                   isAsterisk
                   label={`${messages["settings.bank.accountNumber"] as string}`}
                   placeholder={
-                    messages["seniorAdmin.user.add.userName"] as string
+                    messages["superAdmin.user.add.userName"] as string
                   }
                 />
               )}
@@ -79,7 +79,7 @@ export const UserInfo = () => {
                   fieldState={fieldState}
                   isAsterisk
                   label={`${messages["settings.bank.accountNumber"] as string}`}
-                  placeholder={messages["seniorAdmin.user.add.phone"] as string}
+                  placeholder={messages["superAdmin.user.add.phone"] as string}
                 />
               )}
             />
@@ -95,7 +95,7 @@ export const UserInfo = () => {
                   isAsterisk
                   label={`${messages["settings.bank.accountNumber"] as string}`}
                   placeholder={
-                    messages["seniorAdmin.user.add.password"] as string
+                    messages["superAdmin.user.add.password"] as string
                   }
                 />
               )}
@@ -112,7 +112,7 @@ export const UserInfo = () => {
                   isAsterisk
                   label={`${messages["settings.bank.accountNumber"] as string}`}
                   placeholder={
-                    messages["seniorAdmin.user.add.passwordConfirm"] as string
+                    messages["superAdmin.user.add.passwordConfirm"] as string
                   }
                 />
               )}
@@ -128,9 +128,7 @@ export const UserInfo = () => {
                   fieldState={fieldState}
                   isAsterisk
                   label={`${messages["settings.bank.accountNumber"] as string}`}
-                  placeholder={
-                    messages["seniorAdmin.user.add.status"] as string
-                  }
+                  placeholder={messages["superAdmin.user.add.status"] as string}
                 />
               )}
             />
@@ -149,7 +147,7 @@ export const UserInfo = () => {
                       sx={{ mr: "8px" }}
                       inputProps={{ "aria-label": "Switch " }}
                     />
-                    <IntlMessages id="seniorAdmin.user.add.forceChangePassword" />
+                    <IntlMessages id="superAdmin.user.add.forceChangePassword" />
                   </Stack>
                 );
               }}

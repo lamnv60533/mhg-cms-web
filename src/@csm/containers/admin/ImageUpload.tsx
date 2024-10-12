@@ -48,7 +48,7 @@ const ImageUpload = () => {
         }}
         startIcon={<img src={uploadIcon} alt="upload icon" />}
       >
-        <IntlMessages id="seniorAdmin.user.add.imageUpload" />
+        <IntlMessages id="superAdmin.user.add.imageUpload" />
         <input
           type="file"
           accept="image/*"
@@ -58,9 +58,9 @@ const ImageUpload = () => {
       </Button>
       <Box mt="24px" fontSize="14px" width="100%">
         <b>
-          <IntlMessages id="seniorAdmin.user.add.note" />
+          <IntlMessages id="superAdmin.user.add.note" />
         </b>
-        <IntlMessages id="seniorAdmin.user.add.imageNote" />
+        <IntlMessages id="superAdmin.user.add.imageNote" />
       </Box>
     </Box>
   );

@@ -90,7 +90,7 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
             }}
             startIcon={<img src={ExcelFileIcon} alt={"ExcelFile icon"} />}
           >
-            {matches ? <IntlMessages id="seniorAdmin.user.exportExcel" /> : ""}
+            {matches ? <IntlMessages id="superAdmin.user.exportExcel" /> : ""}
           </ButtonAdmin>
           <ButtonAdmin
             variant="contained"
@@ -104,7 +104,7 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
             }}
             startIcon={<img src={plusIcon} alt={"plus icon"} />}
           >
-            {matches ? <IntlMessages id="seniorAdmin.user.create" /> : ""}
+            {matches ? <IntlMessages id="superAdmin.user.create" /> : ""}
           </ButtonAdmin>
           <Hidden smDown>
             <AppsPagination

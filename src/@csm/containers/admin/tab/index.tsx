@@ -81,7 +81,7 @@ export const AdminTab = ({ value, setValue }: AdminTabProps) => {
             />
           }
           iconPosition="start"
-          label={messages["seniorAdmin.user.add.userInfo"] as string}
+          label={messages["superAdmin.user.add.userInfo"] as string}
           {...a11yProps(0)}
         />
         <Tab
@@ -92,7 +92,7 @@ export const AdminTab = ({ value, setValue }: AdminTabProps) => {
               alt="moreInfoIcon icon"
             />
           }
-          label={messages["seniorAdmin.user.add.moreInfo"] as string}
+          label={messages["superAdmin.user.add.moreInfo"] as string}
           {...a11yProps(1)}
         />
         <Tab
@@ -103,7 +103,7 @@ export const AdminTab = ({ value, setValue }: AdminTabProps) => {
               alt="roleAssignIcon icon"
             />
           }
-          label={messages["seniorAdmin.user.add.roleAssign"] as string}
+          label={messages["superAdmin.user.add.roleAssign"] as string}
           {...a11yProps(2)}
         />
         <Tab
@@ -115,7 +115,7 @@ export const AdminTab = ({ value, setValue }: AdminTabProps) => {
             />
           }
           label={
-            messages["seniorAdmin.user.add.customerACategoryAssign"] as string
+            messages["superAdmin.user.add.customerACategoryAssign"] as string
           }
           {...a11yProps(2)}
         />
@@ -127,7 +127,7 @@ export const AdminTab = ({ value, setValue }: AdminTabProps) => {
               alt="notifyIcon icon"
             />
           }
-          label={messages["seniorAdmin.user.add.notifySetting"] as string}
+          label={messages["superAdmin.user.add.notifySetting"] as string}
           {...a11yProps(2)}
         />
       </Tabs>

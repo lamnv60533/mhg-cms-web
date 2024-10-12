@@ -140,7 +140,7 @@ const routesConfig = [
   {
     id: "senior-admin",
     title: "Senior Admin",
-    messageId: "sidebar.seniorAdmin",
+    messageId: "sidebar.superAdmin",
     type: "group",
     icon: <GrUserAdmin />,
     children: [
