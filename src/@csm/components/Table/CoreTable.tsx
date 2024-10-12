@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useMemo } from "react";
 
 import {
   ColumnDef,
@@ -22,9 +23,9 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
-import { useMemo } from "react";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { TbCaretUpDownFilled } from "react-icons/tb";
+import Index from "@csm/components/OrderAction";
 
 const StyledTableCell = styled(TableCell)(() => ({
   fontSize: 14,
@@ -45,7 +46,7 @@ function createColumnsFromType<
   obj: T,
   customColumn?: {
     [key: string]: Partial<ColumnDef<T, string | number | boolean>>;
-  }
+  },
 ): ColumnDef<T, string | number | boolean>[] {
   const keys = Object.keys(obj);
   return keys.map((key) => ({
@@ -78,8 +79,17 @@ export default function CoreTable<
       ColumnDef<T, string | number | boolean> & { width?: string }
     >;
   };
+  isOrderAction?: boolean;
+  isStop?: boolean;
 }) {
-  const { tableName, tableData, defaultValue, customColumns } = props;
+  const {
+    tableName,
+    tableData,
+    defaultValue,
+    customColumns,
+    isOrderAction,
+    isStop,
+  } = props;
   const [sorting, setSorting] = React.useState<SortingState>([]);
 
   const columns: ColumnDef<T, string | number | boolean>[] = useMemo(() => {
@@ -101,6 +111,7 @@ export default function CoreTable<
       <TableHead>
         {table.getHeaderGroups().map((headerGroup) => (
           <TableHeader key={headerGroup.id}>
+            {isOrderAction && <TableCell align="center">...</TableCell>}
             {headerGroup.headers.map((header) => {
               return (
                 <TableCell
@@ -115,7 +126,7 @@ export default function CoreTable<
                   <Box display="flex" justifyContent="space-between">
                     {flexRender(
                       header.column.columnDef.header,
-                      header.getContext()
+                      header.getContext(),
                     )}
                     <Box paddingRight="5px">
                       {(header.column.getCanSort() &&
@@ -137,6 +148,11 @@ export default function CoreTable<
         {table.getRowModel().rows.map((row) => {
           return (
             <TableRow key={row.id}>
+              {isOrderAction && (
+                <StyledTableCell align="right" width="40px">
+                  <Index isStop={isStop} />
+                </StyledTableCell>
+              )}
               {row.getVisibleCells().map((cell) => {
                 return (
                   <StyledTableCell
@@ -152,7 +168,7 @@ export default function CoreTable<
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </Box>
                   </StyledTableCell>

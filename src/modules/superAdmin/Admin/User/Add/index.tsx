@@ -1,0 +1,68 @@
+import React from "react";
+import { Box } from "@mui/material";
+import { MoreInfoTab } from "@csm/containers/admin/moreInfoTab";
+import { RoleAssignTab } from "@csm/containers/admin/roleAssignTab";
+import { CustomerCategoryAssignTab } from "@csm/containers/admin/CustomerCategoryAssignTab";
+import { NotifyTab } from "@csm/containers/admin/notifyTab";
+import { Fonts } from "@crema/constants/AppEnums.ts";
+import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
+import { AdminTab } from "@csm/containers/admin/tab";
+import { FormProvider } from "react-hook-form";
+import { UserInfo } from "@csm/containers/admin/userInfoTab";
+import { useUserAdd } from "@crema/hooks/superAdmin/useUserAdd.ts";
+
+const AddUser = () => {
+  const { value, methods, setValue, handleBack, onSubmit } = useUserAdd();
+
+  return (
+    <Box minWidth={1070}>
+      <Box display={"flex"} justifyContent={"space-between"} mb={9}>
+        <Box
+          component="h2"
+          sx={{
+            color: "var(--text-color5)",
+            mb: { xs: 4, sm: 4, xl: 6 },
+            fontSize: 20,
+            fontWeight: Fonts.BOLD,
+          }}
+        >
+          <IntlMessages
+            id="superAdmin.user.add.userCreate"
+            onBack={handleBack}
+          />
+        </Box>
+        <Box display={"flex"} gap={2}>
+          <ButtonRound onClick={handleBack} customVariant="secondary">
+            <IntlMessages id="common.cancel" />
+          </ButtonRound>
+          <ButtonRound
+            onClick={methods.handleSubmit(onSubmit)}
+            customVariant="primary"
+          >
+            <IntlMessages id="common.save" />
+          </ButtonRound>
+        </Box>
+      </Box>
+      <Box marginTop="36px" width="100%">
+        <AdminTab value={value} setValue={setValue} />
+        <Box
+          borderTop="1px solid var(--border-color)"
+          bgcolor="var(--bg-color5)"
+        >
+          <FormProvider {...methods}>
+            <form onSubmit={methods.handleSubmit(onSubmit)}>
+              {value === 0 && <UserInfo />}
+              {value === 1 && <MoreInfoTab />}
+              {value === 2 && <RoleAssignTab />}
+              {value === 3 && <CustomerCategoryAssignTab />}
+              {value === 4 && <NotifyTab />}
+            </form>
+          </FormProvider>
+        </Box>
+      </Box>
+    </Box>
+  );
+};
+
+export default AddUser;

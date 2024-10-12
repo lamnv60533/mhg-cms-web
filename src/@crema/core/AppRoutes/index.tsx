@@ -15,6 +15,7 @@ import { thirdPartyConfigs } from "./ThirdPartyRoutes";
 import { trainingConfigs } from "./TrainingRoutes";
 import { userListConfig } from "./UserListRoutes";
 import { userPagesConfig } from "./UserPagesRoutes";
+import { superAdminConfig } from "@csm/core/AppRoutes/SuperAdminRoutes.tsx";
 
 const authorizedStructure = (loginUrl: string) => {
   return {
@@ -31,6 +32,7 @@ const authorizedStructure = (loginUrl: string) => {
       ...extraPagesConfigs,
       ...userPagesConfig,
       ...userListConfig,
+      ...superAdminConfig,
       ...settingPagesConfigs,
       ...trainingConfigs,
     ],

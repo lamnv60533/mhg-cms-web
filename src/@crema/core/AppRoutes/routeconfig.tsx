@@ -146,6 +146,40 @@ const routesConfig = [
     ],
   },
   {
+    id: "senior-admin",
+    title: "Senior Admin",
+    messageId: "sidebar.superAdmin",
+    type: "group",
+    icon: <GrUserAdmin />,
+    children: [
+      {
+        id: "admin",
+        title: "Admin",
+        messageId: "sidebar.admin",
+        type: "collapse",
+        icon: <GrUserAdmin />,
+        children: [
+          {
+            id: "user",
+            title: "User",
+            messageId: "sidebar.admin.user",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/admin/user",
+          },
+          {
+            id: "role",
+            title: "Role",
+            messageId: "sidebar.admin.role",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/admin/role",
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: "apps",
     title: "Apps",
     messageId: "sidebar.apps",
