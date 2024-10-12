@@ -11,13 +11,23 @@ const ProductCellColumn = ({ data }: { data: ProductDataInterface }) => {
       sx={{
         cursor: "pointer",
       }}
+      maxHeight={"100%"}
+      width={"fit-content"}
       onClick={() => navigate(`/products/product-info/${data.id}`)}
     >
-      <img width={43} src={data.img} alt="Product" />
+      <Box
+        component={"img"}
+        width={"fit-content"}
+        src={data.img}
+        alt="Product"
+        sx={{ width: 50, height: 50, objectFit: "cover", mr: 2 }}
+      />
       <Link
+        minWidth={"fit-content !important"}
         sx={{
           textDecoration: "none",
         }}
+        mr="50px"
       >
         {data.name}
       </Link>
