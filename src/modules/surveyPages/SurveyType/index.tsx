@@ -3,33 +3,32 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent"
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
 import AppsPagination from "@crema/components/AppsPagination"
 import AppTableContainer from "@crema/components/AppTableContainer"
-import { ProductDataInterface } from "@crema/types/models/products/Products"
 import BadgeCustom from "@csm/components/Badge/BadgeCustom"
+import ButtonRound from "@csm/components/Button/ButtonRound"
 import CardTableHeader from "@csm/components/CardHeaderWithSearch"
+import MenuAction from "@csm/components/MenuAction"
 import CoreTable from "@csm/components/Table/CoreTable"
-import { Hidden } from "@mui/material"
+import { Hidden, Link, Typography } from "@mui/material"
+import { BsPlusLg } from "react-icons/bs"
 import { useIntl } from "react-intl"
+import { useNavigate } from "react-router-dom"
 
-const ProductList = () => {
+const SurveyType = () => {
   const { messages } = useIntl()
+  const navigate = useNavigate()
 
-  const orderData: ProductDataInterface[] = [
+  const surveyData = [
     {
-      id: 1,
-      name: "Sản phẩm 1",
-      source: "Vũng tàu - Việt Nam",
-      SKU: "SP-01",
-      description: "Apple iPhone 11 Pro Max",
-      price: (20000).toLocaleString(),
-      category: "Bánh mì",
-      status: "Đang sử dụng",
-      subCategory: "Đồ ăn nhanh",
-      unit: "Gói",
-      img: "https://d11xfkb8em09wa.cloudfront.net/h6.png",
+      tool:"",
+      name: "Đánh giá sản phẩm",
+      description: "Mô tả 1",
+      status: "Đang hoạt động",
+      note: "",
+      date: "01/01/2024",
     },
   ]
   return (
-    <AppsContainer title={messages["sidebar.ecommerce.products"] as string}>
+    <AppsContainer title={messages["survey.type.title"] as string}>
       <AppsHeader>
         <CardTableHeader
           onSearch={function (e: string): void {
@@ -38,9 +37,22 @@ const ProductList = () => {
           onPageChange={function (event: any, value: number): void {
             throw new Error("Function not implemented.")
           }}
-          listLength={orderData.length}
+          listLength={surveyData.length}
           totalProducts={1}
           page={0}
+          trailingButton={
+            <ButtonRound onClick={() => navigate("/survey-type/create")}>
+              <BsPlusLg
+                style={{
+                  marginRight: 5,
+                  marginTop: 3,
+                }}
+              />
+              <Typography lineHeight={1}>
+                {messages["common.addNew"] as string}
+              </Typography>
+            </ButtonRound>
+          }
         />
       </AppsHeader>
       <AppsContent
@@ -51,20 +63,43 @@ const ProductList = () => {
       >
         <AppTableContainer>
           <CoreTable
-            tableName="productList"
-            tableData={orderData}
+            tableName="survey"
+            tableData={surveyData}
             defaultValue={{
+              tool:"",
               name: "",
-              SKU: "",
-              source: "",
-              subCategory: "",
-              category: "",
+              description: "",
               status: "",
               note: "",
+              date: "",
             }}
             customColumns={{
+              tool:{
+                cell: (_) => (
+                  <MenuAction
+                    style={undefined}
+                    onEdit={function (): void {
+                      throw new Error("Function not implemented.");
+                    }}
+                    onDelete={function (): void {
+                      throw new Error("Function not implemented.");
+                    }}
+                    onStop={function (): void {
+                      throw new Error("Function not implemented.");
+                    }}
+                  />
+                )
+              },
               name: {
-                cell: (info) => <p>hah</p>,
+                cell: (info) => (
+                  <Link
+                    sx={{
+                      textDecoration: "none",
+                    }}
+                  >
+                    {info.getValue()}
+                  </Link>
+                ),
               },
               status: {
                 cell: (info) => {
@@ -92,4 +127,4 @@ const ProductList = () => {
   )
 }
 
-export default ProductList
+export default SurveyType

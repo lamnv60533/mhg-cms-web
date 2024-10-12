@@ -901,12 +901,17 @@
   "table.industry.value": "Giá trị phân cấp",
   "table.industry.parent": "Phân cấp cha",
   "table.industry.note": "Ghi chú",
+  "survey.type.title": "Loại khảo sát",
+  "survey.info.title": "Thông tin khảo sát",
   "survey.create.title": "Tạo mới khảo sát",
   "survey.create.survey": "Tiêu đề khảo sát",
   "survey.create.description": "Mô tả",
   "survey.create.type": "Loại khảo sát",
   "survey.create.status": "Trạng thái",
   "survey.create.note": "Ghi chú",
+  "sidebar.survey": "Khảo sát",
+  "sidebar.survey.type": "Loại khảo sát",
+  "sidebar.survey.info": "Thông tin khảo sát",
   "training.add": "Tạo mới khoá đào tạo",
   "training.edit": "Chỉnh sửa khoá đào tạo",
   "training.online": "Trực tuyến",
@@ -917,5 +922,12 @@
   "training.trainingObject": "Đối tượng đào tạo",
   "training.trainingContent": "Nội dung đào tạo",
   "common.subCategory": "Ngành hàng con",
-  "common.addNew": "Tạo mới"
+  "common.addNew": "Tạo mới",
+  "table.survey.tool": "...",
+  "table.survey.name": "Tên loại khảo sát",
+  "table.survey.description": "Mô Tả",
+  "table.survey.status": "Trạng thái",
+  "table.survey.note": "Ghi chú",
+  "table.survey.date": "Ngày tạo"
+
 }

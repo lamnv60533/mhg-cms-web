@@ -160,11 +160,9 @@ const IndustryPage = () => {
         <CardTableHeader
           onSearch={handleSearch}
           onPageChange={handlePageChange}
-          viewType={viewType}
           listLength={10}
           totalProducts={industryData.length}
           page={page}
-          setViewType={handleViewTypeChange}
         />
       </AppsHeader>
       <AppsContent
