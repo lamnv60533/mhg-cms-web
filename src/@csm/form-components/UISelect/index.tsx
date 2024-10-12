@@ -53,7 +53,7 @@ const UISelect = forwardRef(
             </MenuItem>
           ))}
         </Select>
-        {fieldState.error && (
+        {fieldState?.error && (
           <Box component={"span"} style={{ color: "red", fontSize: "12px" }}>
             {fieldState.error.message}
           </Box>
