@@ -1,18 +1,18 @@
-import AppsContainer from "@crema/components/AppsContainer";
-import AppsContent from "@crema/components/AppsContainer/AppsContent";
-import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
-import AppsPagination from "@crema/components/AppsPagination";
-import AppTableContainer from "@crema/components/AppTableContainer";
-import { ProductDataInterface } from "@crema/types/models/products/Products";
-import BadgeCustom from "@csm/components/Badge/BadgeCustom";
-import CardTableHeader from "@csm/components/CardHeaderWithSearch";
-import CoreTable from "@csm/components/Table/CoreTable";
-import { Hidden } from "@mui/material";
-import { useIntl } from "react-intl";
-import ProductCellColumn from "./ProductCellColumn";
+import AppsContainer from "@crema/components/AppsContainer"
+import AppsContent from "@crema/components/AppsContainer/AppsContent"
+import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
+import AppsPagination from "@crema/components/AppsPagination"
+import AppTableContainer from "@crema/components/AppTableContainer"
+import { ProductDataInterface } from "@crema/types/models/products/Products"
+import BadgeCustom from "@csm/components/Badge/BadgeCustom"
+import CardTableHeader from "@csm/components/CardHeaderWithSearch"
+import CoreTable from "@csm/components/Table/CoreTable"
+import { Hidden } from "@mui/material"
+import { useIntl } from "react-intl"
+import ProductCellColumn from "./ProductCellColumn"
 
 const ProductList = () => {
-  const { messages } = useIntl();
+  const { messages } = useIntl()
 
   const orderData: ProductDataInterface[] = [
     {
@@ -28,24 +28,20 @@ const ProductList = () => {
       unit: "Gói",
       img: "https://d11xfkb8em09wa.cloudfront.net/h6.png",
     },
-  ];
+  ]
   return (
     <AppsContainer title={messages["sidebar.ecommerce.products"] as string}>
       <AppsHeader>
         <CardTableHeader
           onSearch={function (e: string): void {
-            throw new Error("Function not implemented.");
+            throw new Error("Function not implemented.")
           }}
           onPageChange={function (event: any, value: number): void {
-            throw new Error("Function not implemented.");
+            throw new Error("Function not implemented.")
           }}
-          viewType={""}
           listLength={orderData.length}
           totalProducts={1}
           page={0}
-          setViewType={function (data: string): void {
-            throw new Error("Function not implemented.");
-          }}
         />
       </AppsHeader>
       <AppsContent
@@ -75,7 +71,7 @@ const ProductList = () => {
                 cell: (info) => {
                   return (
                     <BadgeCustom color={"#0A8A30"} value={info.getValue()} />
-                  );
+                  )
                 },
               },
             }}
@@ -89,12 +85,12 @@ const ProductList = () => {
           count={1}
           page={0}
           onPageChange={(event: any, value: number) => {
-            throw new Error("Function not implemented.");
+            throw new Error("Function not implemented.")
           }}
         />
       </Hidden>
     </AppsContainer>
-  );
-};
+  )
+}
 
-export default ProductList;
+export default ProductList
