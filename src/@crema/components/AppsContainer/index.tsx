@@ -14,7 +14,7 @@ import AppContainerWrapper from "./AppContainerWrapper";
 import AppSidebar from "./AppSidebar";
 
 type AppsContainerProps = {
-  title: string | ReactNode;
+  title?: string | ReactNode;
 
   sidebarContent?: ReactNode;
   fullView?: boolean;
@@ -45,7 +45,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
         flexDirection: "column",
         overflow: "hidden",
         margin: -4,
-        padding: 4,
+        padding: 3,
         ...props.sxStyle,
       }}
     >
@@ -89,7 +89,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
           <Box
             component="h2"
             sx={{
-              fontSize: 16,
+              fontSize: 20,
               color: "text.primary",
               fontWeight: Fonts.SEMI_BOLD,
             }}

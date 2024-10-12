@@ -876,6 +876,7 @@
   "settings.bank.note": "Ghi chú",
   "settings.industry.title": "Phân cấp ngành hàng",
   "sidebar.data": "Dữ liệu nền",
+  "sidebar.data.training": "Đào tạo",
   "sidebar.data.products": "Sản phẩm",
   "sidebar.data.productInfo": "Thông tin sản phẩm",
   "sidebar.data.unitsInfo": "Đơn vị tính",
@@ -899,5 +900,16 @@
   "table.industry.code": "Mã phân cấp",
   "table.industry.value": "Giá trị phân cấp",
   "table.industry.parent": "Phân cấp cha",
-  "table.industry.note": "Ghi chú"
+  "table.industry.note": "Ghi chú",
+  "training.add": "Tạo mới khoá đào tạo",
+  "training.edit": "Chỉnh sửa khoá đào tạo",
+  "training.online": "Trực tuyến",
+  "training.trainingType": "Hình thức đào tạo",
+  "training.thumbnail": "Link URL Thumbnail",
+  "training.youtubeURL": "Link URL Youtube",
+  "training.trainingTarget": "Mục tiêu đào tạo",
+  "training.trainingObject": "Đối tượng đào tạo",
+  "training.trainingContent": "Nội dung đào tạo",
+  "common.subCategory": "Ngành hàng con",
+  "common.addNew": "Tạo mới"
 }

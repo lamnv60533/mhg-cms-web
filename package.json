@@ -105,6 +105,7 @@
     "react-trello": "^2.2.11",
     "react-trello-ts": "^2.0.14",
     "react-window": "^1.8.9",
+    "react-youtube": "^10.1.0",
     "recharts": "^2.13.0-alpha.5",
     "redux": "^4.2.1",
     "redux-thunk": "^2.4.2",

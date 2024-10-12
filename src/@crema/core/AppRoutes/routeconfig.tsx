@@ -3,29 +3,26 @@ import HomeOutlined from "@mui/icons-material/HomeOutlined"
 import { AiOutlineEdit, AiOutlineUnorderedList } from "react-icons/ai"
 import { BiCarousel, BiCartAlt, BiErrorAlt, BiTask } from "react-icons/bi"
 import {
+  BsBook,
   BsBox2,
   BsBriefcase,
-  BsCart4,
   BsChatDots,
   BsDatabaseDash,
   BsQuestionDiamond,
-} from "react-icons/bs"
-import { CgFeed } from "react-icons/cg"
-import { DiHtml5Multimedia } from "react-icons/di"
-import { FaRegCalendarAlt } from "react-icons/fa"
-import { FiMap, FiUsers } from "react-icons/fi"
-import { GrUserAdmin } from "react-icons/gr"
-import { HiOutlineChartSquareBar } from "react-icons/hi"
-import { IoSettingsOutline } from "react-icons/io5"
+} from "react-icons/bs";
+import { CgFeed } from "react-icons/cg";
+import { DiHtml5Multimedia } from "react-icons/di";
+import { FaRegCalendarAlt } from "react-icons/fa";
+import { FiMap, FiUsers } from "react-icons/fi";
+import { GrUserAdmin } from "react-icons/gr";
+import { IoSettingsOutline } from "react-icons/io5";
 import {
-  MdOutlineAnalytics,
   MdOutlineContactPhone,
   MdOutlineContactSupport,
   MdOutlineManageAccounts,
 } from "react-icons/md"
 // import PersonIcon from '@mui/icons-material/Person';
 import {
-  RiDashboardLine,
   RiFileUploadLine,
   RiHome2Line,
   RiShieldUserLine,
@@ -50,42 +47,6 @@ const routesConfig = [
         permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
         icon: <RiHome2Line />,
         url: "/dashboards/dashboard",
-      },
-      {
-        id: "analytics",
-        title: "Analytics",
-        messageId: "sidebar.app.dashboard.analytics",
-        type: "item",
-        permittedRole: [RoutePermittedRole.User],
-        icon: <MdOutlineAnalytics />,
-        url: "/dashboards/analytics",
-      },
-      {
-        id: "e-commerce",
-        title: "E-Commerce",
-        messageId: "sidebar.app.dashboard.eCommerce",
-        type: "item",
-        permittedRole: [RoutePermittedRole.User],
-        icon: <BsCart4 />,
-        url: "/dashboards/e-commerce",
-      },
-      {
-        id: "metrics",
-        title: "Metrics",
-        messageId: "sidebar.app.metrics",
-        type: "item",
-        permittedRole: [RoutePermittedRole.User],
-        icon: <HiOutlineChartSquareBar />,
-        url: "/dashboards/metrics",
-      },
-      {
-        id: "widgets",
-        title: "Widgets",
-        messageId: "sidebar.app.widgets",
-        type: "item",
-        permittedRole: [RoutePermittedRole.User],
-        icon: <RiDashboardLine />,
-        url: "/dashboards/widgets",
       },
     ],
   },
@@ -173,6 +134,14 @@ const routesConfig = [
             url: "/products/price",
           },
         ],
+      },
+      {
+        id: "training",
+        title: "Training",
+        messageId: "sidebar.data.training",
+        icon: <BsBook />,
+        type: "item",
+        url: "/training",
       },
     ],
   },
