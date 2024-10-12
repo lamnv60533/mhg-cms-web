@@ -2,7 +2,6 @@ import { Box, Stack } from "@mui/material";
 import React from "react";
 import Grid from "@mui/material/Grid";
 import { Controller, useFormContext } from "react-hook-form";
-import UIInput from "../../../../modules/settingPages/components/UIInput";
 import AppGridContainer from "@crema/components/AppGridContainer";
 import { useIntl } from "react-intl";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -10,6 +9,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import TextField from "@mui/material/TextField";
+import UIInput from "@csm/form-components/UIInput";
 
 export const MoreInfoTab = () => {
   const { control } = useFormContext();

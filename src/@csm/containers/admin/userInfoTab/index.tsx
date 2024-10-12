@@ -4,10 +4,10 @@ import React from "react";
 import AppGridContainer from "@crema/components/AppGridContainer";
 import Grid from "@mui/material/Grid";
 import { Controller, useFormContext } from "react-hook-form";
-import UIInput from "../../../../modules/settingPages/components/UIInput";
 import { useIntl } from "react-intl";
 import { CSMSwitch } from "@csm/components/CSMSwitch";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import UIInput from "@csm/form-components/UIInput";
 
 export const UserInfo = () => {
   const { messages } = useIntl();

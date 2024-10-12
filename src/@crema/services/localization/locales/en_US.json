@@ -907,8 +907,7 @@
   "training.trainingObject": "Training Object",
   "training.trainingContent": "Training Content",
   "common.subCategory": "Sub Category",
-  "common.addNew": "Add New"
-  "settings.industry.title": "Industry Classification",
+  "common.addNew": "Add New",
   "superAdmin.user.create": "Create",
   "superAdmin.user.exportExcel": "Export Excel File",
   "table.screenDataList.functionScreen": "Function screen",

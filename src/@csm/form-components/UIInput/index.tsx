@@ -6,7 +6,6 @@ interface UIInputProps {
   label: string;
   placeholder: string;
   isAsterisk?: boolean;
-  field: ControllerRenderProps;
   fieldState: { error?: FieldError };
   field: Omit<InputProps, "ref" | "size" | "defaultValue" | "value">;
 }
@@ -23,9 +22,13 @@ const Input = styled("input")(() => ({
   },
 }));
 
-const UIInput = ({ label, placeholder, fieldState, field,
-                     isAsterisk,
-                 }: UIInputProps) => {
+const UIInput = ({
+  label,
+  placeholder,
+  fieldState,
+  field,
+  isAsterisk,
+}: UIInputProps) => {
   return (
     <Box>
       <Label>
