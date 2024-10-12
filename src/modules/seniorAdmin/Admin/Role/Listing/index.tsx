@@ -1,52 +1,20 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useIntl } from "react-intl";
 import { Hidden } from "@mui/material";
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
 import Box from "@mui/material/Box";
-import { useGetDataApi } from "@crema/hooks/APIHooks";
-import { RoleDataType } from "@csm/types/admin/UserApp.ts";
 import Container from "@csm/components/Container";
 import AdminHeader from "@csm/components/AdminHeader";
 import CoreTable from "@csm/components/Table/CoreTable.tsx";
 import { ADD_ROLE } from "@csm/constants/AppConstant.ts";
+import { useRoleList } from "@crema/hooks/superAdmin/useRoleList.ts";
 
-type RoleType = {
-  roleCount: number;
-  roles: RoleDataType[];
-};
 const Roles = () => {
   const { messages } = useIntl();
-  const [
-    {
-      apiData: { roles, roleCount },
-    },
-    { setQueryParams },
-  ] = useGetDataApi<RoleType>(
-    "/api/admin/roles",
-    {
-      roles: [],
-      roleCount: 0,
-    } as RoleType,
-    {},
-    false,
-  );
 
-  const [page, setPage] = useState(0);
-  const [search, setSearchQuery] = useState("");
-  const onPageChange = (event: any, value: number) => {
-    setPage(value);
-  };
-
-  useEffect(() => {
-    setQueryParams({ search, page });
-  }, [search, page]);
-
-  const onSearchCustomer = (e: any) => {
-    setSearchQuery(e.target.value);
-    console.log("onSearchCustomer: ", e.target.value);
-    setPage(0);
-  };
+  const { roles, roleCount, page, onPageChange, onSearchCustomer } =
+    useRoleList();
 
   return (
     <Container

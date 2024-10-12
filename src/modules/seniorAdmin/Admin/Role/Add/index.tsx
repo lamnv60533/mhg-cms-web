@@ -1,59 +1,28 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useIntl } from "react-intl";
-import { Hidden, useMediaQuery, useTheme } from "@mui/material";
+import { Hidden } from "@mui/material";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
 import Box from "@mui/material/Box";
 import AppSearchBar from "@crema/components/AppSearchBar";
-import { useGetDataApi } from "@crema/hooks/APIHooks";
-import { AddFunctionDataType } from "@csm/types/admin/UserApp.ts";
 import Container from "@csm/components/Container";
 import { CSMSwitch } from "@csm/components/CSMSwitch";
 import CoreTable from "@csm/components/Table/CoreTable.tsx";
-
-type AddType = {
-  screenCount: number;
-  screenDataList: AddFunctionDataType[];
-};
+import { useRoleAdd } from "@crema/hooks/superAdmin/useRoleAdd.ts";
 
 const label = { inputProps: { "aria-label": "Switch " } };
 
 const AddRole = () => {
   const { messages } = useIntl();
-  const theme = useTheme();
-  const matches = useMediaQuery(theme.breakpoints.up("sm"));
-  const [
-    {
-      apiData: { screenCount, screenDataList },
-    },
-    { setQueryParams },
-  ] = useGetDataApi<AddType>(
-    "/api/admin/addFunction",
-    {
-      screenCount: 0,
-      screenDataList: [],
-    } as AddType,
-    {},
-    false,
-  );
-
-  const [page, setPage] = useState(0);
-  const [search, setSearchQuery] = useState("");
-
-  const onPageChange = (event: any, value: number) => {
-    setPage(value);
-  };
-
-  useEffect(() => {
-    setQueryParams({ search, page });
-  }, [search, page]);
-
-  const onSearchCustomer = (e: any) => {
-    setSearchQuery(e.target.value);
-    console.log("onSearchCustomer: ", e.target.value);
-    setPage(0);
-  };
+  const {
+    screenCount,
+    screenDataList,
+    page,
+    matches,
+    onPageChange,
+    onSearchCustomer,
+  } = useRoleAdd();
 
   return (
     <Container
