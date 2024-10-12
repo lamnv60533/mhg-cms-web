@@ -6,9 +6,9 @@ import { Box } from "@mui/material";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
+import UIInput from "../../../@csm/form-components/UIInput";
+import UISelect from "../../../@csm/form-components/UISelect";
 import { bankList } from "../../../utils/constant";
-import UIInput from "../components/UIInput";
-import UISelect from "../components/UISelect";
 
 const BankInfoCreate = () => {
   const { messages } = useIntl();
