@@ -1,5 +1,5 @@
-import React, { ReactNode } from 'react';
-import { Box } from '@mui/material';
+import { Box } from "@mui/material";
+import React, { ReactNode } from "react";
 
 type MainContentProps = {
   children: ReactNode;
@@ -12,14 +12,14 @@ const MainContent: React.FC<MainContentProps> = ({ children, ...rest }) => {
     <Box
       sx={{
         flex: 1,
-        display: 'flex',
-        ml: { lg: '280px' },
-        width: { xs: '100%', lg: `calc(100% - 280px)` },
-        flexDirection: 'column',
-        position: 'relative',
-        transition: 'all 0.5s ease',
+        display: "flex",
+        ml: { lg: "280px" },
+        width: { xs: "100%", lg: `calc(100% - 280px)` },
+        flexDirection: "column",
+        position: "relative",
+        transition: "all 0.5s ease",
       }}
-      className='mainContent'
+      className="mainContent"
       {...rest}
     >
       {children}

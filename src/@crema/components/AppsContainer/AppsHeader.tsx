@@ -11,9 +11,9 @@ const AppsHeader: React.FC<AppsHeaderProps> = ({ children, boxProps }) => {
   return (
     <Box
       sx={{
-        height: 60,
         display: "flex",
         alignItems: "center",
+        height: 60,
         borderBottom: (theme) => `1px solid ${theme.palette.divider}`,
         padding: {
           xs: "4px 10px",
