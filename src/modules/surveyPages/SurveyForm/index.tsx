@@ -1,16 +1,13 @@
-import { Box } from "@mui/material"
-import FormContainer from "../components/FormContainer"
-import IntlMessages from "@crema/helpers/IntlMessages"
 import { Fonts } from "@crema/constants/AppEnums"
-import { messages } from "@crema/mockapi/fakedb"
+import IntlMessages from "@crema/helpers/IntlMessages"
 import ButtonRound from "@csm/components/Button/ButtonRound"
+import UIInput from "@csm/form-components/UIInput"
+import UISelect from "@csm/form-components/UISelect"
+import { Box } from "@mui/material"
 import { Controller, FormProvider, useForm } from "react-hook-form"
 import { useIntl } from "react-intl"
 import { useNavigate } from "react-router-dom"
-import SelectionSearch from "@csm/components/Selection/SelectionSearch"
-import { bankList } from "../../../utils/constant"
-import UIInput from "../../settingPages/components/UIInput"
-import UISelect from "../../settingPages/components/UISelect"
+import FormContainer from "../components/FormContainer"
 
 const SurveyForm = () => {
   const { messages } = useIntl()
@@ -62,7 +59,7 @@ const SurveyForm = () => {
           borderRadius={2}
           mb="18px"
         >
-           <Controller
+          <Controller
             name="survey"
             control={methods.control}
             render={({ field, fieldState }) => (

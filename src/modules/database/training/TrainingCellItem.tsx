@@ -1,7 +1,9 @@
+import { TrainingType } from "@crema/constants/AppEnums";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import MenuAction from "@csm/components/MenuAction";
 import { Box, Typography } from "@mui/material";
 import { useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 import Slider from "react-slick";
 import YouTube from "react-youtube";
 import "slick-carousel/slick/slick-theme.css";
@@ -18,6 +20,11 @@ export interface TrainingItem {
   price: number;
   rating: number;
   status: string;
+  trainingType: TrainingType;
+  thumbnail?: string;
+  youtubeURL: string;
+  subCategory?: string[];
+  content?: string;
 }
 const MediaSlider = ({ children }: any) => {
   return (
@@ -66,27 +73,28 @@ const MediaSlider = ({ children }: any) => {
   );
 };
 
-const TrainingCellItem = ({ item }: { item: TrainingItem }) => {
-  const settings = {
-    dots: true,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    autoplay: false,
-  };
-  const getOpts = (index) => ({
-    width: "345px",
-    height: "246px",
-    playerVars: {
-      autoplay: 0, // Only autoplay the active slide
-      controls: 0,
-      showinfo: 0,
-      modestbranding: 0,
-      rel: 0,
-    },
-  });
+const settings = {
+  dots: true,
+  infinite: true,
+  speed: 500,
+  slidesToShow: 1,
+  slidesToScroll: 1,
+  autoplay: false,
+};
+const options = {
+  width: "345px",
+  height: "246px",
+  playerVars: {
+    autoplay: 0, // Only autoplay the active slide
+    controls: 0,
+    showinfo: 0,
+    modestbranding: 0,
+    rel: 0,
+  },
+};
 
+const TrainingCellItem = ({ item }: { item: TrainingItem }) => {
+  const navigate = useNavigate();
   const getYouTubeVideoId = useCallback((url: string) => {
     const regex =
       /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^/\n\s]+\/\S+\/|(?:v|embed|e)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
@@ -115,7 +123,7 @@ const TrainingCellItem = ({ item }: { item: TrainingItem }) => {
             <YouTube
               key={"video" + index}
               videoId={getYouTubeVideoId(url)}
-              opts={getOpts(index)}
+              opts={options}
             />
           ))}
         </Slider>
@@ -142,7 +150,7 @@ const TrainingCellItem = ({ item }: { item: TrainingItem }) => {
           <MenuAction
             style={undefined}
             onEdit={function (): void {
-              throw new Error("Function not implemented.");
+              navigate(`/training/edit`, { state: { selectedProd: item } });
             }}
             onDelete={function (): void {
               throw new Error("Function not implemented.");

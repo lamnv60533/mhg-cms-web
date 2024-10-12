@@ -889,5 +889,16 @@
   "settings.bank.accountName": "Account Holder Name",
   "settings.bank.status": "Status",
   "settings.bank.note": "Note",
-  "settings.industry.title": "Industry Classification"
+  "settings.industry.title": "Industry Classification",
+  "training.add": "Add New Training",
+  "training.edit": "Edit Training",
+  "training.online": "Online",
+  "training.trainingType": "Training Type",
+  "training.thumbnail": "Link URL Thumbnail",
+  "training.youtubeURL": "Link URL Youtube",
+  "training.trainingTarget": "Training Target",
+  "training.trainingObject": "Training Object",
+  "training.trainingContent": "Training Content",
+  "common.subCategory": "Sub Category",
+  "common.addNew": "Add New"
 }

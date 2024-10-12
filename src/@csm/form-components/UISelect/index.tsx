@@ -1,0 +1,66 @@
+// src/modules/settingPages/components/UISelect/index.tsx
+import { Box } from "@mui/material";
+import MenuItem from "@mui/material/MenuItem";
+import Select, { SelectProps } from "@mui/material/Select";
+import { forwardRef } from "react";
+import { FieldError } from "react-hook-form";
+import { Label } from "./UISelect.styles";
+
+interface UISelectProps {
+  name: string;
+  label: string;
+  options: { value: string | number; label: string }[];
+  fieldState?: { error?: FieldError };
+}
+
+const UISelect = forwardRef(
+  (
+    { name, label, options, fieldState, ...field }: UISelectProps & SelectProps,
+    ref
+  ) => {
+    return (
+      <Box maxWidth="100%" overflow="hidden" pb={2}>
+        <Label id={`${name}-label`}>{label}</Label>
+        <Select
+          ref={ref}
+          labelId={`${name}-label`}
+          sx={{
+            width: "100%",
+            height: "40px",
+            borderRadius: "4px",
+            color: "#000",
+            boxShadow: "none",
+            "::placeholder": {
+              color: "#959FA3",
+            },
+            "&:focus": {
+              border: "1px solid #E5E7E8",
+            },
+          }}
+          MenuProps={{
+            disablePortal: true, // Prevents menu from moving out of parent container
+            PaperProps: {
+              style: {
+                maxHeight: 200,
+              },
+            },
+          }}
+          {...field}
+        >
+          {options.map((option) => (
+            <MenuItem key={option.value} value={option.value}>
+              {option.label}
+            </MenuItem>
+          ))}
+        </Select>
+        {fieldState?.error && (
+          <Box component={"span"} style={{ color: "red", fontSize: "12px" }}>
+            {fieldState.error.message}
+          </Box>
+        )}
+      </Box>
+    );
+  }
+);
+
+export default UISelect;

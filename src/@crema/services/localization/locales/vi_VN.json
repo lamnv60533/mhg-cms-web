@@ -905,5 +905,16 @@
   "survey.create.description": "Mô tả",
   "survey.create.type": "Loại khảo sát",
   "survey.create.status": "Trạng thái",
-  "survey.create.note": "Ghi chú"
+  "survey.create.note": "Ghi chú",
+  "training.add": "Tạo mới khoá đào tạo",
+  "training.edit": "Chỉnh sửa khoá đào tạo",
+  "training.online": "Trực tuyến",
+  "training.trainingType": "Hình thức đào tạo",
+  "training.thumbnail": "Link URL Thumbnail",
+  "training.youtubeURL": "Link URL Youtube",
+  "training.trainingTarget": "Mục tiêu đào tạo",
+  "training.trainingObject": "Đối tượng đào tạo",
+  "training.trainingContent": "Nội dung đào tạo",
+  "common.subCategory": "Ngành hàng con",
+  "common.addNew": "Tạo mới"
 }

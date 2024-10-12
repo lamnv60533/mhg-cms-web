@@ -1,11 +1,12 @@
-import { Box, styled } from "@mui/material";
-import { ControllerRenderProps, FieldError } from "react-hook-form";
+import { Box, InputProps, styled } from "@mui/material";
+import { FieldError } from "react-hook-form";
+import { Label } from "../UISelect/UISelect.styles";
 
 interface UIInputProps {
   label: string;
   placeholder: string;
-  field: ControllerRenderProps;
   fieldState: { error?: FieldError };
+  field: Omit<InputProps, "ref" | "size" | "defaultValue" | "value">;
 }
 
 const Input = styled("input")(({ theme }) => ({
@@ -20,22 +21,15 @@ const Input = styled("input")(({ theme }) => ({
   },
 }));
 
-const Label = styled("label")({
-  display: "block",
-  marginBottom: "8px",
-  fontWeight: 400,
-  fontSize: "14px",
-});
-
-const UIInput = ({ label, placeholder, field, fieldState }: UIInputProps) => {
+const UIInput = ({ label, placeholder, fieldState, field }: UIInputProps) => {
   return (
     <Box>
       <Label>{label}</Label>
       <Input
         placeholder={placeholder}
-        value={field.value ?? ""}
         onChange={field.onChange}
         onBlur={field.onBlur}
+        {...field}
         style={{ borderColor: fieldState.error ? "red" : "#E5E7E8" }}
       />
       {fieldState.error && (

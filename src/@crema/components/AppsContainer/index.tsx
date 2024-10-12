@@ -14,7 +14,7 @@ import AppContainerWrapper from "./AppContainerWrapper";
 import AppSidebar from "./AppSidebar";
 
 type AppsContainerProps = {
-  title: string | ReactNode;
+  title?: string | ReactNode;
 
   sidebarContent?: ReactNode;
   fullView?: boolean;
