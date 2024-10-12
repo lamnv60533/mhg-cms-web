@@ -23,18 +23,18 @@ export const variantButton = {
   primary: {
     color: "#fff",
     backgroundColor: "#005CE8",
-    '&:hover': {
+    "&:hover": {
       backgroundColor: "#004BB5",
     },
   },
   secondary: {
     color: "#005CE8",
     borderColor: "#005CE8",
-    '&:hover': {
+    "&:hover": {
       backgroundColor: "#E0E0E0",
     },
   },
-}
+};
 
 export const textDark = {
   primary: "rgb(255,255,255)",
@@ -263,4 +263,69 @@ const defaultConfig = {
   },
   rtlLocale: ["ar"],
 };
+
+export const joditConfig = {
+  readonly: false, // all options from https://xdsoft.net/jodit/doc/
+  toolbar: true,
+  minHeight: 300,
+  maxHeight: 500,
+  hidePoweredByJodit: true,
+  buttons: [
+    "source",
+    "|",
+    "bold",
+    "strikethrough",
+    "underline",
+    "italic",
+    "|",
+    "ul",
+    "ol",
+    "|",
+    "outdent",
+    "indent",
+    "|",
+    "font",
+    "fontsize",
+    "brush",
+    "paragraph",
+    "|",
+    "image",
+    "video",
+    "table",
+    "link",
+    "|",
+    "align",
+    "undo",
+    "redo",
+    "selectall",
+    "cut",
+    "copy",
+    "paste",
+    "copyformat",
+    "|",
+    "hr",
+  ],
+  uploader: {
+    insertImageAsBase64URI: true,
+    url: "/api/upload",
+    format: "json",
+    imagesExtensions: ["jpg", "png", "jpeg", "gif"],
+    headers: {
+      "X-CSRF-TOKEN": "CSFR-Token",
+      Authorization: "Bearer <JSON Web Token>",
+    },
+    process: function (resp: any) {
+      return {
+        files: resp.data,
+      };
+    },
+  },
+  style: {
+    "& .jodit .jodit-status-bar": {
+      background: "#29572E",
+      color: "rgba(255,255,255,0.5)",
+    },
+  },
+};
+
 export default defaultConfig;
