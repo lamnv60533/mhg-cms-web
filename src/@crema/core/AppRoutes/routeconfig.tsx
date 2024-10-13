@@ -143,6 +143,32 @@ const routesConfig = [
         type: "item",
         url: "/training",
       },
+      {
+        id: "survey",
+        title: "Survey",
+        messageId: "sidebar.survey",
+        icon: <AiOutlineUnorderedList />,
+        type: "collapse",
+        url: "",
+        children: [
+          {
+            id: "survey-type",
+            title: "Loại khảo sát",
+            messageId: "sidebar.survey.type",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/survey-type",
+          },
+          {
+            id: "survey-info",
+            title: "Thông tin khảo sát",
+            messageId: "sidebar.survey.info",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/survey-info",
+          },
+        ],
+      },
     ],
   },
   {

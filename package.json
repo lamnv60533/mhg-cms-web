@@ -73,6 +73,8 @@
     "react-color": "^2.19.3",
     "react-content-loader": "^6.2.1",
     "react-dom": "^18.2.0",
+    "react-dnd": "^16.0.1",
+    "react-dnd-html5-backend": "^16.0.1",
     "react-draggable": "^4.4.5",
     "react-dropzone": "^14.2.3",
     "react-froala-wysiwyg": "^4.1.0",
