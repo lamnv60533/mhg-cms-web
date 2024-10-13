@@ -5,11 +5,12 @@ import { Label } from "../UISelect/UISelect.styles";
 interface UIInputProps {
   label: string;
   placeholder: string;
+  isAsterisk?: boolean;
   fieldState: { error?: FieldError };
   field: Omit<InputProps, "ref" | "size" | "defaultValue" | "value">;
 }
 
-const Input = styled("input")(({ theme }) => ({
+const Input = styled("input")(() => ({
   width: "100%",
   height: "40px",
   borderRadius: "4px",
@@ -21,10 +22,21 @@ const Input = styled("input")(({ theme }) => ({
   },
 }));
 
-const UIInput = ({ label, placeholder, fieldState, field }: UIInputProps) => {
+const UIInput = ({
+  label,
+  placeholder,
+  fieldState,
+  field,
+  isAsterisk,
+}: UIInputProps) => {
   return (
     <Box>
-      <Label>{label}</Label>
+      <Label>
+        {label}
+        {isAsterisk && (
+          <span style={{ color: "var(--text-color4)" }}> (*)</span>
+        )}
+      </Label>
       <Input
         placeholder={placeholder}
         onChange={field.onChange}

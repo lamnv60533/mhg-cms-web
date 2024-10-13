@@ -42,19 +42,20 @@ export const SearchInputBase = styled(InputBase)(({ theme }) => ({
     border: "0 none",
     backgroundColor: lighten(theme.palette.background.default, 0.25),
     color: theme.palette.text.primary,
-    borderRadius: 30,
     padding: theme.spacing(2, 2, 2, 0),
     paddingLeft: `calc(1em + ${theme.spacing(6)})`,
     transition: theme.transitions.create("width"),
-    width: 300,
+    width: 250,
     height: 40,
     boxSizing: "border-box",
     [theme.breakpoints.down("md")]: {
       width: 110,
     },
+    [theme.breakpoints.up("lg")]: {
+      width: 352,
+    },
     "&:focus": {
       backgroundColor: lighten(theme.palette.background.default, 0.25),
-      width: 440,
       [theme.breakpoints.down("md")]: {
         width: 162,
       },
@@ -101,7 +102,7 @@ export const SearchIconBox = styled("div")(
         },
       },
     },
-  })
+  }),
 );
 export const SearchIconWrapper = styled("div")(({ theme }) => ({
   height: "100%",

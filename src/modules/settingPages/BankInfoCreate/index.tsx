@@ -78,8 +78,9 @@ const BankInfoCreate = () => {
             render={({ field, fieldState }) => (
               <UIInput
                 field={field}
+                isAsterisk
                 fieldState={fieldState}
-                label={`${messages["settings.bank.accountNumber"] as string} (*)`}
+                label={`${messages["settings.bank.accountNumber"] as string}`}
                 placeholder={messages["settings.bank.accountNumber"] as string}
               />
             )}
@@ -90,8 +91,9 @@ const BankInfoCreate = () => {
             render={({ field, fieldState }) => (
               <UIInput
                 field={field}
+                isAsterisk
                 fieldState={fieldState}
-                label={`${messages["settings.bank.accountName"] as string} (*)`}
+                label={`${messages["settings.bank.accountName"] as string}`}
                 placeholder={messages["settings.bank.accountName"] as string}
               />
             )}
@@ -123,7 +125,8 @@ const BankInfoCreate = () => {
               <UIInput
                 field={field}
                 fieldState={fieldState}
-                label={`${messages["settings.bank.note"] as string} (*)`}
+                isAsterisk
+                label={`${messages["settings.bank.note"] as string}`}
                 placeholder={messages["settings.bank.note"] as string}
               />
             )}

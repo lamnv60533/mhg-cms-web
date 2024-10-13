@@ -9,3 +9,4 @@ import "./mail";
 import "./todo";
 import "./userList";
 import "./wall";
+import "./admin";

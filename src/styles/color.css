@@ -1,0 +1,19 @@
+:root {
+    --bg-color: #E9FFDB;
+    --bg-color2: #FFF0EC;
+    --bg-color3: #097B2AFF;
+    --bg-color4: #005CE8;
+    --bg-color5: #FFFFFF;
+    --bg-color6: #F0F6FF;
+
+    --text-color: #0A8A30;
+    --text-color2: #F35F4C;
+    --text-color3: #757B82;
+    --text-color4: #E12828;
+    --text-color5: #191B1C;
+
+
+    --border-color: #0000001A;
+
+    --hover-color: rgba(0, 0, 0, 0.04)
+}
