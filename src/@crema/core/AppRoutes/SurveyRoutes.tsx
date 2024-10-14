@@ -21,8 +21,18 @@ const SurveyTypeCreate = React.lazy(
 export const surveyPagesConfigs = [
   {
     permittedRole: RoutePermittedRole.User,
+    path: "/survey-info",
+    element: <SurveyInfo />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
     path: "/survey-info/create",
-    element: <SurveyForm />,
+    element: <SurveyForm isEdit={false}/>,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "/survey-info/edit",
+    element: <SurveyForm  isEdit/>,
   },
   {
     permittedRole: RoutePermittedRole.User,
@@ -31,12 +41,12 @@ export const surveyPagesConfigs = [
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: "/survey-info",
-    element: <SurveyInfo />,
+    path: "/survey-type/create",
+    element: <SurveyTypeCreate isEdit={false}/>,
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: "/survey-type/create",
-    element: <SurveyTypeCreate />,
+    path: "/survey-type/edit",
+    element: <SurveyTypeCreate isEdit/>,
   },
 ]

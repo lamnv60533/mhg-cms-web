@@ -1,5 +1,5 @@
-import * as React from "react";
-import { useMemo } from "react";
+import * as React from "react"
+import { useMemo } from "react"
 
 import {
   ColumnDef,
@@ -8,11 +8,11 @@ import {
   getSortedRowModel,
   SortingState,
   useReactTable,
-} from "@tanstack/react-table";
+} from "@tanstack/react-table"
 
 // Custom components
-import TableHeader from "@crema/components/AppTable/TableHeader";
-import IntlMessages from "@crema/helpers/IntlMessages";
+import TableHeader from "@crema/components/AppTable/TableHeader"
+import IntlMessages from "@crema/helpers/IntlMessages"
 import {
   Box,
   styled,
@@ -22,10 +22,10 @@ import {
   TableHead,
   TableRow,
   Typography,
-} from "@mui/material";
-import { FaChevronDown, FaChevronUp } from "react-icons/fa";
-import { TbCaretUpDownFilled } from "react-icons/tb";
-import Index from "@csm/components/OrderAction";
+} from "@mui/material"
+import { FaChevronDown, FaChevronUp } from "react-icons/fa"
+import { TbCaretUpDownFilled } from "react-icons/tb"
+import MenuAction from "../MenuAction"
 
 const StyledTableCell = styled(TableCell)(() => ({
   fontSize: 14,
@@ -36,7 +36,7 @@ const StyledTableCell = styled(TableCell)(() => ({
   "&:last-of-type": {
     paddingRight: 20,
   },
-}));
+}))
 
 // Function to dynamically generate columns based on interface keys
 function createColumnsFromType<
@@ -45,10 +45,10 @@ function createColumnsFromType<
   tableName: string,
   obj: T,
   customColumn?: {
-    [key: string]: Partial<ColumnDef<T, string | number | boolean>>;
-  },
+    [key: string]: Partial<ColumnDef<T, string | number | boolean>>
+  }
 ): ColumnDef<T, string | number | boolean>[] {
-  const keys = Object.keys(obj);
+  const keys = Object.keys(obj)
   return keys.map((key) => ({
     header: () => (
       <Typography
@@ -65,22 +65,25 @@ function createColumnsFromType<
     enableSorting: false,
     id: key,
     ...customColumn?.[key],
-  }));
+  }))
 }
 export default function CoreTable<
   T extends { [key: string]: string | number | boolean },
 >(props: {
   //Set table name for translate header column
-  tableName: string;
-  tableData: T[];
-  defaultValue: T;
+  tableName: string
+  tableData: T[]
+  defaultValue: T
   customColumns?: {
     [key: string]: Partial<
       ColumnDef<T, string | number | boolean> & { width?: string }
-    >;
-  };
-  isOrderAction?: boolean;
-  isStop?: boolean;
+    >
+  }
+  isOrderAction?: boolean
+  isStop?: boolean
+  handleEdit?: (item: T) => void
+  handleRemove?: (item: T) => void
+  handleStop?: (item: T) => void
 }) {
   const {
     tableName,
@@ -89,12 +92,15 @@ export default function CoreTable<
     customColumns,
     isOrderAction,
     isStop,
-  } = props;
-  const [sorting, setSorting] = React.useState<SortingState>([]);
+    handleEdit,
+    handleRemove,
+    handleStop,
+  } = props
+  const [sorting, setSorting] = React.useState<SortingState>([])
 
   const columns: ColumnDef<T, string | number | boolean>[] = useMemo(() => {
-    return createColumnsFromType(tableName, defaultValue, customColumns);
-  }, [customColumns, defaultValue]);
+    return createColumnsFromType(tableName, defaultValue, customColumns)
+  }, [customColumns, defaultValue])
   const table = useReactTable<T>({
     defaultColumn: defaultValue,
     data: tableData,
@@ -105,7 +111,7 @@ export default function CoreTable<
     onSortingChange: setSorting,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
-  });
+  })
   return (
     <Table sx={{ width: "100%" }} stickyHeader className="table">
       <TableHead>
@@ -126,7 +132,7 @@ export default function CoreTable<
                   <Box display="flex" justifyContent="space-between">
                     {flexRender(
                       header.column.columnDef.header,
-                      header.getContext(),
+                      header.getContext()
                     )}
                     <Box paddingRight="5px">
                       {(header.column.getCanSort() &&
@@ -139,7 +145,7 @@ export default function CoreTable<
                     </Box>
                   </Box>
                 </TableCell>
-              );
+              )
             })}
           </TableHeader>
         ))}
@@ -150,7 +156,13 @@ export default function CoreTable<
             <TableRow key={row.id}>
               {isOrderAction && (
                 <StyledTableCell align="right" width="40px">
-                  <Index isStop={isStop} />
+                  {/* <Index isStop={isStop} /> */}
+                  <MenuAction
+                    style={undefined}
+                    onEdit={()=>handleEdit(row.original)}
+                    onDelete={()=>handleRemove(row.original)}
+                    onStop={()=>handleStop(row.original)}
+                  ></MenuAction>
                 </StyledTableCell>
               )}
               {row.getVisibleCells().map((cell) => {
@@ -168,16 +180,16 @@ export default function CoreTable<
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext(),
+                        cell.getContext()
                       )}
                     </Box>
                   </StyledTableCell>
-                );
+                )
               })}
             </TableRow>
-          );
+          )
         })}
       </TableBody>
     </Table>
-  );
+  )
 }

@@ -4,22 +4,24 @@ import ButtonRound from "@csm/components/Button/ButtonRound"
 import UIInput from "@csm/form-components/UIInput"
 import UISelect from "@csm/form-components/UISelect"
 import { Box } from "@mui/material"
-import { Controller, FormProvider, useForm } from "react-hook-form"
+import { Controller, FormProvider } from "react-hook-form"
 import { useIntl } from "react-intl"
-import { useNavigate } from "react-router-dom"
+import { useLocation } from "react-router-dom"
+import { useSurveyTypeForm } from "../../../hooks/useSurveyTypeForm"
+import { defaultSurveyType, optionStatus } from "../../../utils/constant"
 
-const SurveyTypeCreate = () => {
+interface SurveyTypeCreateProps {
+  isEdit: boolean
+}
+
+const SurveyTypeCreate = ({ isEdit }: SurveyTypeCreateProps) => {
+  const location = useLocation()
+  const { surveyProp } = location.state || {}
+  const defaultValues = isEdit ? surveyProp : defaultSurveyType
   const { messages } = useIntl()
-  const navigate = useNavigate()
-  const methods = useForm()
+  const { methods, handleBack, onSubmit } =
+    useSurveyTypeForm({ defaultValues })
 
-  const handleBack = () => {
-    navigate(-1)
-  }
-
-  const onSubmit = (data) => {
-    console.log(data)
-  }
   return (
     <Box>
       <Box display={"flex"} justifyContent={"space-between"} mb={9}>
@@ -59,22 +61,14 @@ const SurveyTypeCreate = () => {
           mb="18px"
         >
           <Controller
-            name="survey"
+            name="name"
             control={methods.control}
             render={({ field, fieldState }) => (
-              <UISelect
-                name="survey"
-                options={[
-                  {
-                    value: "active",
-                    label: "Đang hoạt động",
-                  },
-                  {
-                    value: "inactive",
-                    label: "Ngưng sử dụng",
-                  },
-                ]}
+              <UIInput
+                field={field}
+                fieldState={fieldState}
                 label={`${messages["survey.create.survey"] as string}`}
+                placeholder={messages["survey.create.survey"] as string}
               />
             )}
           />
@@ -86,7 +80,9 @@ const SurveyTypeCreate = () => {
                 field={field}
                 fieldState={fieldState}
                 label={`${messages["survey.create.description"] as string}`}
-                placeholder={messages["survey.create.description"] as string}
+                placeholder={
+                  messages["survey.create.description.placeholder"] as string
+                }
               />
             )}
           />
@@ -95,18 +91,11 @@ const SurveyTypeCreate = () => {
             control={methods.control}
             render={({ field, fieldState }) => (
               <UISelect
+                fieldState={fieldState}
                 name="status"
-                options={[
-                  {
-                    value: "active",
-                    label: "Đang hoạt động",
-                  },
-                  {
-                    value: "inactive",
-                    label: "Ngưng sử dụng",
-                  },
-                ]}
+                options={optionStatus}
                 label={`${messages["survey.create.status"] as string}`}
+                {...field}
               />
             )}
           />
@@ -118,7 +107,9 @@ const SurveyTypeCreate = () => {
                 field={field}
                 fieldState={fieldState}
                 label={`${messages["survey.create.note"] as string}`}
-                placeholder={messages["survey.create.note"] as string}
+                placeholder={
+                  messages["survey.create.note.placeholder"] as string
+                }
               />
             )}
           />

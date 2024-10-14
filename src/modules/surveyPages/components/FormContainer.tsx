@@ -1,7 +1,6 @@
 import { Box, MenuItem, SelectChangeEvent } from "@mui/material"
 import { DndProvider } from "react-dnd"
 import { HTML5Backend } from "react-dnd-html5-backend"
-import useSurvey from "../../../hooks/useSurvey"
 import DraggableFormContainer from "./DraggableFormContainer"
 import {
   SurveyHead,
@@ -18,6 +17,7 @@ import SurveyRadio from "./SurveyRadio"
 import AnswerIcon from "/src/assets/icon/answer_icon.svg"
 import CameraIcon from "/src/assets/icon/camera_icon.svg"
 import CheckBoxIcon from "/src/assets/icon/checkbox_icon.svg"
+import DragIcon from "/src/assets/icon/drag.svg"
 import RadioIcon from "/src/assets/icon/radio_icon.svg"
 
 const optionSelect = [
@@ -27,21 +27,21 @@ const optionSelect = [
   { value: "img", label: "Chụp hình", icon: CameraIcon },
 ]
 
-const FormContainer = () => {
+const FormContainer = (props) => {
   const {
     surveyData,
     setSurveyData,
     handleChangeQuestion,
     handleChangeType,
     handleAddAnswer,
+    handleUpdateOtherAnswer,
     handleChangeAnswer,
     handleAddQuestion,
-    handleSubmit,
     handleDeleteAnswer,
     handleRequired,
     handleDeleteQuestion,
     handleCopyQuestion,
-  } = useSurvey()
+  } = props
 
   const moveItem = (fromIndex, toIndex) => {
     const updatedItems = [...surveyData]
@@ -50,13 +50,18 @@ const FormContainer = () => {
     setSurveyData(updatedItems)
   }
 
-  const renderQuestion = ({ type, id, answerId, valueAnswer }) => {
+  const renderQuestion = ({ type, id, answerId, valueAnswer, isOther }) => {
     switch (type) {
       case "checkbox":
         return (
           <SurveyCheckbox
             valueAnswer={valueAnswer}
-            onDelete={() => handleDeleteAnswer(id, answerId)}
+            isOther={isOther}
+            onDelete={() =>
+              isOther
+                ? handleUpdateOtherAnswer(id, false)
+                : handleDeleteAnswer(id, answerId)
+            }
             onAnswer={(e: React.ChangeEvent<HTMLInputElement>) =>
               handleChangeAnswer(e, id, answerId)
             }
@@ -66,6 +71,7 @@ const FormContainer = () => {
         return (
           <SurveyRadio
             valueAnswer={valueAnswer}
+            isOther={isOther}
             onDelete={() => handleDeleteAnswer(id, answerId)}
             onAnswer={(e: React.ChangeEvent<HTMLInputElement>) =>
               handleChangeAnswer(e, id, answerId)
@@ -73,14 +79,7 @@ const FormContainer = () => {
           />
         )
       case "input":
-        return (
-          <SurveyAnswer
-            valueAnswer={valueAnswer}
-            onAnswer={(e: React.ChangeEvent<HTMLInputElement>) =>
-              handleChangeAnswer(e, id, answerId)
-            }
-          />
-        )
+        return <SurveyAnswer />
       case "img":
         return (
           <SurveyImg
@@ -108,73 +107,109 @@ const FormContainer = () => {
             index={index}
             moveItem={moveItem}
           >
-            <Box>
-              <SurveyHead>
-                <SurveyTitle
-                  value={survey?.question}
-                  variant="filled"
-                  onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-                    handleChangeQuestion(event, survey.id)
+            {(dragRef) => (
+              <>
+                <Box ref={dragRef}>
+                  <Box
+                    component={"img"}
+                    src={DragIcon}
+                    alt={DragIcon}
+                    // onDrag={dragRef}
+                    ref={dragRef}
+                    sx={{
+                      width: "20px",
+                      height: "20px",
+                      cursor: "grab",
+                      position: "absolute",
+                      top: "20px",
+                      left: "50%",
+                      transform: "translateX(-50%)",
+                    }}
+                  />
+
+                  <SurveyHead>
+                    <SurveyTitle
+                      value={survey?.question}
+                      variant="filled"
+                      onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                        handleChangeQuestion(event, survey.id)
+                      }
+                    />
+                    <SurveySelect
+                      value={survey.type}
+                      onChange={(event: SelectChangeEvent<string>) =>
+                        handleChangeType(event, survey.id)
+                      }
+                      defaultValue="checkbox"
+                    >
+                      {optionSelect.map((option) => (
+                        <MenuItem
+                          key={option.value}
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                          }}
+                          value={option.value}
+                        >
+                          <Box
+                            component="img"
+                            src={option.icon}
+                            sx={{
+                              width: "16px",
+                              marginRight: "16px",
+                              marginTop: "2px",
+                            }}
+                            alt=""
+                          />
+                          {option.label}
+                        </MenuItem>
+                      ))}
+                    </SurveySelect>
+                  </SurveyHead>
+                  <SurveyList>
+                    {survey.answers.map((answer, index) => (
+                      <Box key={index}>
+                        {renderQuestion({
+                          type: survey.type,
+                          id: survey.id,
+                          answerId: index,
+                          valueAnswer: answer.title,
+                          isOther: answer?.isOther,
+                        })}
+                      </Box>
+                    ))}
+                    {survey?.isOther && (
+                      <Box>
+                        {renderQuestion({
+                          type: survey.type,
+                          id: survey.id,
+                          answerId: survey.answers.length,
+                          valueAnswer: "",
+                          isOther: survey?.isOther,
+                        })}
+                      </Box>
+                    )}
+                    {(survey.type === "checkbox" ||
+                      survey.type === "radio") && (
+                      <SurveyOther
+                        type={survey.type}
+                        isOther={survey?.isOther}
+                        onClick={() => handleAddAnswer(survey.id)}
+                        onOther={() => handleUpdateOtherAnswer(survey.id)}
+                      />
+                    )}
+                  </SurveyList>
+                </Box>
+                <SurveyFooter
+                  onAddQuestion={() => handleAddQuestion(index)}
+                  onCopy={() => handleCopyQuestion(survey.id, index)}
+                  onDelete={() => handleDeleteQuestion(survey.id)}
+                  onRequired={(value: boolean) =>
+                    handleRequired({ id: survey.id, value })
                   }
                 />
-                <SurveySelect
-                  value={survey.type}
-                  onChange={(event: SelectChangeEvent<string>) =>
-                    handleChangeType(event, survey.id)
-                  }
-                  defaultValue="checkbox"
-                >
-                  {optionSelect.map((option) => (
-                    <MenuItem
-                      key={option.value}
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                      }}
-                      value={option.value}
-                    >
-                      <Box
-                        component="img"
-                        src={option.icon}
-                        sx={{
-                          width: "16px",
-                          marginRight: "16px",
-                          marginTop: "2px",
-                        }}
-                        alt=""
-                      />
-                      {option.label}
-                    </MenuItem>
-                  ))}
-                </SurveySelect>
-              </SurveyHead>
-              <SurveyList>
-                {survey.answers.map((answer, index) => (
-                  <Box key={index}>
-                    {renderQuestion({
-                      type: survey.type,
-                      id: survey.id,
-                      answerId: index,
-                      valueAnswer: answer.title,
-                    })}
-                  </Box>
-                ))}
-                {(survey.type === "checkbox" || survey.type === "radio") && (
-                  <SurveyOther
-                    type={survey.type}
-                    onClick={() => handleAddAnswer(survey.id)}
-                  />
-                )}
-              </SurveyList>
-            </Box>
-            <SurveyFooter
-              onAddQuestion={() => handleAddQuestion(index)}
-              onCopy={() => handleCopyQuestion(survey.id, index)}
-              onDelete={() => handleDeleteQuestion(survey.id)}
-              onRequired={(value: boolean) =>
-                handleRequired({ id: survey.id, value })
-              }
-            />
+              </>
+            )}
           </DraggableFormContainer>
         ))}
       </Box>
