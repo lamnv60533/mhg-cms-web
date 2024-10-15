@@ -1,5 +1,6 @@
 import AppSearchBar from "@crema/components/AppSearchBar";
 import AppsPagination from "@crema/components/AppsPagination";
+import { PER_PAGE } from "@csm/constants/AppConstant";
 import { Box, Hidden } from "@mui/material";
 
 type CardTableHeaderProps = {
@@ -50,11 +51,12 @@ const CardTableHeader: React.FC<CardTableHeaderProps> = ({
             <Box
               component="span"
               sx={{
+                minWidth: 164,
                 ml: { sm: "auto" },
               }}
             >
               <AppsPagination
-                rowsPerPage={10}
+                rowsPerPage={PER_PAGE}
                 count={totalProducts}
                 page={page}
                 onPageChange={(e: any, page: number) => onPageChange(e, page)}
