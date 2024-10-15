@@ -64,3 +64,4 @@ export interface TrainingItem {
   sub_categories?: SubCategory[];
   subsidiary_bank?: string[];
 }
+

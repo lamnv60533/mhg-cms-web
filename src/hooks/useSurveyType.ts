@@ -1,70 +1,53 @@
 import { useGetDataApi } from "@crema/hooks/APIHooks.tsx"
-import { surveyTypeData } from "@crema/mockapi/fakedb/survey"
+import { PER_PAGE } from "@csm/constants/AppConstant"
 import { SurveyTable } from "@csm/types/survey/SurveyType"
-import { useEffect, useState } from "react"
+import { useSignal } from "@preact/signals-react"
+import { useEffect } from "react"
 
 type SurveyType = {
   surveyCount: number
   surveyType: SurveyTable[]
 }
 
-export const useSurveyType = () => {
-  const [surveyTypeState, setSurveyTypeState] = useState(surveyTypeData)
+interface SurveyTypeResponse {
+  data?: { items?: SurveyType[]; total?: number }
+  statusCode?: number
+}
 
-  const [
-    {
-      apiData: { surveyType, surveyCount },
-    },
-    { setQueryParams },
-  ] = useGetDataApi<SurveyType>(
-    "/api/survey/type",
-    {
-      surveyType: [],
-      surveyCount: 0,
-    } as SurveyType,
-    {},
-    false
-  )
-  const [page, setPage] = useState(0)
-  const [search, setSearchQuery] = useState("")
+export const useSurveyType = () => {
+  const [{ apiData, initialUrl, loading }, { setQueryParams }] =
+    useGetDataApi<SurveyTypeResponse>("/kind-survey", undefined, false, false)
+
+  console.log({
+    apiData,
+    initialUrl,
+    loading,
+    setQueryParams,
+  })
+  const page = useSignal(0)
 
   const onPageChange = (event: any, value: number) => {
-    setPage(value)
+    page.value = value
   }
 
   const handleRemove = (id: number) => {
-    setSurveyTypeState((prevState) =>
-      prevState.map((item) =>
-        item.id === id ? { ...item, status: "inactive" } : item
-      )
-    )
     //call api to update status
   }
 
-  const handleDelete = (id: number) => {
-    setSurveyTypeState((prevState) =>
-      prevState.filter((item) => item.id !== id)
-    )
-  }
-
-
-  const onSearchCustomer = (e: any) => {
-    setSearchQuery(e.target.value)
-    console.log("onSearchCustomer: ", e.target.value)
-    setPage(0)
-  }
+  const handleDelete = (id: number) => {}
 
   useEffect(() => {
-    setQueryParams({ search, page })
-  }, [search, page])
+    setQueryParams({ page: page.value + 1, perPage: PER_PAGE })
+  }, [page.value])
 
   return {
-    surveyType: surveyTypeState,
-    surveyCount: surveyTypeData.length,
-    page,
+    surveyType: loading ? [] : (apiData.data ?? []),
+    surveyCount: 0,
     handleDelete,
     handleRemove,
-    onPageChange,
-    onSearchCustomer,
+    page: page,
+    initialUrl,
+    loading,
+    setQueryParams,
   }
 }

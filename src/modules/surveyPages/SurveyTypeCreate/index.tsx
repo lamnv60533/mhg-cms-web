@@ -17,10 +17,11 @@ interface SurveyTypeCreateProps {
 const SurveyTypeCreate = ({ isEdit }: SurveyTypeCreateProps) => {
   const location = useLocation()
   const { surveyProp } = location.state || {}
-  const defaultValues = isEdit ? surveyProp : defaultSurveyType
+  const defaultValues = isEdit
+    ? { ...surveyProp, status: surveyProp.status ? "active" : "inactive" }
+    : defaultSurveyType
   const { messages } = useIntl()
-  const { methods, handleBack, onSubmit } =
-    useSurveyTypeForm({ defaultValues })
+  const { methods, handleBack, onSubmit } = useSurveyTypeForm({ defaultValues })
 
   return (
     <Box>
@@ -34,7 +35,7 @@ const SurveyTypeCreate = ({ isEdit }: SurveyTypeCreateProps) => {
             fontWeight: Fonts.BOLD,
           }}
         >
-          <IntlMessages id="survey.create.title" onBack={handleBack} />
+          <IntlMessages id={`${isEdit ? "survey.edit.title" : "survey.create.title"}`} onBack={handleBack} />
         </Box>
         <Box display={"flex"} gap={2}>
           <ButtonRound onClick={handleBack} customVariant="secondary">
@@ -73,15 +74,15 @@ const SurveyTypeCreate = ({ isEdit }: SurveyTypeCreateProps) => {
             )}
           />
           <Controller
-            name="description"
+            name="describe"
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
                 field={field}
                 fieldState={fieldState}
-                label={`${messages["survey.create.description"] as string}`}
+                label={`${messages["survey.create.describe"] as string}`}
                 placeholder={
-                  messages["survey.create.description.placeholder"] as string
+                  messages["survey.create.describe.placeholder"] as string
                 }
               />
             )}

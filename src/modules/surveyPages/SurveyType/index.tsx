@@ -20,6 +20,11 @@ const SurveyType = () => {
   const { surveyType, surveyCount, handleRemove, handleDelete } =
     useSurveyType()
 
+    console.log({
+      surveyType,
+      surveyCount,
+    })
+
   return (
     <AppsContainer title={messages["survey.type.title"] as string}>
       <AppsHeader>
@@ -30,7 +35,7 @@ const SurveyType = () => {
           onPageChange={function (event: any, value: number): void {
             throw new Error("Function not implemented.")
           }}
-          listLength={surveyType.length}
+          listLength={0}
           totalProducts={1}
           page={0}
           trailingButton={
@@ -57,20 +62,20 @@ const SurveyType = () => {
         <AppTableContainer>
           <CoreTable
             tableName="survey"
-            tableData={surveyType}
+            tableData={Array.isArray(surveyType) ? surveyType : []}
             isOrderAction
             handleEdit={(item) => {
               navigate(`/survey-type/edit/`, { state: { surveyProp: item } })
             }}
             handleRemove={(item) => {
-              handleDelete(item.id)
+              handleDelete(item?.id)
             }}
             handleStop={(item) => {
-              handleRemove(item.id)
+              handleRemove(item?.id)
             }}
             defaultValue={{
               name: "",
-              description: "",
+              describe: "",
               status: "",
               note: "",
               date: "",
@@ -97,11 +102,11 @@ const SurveyType = () => {
                       width: "140px",
                       height: "40px",
                       backgroundColor:
-                        getStatus(info.getValue()) === adminStatus.running
+                        getStatus(info.getValue())
                           ? "var(--bg-color)"
                           : "var(--bg-color2)",
                       color:
-                        getStatus(info.getValue()) === adminStatus.running
+                        getStatus(info.getValue())
                           ? "var(--text-color)"
                           : "var(--text-color2)",
                     }}

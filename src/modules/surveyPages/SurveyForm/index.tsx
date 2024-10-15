@@ -89,14 +89,14 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
             )}
           />
           <Controller
-            name="description"
+            name="describe"
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
                 field={field}
                 fieldState={fieldState}
-                label={`${messages["survey.create.description"] as string}`}
-                placeholder={messages["survey.create.description"] as string}
+                label={`${messages["survey.create.describe"] as string}`}
+                placeholder={messages["survey.create.describe"] as string}
               />
             )}
           />

@@ -30,14 +30,14 @@ export const optionStatus = [
 
 export const defaultSurveyType = {
   name: "",
-  description: "",
+  describe: "",
   status: "active",
   note: "",
 }
 
 export const defaultSurveyInfo = {
   name: "",
-  description: "",
+  describe: "",
   status: "active",
   note: "",
   typeSurvey: "",

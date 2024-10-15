@@ -20,7 +20,7 @@ const SurveyInfo = () => {
   const surveyData = [
     {
       name: "Đánh giá sản phẩm",
-      description: "Mô tả 1",
+      describe: "Mô tả 1",
       status: "active",
       note: "",
       date: "01/01/2024",
@@ -67,7 +67,7 @@ const SurveyInfo = () => {
             isOrderAction
             defaultValue={{
               name: "",
-              description: "",
+              describe: "",
               status: "",
               note: "",
               date: "",
