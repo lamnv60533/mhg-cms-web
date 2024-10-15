@@ -114,7 +114,6 @@ const FormContainer = (props) => {
                     component={"img"}
                     src={DragIcon}
                     alt={DragIcon}
-                    // onDrag={dragRef}
                     ref={dragRef}
                     sx={{
                       width: "20px",
