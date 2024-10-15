@@ -77,7 +77,13 @@ const options = {
   },
 };
 
-const TrainingCellItem = ({ item }: { item: TrainingItem }) => {
+const TrainingCellItem = ({
+  item,
+  onDelete,
+}: {
+  item: TrainingItem;
+  onDelete: (id: string) => void;
+}) => {
   const navigate = useNavigate();
   const { messages } = useIntl();
   const getYouTubeVideoId = useCallback((url: string) => {
@@ -151,9 +157,7 @@ const TrainingCellItem = ({ item }: { item: TrainingItem }) => {
             onEdit={function (): void {
               navigate(`/training/edit`, { state: { selectedProd: item } });
             }}
-            onDelete={function (): void {
-              throw new Error("Function not implemented.");
-            }}
+            onDelete={() => onDelete(item.id)}
             onStop={function (): void {
               throw new Error("Function not implemented.");
             }}

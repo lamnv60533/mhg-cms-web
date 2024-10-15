@@ -1,8 +1,9 @@
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { PER_PAGE } from "@csm/constants/AppConstant";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
 import { useSignal } from "@preact/signals-react";
-import { useEffect } from "react";
-import { useGetDataApi } from "../APIHooks";
+import { useCallback, useEffect } from "react";
+import { deleteDataApi, useGetDataApi } from "../APIHooks";
 
 interface TraingResponse {
   data?: { items?: TrainingItem[]; total?: number };
@@ -10,24 +11,27 @@ interface TraingResponse {
 }
 const useTraining = () => {
   const page = useSignal(0);
-
-  const onPageChange = (event: any, value: number) => {
-    page.value = value;
-  };
+  const category = useSignal<number>(undefined);
+  const infoViewActionsContext = useInfoViewActionsContext();
+  const getData = useCallback(() => {
+    setQueryParams({
+      page: page.value + 1,
+      perPage: PER_PAGE,
+      category_id: category.value >= 0 ? category.value : undefined,
+    });
+  }, [page.value, category.value]);
 
   useEffect(() => {
-    setQueryParams({ page: page.value + 1, perPage: PER_PAGE });
-  }, [page.value]);
+    getData();
+  }, [page.value, category.value]);
+
+  const handleRemove = async (id: string) => {
+    await deleteDataApi(`/v1/training/${id}`, infoViewActionsContext);
+    getData();
+  };
 
   const [{ apiData, initialUrl, loading }, { setQueryParams }] =
-    useGetDataApi<TraingResponse>("/training", undefined, false, false);
-
-  // const updateTraining = (id: number, data: TrainingItem) => {
-  //   const updatedData = apiData.data?.items?.map((item) =>
-  //     item.id === id ? data : item
-  //   );
-  //   setQueryParams({ data: updatedData });
-  // }
+    useGetDataApi<TraingResponse>("/v1/training", undefined, false, false);
 
   return {
     data: apiData.data?.items ?? [],
@@ -35,6 +39,8 @@ const useTraining = () => {
     page: page,
     initialUrl,
     loading,
+    category,
+    handleRemove,
     setQueryParams,
   };
 };

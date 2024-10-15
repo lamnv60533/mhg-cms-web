@@ -1,11 +1,12 @@
+import { categories } from "@crema/hooks/useInit";
 import { Box, Button } from "@mui/material";
 
 const CategorySelect = ({
   selectedItem,
   handleButtonClick,
 }: {
-  selectedItem: string;
-  handleButtonClick: (item: string) => void;
+  selectedItem: number;
+  handleButtonClick: (id: number) => void;
 }) => {
   return (
     <Box
@@ -17,18 +18,14 @@ const CategorySelect = ({
       }}
     >
       {[
-        "Tất cả khoá đào tạo",
-        "Chế biến gà",
-        "Chế biến Bánh mì",
-        "Chế biến cà phê",
-        "Chế biến sinh tố",
-        "Khóa đào tạo khác",
+        { id: -1, name: "Tất cả khoá đào tạo" },
+        ...categories.value.map((item) => ({ id: item.id, name: item.name })),
       ].map((item) => (
         <Button
-          key={item}
+          key={item.id}
           variant={"contained"}
-          color={selectedItem === item ? "primary" : "inherit"}
-          onClick={() => handleButtonClick(item)}
+          color={selectedItem === item.id ? "primary" : "inherit"}
+          onClick={() => handleButtonClick(item.id)}
           sx={{
             boxShadow: "none",
             ":hover": {
@@ -40,7 +37,7 @@ const CategorySelect = ({
             minWidth: 100,
           }}
         >
-          {item}
+          {item.name}
         </Button>
       ))}
     </Box>
