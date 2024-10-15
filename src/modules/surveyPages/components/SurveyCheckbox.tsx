@@ -1,8 +1,21 @@
 import { Checkbox } from "@mui/material"
 import { CgClose } from "react-icons/cg"
-import { DeleteAnswer, InputAnswer, SurveyItem } from "./Survey.styles"
+import { DeleteAnswer, SurveyItem } from "./Survey.styles"
+import SurveyInput from "./SurveyInput"
 
-const SurveyCheckbox = ({ valueAnswer, onAnswer, onDelete }) => {
+interface SurveyCheckboxProps {
+  valueAnswer: string
+  onAnswer: (e: React.ChangeEvent<HTMLInputElement>) => void
+  onDelete: () => void
+  isOther?: boolean
+}
+
+const SurveyCheckbox = ({
+  valueAnswer,
+  onAnswer,
+  onDelete,
+  isOther = false,
+}) => {
   return (
     <SurveyItem>
       <Checkbox
@@ -12,11 +25,10 @@ const SurveyCheckbox = ({ valueAnswer, onAnswer, onDelete }) => {
           color: "#C5C5C5",
         }}
       />
-      <InputAnswer
-        value={valueAnswer}
+      <SurveyInput
+        value={isOther ? "Khác..." : valueAnswer}
+        disabled={isOther}
         onChange={onAnswer}
-        id="filled-basic"
-        variant="filled"
       />
       <DeleteAnswer onClick={onDelete}>
         <CgClose color="#9F9A9A" fontSize={"20px"} />

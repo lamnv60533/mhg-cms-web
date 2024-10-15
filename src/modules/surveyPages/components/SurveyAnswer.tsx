@@ -1,13 +1,12 @@
 import { InputAnswer, SurveyItem } from "./Survey.styles"
 
-const SurveyAnswer = ({ valueAnswer, onAnswer }) => {
+const SurveyAnswer = () => {
   return (
     <SurveyItem>
       <InputAnswer
-        value={valueAnswer}
-        onChange={onAnswer}
-        id="filled-basic"
         variant="filled"
+        disabled={true}
+        placeholder="Văn bản câu trả lời ngắn"
       />
     </SurveyItem>
   )

@@ -23,4 +23,22 @@ export const bankList = [
   { title: "Ngân hàng TMCP Quân Đội (MB Bank)", value: "MB Bank" },
 ]
 
+export const optionStatus = [
+  { label: "Đang hoạt động", value: "active" },
+  { label: "Ngưng hoạt động", value: "inactive" },
+]
 
+export const defaultSurveyType = {
+  name: "",
+  description: "",
+  status: "active",
+  note: "",
+}
+
+export const defaultSurveyInfo = {
+  name: "",
+  description: "",
+  status: "active",
+  note: "",
+  typeSurvey: "",
+}

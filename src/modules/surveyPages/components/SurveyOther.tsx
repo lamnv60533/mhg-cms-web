@@ -1,7 +1,7 @@
 import { Box, Checkbox, Radio, Typography } from "@mui/material"
 import { SurveyItem } from "./Survey.styles"
 
-const SurveyOther = ({ type, onClick }) => {
+const SurveyOther = ({ type, isOther, onClick, onOther }) => {
   return (
     <SurveyItem>
       {type === "checkbox" ? (
@@ -26,23 +26,27 @@ const SurveyOther = ({ type, onClick }) => {
         >
           Thêm lựa chọn
         </Typography>
-        <Typography
-          sx={{
-            fontSize: "16px",
-          }}
-        >
-          or
-        </Typography>
-        <Typography
-          onClick={onClick}
-          sx={{
-            color: "#367AE9",
-            fontSize: "16px",
-            cursor: "pointer",
-          }}
-        >
-          Thêm lựa chọn “Khác”
-        </Typography>
+        {!isOther && (
+          <>
+            <Typography
+              sx={{
+                fontSize: "16px",
+              }}
+            >
+              or
+            </Typography>
+            <Typography
+              onClick={onOther}
+              sx={{
+                color: "#367AE9",
+                fontSize: "16px",
+                cursor: "pointer",
+              }}
+            >
+              Thêm lựa chọn “Khác”
+            </Typography>
+          </>
+        )}
       </Box>
     </SurveyItem>
   )
