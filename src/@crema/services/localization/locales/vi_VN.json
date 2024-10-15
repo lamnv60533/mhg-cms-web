@@ -1001,6 +1001,7 @@
   "superAdmin.user.addRole.receiveOrderNotify": "Nhận thông báo đơn hàng",
   "superAdmin.user.addRole.receiveCampaignNotify": "Nhận thông báo chiến dịch",
   "superAdmin.user.addRole.receivePointNotify": "Nhận thông báo điểm",
-  "superAdmin.user.addRole.receiveRankingNotify": "Nhận thông báo xếp hạng"
-
+  "superAdmin.user.addRole.receiveRankingNotify": "Nhận thông báo xếp hạng",
+  "common.active": "Hoạt động",
+  "common.inactive": "Ngưng hoạt động"
 }

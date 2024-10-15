@@ -1,12 +1,12 @@
-import React, { ReactNode } from 'react';
-import FirebaseAuthProvider from '@crema/services/auth/firebase/FirebaseAuthProvider';
+import JWTAuthAuthProvider from "@crema/services/auth/jwt-auth/JWTAuthProvider";
+import { ReactNode } from "react";
 
 type Props = {
   children: ReactNode;
 };
 
 const AppAuthProvider = ({ children }: Props) => {
-  return <FirebaseAuthProvider>{children}</FirebaseAuthProvider>;
+  return <JWTAuthAuthProvider>{children}</JWTAuthAuthProvider>;
 };
 
 export default AppAuthProvider;

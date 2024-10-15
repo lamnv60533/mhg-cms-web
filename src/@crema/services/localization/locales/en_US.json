@@ -987,5 +987,7 @@
   "superAdmin.user.addRole.receiveOrderNotify": "Receive order notify",
   "superAdmin.user.addRole.receiveCampaignNotify": "Receive campaign notify",
   "superAdmin.user.addRole.receivePointNotify": "Receive point notify",
-  "superAdmin.user.addRole.receiveRankingNotify": "Receive ranking notify"
+  "superAdmin.user.addRole.receiveRankingNotify": "Receive ranking notify",
+  "common.active": "Active",
+  "common.inactive": "Inactive"
 }
