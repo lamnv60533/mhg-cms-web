@@ -109,7 +109,7 @@ const FormContainer = (props) => {
           >
             {(dragRef) => (
               <>
-                <Box ref={dragRef}>
+                <Box>
                   <Box
                     component={"img"}
                     src={DragIcon}

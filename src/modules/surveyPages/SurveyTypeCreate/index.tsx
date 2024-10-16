@@ -7,7 +7,7 @@ import { Box } from "@mui/material"
 import { Controller, FormProvider } from "react-hook-form"
 import { useIntl } from "react-intl"
 import { useLocation } from "react-router-dom"
-import { useSurveyTypeForm } from "../../../hooks/useSurveyTypeForm"
+import { useSurveyTypeForm } from "../../../hooks/survey/useSurveyTypeForm"
 import { defaultSurveyType, optionStatus } from "../../../utils/constant"
 
 interface SurveyTypeCreateProps {

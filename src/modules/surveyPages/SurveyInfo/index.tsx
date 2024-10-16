@@ -1,3 +1,4 @@
+import AppLoader from "@crema/components/AppLoader"
 import AppsContainer from "@crema/components/AppsContainer"
 import AppsContent from "@crema/components/AppsContainer/AppsContent"
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
@@ -11,9 +12,8 @@ import { Hidden, Link, Stack, Typography } from "@mui/material"
 import { BsPlusLg } from "react-icons/bs"
 import { useIntl } from "react-intl"
 import { useNavigate } from "react-router-dom"
-import { useSurveyInfo } from "../../../hooks/useSurveyInfo"
+import { useSurveyInfo } from "../../../hooks/survey/useSurveyInfo"
 import { getStatus } from "../../../utils/helper"
-import AppLoader from "@crema/components/AppLoader"
 
 const SurveyInfo = () => {
   const { messages } = useIntl()
@@ -30,7 +30,7 @@ const SurveyInfo = () => {
             throw new Error("Function not implemented.")
           }}
           onPageChange={(_, value: number) => {
-            page.value = value;
+            page.value = value
           }}
           listLength={surveyInfo.length}
           totalProducts={total}

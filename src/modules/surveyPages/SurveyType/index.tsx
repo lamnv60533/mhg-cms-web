@@ -1,3 +1,4 @@
+import AppLoader from "@crema/components/AppLoader"
 import AppsContainer from "@crema/components/AppsContainer"
 import AppsContent from "@crema/components/AppsContainer/AppsContent"
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
@@ -11,9 +12,8 @@ import { Hidden, Link, Stack, Typography } from "@mui/material"
 import { BsPlusLg } from "react-icons/bs"
 import { useIntl } from "react-intl"
 import { useNavigate } from "react-router-dom"
-import { useSurveyType } from "../../../hooks/useSurveyType"
+import { useSurveyType } from "../../../hooks/survey/useSurveyType"
 import { getStatus } from "../../../utils/helper"
-import AppLoader from "@crema/components/AppLoader"
 
 const SurveyType = () => {
   const { messages } = useIntl()
@@ -29,7 +29,7 @@ const SurveyType = () => {
             throw new Error("Function not implemented.")
           }}
           onPageChange={(_, value: number) => {
-            page.value = value;
+            page.value = value
           }}
           listLength={surveyType?.length}
           totalProducts={total}
@@ -56,66 +56,65 @@ const SurveyType = () => {
         }}
       >
         <AppTableContainer>
-       { loading ? (
-          <AppLoader />
-        ) : (
-          <CoreTable
-          tableName="survey"
-          tableData={Array.isArray(surveyType) ? surveyType : []}
-          isOrderAction
-          handleEdit={(item: SurveyTable) => {
-            navigate(`/survey-type/edit/`, { state: { surveyProp: item } })
-          }}
-          handleRemove={(item: SurveyTable) => {
-            handleRemove(item.id)
-          }}
-          handleStop={(item: SurveyTable) => {
-            handleStop(item)
-          }}
-          defaultValue={{
-            name: "",
-            describe: "",
-            status: "",
-            note: "",
-            date: "",
-          }}
-          customColumns={{
-            name: {
-              cell: (info) => (
-                <Link
-                  sx={{
-                    textDecoration: "none",
-                  }}
-                >
-                  {info.getValue()}
-                </Link>
-              ),
-            },
-            status: {
-              cell: (info) => (
-                <Stack
-                  alignItems="center"
-                  justifyContent="center"
-                  sx={{
-                    borderRadius: "10px",
-                    width: "140px",
-                    height: "40px",
-                    backgroundColor: info.getValue()
-                      ? "var(--bg-color)"
-                      : "var(--bg-color2)",
-                    color: info.getValue()
-                      ? "var(--text-color)"
-                      : "var(--text-color2)",
-                  }}
-                >
-                  {getStatus(info.getValue())}
-                </Stack>
-              ),
-            },
-          }}
-        />
-        )}
-         
+          {loading ? (
+            <AppLoader />
+          ) : (
+            <CoreTable
+              tableName="survey"
+              tableData={Array.isArray(surveyType) ? surveyType : []}
+              isOrderAction
+              handleEdit={(item: SurveyTable) => {
+                navigate(`/survey-type/edit/`, { state: { surveyProp: item } })
+              }}
+              handleRemove={(item: SurveyTable) => {
+                handleRemove(item.id)
+              }}
+              handleStop={(item: SurveyTable) => {
+                handleStop(item)
+              }}
+              defaultValue={{
+                name: "",
+                describe: "",
+                status: "",
+                note: "",
+                date: "",
+              }}
+              customColumns={{
+                name: {
+                  cell: (info) => (
+                    <Link
+                      sx={{
+                        textDecoration: "none",
+                      }}
+                    >
+                      {info.getValue()}
+                    </Link>
+                  ),
+                },
+                status: {
+                  cell: (info) => (
+                    <Stack
+                      alignItems="center"
+                      justifyContent="center"
+                      sx={{
+                        borderRadius: "10px",
+                        width: "140px",
+                        height: "40px",
+                        backgroundColor: info.getValue()
+                          ? "var(--bg-color)"
+                          : "var(--bg-color2)",
+                        color: info.getValue()
+                          ? "var(--text-color)"
+                          : "var(--text-color2)",
+                      }}
+                    >
+                      {getStatus(info.getValue())}
+                    </Stack>
+                  ),
+                },
+              }}
+            />
+          )}
         </AppTableContainer>
       </AppsContent>
 

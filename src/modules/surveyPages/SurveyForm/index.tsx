@@ -7,7 +7,7 @@ import { Box } from "@mui/material"
 import { Controller, FormProvider } from "react-hook-form"
 import { useIntl } from "react-intl"
 import { useLocation } from "react-router-dom"
-import useSurvey from "../../../hooks/useSurvey"
+import useSurvey from "../../../hooks/survey/useSurvey"
 import { defaultSurveyInfo, optionStatus } from "../../../utils/constant"
 import FormContainer from "../components/FormContainer"
 
