@@ -1,53 +1,72 @@
-import { useGetDataApi } from "@crema/hooks/APIHooks.tsx"
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider"
+import { postDataApi, useGetDataApi } from "@crema/hooks/APIHooks.tsx"
 import { PER_PAGE } from "@csm/constants/AppConstant"
 import { SurveyTable } from "@csm/types/survey/SurveyType"
 import { useSignal } from "@preact/signals-react"
-import { useEffect } from "react"
-
-type SurveyType = {
-  surveyCount: number
-  surveyType: SurveyTable[]
-}
+import { useCallback, useEffect, useState } from "react"
 
 interface SurveyTypeResponse {
-  data?: { items?: SurveyType[]; total?: number }
+  data: SurveyTable[]
   statusCode?: number
 }
 
 export const useSurveyType = () => {
   const [{ apiData, initialUrl, loading }, { setQueryParams }] =
     useGetDataApi<SurveyTypeResponse>("/kind-survey", undefined, false, false)
+  const infoViewActionsContext = useInfoViewActionsContext()
 
-  console.log({
-    apiData,
-    initialUrl,
-    loading,
-    setQueryParams,
-  })
+  const [surveyItems, setSurveyItems] = useState<SurveyTable[]>([])
   const page = useSignal(0)
 
-  const onPageChange = (event: any, value: number) => {
-    page.value = value
-  }
+  useEffect(() => {
+    if (apiData?.data) {
+      setSurveyItems(apiData.data)
+    }
+  }, [apiData])
+
+  const getData = useCallback(() => {
+    setQueryParams({
+      page: page.value + 1,
+      perPage: PER_PAGE,
+    })
+  }, [page.value])
 
   const handleRemove = (id: number) => {
-    //call api to update status
+    // Call API to update status
+    console.log("Remove item", id)
   }
 
-  const handleDelete = (id: number) => {}
+  const handleStop = async (item: SurveyTable) => {
+    const dataPost = { ...item, status: false }
+    try {
+      await postDataApi("/kind-survey", infoViewActionsContext, dataPost)
+      infoViewActionsContext.showMessage("Survey type updated successfully!")
+
+      setSurveyItems((prevItems) =>
+        prevItems.map((survey) =>
+          survey.id === item.id ? { ...survey, status: false } : survey
+        )
+      )
+      // Update the state to reflect the change in the UI
+      // setQueryParams({ page: page.value + 1, perPage: PER_PAGE });
+    } catch (error) {
+      console.error(error)
+    }
+  }
 
   useEffect(() => {
-    setQueryParams({ page: page.value + 1, perPage: PER_PAGE })
+    getData()
   }, [page.value])
 
   return {
-    surveyType: loading ? [] : (apiData.data ?? []),
-    surveyCount: 0,
-    handleDelete,
-    handleRemove,
+    surveyType: loading ? [] : surveyItems,
+    surveyCount: surveyItems.length,
     page: page,
     initialUrl,
     loading,
+    total: 20,
+    handleRemove,
+    handleStop,
     setQueryParams,
   }
 }

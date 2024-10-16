@@ -11,21 +11,17 @@ import { Hidden, Link, Stack, Typography } from "@mui/material"
 import { BsPlusLg } from "react-icons/bs"
 import { useIntl } from "react-intl"
 import { useNavigate } from "react-router-dom"
+import { useSurveyInfo } from "../../../hooks/useSurveyInfo"
 import { getStatus } from "../../../utils/helper"
+import AppLoader from "@crema/components/AppLoader"
 
 const SurveyInfo = () => {
   const { messages } = useIntl()
   const navigate = useNavigate()
 
-  const surveyData = [
-    {
-      name: "Đánh giá sản phẩm",
-      describe: "Mô tả 1",
-      status: "active",
-      note: "",
-      date: "01/01/2024",
-    },
-  ]
+  const { loading, page, surveyInfo, total, handleRemove, handleStop } =
+    useSurveyInfo()
+
   return (
     <AppsContainer title={messages["survey.info.title"] as string}>
       <AppsHeader>
@@ -33,12 +29,12 @@ const SurveyInfo = () => {
           onSearch={function (e: string): void {
             throw new Error("Function not implemented.")
           }}
-          onPageChange={function (event: any, value: number): void {
-            throw new Error("Function not implemented.")
+          onPageChange={(_, value: number) => {
+            page.value = value;
           }}
-          listLength={surveyData.length}
-          totalProducts={1}
-          page={0}
+          listLength={surveyInfo.length}
+          totalProducts={total}
+          page={page.value}
           trailingButton={
             <ButtonRound onClick={() => navigate("/survey-info/create")}>
               <BsPlusLg
@@ -61,63 +57,67 @@ const SurveyInfo = () => {
         }}
       >
         <AppTableContainer>
-          <CoreTable
-            tableName="survey"
-            tableData={surveyData}
-            isOrderAction
-            defaultValue={{
-              name: "",
-              describe: "",
-              status: "",
-              note: "",
-              date: "",
-            }}
-            handleEdit={(item) => {
-              navigate(`/survey-info/edit/`, { state: { surveyProp: item } })
-            }}
-            handleRemove={(item) => {
-              throw new Error("Function not implemented.")
-            }}
-            handleStop={(item) => {
-              throw new Error("Function not implemented.")
-            }}
-            customColumns={{
-              name: {
-                cell: (info) => (
-                  <Link
-                    sx={{
-                      textDecoration: "none",
-                    }}
-                  >
-                    {info.getValue()}
-                  </Link>
-                ),
-              },
-              status: {
-                cell: (info) => (
-                  <Stack
-                    alignItems="center"
-                    justifyContent="center"
-                    sx={{
-                      borderRadius: "10px",
-                      width: "140px",
-                      height: "40px",
-                      backgroundColor:
-                        getStatus(info.getValue()) === adminStatus.running
-                          ? "var(--bg-color)"
-                          : "var(--bg-color2)",
-                      color:
-                        getStatus(info.getValue()) === adminStatus.running
-                          ? "var(--text-color)"
-                          : "var(--text-color2)",
-                    }}
-                  >
-                    {getStatus(info.getValue())}
-                  </Stack>
-                ),
-              },
-            }}
-          />
+          {loading ? (
+            <AppLoader />
+          ) : (
+            <CoreTable
+              tableName="survey"
+              tableData={surveyInfo}
+              isOrderAction
+              defaultValue={{
+                name: "",
+                describe: "",
+                status: "",
+                note: "",
+                date: "",
+              }}
+              handleEdit={(item) => {
+                navigate(`/survey-info/edit/`, { state: { surveyProp: item } })
+              }}
+              handleRemove={(item) => {
+                handleRemove(item.id)
+              }}
+              handleStop={(item) => {
+                handleStop(item)
+              }}
+              customColumns={{
+                name: {
+                  cell: (info) => (
+                    <Link
+                      sx={{
+                        textDecoration: "none",
+                      }}
+                    >
+                      {info.getValue()}
+                    </Link>
+                  ),
+                },
+                status: {
+                  cell: (info) => (
+                    <Stack
+                      alignItems="center"
+                      justifyContent="center"
+                      sx={{
+                        borderRadius: "10px",
+                        width: "140px",
+                        height: "40px",
+                        backgroundColor:
+                          getStatus(info.getValue()) === adminStatus.running
+                            ? "var(--bg-color)"
+                            : "var(--bg-color2)",
+                        color:
+                          getStatus(info.getValue()) === adminStatus.running
+                            ? "var(--text-color)"
+                            : "var(--text-color2)",
+                      }}
+                    >
+                      {getStatus(info.getValue())}
+                    </Stack>
+                  ),
+                },
+              }}
+            />
+          )}
         </AppTableContainer>
       </AppsContent>
 

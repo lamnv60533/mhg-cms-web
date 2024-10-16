@@ -6,24 +6,20 @@ import AppTableContainer from "@crema/components/AppTableContainer"
 import ButtonRound from "@csm/components/Button/ButtonRound"
 import CardTableHeader from "@csm/components/CardHeaderWithSearch"
 import CoreTable from "@csm/components/Table/CoreTable"
-import { adminStatus } from "@csm/constants/AppEnums"
+import { SurveyTable } from "@csm/types/survey/SurveyType"
 import { Hidden, Link, Stack, Typography } from "@mui/material"
 import { BsPlusLg } from "react-icons/bs"
 import { useIntl } from "react-intl"
 import { useNavigate } from "react-router-dom"
 import { useSurveyType } from "../../../hooks/useSurveyType"
 import { getStatus } from "../../../utils/helper"
+import AppLoader from "@crema/components/AppLoader"
 
 const SurveyType = () => {
   const { messages } = useIntl()
   const navigate = useNavigate()
-  const { surveyType, surveyCount, handleRemove, handleDelete } =
+  const { loading, page, surveyType, total, handleRemove, handleStop } =
     useSurveyType()
-
-    console.log({
-      surveyType,
-      surveyCount,
-    })
 
   return (
     <AppsContainer title={messages["survey.type.title"] as string}>
@@ -32,11 +28,11 @@ const SurveyType = () => {
           onSearch={function (e: string): void {
             throw new Error("Function not implemented.")
           }}
-          onPageChange={function (event: any, value: number): void {
-            throw new Error("Function not implemented.")
+          onPageChange={(_, value: number) => {
+            page.value = value;
           }}
-          listLength={0}
-          totalProducts={1}
+          listLength={surveyType?.length}
+          totalProducts={total}
           page={0}
           trailingButton={
             <ButtonRound onClick={() => navigate("/survey-type/create")}>
@@ -60,63 +56,66 @@ const SurveyType = () => {
         }}
       >
         <AppTableContainer>
+       { loading ? (
+          <AppLoader />
+        ) : (
           <CoreTable
-            tableName="survey"
-            tableData={Array.isArray(surveyType) ? surveyType : []}
-            isOrderAction
-            handleEdit={(item) => {
-              navigate(`/survey-type/edit/`, { state: { surveyProp: item } })
-            }}
-            handleRemove={(item) => {
-              handleDelete(item?.id)
-            }}
-            handleStop={(item) => {
-              handleRemove(item?.id)
-            }}
-            defaultValue={{
-              name: "",
-              describe: "",
-              status: "",
-              note: "",
-              date: "",
-            }}
-            customColumns={{
-              name: {
-                cell: (info) => (
-                  <Link
-                    sx={{
-                      textDecoration: "none",
-                    }}
-                  >
-                    {info.getValue()}
-                  </Link>
-                ),
-              },
-              status: {
-                cell: (info) => (
-                  <Stack
-                    alignItems="center"
-                    justifyContent="center"
-                    sx={{
-                      borderRadius: "10px",
-                      width: "140px",
-                      height: "40px",
-                      backgroundColor:
-                        getStatus(info.getValue())
-                          ? "var(--bg-color)"
-                          : "var(--bg-color2)",
-                      color:
-                        getStatus(info.getValue())
-                          ? "var(--text-color)"
-                          : "var(--text-color2)",
-                    }}
-                  >
-                    {getStatus(info.getValue())}
-                  </Stack>
-                ),
-              },
-            }}
-          />
+          tableName="survey"
+          tableData={Array.isArray(surveyType) ? surveyType : []}
+          isOrderAction
+          handleEdit={(item: SurveyTable) => {
+            navigate(`/survey-type/edit/`, { state: { surveyProp: item } })
+          }}
+          handleRemove={(item: SurveyTable) => {
+            handleRemove(item.id)
+          }}
+          handleStop={(item: SurveyTable) => {
+            handleStop(item)
+          }}
+          defaultValue={{
+            name: "",
+            describe: "",
+            status: "",
+            note: "",
+            date: "",
+          }}
+          customColumns={{
+            name: {
+              cell: (info) => (
+                <Link
+                  sx={{
+                    textDecoration: "none",
+                  }}
+                >
+                  {info.getValue()}
+                </Link>
+              ),
+            },
+            status: {
+              cell: (info) => (
+                <Stack
+                  alignItems="center"
+                  justifyContent="center"
+                  sx={{
+                    borderRadius: "10px",
+                    width: "140px",
+                    height: "40px",
+                    backgroundColor: info.getValue()
+                      ? "var(--bg-color)"
+                      : "var(--bg-color2)",
+                    color: info.getValue()
+                      ? "var(--text-color)"
+                      : "var(--text-color2)",
+                  }}
+                >
+                  {getStatus(info.getValue())}
+                </Stack>
+              ),
+            },
+          }}
+        />
+        )}
+         
         </AppTableContainer>
       </AppsContent>
 

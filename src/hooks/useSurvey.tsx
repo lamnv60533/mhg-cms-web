@@ -40,7 +40,7 @@ const useSurvey = ({ defaultValues = defaultSurveyInfo }) => {
   })
 
   const handleBack = () => {
-    navigate(-1)
+    navigate("/survey-info", { replace: true })
   }
 
   const updateSurvey = (id: string, updateFn: (survey: Survey) => Survey) => {

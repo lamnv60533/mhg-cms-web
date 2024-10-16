@@ -35,7 +35,10 @@ const SurveyTypeCreate = ({ isEdit }: SurveyTypeCreateProps) => {
             fontWeight: Fonts.BOLD,
           }}
         >
-          <IntlMessages id={`${isEdit ? "survey.edit.title" : "survey.create.title"}`} onBack={handleBack} />
+          <IntlMessages
+            id={`${isEdit ? "survey.edit.title" : "survey.create.title"}`}
+            onBack={handleBack}
+          />
         </Box>
         <Box display={"flex"} gap={2}>
           <ButtonRound onClick={handleBack} customVariant="secondary">
@@ -62,6 +65,7 @@ const SurveyTypeCreate = ({ isEdit }: SurveyTypeCreateProps) => {
           mb="18px"
         >
           <Controller
+            rules={{ required: "Trường này bắt buộc nhập" }}
             name="name"
             control={methods.control}
             render={({ field, fieldState }) => (
@@ -74,6 +78,7 @@ const SurveyTypeCreate = ({ isEdit }: SurveyTypeCreateProps) => {
             )}
           />
           <Controller
+            rules={{ required: "Trường này bắt buộc nhập" }}
             name="describe"
             control={methods.control}
             render={({ field, fieldState }) => (

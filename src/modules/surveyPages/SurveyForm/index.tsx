@@ -18,7 +18,9 @@ interface SurveyFormProps {
 const SurveyForm = ({ isEdit }: SurveyFormProps) => {
   const location = useLocation()
   const { surveyProp } = location.state || {}
-  const defaultValues = isEdit ? surveyProp : defaultSurveyInfo
+  const defaultValues = isEdit
+    ? { ...surveyProp, status: surveyProp.status ? "active" : "inactive" }
+    : defaultSurveyInfo
   const { messages } = useIntl()
   const {
     methods,
@@ -78,6 +80,7 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
         >
           <Controller
             name="name"
+            rules={{ required: "Trường này bắt buộc nhập" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
@@ -90,6 +93,7 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
           />
           <Controller
             name="describe"
+            rules={{ required: "Trường này bắt buộc nhập" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
