@@ -6,6 +6,7 @@ interface UIInputProps {
   label: string;
   placeholder: string;
   isAsterisk?: boolean;
+  type?: string;
   fieldState: { error?: FieldError };
   field: Omit<InputProps, "ref" | "size" | "defaultValue" | "value">;
 }
@@ -28,6 +29,7 @@ const UIInput = ({
   fieldState,
   field,
   isAsterisk,
+  type="text"
 }: UIInputProps) => {
   return (
     <Box>
@@ -38,6 +40,7 @@ const UIInput = ({
         )}
       </Label>
       <Input
+        type={type}
         placeholder={placeholder}
         onChange={field.onChange}
         onBlur={field.onBlur}

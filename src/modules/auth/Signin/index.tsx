@@ -1,3 +1,3 @@
-import SigninFirebase from './SigninFirebase';
+import SigninFirebase from './SigninJwtAuthClone';
 
 export default SigninFirebase;

@@ -29,8 +29,9 @@ const SignupFirebase = () => {
 
   return (
     <AuthWrapper>
+
       <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-        <Box sx={{ flex: 1, display: "flex", flexDirection: "column", mb: 5 }}>
+        <Box sx={{ flex: 1, display: "flex", flexDirection: "column", mb: 30 }}>
           <Formik
             validateOnChange={true}
             initialValues={{

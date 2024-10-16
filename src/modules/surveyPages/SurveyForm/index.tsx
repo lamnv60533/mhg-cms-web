@@ -13,7 +13,6 @@ const SurveyForm = () => {
   const { messages } = useIntl()
   const navigate = useNavigate()
   const methods = useForm()
-
   const handleBack = () => {
     navigate(-1)
   }
