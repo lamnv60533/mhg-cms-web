@@ -3,30 +3,23 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent"
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
 import AppsPagination from "@crema/components/AppsPagination"
 import AppTableContainer from "@crema/components/AppTableContainer"
-import BadgeCustom from "@csm/components/Badge/BadgeCustom"
 import ButtonRound from "@csm/components/Button/ButtonRound"
 import CardTableHeader from "@csm/components/CardHeaderWithSearch"
-import MenuAction from "@csm/components/MenuAction"
 import CoreTable from "@csm/components/Table/CoreTable"
-import { Hidden, Link, Typography } from "@mui/material"
+import { adminStatus } from "@csm/constants/AppEnums"
+import { Hidden, Link, Stack, Typography } from "@mui/material"
 import { BsPlusLg } from "react-icons/bs"
 import { useIntl } from "react-intl"
 import { useNavigate } from "react-router-dom"
+import { useSurveyType } from "../../../hooks/useSurveyType"
+import { getStatus } from "../../../utils/helper"
 
 const SurveyType = () => {
   const { messages } = useIntl()
   const navigate = useNavigate()
+  const { surveyType, surveyCount, handleRemove, handleDelete } =
+    useSurveyType()
 
-  const surveyData = [
-    {
-      tool:"",
-      name: "Đánh giá sản phẩm",
-      description: "Mô tả 1",
-      status: "Đang hoạt động",
-      note: "",
-      date: "01/01/2024",
-    },
-  ]
   return (
     <AppsContainer title={messages["survey.type.title"] as string}>
       <AppsHeader>
@@ -37,7 +30,7 @@ const SurveyType = () => {
           onPageChange={function (event: any, value: number): void {
             throw new Error("Function not implemented.")
           }}
-          listLength={surveyData.length}
+          listLength={surveyType.length}
           totalProducts={1}
           page={0}
           trailingButton={
@@ -64,9 +57,18 @@ const SurveyType = () => {
         <AppTableContainer>
           <CoreTable
             tableName="survey"
-            tableData={surveyData}
+            tableData={surveyType}
+            isOrderAction
+            handleEdit={(item) => {
+              navigate(`/survey-type/edit/`, { state: { surveyProp: item } })
+            }}
+            handleRemove={(item) => {
+              handleDelete(item.id)
+            }}
+            handleStop={(item) => {
+              handleRemove(item.id)
+            }}
             defaultValue={{
-              tool:"",
               name: "",
               description: "",
               status: "",
@@ -74,22 +76,6 @@ const SurveyType = () => {
               date: "",
             }}
             customColumns={{
-              tool:{
-                cell: (_) => (
-                  <MenuAction
-                    style={undefined}
-                    onEdit={function (): void {
-                      throw new Error("Function not implemented.");
-                    }}
-                    onDelete={function (): void {
-                      throw new Error("Function not implemented.");
-                    }}
-                    onStop={function (): void {
-                      throw new Error("Function not implemented.");
-                    }}
-                  />
-                )
-              },
               name: {
                 cell: (info) => (
                   <Link
@@ -102,11 +88,27 @@ const SurveyType = () => {
                 ),
               },
               status: {
-                cell: (info) => {
-                  return (
-                    <BadgeCustom color={"#0A8A30"} value={info.getValue()} />
-                  )
-                },
+                cell: (info) => (
+                  <Stack
+                    alignItems="center"
+                    justifyContent="center"
+                    sx={{
+                      borderRadius: "10px",
+                      width: "140px",
+                      height: "40px",
+                      backgroundColor:
+                        getStatus(info.getValue()) === adminStatus.running
+                          ? "var(--bg-color)"
+                          : "var(--bg-color2)",
+                      color:
+                        getStatus(info.getValue()) === adminStatus.running
+                          ? "var(--text-color)"
+                          : "var(--text-color2)",
+                    }}
+                  >
+                    {getStatus(info.getValue())}
+                  </Stack>
+                ),
               },
             }}
           />

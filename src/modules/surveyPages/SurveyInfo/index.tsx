@@ -3,15 +3,15 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent"
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
 import AppsPagination from "@crema/components/AppsPagination"
 import AppTableContainer from "@crema/components/AppTableContainer"
-import BadgeCustom from "@csm/components/Badge/BadgeCustom"
+import { adminStatus } from "@crema/constants/AppEnums"
 import ButtonRound from "@csm/components/Button/ButtonRound"
 import CardTableHeader from "@csm/components/CardHeaderWithSearch"
-import MenuAction from "@csm/components/MenuAction"
 import CoreTable from "@csm/components/Table/CoreTable"
-import { Hidden, Link, Typography } from "@mui/material"
+import { Hidden, Link, Stack, Typography } from "@mui/material"
 import { BsPlusLg } from "react-icons/bs"
 import { useIntl } from "react-intl"
 import { useNavigate } from "react-router-dom"
+import { getStatus } from "../../../utils/helper"
 
 const SurveyInfo = () => {
   const { messages } = useIntl()
@@ -19,10 +19,9 @@ const SurveyInfo = () => {
 
   const surveyData = [
     {
-      tool:"",
       name: "Đánh giá sản phẩm",
       description: "Mô tả 1",
-      status: "Đang hoạt động",
+      status: "active",
       note: "",
       date: "01/01/2024",
     },
@@ -65,31 +64,24 @@ const SurveyInfo = () => {
           <CoreTable
             tableName="survey"
             tableData={surveyData}
+            isOrderAction
             defaultValue={{
-              tool:"",
               name: "",
               description: "",
               status: "",
               note: "",
               date: "",
             }}
+            handleEdit={(item) => {
+              navigate(`/survey-info/edit/`, { state: { surveyProp: item } })
+            }}
+            handleRemove={(item) => {
+              throw new Error("Function not implemented.")
+            }}
+            handleStop={(item) => {
+              throw new Error("Function not implemented.")
+            }}
             customColumns={{
-              tool:{
-                cell: (_) => (
-                  <MenuAction
-                    style={undefined}
-                    onEdit={function (): void {
-                      throw new Error("Function not implemented.");
-                    }}
-                    onDelete={function (): void {
-                      throw new Error("Function not implemented.");
-                    }}
-                    onStop={function (): void {
-                      throw new Error("Function not implemented.");
-                    }}
-                  />
-                )
-              },
               name: {
                 cell: (info) => (
                   <Link
@@ -102,11 +94,27 @@ const SurveyInfo = () => {
                 ),
               },
               status: {
-                cell: (info) => {
-                  return (
-                    <BadgeCustom color={"#0A8A30"} value={info.getValue()} />
-                  )
-                },
+                cell: (info) => (
+                  <Stack
+                    alignItems="center"
+                    justifyContent="center"
+                    sx={{
+                      borderRadius: "10px",
+                      width: "140px",
+                      height: "40px",
+                      backgroundColor:
+                        getStatus(info.getValue()) === adminStatus.running
+                          ? "var(--bg-color)"
+                          : "var(--bg-color2)",
+                      color:
+                        getStatus(info.getValue()) === adminStatus.running
+                          ? "var(--text-color)"
+                          : "var(--text-color2)",
+                    }}
+                  >
+                    {getStatus(info.getValue())}
+                  </Stack>
+                ),
               },
             }}
           />

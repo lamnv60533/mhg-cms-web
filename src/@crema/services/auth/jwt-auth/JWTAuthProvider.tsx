@@ -1,13 +1,14 @@
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import useInitMasterData from "@crema/hooks/useInit";
+import { AuthUserType } from "@crema/types/models/AuthUser";
 import React, {
   createContext,
   ReactNode,
   useContext,
   useEffect,
   useState,
-} from 'react';
-import { AuthUserType } from '@crema/types/models/AuthUser';
-import jwtAxios, { setAuthToken } from './index';
-import { useInfoViewActionsContext } from '@crema/context/AppContextProvider/InfoViewContextProvider';
+} from "react";
+import jwtAxios, { setAuthToken } from "./index";
 
 interface JWTAuthContextProps {
   user: AuthUserType | null | undefined;
@@ -54,17 +55,19 @@ interface JWTAuthAuthProviderProps {
 const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   children,
 }) => {
-  const [firebaseData, setJWTAuthData] = useState<JWTAuthContextProps>({
+  const [data, setJWTAuthData] = useState<JWTAuthContextProps>({
     user: null,
     isAuthenticated: false,
     isLoading: true,
   });
 
+  const { afterLoginProcess } = useInitMasterData();
+
   const infoViewActionsContext = useInfoViewActionsContext();
 
   useEffect(() => {
-    const getAuthUser = () => {
-      const token = localStorage.getItem('token');
+    const getAuthUser = async () => {
+      const token = localStorage.getItem("token");
 
       if (!token) {
         setJWTAuthData({
@@ -75,25 +78,47 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         return;
       }
       setAuthToken(token);
-      jwtAxios
-        .get('/auth')
-        .then(({ data }: { data: AuthUserType }) =>
-          setJWTAuthData({
-            user: data,
-            isLoading: false,
-            isAuthenticated: true,
-          }),
-        )
-        .catch(() =>
-          setJWTAuthData({
-            user: undefined,
-            isLoading: false,
-            isAuthenticated: false,
-          }),
-        );
+      await afterLoginProcess();
+      setJWTAuthData({
+        user: {
+          id: 1,
+          uid: "1",
+          displayName: "John Doe",
+          email: "crema@test.com",
+          photoURL: "https://via.placeholder.com/150",
+          token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9",
+          role: ["admin"],
+        },
+        isAuthenticated: true,
+        isLoading: false,
+      });
+      //TODO: API CALL HERE
+      // jwtAxios
+      //   .get("/auth")
+      //   .then(({ data }: { data: AuthUserType }) =>
+      //     setJWTAuthData({
+      //       user: data,
+      //       isLoading: false,
+      //       isAuthenticated: true,
+      //     })
+      //   )
+      //   .catch(() =>
+      //     setJWTAuthData({
+      //       user: undefined,
+      //       isLoading: false,
+      //       isAuthenticated: false,
+      //     })
+      //   );
     };
 
-    getAuthUser();
+    getAuthUser().catch(() => {
+      setJWTAuthData({
+        user: undefined,
+        isLoading: false,
+        isAuthenticated: false,
+      });
+      infoViewActionsContext.fetchError("Init data failed");
+    });
   }, []);
 
   const signInUser = async ({
@@ -105,23 +130,39 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   }) => {
     infoViewActionsContext.fetchStart();
     try {
-      const { data } = await jwtAxios.post('auth', { email, password });
-      localStorage.setItem('token', data.token);
-      setAuthToken(data.token);
-      const res = await jwtAxios.get('/auth');
+      //TODO: API LOGIN HERER
+      // const { data } = await jwtAxios.post("auth", { email, password });
+      // localStorage.setItem("token", data.token);
+      // setAuthToken(data.token);
+      // const res = await jwtAxios.get("/auth");
+
+      // localStorage.setItem("token", data.user.token);
+      // setAuthToken(data.user.token);
+      console.log("data", data);
+      localStorage.setItem("token", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9");
+      setAuthToken("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9");
+      await afterLoginProcess();
       setJWTAuthData({
-        user: res.data,
+        user: {
+          id: 1,
+          uid: "1",
+          displayName: "John Doe",
+          email: email,
+          photoURL: "https://via.placeholder.com/150",
+          token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9",
+          role: ["admin"],
+        },
         isAuthenticated: true,
         isLoading: false,
       });
       infoViewActionsContext.fetchSuccess();
     } catch (error) {
       setJWTAuthData({
-        ...firebaseData,
-        isAuthenticated: false,
+        ...data,
+        isAuthenticated: true,
         isLoading: false,
       });
-      infoViewActionsContext.fetchError('Something went wrong');
+      infoViewActionsContext.fetchError("Something went wrong");
     }
   };
 
@@ -136,10 +177,10 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   }) => {
     infoViewActionsContext.fetchStart();
     try {
-      const { data } = await jwtAxios.post('users', { name, email, password });
-      localStorage.setItem('token', data.token);
+      const { data } = await jwtAxios.post("users", { name, email, password });
+      localStorage.setItem("token", data.token);
       setAuthToken(data.token);
-      const res = await jwtAxios.get('/auth');
+      const res = await jwtAxios.get("/auth");
       setJWTAuthData({
         user: res.data,
         isAuthenticated: true,
@@ -148,16 +189,16 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       infoViewActionsContext.fetchSuccess();
     } catch (error) {
       setJWTAuthData({
-        ...firebaseData,
+        ...data,
         isAuthenticated: false,
         isLoading: false,
       });
-      infoViewActionsContext.fetchError('Something went wrong');
+      infoViewActionsContext.fetchError("Something went wrong");
     }
   };
 
   const logout = async () => {
-    localStorage.removeItem('token');
+    localStorage.removeItem("token");
     setAuthToken();
     setJWTAuthData({
       user: null,
@@ -169,7 +210,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   return (
     <JWTAuthContext.Provider
       value={{
-        ...firebaseData,
+        ...data,
       }}
     >
       <JWTAuthActionsContext.Provider

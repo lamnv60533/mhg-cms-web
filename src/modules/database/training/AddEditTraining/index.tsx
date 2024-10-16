@@ -1,5 +1,4 @@
 import { Fonts, TrainingType } from "@crema/constants/AppEnums";
-import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { Box, Card, Slide } from "@mui/material";
 import { useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -7,40 +6,54 @@ import { useLocation, useNavigate } from "react-router-dom";
 import AppInfoView from "@crema/components/AppInfoView";
 import { joditConfig } from "@crema/constants/defaultConfig";
 import IntlMessages from "@crema/helpers/IntlMessages";
+import useTrainingAddEdit from "@crema/hooks/training/useTrainingAddEdit";
+import { categories } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
+import { TrainingItem } from "@csm/constants/AppInterfaces";
 import FormContainer from "@csm/form-components/FormContainer";
+import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
 import { Label } from "@csm/form-components/UISelect/UISelect.styles";
 import JoditEditor from "jodit-react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
-import UIInput from "../../../../@csm/form-components/UIInput";
-import UISelect from "../../../../@csm/form-components/UISelect";
-import { TrainingItem } from "../TrainingCellItem";
 
 export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
   const location = useLocation();
   const { messages } = useIntl();
   const { selectedProd }: { selectedProd?: TrainingItem } =
     location.state || {}; // Access passed data
-  const infoViewActionsContext = useInfoViewActionsContext();
   const editor = useRef(null);
   const navigate = useNavigate();
+  const { addEditTraining } = useTrainingAddEdit();
   const { control, handleSubmit } = useForm({
     defaultValues: {
-      title: selectedProd?.title,
-      status: selectedProd?.status,
-      trainingType: TrainingType.ONLINE,
-      thumbnail: selectedProd?.thumbnail,
-      videoURL: selectedProd?.youtubeURL,
-      subCategory: selectedProd?.subCategory ?? [],
-      description: selectedProd?.description,
-      trainingObject: selectedProd?.category,
-      content: selectedProd?.content,
+      name: selectedProd?.name,
+      status_train: selectedProd?.status_train,
+      form_train: "START", // TrainingType.ONLINE,
+      link_thumbnail: selectedProd?.link_thumbnail,
+      link_URL: selectedProd?.link_URL,
+      sub_categories: selectedProd?.sub_categories.map((item) => item.id) ?? [],
+      target: selectedProd?.target,
+      object_train: selectedProd?.object_train,
+      content_train: selectedProd?.content_train,
+      id: selectedProd?.id,
     },
   });
 
   const onSubmit: SubmitHandler<any> = async (data: any) => {
     console.log(data);
+    //TODO handle form data
+    addEditTraining({
+      ...data,
+      form_train: "START",
+      status_train: Boolean(data.status_train),
+      sub_categories: data.sub_categories.map((item) => ({
+        id: item,
+      })),
+    }).then(() => {
+      navigate("/training");
+    });
   };
 
   return (
@@ -98,7 +111,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                 }}
               >
                 <Controller
-                  name="title"
+                  name="name"
                   rules={{ required: "Tiêu đề không được để trống" }}
                   control={control}
                   render={({ field, fieldState }) => (
@@ -113,7 +126,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                   )}
                 />
                 <Controller
-                  name="description"
+                  name="target"
                   rules={{ required: "Mục tiêu đào tạo không được để trống" }}
                   control={control}
                   render={({ field, fieldState }) => (
@@ -128,7 +141,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                   )}
                 />
                 <Controller
-                  name="trainingType"
+                  name="form_train"
                   rules={{ required: "Loại đào tạo không được để trống" }}
                   control={control}
                   render={({ field, fieldState }) => (
@@ -147,7 +160,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                   )}
                 />
                 <Controller
-                  name="trainingObject"
+                  name="object_train"
                   control={control}
                   render={({ field, fieldState }) => (
                     <UIInput
@@ -161,27 +174,17 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                   )}
                 />
                 <Controller
-                  name="subCategory"
+                  name="sub_categories"
                   rules={{ required: "Ngành hàng con không được để trống" }}
                   control={control}
                   render={({ field, fieldState }) => (
                     <UISelect
                       fieldState={fieldState}
-                      name="subCategory"
-                      options={[
-                        {
-                          value: 0,
-                          label: "Ngành hàng con 1",
-                        },
-                        {
-                          value: 1,
-                          label: "Ngành hàng con 2",
-                        },
-                        {
-                          value: 2,
-                          label: "Ngành hàng con 3",
-                        },
-                      ]}
+                      name="sub_categories"
+                      options={categories.value.map((item) => ({
+                        value: item.id,
+                        label: item.name,
+                      }))}
                       label={messages["common.subCategory"] as string}
                       multiple
                       {...field}
@@ -189,30 +192,30 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                   )}
                 />
                 <Controller
-                  name="status"
+                  name="status_train"
                   rules={{ required: true }}
                   control={control}
                   render={({ field, fieldState }) => (
                     <UISelect
                       fieldState={fieldState}
-                      name="status"
+                      name="status_train"
                       options={[
                         {
-                          value: "active",
-                          label: "Đang hoạt động",
+                          value: "true",
+                          label: messages["common.active"].toString(),
                         },
                         {
-                          value: "inactive",
-                          label: "Ngưng sử dụng",
+                          value: "false",
+                          label: messages["common.inactive"].toString(),
                         },
                       ]}
-                      label={`Trạng thái`}
+                      label={messages["common.status"].toString()}
                       {...field}
                     />
                   )}
                 />
                 <Controller
-                  name="thumbnail"
+                  name="link_thumbnail"
                   control={control}
                   render={({ field, fieldState }) => (
                     <UIInput
@@ -224,7 +227,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                   )}
                 />
                 <Controller
-                  name="videoURL"
+                  name="link_URL"
                   rules={{ required: "Link Youtube không được để trống" }}
                   control={control}
                   render={({ field, fieldState }) => (
@@ -241,7 +244,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                 <IntlMessages id="training.trainingContent" />
               </Label>
               <Controller
-                name="content"
+                name="content_train"
                 control={control}
                 render={({ field }) => (
                   <Box

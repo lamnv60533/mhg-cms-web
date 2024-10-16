@@ -4,22 +4,40 @@ import ButtonRound from "@csm/components/Button/ButtonRound"
 import UIInput from "@csm/form-components/UIInput"
 import UISelect from "@csm/form-components/UISelect"
 import { Box } from "@mui/material"
-import { Controller, FormProvider, useForm } from "react-hook-form"
+import { Controller, FormProvider } from "react-hook-form"
 import { useIntl } from "react-intl"
-import { useNavigate } from "react-router-dom"
+import { useLocation } from "react-router-dom"
+import useSurvey from "../../../hooks/useSurvey"
+import { defaultSurveyInfo, optionStatus } from "../../../utils/constant"
 import FormContainer from "../components/FormContainer"
 
-const SurveyForm = () => {
-  const { messages } = useIntl()
-  const navigate = useNavigate()
-  const methods = useForm()
-  const handleBack = () => {
-    navigate(-1)
-  }
+interface SurveyFormProps {
+  isEdit?: boolean
+}
 
-  const onSubmit = (data) => {
-    console.log(data)
-  }
+const SurveyForm = ({ isEdit }: SurveyFormProps) => {
+  const location = useLocation()
+  const { surveyProp } = location.state || {}
+  const defaultValues = isEdit ? surveyProp : defaultSurveyInfo
+  const { messages } = useIntl()
+  const {
+    methods,
+    handleBack,
+    surveyData,
+    setSurveyData,
+    handleChangeQuestion,
+    handleChangeType,
+    handleAddAnswer,
+    handleUpdateOtherAnswer,
+    handleChangeAnswer,
+    handleAddQuestion,
+    handleSubmit,
+    handleDeleteAnswer,
+    handleRequired,
+    handleDeleteQuestion,
+    handleCopyQuestion,
+  } = useSurvey({ defaultValues })
+
   return (
     <Box>
       <Box display={"flex"} justifyContent={"space-between"} mb={9}>
@@ -39,7 +57,7 @@ const SurveyForm = () => {
             {messages["common.cancel"] as string}
           </ButtonRound>
           <ButtonRound
-            onClick={methods.handleSubmit(onSubmit)}
+            onClick={methods.handleSubmit(handleSubmit)}
             customVariant="primary"
           >
             {messages["common.save"] as string}
@@ -49,7 +67,7 @@ const SurveyForm = () => {
       <FormProvider {...methods}>
         <Box
           component="form"
-          onSubmit={methods.handleSubmit(onSubmit)}
+          onSubmit={methods.handleSubmit(handleSubmit)}
           display={"grid"}
           gridTemplateColumns={"repeat(3, 1fr)"}
           gap={5}
@@ -59,22 +77,14 @@ const SurveyForm = () => {
           mb="18px"
         >
           <Controller
-            name="survey"
+            name="name"
             control={methods.control}
             render={({ field, fieldState }) => (
-              <UISelect
-                name="survey"
-                options={[
-                  {
-                    value: "active",
-                    label: "Đang hoạt động",
-                  },
-                  {
-                    value: "inactive",
-                    label: "Ngưng sử dụng",
-                  },
-                ]}
+              <UIInput
+                field={field}
+                fieldState={fieldState}
                 label={`${messages["survey.create.survey"] as string}`}
+                placeholder={messages["survey.create.survey"] as string}
               />
             )}
           />
@@ -91,14 +101,14 @@ const SurveyForm = () => {
             )}
           />
           <Controller
-            name="type"
+            name="typeSurvey"
             control={methods.control}
             render={({ field, fieldState }) => (
-              <UIInput
-                field={field}
+              <UISelect
                 fieldState={fieldState}
+                options={optionStatus}
                 label={`${messages["survey.create.type"] as string}`}
-                placeholder={messages["survey.create.type"] as string}
+                {...field}
               />
             )}
           />
@@ -107,18 +117,10 @@ const SurveyForm = () => {
             control={methods.control}
             render={({ field, fieldState }) => (
               <UISelect
-                name="status"
-                options={[
-                  {
-                    value: "active",
-                    label: "Đang hoạt động",
-                  },
-                  {
-                    value: "inactive",
-                    label: "Ngưng sử dụng",
-                  },
-                ]}
+                fieldState={fieldState}
+                options={optionStatus}
                 label={`${messages["survey.create.status"] as string}`}
+                {...field}
               />
             )}
           />
@@ -136,7 +138,20 @@ const SurveyForm = () => {
           />
         </Box>
       </FormProvider>
-      <FormContainer />
+      <FormContainer
+        surveyData={surveyData}
+        handleUpdateOtherAnswer={handleUpdateOtherAnswer}
+        setSurveyData={setSurveyData}
+        handleChangeQuestion={handleChangeQuestion}
+        handleChangeType={handleChangeType}
+        handleAddAnswer={handleAddAnswer}
+        handleChangeAnswer={handleChangeAnswer}
+        handleAddQuestion={handleAddQuestion}
+        handleDeleteAnswer={handleDeleteAnswer}
+        handleRequired={handleRequired}
+        handleDeleteQuestion={handleDeleteQuestion}
+        handleCopyQuestion={handleCopyQuestion}
+      />
     </Box>
   )
 }

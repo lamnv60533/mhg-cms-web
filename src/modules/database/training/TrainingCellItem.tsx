@@ -1,31 +1,15 @@
-import { TrainingType } from "@crema/constants/AppEnums";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import MenuAction from "@csm/components/MenuAction";
+import { TrainingItem } from "@csm/constants/AppInterfaces";
 import { Box, Typography } from "@mui/material";
 import { useCallback } from "react";
+import { useIntl } from "react-intl";
+import ReactPlayer from "react-player";
 import { useNavigate } from "react-router-dom";
 import Slider from "react-slick";
-import YouTube from "react-youtube";
 import "slick-carousel/slick/slick-theme.css";
 import "slick-carousel/slick/slick.css";
 
-export interface TrainingItem {
-  id: string;
-  title: string;
-  description: string;
-  images: string[];
-  videos: string[];
-  category: string;
-  duration: string;
-  price: number;
-  rating: number;
-  status: string;
-  trainingType: TrainingType;
-  thumbnail?: string;
-  youtubeURL: string;
-  subCategory?: string[];
-  content?: string;
-}
 const MediaSlider = ({ children }: any) => {
   return (
     <Box
@@ -93,8 +77,15 @@ const options = {
   },
 };
 
-const TrainingCellItem = ({ item }: { item: TrainingItem }) => {
+const TrainingCellItem = ({
+  item,
+  onDelete,
+}: {
+  item: TrainingItem;
+  onDelete: (id: string) => void;
+}) => {
   const navigate = useNavigate();
+  const { messages } = useIntl();
   const getYouTubeVideoId = useCallback((url: string) => {
     const regex =
       /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^/\n\s]+\/\S+\/|(?:v|embed|e)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
@@ -111,29 +102,39 @@ const TrainingCellItem = ({ item }: { item: TrainingItem }) => {
         "0px 2px 4px rgba(0, 0, 0, 0.05), 0px 4px 8px rgba(0, 0, 0, 0.05)"
       }
     >
-      <MediaSlider
-        sx={{
-          width: "100%",
-          mx: "auto", // Center horizontally
-          overflow: "hidden",
-        }}
-      >
-        <Slider {...settings}>
-          {item.videos.map((url, index) => (
-            <YouTube
-              key={"video" + index}
-              videoId={getYouTubeVideoId(url)}
-              opts={options}
-            />
-          ))}
-        </Slider>
-      </MediaSlider>
+      {item.link_URL && (
+        <MediaSlider
+          sx={{
+            width: "100%",
+            mx: "auto", // Center horizontally
+            overflow: "hidden",
+          }}
+        >
+          <Slider {...settings}>
+            {[item?.link_URL].map((url, index) => (
+              <ReactPlayer
+                key={"video" + index}
+                controls={false}
+                width={345}
+                height={246}
+                light={
+                  item.link_thumbnail ??
+                  "https://img.youtube.com/vi/" +
+                    getYouTubeVideoId(url) +
+                    "/hqdefault.jpg"
+                }
+                url={url}
+              />
+            ))}
+          </Slider>
+        </MediaSlider>
+      )}
       <Box display="flex" flexDirection="column" px={5}>
         <Typography fontSize={20} fontWeight={600}>
-          {item.title}
+          {item.name}
         </Typography>
         <Typography paddingY={3} fontSize={15}>
-          {item.description}
+          {item.content_train}
         </Typography>
         <Box
           display="flex"
@@ -145,16 +146,18 @@ const TrainingCellItem = ({ item }: { item: TrainingItem }) => {
             height="fit-content"
             width="fit-content"
             color="#0A8A30"
-            value={item.status}
+            value={
+              (item.status_train
+                ? messages["common.active"]
+                : messages["common.inactive"]) as string
+            }
           />
           <MenuAction
             style={undefined}
             onEdit={function (): void {
               navigate(`/training/edit`, { state: { selectedProd: item } });
             }}
-            onDelete={function (): void {
-              throw new Error("Function not implemented.");
-            }}
+            onDelete={() => onDelete(item.id)}
             onStop={function (): void {
               throw new Error("Function not implemented.");
             }}

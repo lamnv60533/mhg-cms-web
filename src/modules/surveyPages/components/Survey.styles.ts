@@ -2,6 +2,7 @@ import styled from "@emotion/styled"
 import { Box, Button, Select, TextField } from "@mui/material"
 
 export const FormContainerStyle = styled(Box)({
+  position:"relative",
   padding: "70px 45px 20px",
   backgroundColor: "#fff",
   boxShadow: "0px 4px 20px 0px #EEEEEE80",

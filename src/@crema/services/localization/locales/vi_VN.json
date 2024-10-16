@@ -912,9 +912,12 @@
   "survey.create.title": "Tạo mới khảo sát",
   "survey.create.survey": "Tiêu đề khảo sát",
   "survey.create.description": "Mô tả",
+  "survey.create.description.placeholder": "Mục tiêu đào tạo",
   "survey.create.type": "Loại khảo sát",
   "survey.create.status": "Trạng thái",
   "survey.create.note": "Ghi chú",
+  "survey.create.note.placeholder": "Đồi tượng đào tạo",
+  "survey.answer.placeholder": "Nhập câu trả lời",
   "sidebar.survey": "Khảo sát",
   "sidebar.survey.type": "Loại khảo sát",
   "sidebar.survey.info": "Thông tin khảo sát",
@@ -999,6 +1002,7 @@
   "superAdmin.user.addRole.receiveOrderNotify": "Nhận thông báo đơn hàng",
   "superAdmin.user.addRole.receiveCampaignNotify": "Nhận thông báo chiến dịch",
   "superAdmin.user.addRole.receivePointNotify": "Nhận thông báo điểm",
-  "superAdmin.user.addRole.receiveRankingNotify": "Nhận thông báo xếp hạng"
-
+  "superAdmin.user.addRole.receiveRankingNotify": "Nhận thông báo xếp hạng",
+  "common.active": "Hoạt động",
+  "common.inactive": "Ngưng hoạt động"
 }

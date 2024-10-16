@@ -42,3 +42,25 @@ export interface RoleAssign {
   description?: string;
   isAssigned: boolean;
 }
+
+export interface SubCategory {
+  id: number;
+  async_id: string;
+  name: string;
+  created_by: string;
+  created_date: string;
+}
+
+export interface TrainingItem {
+  id: string;
+  name: string;
+  target: string;
+  object_train: string;
+  content_train: string;
+  status_train: boolean;
+  form_train: string;
+  link_thumbnail?: string;
+  link_URL: string;
+  sub_categories?: SubCategory[];
+  subsidiary_bank?: string[];
+}
