@@ -1,4 +1,5 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import useInitMasterData from "@crema/hooks/useInit";
 import { AuthUserType } from "@crema/types/models/AuthUser";
 import React, {
   createContext,
@@ -60,10 +61,12 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     isLoading: true,
   });
 
+  const { afterLoginProcess } = useInitMasterData();
+
   const infoViewActionsContext = useInfoViewActionsContext();
 
   useEffect(() => {
-    const getAuthUser = () => {
+    const getAuthUser = async () => {
       const token = localStorage.getItem("token");
 
       if (!token) {
@@ -75,6 +78,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         return;
       }
       setAuthToken(token);
+      await afterLoginProcess();
       setJWTAuthData({
         user: {
           id: 1,
@@ -107,7 +111,14 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       //   );
     };
 
-    getAuthUser();
+    getAuthUser().catch(() => {
+      setJWTAuthData({
+        user: undefined,
+        isLoading: false,
+        isAuthenticated: false,
+      });
+      infoViewActionsContext.fetchError("Init data failed");
+    });
   }, []);
 
   const signInUser = async ({
@@ -130,12 +141,13 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       console.log("data", data);
       localStorage.setItem("token", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9");
       setAuthToken("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9");
+      await afterLoginProcess();
       setJWTAuthData({
         user: {
           id: 1,
           uid: "1",
           displayName: "John Doe",
-          email: "crema@test.com",
+          email: email,
           photoURL: "https://via.placeholder.com/150",
           token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9",
           role: ["admin"],

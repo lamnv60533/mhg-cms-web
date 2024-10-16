@@ -1,19 +1,30 @@
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { signal } from "@preact/signals-react";
 import { useCallback } from "react";
+import { getDataApi } from "./APIHooks";
 
-export const categories = signal([]);
+interface Category {
+  id: number;
+  async_id: string;
+  name: string;
+  created_by: string;
+  created_date: string;
+  category: any[];
+}
+
+export const categories = signal<Category[]>([]);
 const useInitMasterData = () => {
-  const getCategories = useCallback(async () => {
-    try {
-      const response = await fetch("/sub-category");
-      const data = await response.json();
-      categories.value = data.categories;
-    } catch (error) {
-      console.error(error);
-    }
+  const infoViewActionsContext = useInfoViewActionsContext();
+  const afterLoginProcess = useCallback(async () => {
+    const response = await getDataApi<{
+      data: Category[];
+    }>("/sub-category", infoViewActionsContext, {}, false);
+    const data = response.data;
+
+    categories.value = data;
   }, []);
 
-  return { getCategories };
+  return { afterLoginProcess };
 };
 
 export default useInitMasterData;

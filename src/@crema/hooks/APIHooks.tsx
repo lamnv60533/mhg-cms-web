@@ -1,4 +1,3 @@
- 
 import {
   InfoViewActions,
   useInfoViewActionsContext,
@@ -97,7 +96,6 @@ export const useGetDataApi = <T,>(
     return () => {
       didCancelRef.current = true;
     };
-     
   }, [initialUrl, queryParams, allowApiCall]);
   return [
     {
@@ -191,6 +189,26 @@ export const putDataApi = <T,>(
     if (!isHideLoader) fetchStart();
     jwtAxios
       .put(url, sanitizeData(payload))
+      .then((data: AxiosResponse) => {
+        return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
+      })
+      .catch((error: APIErrorProps) => {
+        return handleAPIError(url, fetchSuccess, error, reject);
+      });
+    return Promise.resolve();
+  });
+};
+export const patchDataApi = <T,>(
+  url: string,
+  infoViewContext: InfoViewActions,
+  payload: object,
+  isHideLoader = false
+): Promise<T> => {
+  const { fetchStart, fetchSuccess } = infoViewContext;
+  return new Promise((resolve, reject) => {
+    if (!isHideLoader) fetchStart();
+    jwtAxios
+      .patch(url, sanitizeData(payload))
       .then((data: AxiosResponse) => {
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
       })

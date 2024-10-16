@@ -16,9 +16,10 @@ import TrainingCellItem from "./TrainingCellItem";
 const Training = () => {
   const navigate = useNavigate();
   const { messages } = useIntl();
-  const [selectedItem, setSelectedItem] = useState("Tất cả khoá đào tạo");
-  const { loading, data, total, page } = useTraining();
-  const handleButtonClick = (item) => {
+  const [selectedItem, setSelectedItem] = useState(-1);
+  const { loading, data, total, page, category, handleRemove } = useTraining();
+  const handleButtonClick = (item: number) => {
+    category.value = item;
     setSelectedItem(item);
   };
 
@@ -73,33 +74,12 @@ const Training = () => {
             }}
           >
             {data?.map((item) => (
-              <TrainingCellItem key={item.id} item={item} />
+              <TrainingCellItem
+                key={item.id}
+                item={item}
+                onDelete={handleRemove}
+              />
             ))}
-            {/* <TrainingCellItem
-            item={{
-              id: "1",
-              title: "Khoá học React",
-              description:
-                "Mục tiêu khoá đào tạo chiên gà ngon, This is a extensive course for learning",
-              images: [
-                "https://via.placeholder.com/150",
-                "https://via.placeholder.com/150",
-                "https://via.placeholder.com/150",
-              ],
-              videos: [
-                "https://www.youtube.com/watch?v=Ke90Tje7VS0",
-                "https://www.youtube.com/watch?v=Ke90Tje7VS0",
-                "https://www.youtube.com/watch?v=Ke90Tje7VS0",
-              ],
-              category: "React",
-              duration: "3 tháng",
-              price: 100,
-              rating: 5,
-              status: "inactive",
-              trainingType: TrainingType.ONLINE,
-              youtubeURL: "https://www.youtube.com/watch?v=Ke90Tje7VS0",
-            }}
-          /> */}
           </Box>
         )}
       </AppsContainer>

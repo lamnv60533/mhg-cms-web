@@ -1,5 +1,4 @@
 import { Fonts, TrainingType } from "@crema/constants/AppEnums";
-import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { Box, Card, Slide } from "@mui/material";
 import { useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -7,6 +6,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import AppInfoView from "@crema/components/AppInfoView";
 import { joditConfig } from "@crema/constants/defaultConfig";
 import IntlMessages from "@crema/helpers/IntlMessages";
+import useTrainingAddEdit from "@crema/hooks/training/useTrainingAddEdit";
+import { categories } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
 import FormContainer from "@csm/form-components/FormContainer";
@@ -22,25 +23,37 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
   const { messages } = useIntl();
   const { selectedProd }: { selectedProd?: TrainingItem } =
     location.state || {}; // Access passed data
-  const infoViewActionsContext = useInfoViewActionsContext();
   const editor = useRef(null);
   const navigate = useNavigate();
+  const { addEditTraining } = useTrainingAddEdit();
   const { control, handleSubmit } = useForm({
     defaultValues: {
       name: selectedProd?.name,
       status_train: selectedProd?.status_train,
-      form_train: TrainingType.ONLINE,
+      form_train: "START", // TrainingType.ONLINE,
       link_thumbnail: selectedProd?.link_thumbnail,
       link_URL: selectedProd?.link_URL,
-      sub_categories: selectedProd?.sub_categories ?? [],
+      sub_categories: selectedProd?.sub_categories.map((item) => item.id) ?? [],
       target: selectedProd?.target,
       object_train: selectedProd?.object_train,
       content_train: selectedProd?.content_train,
+      id: selectedProd?.id,
     },
   });
 
   const onSubmit: SubmitHandler<any> = async (data: any) => {
     console.log(data);
+    //TODO handle form data
+    addEditTraining({
+      ...data,
+      form_train: "START",
+      status_train: Boolean(data.status_train),
+      sub_categories: data.sub_categories.map((item) => ({
+        id: item,
+      })),
+    }).then(() => {
+      navigate("/training");
+    });
   };
 
   return (
@@ -167,21 +180,11 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                   render={({ field, fieldState }) => (
                     <UISelect
                       fieldState={fieldState}
-                      name="subCategory"
-                      options={[
-                        {
-                          value: 0,
-                          label: "Ngành hàng con 1",
-                        },
-                        {
-                          value: 1,
-                          label: "Ngành hàng con 2",
-                        },
-                        {
-                          value: 2,
-                          label: "Ngành hàng con 3",
-                        },
-                      ]}
+                      name="sub_categories"
+                      options={categories.value.map((item) => ({
+                        value: item.id,
+                        label: item.name,
+                      }))}
                       label={messages["common.subCategory"] as string}
                       multiple
                       {...field}
