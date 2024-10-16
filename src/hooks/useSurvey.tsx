@@ -137,7 +137,23 @@ const useSurvey = ({ defaultValues = defaultSurveyInfo }) => {
   }
 
   const handleSubmit = (data) => {
-    console.log({ surveyData, data })
+    console.log({ surveyData })
+    const totalData = {
+      ...data,
+      questionIds: surveyData.map((survey) => {
+        const answers = [...survey.answers.map((answer) => answer.title)]
+        if (survey.isOther) {
+          answers.push("khác")
+        }
+        return {
+          name: survey.question,
+          type: survey.type,
+          answers: answers,
+          is_required: survey.isRequired,
+        }
+      }),
+    }
+    console.log({ totalData })
   }
 
   return {

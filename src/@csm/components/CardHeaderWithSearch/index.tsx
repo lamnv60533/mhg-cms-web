@@ -40,6 +40,7 @@ const CardTableHeader: React.FC<CardTableHeaderProps> = ({
       <Box
         component="span"
         display="flex"
+        minHeight={52}
         sx={{
           alignItems: "center",
           ml: { sm: "auto" },

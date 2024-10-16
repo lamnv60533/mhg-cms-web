@@ -12,7 +12,7 @@ interface SurveyInfoResponse {
 
 export const useSurveyInfo = () => {
   const [{ apiData, initialUrl, loading }, { setQueryParams }] =
-    useGetDataApi<SurveyInfoResponse>("/kind-survey", undefined, false, false)
+    useGetDataApi<SurveyInfoResponse>("/surveys", undefined, false, false)
   const infoViewActionsContext = useInfoViewActionsContext()
 
   const [surveyItems, setSurveyItems] = useState<SurveyTable[]>([])
