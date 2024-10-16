@@ -56,7 +56,7 @@ export interface TrainingItem {
   name: string;
   target: string;
   object_train: string;
-  content_train: string;
+  content: string;
   status_train: boolean;
   form_train: string;
   link_thumbnail?: string;

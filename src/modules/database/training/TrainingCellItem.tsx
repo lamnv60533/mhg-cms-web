@@ -2,13 +2,13 @@ import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import MenuAction from "@csm/components/MenuAction";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
 import { Box, Typography } from "@mui/material";
-import { useCallback } from "react";
 import { useIntl } from "react-intl";
 import ReactPlayer from "react-player";
 import { useNavigate } from "react-router-dom";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick-theme.css";
 import "slick-carousel/slick/slick.css";
+import { getThumbnailImg } from "../../../utils/helper";
 
 const MediaSlider = ({ children }: any) => {
   return (
@@ -86,12 +86,7 @@ const TrainingCellItem = ({
 }) => {
   const navigate = useNavigate();
   const { messages } = useIntl();
-  const getYouTubeVideoId = useCallback((url: string) => {
-    const regex =
-      /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^/\n\s]+\/\S+\/|(?:v|embed|e)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-    const match = url.match(regex);
-    return match ? match[1] : null;
-  }, []);
+
   return (
     <Box
       width={345}
@@ -117,12 +112,7 @@ const TrainingCellItem = ({
                 controls={false}
                 width={345}
                 height={246}
-                light={
-                  item.link_thumbnail ??
-                  "https://img.youtube.com/vi/" +
-                    getYouTubeVideoId(url) +
-                    "/hqdefault.jpg"
-                }
+                light={item.link_thumbnail ?? getThumbnailImg(url)}
                 url={url}
               />
             ))}
@@ -134,7 +124,7 @@ const TrainingCellItem = ({
           {item.name}
         </Typography>
         <Typography paddingY={3} fontSize={15}>
-          {item.content_train}
+          {item.target}
         </Typography>
         <Box
           display="flex"

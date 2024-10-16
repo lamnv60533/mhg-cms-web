@@ -1,4 +1,5 @@
 // src/modules/settingPages/components/UISelectSearch/UISelectSearch.styles.ts
+import defaultConfig from "@crema/constants/defaultConfig";
 import { styled } from "@mui/system";
 
 export const Label = styled("label")({
@@ -12,7 +13,7 @@ export const Input = styled("input")(({ theme }) => ({
   width: "100%",
   height: "40px",
   borderRadius: "4px",
-  border: "1px solid #E5E7E8",
+  border: defaultConfig.border,
   color: "#000",
   padding: "10px 32px 10px 16px",
   "::placeholder": {
@@ -26,7 +27,7 @@ export const Listbox = styled("ul")(({ theme }) => ({
   top: "106%",
   padding: "4px 0",
   borderRadius: "4px",
-  border: "1px solid #E5E7E8",
+  border: defaultConfig.border,
   zIndex: 1,
   position: "absolute",
   listStyle: "none",

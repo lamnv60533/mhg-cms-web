@@ -30,11 +30,18 @@ const UISelect = forwardRef(
             borderRadius: "4px",
             color: "#000",
             boxShadow: "none",
+
             "::placeholder": {
               color: "#959FA3",
             },
-            "&:focus": {
-              border: "1px solid #E5E7E8",
+            ".MuiOutlinedInput-notchedOutline": {
+              borderColor: fieldState.error ? "red" : "rgba(0, 0, 0, 0.12)",
+            },
+            "&:hover&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+              borderColor: "rgb(0, 95, 204)",
+            },
+            "&:hover .MuiOutlinedInput-notchedOutline": {
+              borderColor: fieldState.error ? "red" : "rgba(0, 0, 0, 0.12)",
             },
           }}
           MenuProps={{

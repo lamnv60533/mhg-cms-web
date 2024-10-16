@@ -239,6 +239,7 @@ export const LightSidebar: SidebarData = {
   mode: ThemeMode.LIGHT,
 };
 const defaultConfig = {
+  borderColor: "rgba(0, 0, 0, 0.12)",
   border: "1px solid rgba(0, 0, 0, 0.12)",
   sidebar: {
     borderColor: "#757575",
