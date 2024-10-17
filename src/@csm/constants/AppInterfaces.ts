@@ -129,3 +129,8 @@ export interface UnitItem {
   created_at: string;
   description: string;
 }
+
+export interface BaseListResponse<T> {
+  data?: { items: T[]; total: number };
+  statusCode?: number;
+}

@@ -28,7 +28,7 @@ const useUnit = () => {
   }, [page.value, category.value]);
 
   const [{ apiData, initialUrl, loading }, { setQueryParams }] =
-    useGetDataApi<UnitsResponse>("/v1/unit", undefined, false, false);
+    useGetDataApi<UnitsResponse>("/unit", undefined, false, false);
 
   const handleSearch = useCallback(
     debounce(

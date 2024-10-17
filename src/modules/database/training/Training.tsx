@@ -2,23 +2,27 @@ import AppAnimate from "@crema/components/AppAnimate";
 import AppLoader from "@crema/components/AppLoader";
 import AppsContainer from "@crema/components/AppsContainer";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
-import useTraining from "@crema/hooks/training/useTraining";
+import useCommonGetList from "@crema/hooks/useCommonGetList";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
+import CategoryFilter from "@csm/components/CategoryFilter";
+import { TrainingItem } from "@csm/constants/AppInterfaces";
 import { Box, Typography } from "@mui/material";
 import { batch } from "@preact/signals-react";
 import { useState } from "react";
 import { BsPlusLg } from "react-icons/bs";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
-import CategoryFilter from "./CategoryFilter";
 import TrainingCellItem from "./TrainingCellItem";
 
 const Training = () => {
   const navigate = useNavigate();
   const { messages } = useIntl();
   const [selectedItem, setSelectedItem] = useState(-1);
-  const { loading, data, total, page, category, handleRemove } = useTraining();
+  const { loading, data, total, page, category, handleRemove, handleSearch } =
+    useCommonGetList<TrainingItem>({
+      url: "/training",
+    });
   const handleButtonClick = (item: number) => {
     batch(() => {
       category.value = item;
@@ -33,9 +37,7 @@ const Training = () => {
         <AppsHeader>
           <Box width="100%" display="flex" flexDirection="column">
             <CardTableHeader
-              onSearch={function (e: string): void {
-                throw new Error("Function not implemented.");
-              }}
+              onSearch={handleSearch}
               onPageChange={(_, value: number) => {
                 page.value = value;
               }}
