@@ -14,6 +14,9 @@ import { useIntl } from "react-intl"
 import { useNavigate } from "react-router-dom"
 import { useSurveyType } from "../../../hooks/survey/useSurveyType"
 import { getStatus } from "../../../utils/helper"
+import { mapStatus, Status } from "@csm/constants/AppEnums";
+import BadgeCustom from "@csm/components/Badge/BadgeCustom"
+
 
 const SurveyType = () => {
   const { messages } = useIntl()
@@ -26,7 +29,7 @@ const SurveyType = () => {
       <AppsHeader>
         <CardTableHeader
           onSearch={function (e: string): void {
-            throw new Error("Function not implemented.")
+            throw new Error("Function not implemented.");
           }}
           onPageChange={(_, value: number) => {
             page.value = value
@@ -92,25 +95,10 @@ const SurveyType = () => {
                   ),
                 },
                 status: {
-                  cell: (info) => (
-                    <Stack
-                      alignItems="center"
-                      justifyContent="center"
-                      sx={{
-                        borderRadius: "10px",
-                        width: "140px",
-                        height: "40px",
-                        backgroundColor: info.getValue()
-                          ? "var(--bg-color)"
-                          : "var(--bg-color2)",
-                        color: info.getValue()
-                          ? "var(--text-color)"
-                          : "var(--text-color2)",
-                      }}
-                    >
-                      {getStatus(info.getValue())}
-                    </Stack>
-                  ),
+                  cell: (info) => {
+                    const value = mapStatus[info.getValue() as Status];
+                    return <BadgeCustom color={value.color} value={value.text} />;
+                  },
                 },
               }}
             />
@@ -124,12 +112,12 @@ const SurveyType = () => {
           count={1}
           page={0}
           onPageChange={(event: any, value: number) => {
-            throw new Error("Function not implemented.")
+            throw new Error("Function not implemented.");
           }}
         />
       </Hidden>
     </AppsContainer>
-  )
-}
+  );
+};
 
-export default SurveyType
+export default SurveyType;

@@ -8,6 +8,7 @@ const BadgeCustom = ({
   return (
     <Box
       sx={{
+        whiteSpace: "nowrap",
         color: color,
         backgroundColor: color + "30",
         padding: "3px 6px",

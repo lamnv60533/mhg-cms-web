@@ -1,5 +1,7 @@
+import { Status } from "@csm/constants/AppEnums";
+
 export type ProductDataInterface = {
-  id?: number;
+  id?: number | string;
   createdAt?: string;
   stockNumber?: string;
   name?: string;
@@ -11,13 +13,8 @@ export type ProductDataInterface = {
   category?: string; // Category;
   subCategory?: string;
   note?: string;
-  status?: string;
+  status?: Status;
   unitName?: string;
   unitCode?: string;
   img?: string;
 };
-
-// export enum Category {
-//   BanhMi,
-//   Ga,
-// }

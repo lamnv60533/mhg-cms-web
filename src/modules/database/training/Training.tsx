@@ -6,6 +6,7 @@ import useTraining from "@crema/hooks/training/useTraining";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import { Box, Typography } from "@mui/material";
+import { batch } from "@preact/signals-react";
 import { useState } from "react";
 import { BsPlusLg } from "react-icons/bs";
 import { useIntl } from "react-intl";
@@ -19,7 +20,10 @@ const Training = () => {
   const [selectedItem, setSelectedItem] = useState(-1);
   const { loading, data, total, page, category, handleRemove } = useTraining();
   const handleButtonClick = (item: number) => {
-    category.value = item;
+    batch(() => {
+      category.value = item;
+      page.value = 0;
+    });
     setSelectedItem(item);
   };
 

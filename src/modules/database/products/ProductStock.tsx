@@ -3,7 +3,7 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
-import { ProductDataInterface } from "@crema/types/models/products/Products";
+import useProducts from "@crema/hooks/products/useProducts";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Hidden } from "@mui/material";
@@ -13,20 +13,8 @@ import ProductCellColumn from "./ProductCellColumn";
 const ProductStock = () => {
   const { messages } = useIntl();
 
-  const orderData: ProductDataInterface[] = [
-    {
-      id: 1,
-      name: "Sản phẩm 1",
-      stockNumber: "123456",
-      SKU: "SP-01",
-      description: "Apple iPhone 11 Pro Max",
-      price: (20000).toLocaleString(),
-      category: "Bánh mì",
-      subCategory: "Đồ ăn nhanh",
-      unit: "Gói",
-      img: "https://d11xfkb8em09wa.cloudfront.net/h6.png",
-    },
-  ];
+  const { data: orderData } = useProducts();
+
   return (
     <AppsContainer title={messages["sidebar.data.productStock"] as string}>
       <AppsHeader>
