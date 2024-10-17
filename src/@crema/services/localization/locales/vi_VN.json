@@ -1004,5 +1004,6 @@
   "superAdmin.user.addRole.receivePointNotify": "Nhận thông báo điểm",
   "superAdmin.user.addRole.receiveRankingNotify": "Nhận thông báo xếp hạng",
   "common.active": "Hoạt động",
-  "common.inactive": "Ngưng hoạt động"
+  "common.inactive": "Ngưng hoạt động",
+  "sidebar.data.campaign": "Chiến dịch"
 }

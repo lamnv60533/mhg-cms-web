@@ -2,7 +2,7 @@ import axios from "@crema/services/axios";
 import type { AxiosResponse } from "axios";
 
 const jwtAxios = axios.create({
-  baseURL: "http://localhost:3000/api/", // YOUR_API_URL HERE
+  baseURL: "http://localhost:3000/api/v1/",
   headers: {
     "Content-Type": "application/json",
   },
