@@ -59,7 +59,7 @@ const useUnit = () => {
 
   return {
     data,
-    total: apiData.data ?? 0,
+    total: apiData.data?.length ?? 0,
     page: page,
     initialUrl,
     loading,
