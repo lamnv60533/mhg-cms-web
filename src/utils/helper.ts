@@ -1,11 +1,3 @@
-export const getStatus = (value) => {
-  if (value === "active") {
-    return "Đang hoạt động";
-  } else {
-    return "Ngưng hoạt động";
-  }
-};
-
 export const getYouTubeVideoId = (url: string) => {
   const regex =
     /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^/\n\s]+\/\S+\/|(?:v|embed|e)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;

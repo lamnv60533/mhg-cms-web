@@ -1,14 +1,14 @@
-import React from "react";
-import { useIntl } from "react-intl";
-import { Hidden, Stack } from "@mui/material";
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
-import Box from "@mui/material/Box";
-import Container from "@csm/components/Container";
-import { adminStatus } from "@crema/constants/AppEnums.ts";
-import AdminHeader from "@csm/components/AdminHeader";
-import CoreTable from "@csm/components/Table/CoreTable.tsx";
 import { useUserList } from "@crema/hooks/superAdmin/useUserList.ts";
+import AdminHeader from "@csm/components/AdminHeader";
+import BadgeCustom from "@csm/components/Badge/BadgeCustom";
+import Container from "@csm/components/Container";
+import CoreTable from "@csm/components/Table/CoreTable.tsx";
+import { mapStatus, Status } from "@csm/constants/AppEnums";
+import { Hidden } from "@mui/material";
+import Box from "@mui/material/Box";
+import { useIntl } from "react-intl";
 
 const Users = () => {
   const { messages } = useIntl();
@@ -67,27 +67,10 @@ const Users = () => {
               enableSorting: false,
             },
             status: {
-              cell: (info) => (
-                <Stack
-                  alignItems="center"
-                  justifyContent="center"
-                  sx={{
-                    borderRadius: "10px",
-                    width: "140px",
-                    height: "40px",
-                    backgroundColor:
-                      info.getValue() === adminStatus.running
-                        ? "var(--bg-color)"
-                        : "var(--bg-color2)",
-                    color:
-                      info.getValue() === adminStatus.running
-                        ? "var(--text-color)"
-                        : "var(--text-color2)",
-                  }}
-                >
-                  {info.getValue()}
-                </Stack>
-              ),
+              cell: (info) => {
+                const value = mapStatus[info.getValue() as Status];
+                return <BadgeCustom color={value.color} value={value.text} />;
+              },
             },
           }}
         />

@@ -1,34 +1,34 @@
-import AppsContainer from "@crema/components/AppsContainer"
-import AppsContent from "@crema/components/AppsContainer/AppsContent"
-import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
-import AppsPagination from "@crema/components/AppsPagination"
-import AppTableContainer from "@crema/components/AppTableContainer"
-import ButtonRound from "@csm/components/Button/ButtonRound"
-import CardTableHeader from "@csm/components/CardHeaderWithSearch"
-import CoreTable from "@csm/components/Table/CoreTable"
-import { adminStatus } from "@csm/constants/AppEnums"
-import { Hidden, Link, Stack, Typography } from "@mui/material"
-import { BsPlusLg } from "react-icons/bs"
-import { useIntl } from "react-intl"
-import { useNavigate } from "react-router-dom"
-import { useSurveyType } from "../../../hooks/useSurveyType"
-import { getStatus } from "../../../utils/helper"
+import AppsContainer from "@crema/components/AppsContainer";
+import AppsContent from "@crema/components/AppsContainer/AppsContent";
+import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import AppsPagination from "@crema/components/AppsPagination";
+import AppTableContainer from "@crema/components/AppTableContainer";
+import BadgeCustom from "@csm/components/Badge/BadgeCustom";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import CardTableHeader from "@csm/components/CardHeaderWithSearch";
+import CoreTable from "@csm/components/Table/CoreTable";
+import { mapStatus, Status } from "@csm/constants/AppEnums";
+import { Hidden, Link, Typography } from "@mui/material";
+import { BsPlusLg } from "react-icons/bs";
+import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
+import { useSurveyType } from "../../../hooks/useSurveyType";
 
 const SurveyType = () => {
-  const { messages } = useIntl()
-  const navigate = useNavigate()
+  const { messages } = useIntl();
+  const navigate = useNavigate();
   const { surveyType, surveyCount, handleRemove, handleDelete } =
-    useSurveyType()
+    useSurveyType();
 
   return (
     <AppsContainer title={messages["survey.type.title"] as string}>
       <AppsHeader>
         <CardTableHeader
           onSearch={function (e: string): void {
-            throw new Error("Function not implemented.")
+            throw new Error("Function not implemented.");
           }}
           onPageChange={function (event: any, value: number): void {
-            throw new Error("Function not implemented.")
+            throw new Error("Function not implemented.");
           }}
           listLength={surveyType.length}
           totalProducts={1}
@@ -60,13 +60,13 @@ const SurveyType = () => {
             tableData={surveyType}
             isOrderAction
             handleEdit={(item) => {
-              navigate(`/survey-type/edit/`, { state: { surveyProp: item } })
+              navigate(`/survey-type/edit/`, { state: { surveyProp: item } });
             }}
             handleRemove={(item) => {
-              handleDelete(item.id)
+              handleDelete(item.id);
             }}
             handleStop={(item) => {
-              handleRemove(item.id)
+              handleRemove(item.id);
             }}
             defaultValue={{
               name: "",
@@ -88,27 +88,10 @@ const SurveyType = () => {
                 ),
               },
               status: {
-                cell: (info) => (
-                  <Stack
-                    alignItems="center"
-                    justifyContent="center"
-                    sx={{
-                      borderRadius: "10px",
-                      width: "140px",
-                      height: "40px",
-                      backgroundColor:
-                        getStatus(info.getValue()) === adminStatus.running
-                          ? "var(--bg-color)"
-                          : "var(--bg-color2)",
-                      color:
-                        getStatus(info.getValue()) === adminStatus.running
-                          ? "var(--text-color)"
-                          : "var(--text-color2)",
-                    }}
-                  >
-                    {getStatus(info.getValue())}
-                  </Stack>
-                ),
+                cell: (info) => {
+                  const value = mapStatus[info.getValue() as Status];
+                  return <BadgeCustom color={value.color} value={value.text} />;
+                },
               },
             }}
           />
@@ -121,12 +104,12 @@ const SurveyType = () => {
           count={1}
           page={0}
           onPageChange={(event: any, value: number) => {
-            throw new Error("Function not implemented.")
+            throw new Error("Function not implemented.");
           }}
         />
       </Hidden>
     </AppsContainer>
-  )
-}
+  );
+};
 
-export default SurveyType
+export default SurveyType;
