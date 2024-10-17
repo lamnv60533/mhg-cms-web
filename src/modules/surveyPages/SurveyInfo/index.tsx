@@ -12,23 +12,21 @@ import { Hidden, Link, Typography } from "@mui/material";
 import { BsPlusLg } from "react-icons/bs";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
-import { useSurveyInfo } from "../../../hooks/useSurveyInfo";
 import AppLoader from "@crema/components/AppLoader";
+import { useSurveyInfo } from "../../../hooks/survey/useSurveyInfo";
 
 const SurveyInfo = () => {
   const { messages } = useIntl();
   const navigate = useNavigate();
 
-  const { loading, page, surveyInfo, total, handleRemove, handleStop } =
+  const { loading, page, surveyInfo, total,handleSearch, handleRemove, handleStop } =
     useSurveyInfo()
 
   return (
     <AppsContainer title={messages["survey.info.title"] as string}>
       <AppsHeader>
         <CardTableHeader
-          onSearch={function (e: string): void {
-            throw new Error("Function not implemented.");
-          }}
+          onSearch={handleSearch}
           onPageChange={(_, value: number) => {
             page.value = value
           }}

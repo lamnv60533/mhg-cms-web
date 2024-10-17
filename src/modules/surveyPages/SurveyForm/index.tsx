@@ -19,7 +19,7 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
   const location = useLocation()
   const { surveyProp } = location.state || {}
   const defaultValues = isEdit
-    ? { ...surveyProp, status: surveyProp.status ? "active" : "inactive" }
+    ? surveyProp
     : defaultSurveyInfo
   const { messages } = useIntl()
   const {

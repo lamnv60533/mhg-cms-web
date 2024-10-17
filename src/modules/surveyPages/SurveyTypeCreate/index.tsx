@@ -18,7 +18,7 @@ const SurveyTypeCreate = ({ isEdit }: SurveyTypeCreateProps) => {
   const location = useLocation()
   const { surveyProp } = location.state || {}
   const defaultValues = isEdit
-    ? { ...surveyProp, status: surveyProp.status ? "active" : "inactive" }
+    ? surveyProp
     : defaultSurveyType
   const { messages } = useIntl()
   const { methods, handleBack, onSubmit } = useSurveyTypeForm({ defaultValues })
