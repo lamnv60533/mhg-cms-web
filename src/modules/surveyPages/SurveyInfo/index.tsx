@@ -21,7 +21,7 @@ const SurveyInfo = () => {
     {
       name: "Đánh giá sản phẩm",
       description: "Mô tả 1",
-      status: "active",
+      status: "ACTIVE",
       note: "",
       date: "01/01/2024",
     },
@@ -96,7 +96,9 @@ const SurveyInfo = () => {
               status: {
                 cell: (info) => {
                   const value = mapStatus[info.getValue() as Status];
-                  return <BadgeCustom color={value.color} value={value.text} />;
+                  return (
+                    <BadgeCustom color={value?.color} value={value?.text} />
+                  );
                 },
               },
             }}

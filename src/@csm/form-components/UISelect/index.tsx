@@ -35,13 +35,13 @@ const UISelect = forwardRef(
               color: "#959FA3",
             },
             ".MuiOutlinedInput-notchedOutline": {
-              borderColor: fieldState.error ? "red" : "rgba(0, 0, 0, 0.12)",
+              borderColor: fieldState?.error ? "red" : "rgba(0, 0, 0, 0.12)",
             },
             "&:hover&.Mui-focused .MuiOutlinedInput-notchedOutline": {
               borderColor: "rgb(0, 95, 204)",
             },
             "&:hover .MuiOutlinedInput-notchedOutline": {
-              borderColor: fieldState.error ? "red" : "rgba(0, 0, 0, 0.12)",
+              borderColor: fieldState?.error ? "red" : "rgba(0, 0, 0, 0.12)",
             },
           }}
           MenuProps={{
@@ -62,7 +62,7 @@ const UISelect = forwardRef(
         </Select>
         {fieldState?.error && (
           <Box component={"span"} style={{ color: "red", fontSize: "12px" }}>
-            {fieldState.error.message}
+            {fieldState?.error.message}
           </Box>
         )}
       </Box>

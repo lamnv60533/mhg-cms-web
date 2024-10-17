@@ -1,8 +1,8 @@
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import MenuAction from "@csm/components/MenuAction";
+import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
 import { Box, Typography } from "@mui/material";
-import { useIntl } from "react-intl";
 import ReactPlayer from "react-player";
 import { useNavigate } from "react-router-dom";
 import Slider from "react-slick";
@@ -65,27 +65,17 @@ const settings = {
   slidesToScroll: 1,
   autoplay: false,
 };
-const options = {
-  width: "345px",
-  height: "246px",
-  playerVars: {
-    autoplay: 0, // Only autoplay the active slide
-    controls: 0,
-    showinfo: 0,
-    modestbranding: 0,
-    rel: 0,
-  },
-};
 
 const TrainingCellItem = ({
   item,
   onDelete,
+  onActive,
 }: {
   item: TrainingItem;
   onDelete: (id: string) => void;
+  onActive: (id: string, value: Status) => void;
 }) => {
   const navigate = useNavigate();
-  const { messages } = useIntl();
 
   return (
     <Box
@@ -135,22 +125,17 @@ const TrainingCellItem = ({
           <BadgeCustom
             height="fit-content"
             width="fit-content"
-            color="#0A8A30"
-            value={
-              (item.status_train
-                ? messages["common.active"]
-                : messages["common.inactive"]) as string
-            }
+            color={mapStatus[item.status]?.color}
+            value={mapStatus[item.status].text}
           />
           <MenuAction
             style={undefined}
             onEdit={function (): void {
               navigate(`/training/edit`, { state: { selectedProd: item } });
             }}
+            status={item.status}
             onDelete={() => onDelete(item.id)}
-            onStop={function (): void {
-              throw new Error("Function not implemented.");
-            }}
+            onStop={(value) => onActive(item.id, value)}
           />
         </Box>
       </Box>

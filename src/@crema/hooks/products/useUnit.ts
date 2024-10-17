@@ -34,7 +34,6 @@ const useUnit = () => {
     debounce(
       async (value: string) => {
         batch(() => {
-          console.log("handleSearch: ", value);
           name.value = value;
           page.value = 0;
         });

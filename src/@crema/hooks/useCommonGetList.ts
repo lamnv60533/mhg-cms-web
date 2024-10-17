@@ -1,10 +1,11 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { PER_PAGE } from "@csm/constants/AppConstant";
+import { Status } from "@csm/constants/AppEnums";
 import { BaseListResponse } from "@csm/constants/AppInterfaces";
 import { batch, useSignal } from "@preact/signals-react";
 import { debounce } from "lodash";
 import { useCallback, useEffect, useMemo } from "react";
-import { deleteDataApi, useGetDataApi } from "./APIHooks";
+import { deleteDataApi, patchDataApi, useGetDataApi } from "./APIHooks";
 
 const useCommonGetList = <T, D = T>({
   url,
@@ -32,6 +33,11 @@ const useCommonGetList = <T, D = T>({
 
   const handleRemove = async (id: string) => {
     await deleteDataApi(`${url}/${id}`, infoViewActionsContext);
+    getData();
+  };
+
+  const handleUpdateStatus = async (id: string, status: Status) => {
+    await patchDataApi(`${url}/${id}`, infoViewActionsContext, { status });
     getData();
   };
 
@@ -79,6 +85,7 @@ const useCommonGetList = <T, D = T>({
     loading,
     category,
     handleSearch,
+    handleUpdateStatus,
     handleRemove,
     setQueryParams,
   };
