@@ -1,6 +1,6 @@
-import React, { ReactNode } from 'react';
-import { styled } from '@mui/material/styles';
-import SimpleBarReact from 'simplebar-react';
+import { styled } from "@mui/material/styles";
+import React, { ReactNode } from "react";
+import SimpleBarReact from "simplebar-react";
 
 type AppsContentContainerProps = {
   children: ReactNode;
@@ -11,20 +11,17 @@ type AppsContentContainerProps = {
 };
 
 const AppsContentContainer: React.FC<AppsContentContainerProps> = styled(
-  SimpleBarReact,
+  SimpleBarReact
 )((props: AppsContentContainerProps) => {
   return {
-    width: '100%',
+    width: "100%",
     paddingTop: 8,
     paddingBottom: 8,
-    display: 'flex',
-    flexDirection: 'column',
-    height: `calc(100% - ${props.isDetailView ? 60 : 129}px)`,
-    [props.theme.breakpoints.up('sm')]: {
-      height: `calc(100% - ${props.fullView ? 0 : 60}px)`,
-    },
-    '& .simplebar-content': {
-      height: '100%',
+    display: "flex",
+    flexDirection: "column",
+    overflow: "auto",
+    "& .simplebar-content": {
+      height: "100%",
     },
   };
 });
