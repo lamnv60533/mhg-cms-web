@@ -39,6 +39,8 @@ const useSurvey = ({ defaultValues = defaultSurveyInfo }) => {
     defaultValues,
   })
 
+  console.log({ defaultValues })
+
   const handleBack = () => {
     navigate("/survey-info", { replace: true })
   }

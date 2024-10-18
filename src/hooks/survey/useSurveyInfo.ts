@@ -7,20 +7,15 @@ import { batch, useSignal } from "@preact/signals-react"
 import { debounce } from "lodash"
 import { useCallback, useEffect, useState } from "react"
 
-interface SurveyInfoResponse {
-  data: SurveyTable[]
-  statusCode?: number
-}
 
-const PATH_API = "surveys"
 
 export const useSurveyInfo = () => {
   const infoViewActionsContext = useInfoViewActionsContext()
-  const { data: orderData, ...props } = useCommonGetList<
+  const { data: surveyData, ...props } = useCommonGetList<
     SurveyTable,
     SurveyTable
   >({
-    url: "/surveys",
+    url: "/kind-survey",
     mapData: (item) => {
       return {
         id: item.id,
@@ -42,15 +37,10 @@ export const useSurveyInfo = () => {
       console.error(error)
     }
   }
-
-
-
-  
-
  
 
   return {
-    data: orderData,
+    data: surveyData,
     handleStop,
     ...props,
   }

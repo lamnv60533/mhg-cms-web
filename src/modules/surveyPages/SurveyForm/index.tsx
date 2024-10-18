@@ -1,8 +1,10 @@
 import { Fonts } from "@crema/constants/AppEnums"
 import IntlMessages from "@crema/helpers/IntlMessages"
+import useCommonGetList from "@crema/hooks/useCommonGetList"
 import ButtonRound from "@csm/components/Button/ButtonRound"
 import UIInput from "@csm/form-components/UIInput"
 import UISelect from "@csm/form-components/UISelect"
+import { SurveyTable } from "@csm/types/survey/SurveyType"
 import { Box } from "@mui/material"
 import { Controller, FormProvider } from "react-hook-form"
 import { useIntl } from "react-intl"
@@ -10,17 +12,37 @@ import { useLocation } from "react-router-dom"
 import useSurvey from "../../../hooks/survey/useSurvey"
 import { defaultSurveyInfo, optionStatus } from "../../../utils/constant"
 import FormContainer from "../components/FormContainer"
+import { useMemo } from "react"
 
 interface SurveyFormProps {
   isEdit?: boolean
 }
 
 const SurveyForm = ({ isEdit }: SurveyFormProps) => {
+  const { data: surveyKind, ...props } = useCommonGetList<
+    SurveyTable,
+    SurveyTable
+  >({
+    url: "/kind-survey",
+    mapData: (item) => {
+      return {
+        id: item.id,
+        name: item.name,
+      }
+    },
+  })
+  const optionSurveyKind = useMemo(() => {
+    return surveyKind.map((item) => ({
+      value: item.id,
+      label: item.name,
+    }))
+  }, [surveyKind])
+
+ 
+
   const location = useLocation()
   const { surveyProp } = location.state || {}
-  const defaultValues = isEdit
-    ? surveyProp
-    : defaultSurveyInfo
+  const defaultValues = isEdit ? surveyProp : defaultSurveyInfo
   const { messages } = useIntl()
   const {
     methods,
@@ -110,7 +132,7 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
             render={({ field, fieldState }) => (
               <UISelect
                 fieldState={fieldState}
-                options={optionStatus}
+                options={optionSurveyKind}
                 label={`${messages["survey.create.type"] as string}`}
                 {...field}
               />
