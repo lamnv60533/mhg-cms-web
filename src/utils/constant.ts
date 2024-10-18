@@ -35,10 +35,28 @@ export const defaultSurveyType = {
   note: "",
 }
 
+export const questionDefault = [
+  {
+    name: "",
+    answers: [""],
+    correct_answers: [""],
+    point: "0",
+    created_at: "",
+    updated_at: "",
+    modified_at: "",
+    modified_by: null,
+    is_required: true,
+    type: "",
+  },
+]
+
 export const defaultSurveyInfo = {
+  id: "",
   name: "",
+  type: null,
   describe: "",
-  status: "active",
   note: "",
+  status: "active",
   typeSurvey: "",
+  question_ids: [],
 }

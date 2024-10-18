@@ -19,8 +19,17 @@ import { useSurveyType } from "../../../hooks/survey/useSurveyType"
 const SurveyType = () => {
   const { messages } = useIntl()
   const navigate = useNavigate()
-  const { loading, page, data, total, handleSearch, handleRemove,handleStop } =
-    useSurveyType()
+  const {
+    loading,
+    page,
+    data,
+    total,
+    handleSearch,
+    handleRemove,
+    handleUpdateStatus,
+  } = useSurveyType()
+
+  console.log({ data })
 
   return (
     <AppsContainer title={messages["survey.type.title"] as string}>
@@ -69,14 +78,14 @@ const SurveyType = () => {
                 handleRemove(item.id)
               }}
               handleStop={(item: SurveyTable) => {
-               handleStop(item)
+                handleUpdateStatus(item.id, mapStatus[item.status].oposite)
               }}
               defaultValue={{
                 name: "",
                 describe: "",
-                status: "",
+                status: Status.active,
                 note: "",
-                date: "",
+                created_at: "",
               }}
               customColumns={{
                 name: {

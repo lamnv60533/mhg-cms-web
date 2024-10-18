@@ -1,8 +1,33 @@
+import { Status } from "@csm/constants/AppEnums";
+
 export type SurveyTable = {
   id?: string,
   name: string,
   describe?: string,
-  status?: string | boolean,
+  status?: Status,
   note?: string,
-  date?: string,
+  created_at?: string,
+  descriptions?: string,
+}
+
+export type Question = {
+  id: string;
+  name: string;
+  description?: string;
+  options?: string[];
+}
+
+export type SurveyInfoTable = {
+  category_type?: string ;
+  descriptions: string;
+  id: string;
+  images_link: string[];
+  kind_surveyId: string;
+  name: string;
+  note?: string ;
+  question_ids: Question[];
+  status: string;
+  type: string ;
+  videos_link: string[];
+  describe: string;
 }

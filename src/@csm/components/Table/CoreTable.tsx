@@ -27,6 +27,7 @@ import {
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { TbCaretUpDownFilled } from "react-icons/tb";
 import MenuAction from "../MenuAction";
+import { Status } from "@csm/constants/AppEnums";
 
 const StyledTableCell = styled(TableCell)(() => ({
   fontSize: 14,
@@ -161,6 +162,7 @@ export default function CoreTable<
                   {/* <Index isStop={isStop} /> */}
                   <MenuAction
                     style={undefined}
+                    status={row.original.status as Status}
                     onEdit={() => handleEdit(row.original)}
                     onDelete={() => handleRemove(row.original)}
                     onStop={() => handleStop(row.original)}

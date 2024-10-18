@@ -1,10 +1,11 @@
 import { Box, Checkbox, Radio, Typography } from "@mui/material"
 import { SurveyItem } from "./Survey.styles"
+import { QuestionEnum } from "@csm/constants/AppEnums"
 
 const SurveyOther = ({ type, isOther, onClick, onOther }) => {
   return (
     <SurveyItem>
-      {type === "checkbox" ? (
+      {type === QuestionEnum["MULTIPLE_CHOICE"] ? (
         <Checkbox disabled sx={{ width: "30px", color: "#C5C5C5" }} />
       ) : (
         <Radio disabled sx={{ width: "30px", color: "#C5C5C5" }} />

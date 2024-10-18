@@ -6,13 +6,13 @@ import UIInput from "@csm/form-components/UIInput"
 import UISelect from "@csm/form-components/UISelect"
 import { SurveyTable } from "@csm/types/survey/SurveyType"
 import { Box } from "@mui/material"
+import { useMemo } from "react"
 import { Controller, FormProvider } from "react-hook-form"
 import { useIntl } from "react-intl"
 import { useLocation } from "react-router-dom"
 import useSurvey from "../../../hooks/survey/useSurvey"
 import { defaultSurveyInfo, optionStatus } from "../../../utils/constant"
 import FormContainer from "../components/FormContainer"
-import { useMemo } from "react"
 
 interface SurveyFormProps {
   isEdit?: boolean
@@ -38,8 +38,6 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
     }))
   }, [surveyKind])
 
- 
-
   const location = useLocation()
   const { surveyProp } = location.state || {}
   const defaultValues = isEdit ? surveyProp : defaultSurveyInfo
@@ -60,7 +58,7 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
     handleRequired,
     handleDeleteQuestion,
     handleCopyQuestion,
-  } = useSurvey({ defaultValues })
+  } = useSurvey({ valueSurveys: defaultValues, isEdit })
 
   return (
     <Box>

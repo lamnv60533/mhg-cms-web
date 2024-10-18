@@ -1,3 +1,4 @@
+import { QuestionEnum } from "@csm/constants/AppEnums"
 import { Box, MenuItem, SelectChangeEvent } from "@mui/material"
 import { DndProvider } from "react-dnd"
 import { HTML5Backend } from "react-dnd-html5-backend"
@@ -21,10 +22,22 @@ import DragIcon from "/src/assets/icon/drag.svg"
 import RadioIcon from "/src/assets/icon/radio_icon.svg"
 
 const optionSelect = [
-  { value: "MULTIPLE_CHOICE", label: "Nhiều lựa chọn", icon: CheckBoxIcon },
-  { value: "SINGLE_CHOICE", label: "Một lựa chọn", icon: RadioIcon },
-  { value: "SHORT_ANSWER", label: "Trả lời ngắn", icon: AnswerIcon },
-  { value: "GET_PICTURE", label: "Chụp hình", icon: CameraIcon },
+  {
+    value: QuestionEnum["MULTIPLE_CHOICE"],
+    label: "Nhiều lựa chọn",
+    icon: CheckBoxIcon,
+  },
+  {
+    value: QuestionEnum["SINGLE_CHOICE"],
+    label: "Một lựa chọn",
+    icon: RadioIcon,
+  },
+  {
+    value: QuestionEnum["SHORT_ANSWER"],
+    label: "Trả lời ngắn",
+    icon: AnswerIcon,
+  },
+  { value: QuestionEnum["GET_PICTURE"], label: "Chụp hình", icon: CameraIcon },
 ]
 
 const FormContainer = (props) => {
@@ -52,7 +65,7 @@ const FormContainer = (props) => {
 
   const renderQuestion = ({ type, id, answerId, valueAnswer, isOther }) => {
     switch (type) {
-      case "checkbox":
+      case QuestionEnum["MULTIPLE_CHOICE"]:
         return (
           <SurveyCheckbox
             valueAnswer={valueAnswer}
@@ -67,22 +80,27 @@ const FormContainer = (props) => {
             }
           />
         )
-      case "radio":
+      case QuestionEnum["SINGLE_CHOICE"]:
         return (
           <SurveyRadio
             valueAnswer={valueAnswer}
             isOther={isOther}
-            onDelete={() => handleDeleteAnswer(id, answerId)}
+            onDelete={() =>
+              isOther
+                ? handleUpdateOtherAnswer(id, false)
+                : handleDeleteAnswer(id, answerId)
+            }
             onAnswer={(e: React.ChangeEvent<HTMLInputElement>) =>
               handleChangeAnswer(e, id, answerId)
             }
           />
         )
-      case "input":
+      case QuestionEnum["SHORT_ANSWER"]:
         return <SurveyAnswer />
-      case "img":
+      case QuestionEnum["GET_PICTURE"]:
         return (
           <SurveyImg
+          valueAnswer={valueAnswer}
             onAnswer={(e: SelectChangeEvent<string>) =>
               handleChangeAnswer(
                 e as React.ChangeEvent<HTMLInputElement>,
@@ -172,7 +190,7 @@ const FormContainer = (props) => {
                           type: survey.type,
                           id: survey.id,
                           answerId: index,
-                          valueAnswer: answer.title,
+                          valueAnswer: answer,
                           isOther: answer?.isOther,
                         })}
                       </Box>
@@ -188,8 +206,8 @@ const FormContainer = (props) => {
                         })}
                       </Box>
                     )}
-                    {(survey.type === "checkbox" ||
-                      survey.type === "radio") && (
+                    {(survey.type === QuestionEnum["MULTIPLE_CHOICE"] ||
+                      survey.type === QuestionEnum["SINGLE_CHOICE"]) && (
                       <SurveyOther
                         type={survey.type}
                         isOther={survey?.isOther}

@@ -912,7 +912,7 @@
   "table.survey.describe": "Description",
   "table.survey.status": "Status",
   "table.survey.note": "Note",
-  "table.survey.date": "Creation Date",
+  "table.survey.created_at": "Creation Date",
   "training.add": "Add New Training",
   "training.edit": "Edit Training",
   "training.online": "Online",

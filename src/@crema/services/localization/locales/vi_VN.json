@@ -937,7 +937,7 @@
   "table.survey.describe": "Mô Tả",
   "table.survey.status": "Trạng thái",
   "table.survey.note": "Ghi chú",
-  "table.survey.date": "Ngày tạo",
+  "table.survey.created_at": "Ngày tạo",
   "superAdmin.user.create": "Tạo Mới",
   "superAdmin.user.exportExcel": "Xuất File Excel",
   "table.screenDataList.functionScreen": "Màn hình chức năng",
