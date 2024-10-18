@@ -166,13 +166,25 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
         if (survey.isOther) {
           answers.push("khác")
         }
-        return {
-          name: survey.question,
-          type: survey.type,
-          answers: answers,
-          is_required: survey.isRequired,
-          correct_answers: [""],
-          point: 0,
+        if (isEdit) {
+          return {
+            id: survey.id,
+            name: survey.question,
+            type: survey.type,
+            answers: answers,
+            is_required: survey.isRequired,
+            correct_answers: [""],
+            point: 0,
+          }
+        } else {
+          return {
+            name: survey.question,
+            type: survey.type,
+            answers: answers,
+            is_required: survey.isRequired,
+            correct_answers: [""],
+            point: 0,
+          }
         }
       }),
     }
