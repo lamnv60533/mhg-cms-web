@@ -126,6 +126,7 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
           />
           <Controller
             name="typeSurvey"
+            rules={{ required: "Trường này bắt buộc chọn" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UISelect
