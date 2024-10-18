@@ -1,4 +1,6 @@
 import { defaultTheme } from "@crema/constants/defaultConfig";
+import { mapStatus, Status } from "@csm/constants/AppEnums";
+import { RestartAlt } from "@mui/icons-material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { Box } from "@mui/material";
 import Button from "@mui/material/Button";
@@ -14,7 +16,8 @@ interface MenuActionProps {
   style: CSSProperties;
   onEdit: () => void;
   onDelete: () => void;
-  onStop: () => void;
+  onStop?: (value: Status) => void;
+  status?: Status;
 }
 
 const StyledMenu = styled((props: MenuProps) => (
@@ -58,7 +61,13 @@ const StyledMenu = styled((props: MenuProps) => (
   },
 }));
 
-const MenuAction = ({ style, onEdit, onDelete, onStop }: MenuActionProps) => {
+const MenuAction = ({
+  status = Status.active,
+  style,
+  onEdit,
+  onDelete,
+  onStop,
+}: MenuActionProps) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -67,7 +76,6 @@ const MenuAction = ({ style, onEdit, onDelete, onStop }: MenuActionProps) => {
   const handleClose = () => {
     setAnchorEl(null);
   };
-
   const handleAction = (action: () => void) => {
     setAnchorEl(null);
     action();
@@ -130,12 +138,16 @@ const MenuAction = ({ style, onEdit, onDelete, onStop }: MenuActionProps) => {
             color: "#777D7F",
           }}
           onClick={() => {
-            handleAction(onStop);
+            handleAction(() => onStop(mapStatus[status]?.oposite));
           }}
           disableRipple
         >
-          <img src={StopIcon} alt="" />
-          Ngưng hoạt động
+          {status == Status.active ? (
+            <img src={StopIcon} alt="" />
+          ) : (
+            <RestartAlt />
+          )}
+          {mapStatus[mapStatus[status]?.oposite]?.text}
         </MenuItem>
       </StyledMenu>
     </Box>

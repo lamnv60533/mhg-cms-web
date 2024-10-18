@@ -11,21 +11,19 @@ import { useIntl } from "react-intl";
 
 const ProductUnits = () => {
   const { messages } = useIntl();
-  const { data } = useUnit();
+  const { data, handleSearch, page, total } = useUnit();
 
   return (
     <AppsContainer title={messages["sidebar.data.unitsInfo"] as string}>
       <AppsHeader>
         <CardTableHeader
-          onSearch={function (e: string): void {
-            throw new Error("Function not implemented.");
-          }}
-          onPageChange={function (event: any, value: number): void {
-            throw new Error("Function not implemented.");
+          onSearch={handleSearch}
+          onPageChange={(_, value: number) => {
+            page.value = value;
           }}
           listLength={data.length}
-          totalProducts={1}
-          page={0}
+          totalProducts={total}
+          page={page.value}
         />
       </AppsHeader>
       <AppsContent

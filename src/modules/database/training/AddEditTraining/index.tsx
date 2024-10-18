@@ -9,6 +9,7 @@ import IntlMessages from "@crema/helpers/IntlMessages";
 import useTrainingAddEdit from "@crema/hooks/training/useTrainingAddEdit";
 import { categories } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
+import { Status } from "@csm/constants/AppEnums";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
 import FormContainer from "@csm/form-components/FormContainer";
 import UIInput from "@csm/form-components/UIInput";
@@ -30,7 +31,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
   const { control, handleSubmit } = useForm({
     defaultValues: {
       name: selectedProd?.name,
-      status_train: selectedProd?.status_train,
+      status: selectedProd?.status ?? Status.active,
       form_train: TrainingType.ONLINE,
       link_thumbnail: selectedProd?.link_thumbnail,
       link_URL: selectedProd?.link_URL,
@@ -48,7 +49,6 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
     addEditTraining({
       ...data,
       link_thumbnail: data.link_thumbnail ?? getThumbnailImg(data.link_URL),
-      status_train: Boolean(data.status_train),
       sub_categories: data.sub_categories.map((item) => ({
         id: item,
       })),
@@ -192,20 +192,20 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                   )}
                 />
                 <Controller
-                  name="status_train"
+                  name="status"
                   rules={{ required: "Trạng thái không được để trống" }}
                   control={control}
                   render={({ field, fieldState }) => (
                     <UISelect
                       fieldState={fieldState}
-                      name="status_train"
+                      name="status"
                       options={[
                         {
-                          value: "true",
+                          value: Status.active,
                           label: messages["common.active"].toString(),
                         },
                         {
-                          value: "false",
+                          value: Status.inactive,
                           label: messages["common.inactive"].toString(),
                         },
                       ]}

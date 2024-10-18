@@ -19,10 +19,19 @@ const Training = () => {
   const navigate = useNavigate();
   const { messages } = useIntl();
   const [selectedItem, setSelectedItem] = useState(-1);
-  const { loading, data, total, page, category, handleRemove, handleSearch } =
-    useCommonGetList<TrainingItem>({
-      url: "/training",
-    });
+  const {
+    loading,
+    data,
+    total,
+    page,
+    category,
+    handleRemove,
+    handleUpdateStatus,
+    handleSearch,
+  } = useCommonGetList<TrainingItem>({
+    url: "/training",
+  });
+
   const handleButtonClick = (item: number) => {
     batch(() => {
       category.value = item;
@@ -83,6 +92,7 @@ const Training = () => {
               <TrainingCellItem
                 key={item.id}
                 item={item}
+                onActive={handleUpdateStatus}
                 onDelete={handleRemove}
               />
             ))}

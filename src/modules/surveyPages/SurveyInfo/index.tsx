@@ -93,7 +93,7 @@ const SurveyInfo = () => {
                 status: {
                   cell: (info) => {
                     const value = mapStatus[info.getValue() as Status];
-                    return <BadgeCustom color={value.color} value={value.text} />;
+                    return <BadgeCustom color={value?.color} value={value?.text} />
                   },
                 },
               }}

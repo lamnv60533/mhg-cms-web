@@ -1,4 +1,5 @@
 import { Dayjs } from "dayjs";
+import { Status } from "./AppEnums";
 
 export interface UserForm {
   lastName: string;
@@ -64,7 +65,7 @@ export interface TrainingItem {
   target: string;
   object_train: string;
   content: string;
-  status_train: boolean;
+  status: Status;
   form_train: string;
   link_thumbnail?: string;
   link_URL: string;

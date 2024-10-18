@@ -34,7 +34,6 @@ const useUnit = () => {
     debounce(
       async (value: string) => {
         batch(() => {
-          console.log("handleSearch: ", value);
           name.value = value;
           page.value = 0;
         });
@@ -60,7 +59,7 @@ const useUnit = () => {
 
   return {
     data,
-    total: apiData.data ?? 0,
+    total: apiData.data?.length ?? 0,
     page: page,
     initialUrl,
     loading,
