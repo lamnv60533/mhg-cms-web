@@ -6,19 +6,9 @@ import { Box } from "@mui/material"
 import { Controller, FormProvider, useForm } from "react-hook-form"
 import { useIntl } from "react-intl"
 import { useNavigate } from "react-router-dom"
-import * as yup from "yup"
 import UIInput from "../../../@csm/form-components/UIInput"
 import UISelect from "../../../@csm/form-components/UISelect"
 import { bankList } from "../../../utils/constant"
-import { yupResolver } from "@hookform/resolvers/yup"
-
-const schema = yup.object({
-  bank: yup.string().required("Vui lòng chọn ngân hàng"),
-  accountNumber: yup.string().required("Vui lòng nhập số tài khoản"),
-  accountName: yup.string().required("Vui lòng nhập tên tài khoản"),
-  status: yup.string().required("Vui lòng chọn trạng thái"),
-  note: yup.string(),
-})
 
 const BankInfoCreate = () => {
   const { messages } = useIntl()
@@ -31,7 +21,6 @@ const BankInfoCreate = () => {
       status: "",
       note: "",
     },
-    resolver: yupResolver(schema),
   })
 
   const handleBack = () => {
@@ -81,11 +70,12 @@ const BankInfoCreate = () => {
         >
           <Controller
             name="bank"
+            rules={{ required: "Vui lòng chọn ngân hàng" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <SelectionSearch
                 name="bank"
-                label={`${messages["settings.bank.bank"] as string} (*)`}
+                label={`${messages["settings.bank.bank"]}`}
                 placeholder={messages["settings.bank.bank"] as string}
                 options={bankList}
               />
@@ -93,6 +83,7 @@ const BankInfoCreate = () => {
           />
           <Controller
             name="accountNumber"
+            rules={{ required: "Vui lòng nhập số tài khoản" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
@@ -106,6 +97,7 @@ const BankInfoCreate = () => {
           />
           <Controller
             name="accountName"
+            rules={{ required: "Vui lòng nhập tên tài khoản" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
@@ -133,7 +125,7 @@ const BankInfoCreate = () => {
                     label: "Ngưng sử dụng",
                   },
                 ]}
-                label={`${messages["settings.bank.status"] as string} (*)`}
+                label={`${messages["settings.bank.status"] as string}`}
               />
             )}
           />
