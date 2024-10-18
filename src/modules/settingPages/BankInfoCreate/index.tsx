@@ -1,27 +1,46 @@
-import { Fonts } from "@crema/constants/AppEnums";
-import IntlMessages from "@crema/helpers/IntlMessages";
-import ButtonRound from "@csm/components/Button/ButtonRound";
-import SelectionSearch from "@csm/components/Selection/SelectionSearch";
-import { Box } from "@mui/material";
-import { Controller, FormProvider, useForm } from "react-hook-form";
-import { useIntl } from "react-intl";
-import { useNavigate } from "react-router-dom";
-import UIInput from "../../../@csm/form-components/UIInput";
-import UISelect from "../../../@csm/form-components/UISelect";
-import { bankList } from "../../../utils/constant";
+import { Fonts } from "@crema/constants/AppEnums"
+import IntlMessages from "@crema/helpers/IntlMessages"
+import ButtonRound from "@csm/components/Button/ButtonRound"
+import SelectionSearch from "@csm/components/Selection/SelectionSearch"
+import { Box } from "@mui/material"
+import { Controller, FormProvider, useForm } from "react-hook-form"
+import { useIntl } from "react-intl"
+import { useNavigate } from "react-router-dom"
+import * as yup from "yup"
+import UIInput from "../../../@csm/form-components/UIInput"
+import UISelect from "../../../@csm/form-components/UISelect"
+import { bankList } from "../../../utils/constant"
+import { yupResolver } from "@hookform/resolvers/yup"
+
+const schema = yup.object({
+  bank: yup.string().required("Vui lòng chọn ngân hàng"),
+  accountNumber: yup.string().required("Vui lòng nhập số tài khoản"),
+  accountName: yup.string().required("Vui lòng nhập tên tài khoản"),
+  status: yup.string().required("Vui lòng chọn trạng thái"),
+  note: yup.string(),
+})
 
 const BankInfoCreate = () => {
-  const { messages } = useIntl();
-  const navigate = useNavigate();
-  const methods = useForm();
+  const { messages } = useIntl()
+  const navigate = useNavigate()
+  const methods = useForm({
+    defaultValues: {
+      bank: "",
+      accountNumber: "",
+      accountName: "",
+      status: "",
+      note: "",
+    },
+    resolver: yupResolver(schema),
+  })
 
   const handleBack = () => {
-    navigate(-1);
-  };
+    navigate(-1)
+  }
 
   const onSubmit = (data) => {
-    console.log(data);
-  };
+    console.log(data)
+  }
 
   return (
     <>
@@ -134,7 +153,7 @@ const BankInfoCreate = () => {
         </Box>
       </FormProvider>
     </>
-  );
-};
+  )
+}
 
-export default BankInfoCreate;
+export default BankInfoCreate

@@ -1,13 +1,16 @@
 import { Fonts } from "@crema/constants/AppEnums"
 import IntlMessages from "@crema/helpers/IntlMessages"
+import useCommonGetList from "@crema/hooks/useCommonGetList"
 import ButtonRound from "@csm/components/Button/ButtonRound"
 import UIInput from "@csm/form-components/UIInput"
 import UISelect from "@csm/form-components/UISelect"
+import { SurveyTable } from "@csm/types/survey/SurveyType"
 import { Box } from "@mui/material"
+import { useMemo } from "react"
 import { Controller, FormProvider } from "react-hook-form"
 import { useIntl } from "react-intl"
 import { useLocation } from "react-router-dom"
-import useSurvey from "../../../hooks/useSurvey"
+import useSurvey from "../../../hooks/survey/useSurvey"
 import { defaultSurveyInfo, optionStatus } from "../../../utils/constant"
 import FormContainer from "../components/FormContainer"
 
@@ -16,6 +19,25 @@ interface SurveyFormProps {
 }
 
 const SurveyForm = ({ isEdit }: SurveyFormProps) => {
+  const { data: surveyKind, ...props } = useCommonGetList<
+    SurveyTable,
+    SurveyTable
+  >({
+    url: "/kind-survey",
+    mapData: (item) => {
+      return {
+        id: item.id,
+        name: item.name,
+      }
+    },
+  })
+  const optionSurveyKind = useMemo(() => {
+    return surveyKind.map((item) => ({
+      value: item.id,
+      label: item.name,
+    }))
+  }, [surveyKind])
+
   const location = useLocation()
   const { surveyProp } = location.state || {}
   const defaultValues = isEdit ? surveyProp : defaultSurveyInfo
@@ -36,7 +58,7 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
     handleRequired,
     handleDeleteQuestion,
     handleCopyQuestion,
-  } = useSurvey({ defaultValues })
+  } = useSurvey({ valueSurveys: defaultValues, isEdit })
 
   return (
     <Box>
@@ -78,6 +100,7 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
         >
           <Controller
             name="name"
+            rules={{ required: "Trường này bắt buộc nhập" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
@@ -89,14 +112,15 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
             )}
           />
           <Controller
-            name="description"
+            name="describe"
+            rules={{ required: "Trường này bắt buộc nhập" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
                 field={field}
                 fieldState={fieldState}
-                label={`${messages["survey.create.description"] as string}`}
-                placeholder={messages["survey.create.description"] as string}
+                label={`${messages["survey.create.describe"] as string}`}
+                placeholder={messages["survey.create.describe"] as string}
               />
             )}
           />
@@ -106,7 +130,7 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
             render={({ field, fieldState }) => (
               <UISelect
                 fieldState={fieldState}
-                options={optionStatus}
+                options={optionSurveyKind}
                 label={`${messages["survey.create.type"] as string}`}
                 {...field}
               />
