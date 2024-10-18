@@ -21,10 +21,10 @@ import DragIcon from "/src/assets/icon/drag.svg"
 import RadioIcon from "/src/assets/icon/radio_icon.svg"
 
 const optionSelect = [
-  { value: "checkbox", label: "Nhiều lựa chọn", icon: CheckBoxIcon },
-  { value: "radio", label: "Một lựa chọn", icon: RadioIcon },
-  { value: "input", label: "Trả lời ngắn", icon: AnswerIcon },
-  { value: "img", label: "Chụp hình", icon: CameraIcon },
+  { value: "MULTIPLE_CHOICE", label: "Nhiều lựa chọn", icon: CheckBoxIcon },
+  { value: "SINGLE_CHOICE", label: "Một lựa chọn", icon: RadioIcon },
+  { value: "SHORT_ANSWER", label: "Trả lời ngắn", icon: AnswerIcon },
+  { value: "GET_PICTURE", label: "Chụp hình", icon: CameraIcon },
 ]
 
 const FormContainer = (props) => {

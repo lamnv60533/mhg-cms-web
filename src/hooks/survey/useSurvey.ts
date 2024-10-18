@@ -137,9 +137,17 @@ const useSurvey = ({ defaultValues = defaultSurveyInfo }) => {
   }
 
   const handleSubmit = (data) => {
-    console.log({ surveyData })
     const totalData = {
       ...data,
+      name: data.name,
+      imagesLink: [
+        "https://example.com/image1.jpg",
+        "https://example.com/image2.jpg",
+      ],
+      videosLink: ["https://example.com/video1.mp4"],
+      descriptions: data.describe,
+      note: data.note,
+      status: data.status,
       questionIds: surveyData.map((survey) => {
         const answers = [...survey.answers.map((answer) => answer.title)]
         if (survey.isOther) {
@@ -150,6 +158,8 @@ const useSurvey = ({ defaultValues = defaultSurveyInfo }) => {
           type: survey.type,
           answers: answers,
           is_required: survey.isRequired,
+          correct_answer: "",
+          point: 0,
         }
       }),
     }

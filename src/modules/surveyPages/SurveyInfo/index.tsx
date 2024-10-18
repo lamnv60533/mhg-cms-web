@@ -19,7 +19,7 @@ const SurveyInfo = () => {
   const { messages } = useIntl();
   const navigate = useNavigate();
 
-  const { loading, page, surveyInfo, total,handleSearch, handleRemove, handleStop } =
+  const {loading, page, data, total, handleSearch, handleRemove,handleStop } =
     useSurveyInfo()
 
   return (
@@ -30,7 +30,7 @@ const SurveyInfo = () => {
           onPageChange={(_, value: number) => {
             page.value = value
           }}
-          listLength={surveyInfo.length}
+          listLength={data.length}
           totalProducts={total}
           page={page.value}
           trailingButton={
@@ -60,7 +60,7 @@ const SurveyInfo = () => {
           ) : (
             <CoreTable
               tableName="survey"
-              tableData={surveyInfo}
+              tableData={data}
               isOrderAction
               defaultValue={{
                 name: "",

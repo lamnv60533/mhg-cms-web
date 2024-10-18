@@ -1,5 +1,5 @@
 export type SurveyTable = {
-  id?: number
+  id?: string,
   name: string,
   describe?: string,
   status?: string | boolean,

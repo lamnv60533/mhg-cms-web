@@ -19,15 +19,8 @@ import { useSurveyType } from "../../../hooks/survey/useSurveyType"
 const SurveyType = () => {
   const { messages } = useIntl()
   const navigate = useNavigate()
-  const {
-    loading,
-    page,
-    surveyType,
-    total,
-    handleSearch,
-    handleRemove,
-    handleStop,
-  } = useSurveyType()
+  const { loading, page, data, total, handleSearch, handleRemove,handleStop } =
+    useSurveyType()
 
   return (
     <AppsContainer title={messages["survey.type.title"] as string}>
@@ -37,7 +30,7 @@ const SurveyType = () => {
           onPageChange={(_, value: number) => {
             page.value = value
           }}
-          listLength={surveyType?.length}
+          listLength={data?.length}
           totalProducts={total}
           page={0}
           trailingButton={
@@ -67,7 +60,7 @@ const SurveyType = () => {
           ) : (
             <CoreTable
               tableName="survey"
-              tableData={Array.isArray(surveyType) ? surveyType : []}
+              tableData={Array.isArray(data) ? data : []}
               isOrderAction
               handleEdit={(item: SurveyTable) => {
                 navigate(`/survey-type/edit/`, { state: { surveyProp: item } })
@@ -76,7 +69,7 @@ const SurveyType = () => {
                 handleRemove(item.id)
               }}
               handleStop={(item: SurveyTable) => {
-                handleStop(item)
+               handleStop(item)
               }}
               defaultValue={{
                 name: "",

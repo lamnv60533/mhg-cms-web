@@ -21,9 +21,8 @@ export const useSurveyTypeForm = ({ defaultValues = defaultSurveyType }) => {
     status: string
     note: string
   }) => {
-    const dataPost = { ...data, status: data.status === "active" }
     try {
-      await postDataApi("/kind-survey", infoViewActionsContext, dataPost)
+      await postDataApi("kind-survey", infoViewActionsContext, data)
       infoViewActionsContext.showMessage("Survey type created successfully!")
       navigate("/survey-type")
     } catch (error) {

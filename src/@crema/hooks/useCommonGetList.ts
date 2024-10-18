@@ -35,6 +35,7 @@ const useCommonGetList = <T, D = T>({
     getData();
   };
 
+
   const [{ apiData, initialUrl, loading }, { setQueryParams }] = useGetDataApi<
     BaseListResponse<T>
   >(
@@ -79,6 +80,7 @@ const useCommonGetList = <T, D = T>({
     loading,
     category,
     handleSearch,
+    getData,
     handleRemove,
     setQueryParams,
   };
