@@ -1,4 +1,3 @@
-import AppLoader from "@crema/components/AppLoader"
 import AppsContainer from "@crema/components/AppsContainer"
 import AppsContent from "@crema/components/AppsContainer/AppsContent"
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
@@ -64,52 +63,49 @@ const SurveyType = () => {
         }}
       >
         <AppTableContainer>
-          {loading ? (
-            <AppLoader />
-          ) : (
-            <CoreTable
-              tableName="survey"
-              tableData={Array.isArray(data) ? data : []}
-              isOrderAction
-              handleEdit={(item: SurveyTable) => {
-                navigate(`/survey-type/edit/`, { state: { surveyProp: item } })
-              }}
-              handleRemove={(item: SurveyTable) => {
-                handleRemove(item.id)
-              }}
-              handleStop={(item: SurveyTable) => {
-                handleUpdateStatus(item.id, mapStatus[item.status].oposite)
-              }}
-              defaultValue={{
-                name: "",
-                describe: "",
-                status: Status.active,
-                note: "",
-                created_at: "",
-              }}
-              customColumns={{
-                name: {
-                  cell: (info) => (
-                    <Link
-                      sx={{
-                        textDecoration: "none",
-                      }}
-                    >
-                      {info.getValue()}
-                    </Link>
-                  ),
+          <CoreTable
+            loading={loading}
+            tableName="survey"
+            tableData={Array.isArray(data) ? data : []}
+            isOrderAction
+            handleEdit={(item: SurveyTable) => {
+              navigate(`/survey-type/edit/`, { state: { surveyProp: item } })
+            }}
+            handleRemove={(item: SurveyTable) => {
+              handleRemove(item.id)
+            }}
+            handleStop={(item: SurveyTable) => {
+              handleUpdateStatus(item.id, mapStatus[item.status].oposite)
+            }}
+            defaultValue={{
+              name: "",
+              describe: "",
+              status: Status.active,
+              note: "",
+              created_at: "",
+            }}
+            customColumns={{
+              name: {
+                cell: (info) => (
+                  <Link
+                    sx={{
+                      textDecoration: "none",
+                    }}
+                  >
+                    {info.getValue()}
+                  </Link>
+                ),
+              },
+              status: {
+                cell: (info) => {
+                  const value = mapStatus[info.getValue() as Status]
+                  return (
+                    <BadgeCustom color={value?.color} value={value?.text} />
+                  )
                 },
-                status: {
-                  cell: (info) => {
-                    const value = mapStatus[info.getValue() as Status]
-                    return (
-                      <BadgeCustom color={value?.color} value={value?.text} />
-                    )
-                  },
-                },
-              }}
-            />
-          )}
+              },
+            }}
+          />
         </AppTableContainer>
       </AppsContent>
 
