@@ -1,20 +1,31 @@
 import React from "react";
 import { useIntl } from "react-intl";
 import { Hidden } from "@mui/material";
-import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
 import Box from "@mui/material/Box";
 import Container from "@csm/components/Container";
 import AdminHeader from "@csm/components/AdminHeader";
-import CoreTable from "@csm/components/Table/CoreTable.tsx";
+import CoreTable from "@csm/components/Table/CoreTable";
 import { ADD_ROLE } from "@csm/constants/AppConstant.ts";
 import { useRoleList } from "@crema/hooks/superAdmin/useRoleList.ts";
+import AppTableContainer from "@crema/components/AppTableContainer";
 
 const Roles = () => {
   const { messages } = useIntl();
 
-  const { roles, roleCount, page, onPageChange, onSearchCustomer } =
+  const { page, roles, roleCount, onPageChange, onSearchCustomer } =
     useRoleList();
+  // const {
+  //   loading,
+  //   data: roles,
+  //   total: roleCount,
+  //   page,
+  //   category,
+  //   handleRemove,
+  //   handleSearch,
+  // } = useCommonGetList<RoleType, RoleDataType>({
+  //   url: "/api/admin/roles",
+  // });
 
   return (
     <Container
@@ -31,12 +42,10 @@ const Roles = () => {
         navigateUrl={ADD_ROLE}
       />
 
-      <AppsContent
-        sx={{
-          paddingTop: 2.5,
-          paddingBottom: 2.5,
-        }}
-      >
+      {/*{loading ? (*/}
+      {/*  <AppLoader />*/}
+      {/*) : (*/}
+      <AppTableContainer>
         <CoreTable
           tableName="roleList"
           tableData={roles}
@@ -65,7 +74,8 @@ const Roles = () => {
             },
           }}
         />
-      </AppsContent>
+      </AppTableContainer>
+      {/*)}*/}
 
       <Hidden smUp>
         <AppsPagination

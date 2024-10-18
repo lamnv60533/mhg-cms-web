@@ -1,7 +1,6 @@
 import React from "react";
 
 import { Box, BoxProps, Hidden, useMediaQuery, useTheme } from "@mui/material";
-import { ButtonAdmin } from "@csm/components/Button/ButtonAdmin.tsx";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import { ADD_USER } from "@csm/constants/AppConstant.ts";
 import AppsPagination from "@crema/components/AppsPagination";
@@ -10,6 +9,7 @@ import { useIntl } from "react-intl";
 import ExcelFileIcon from "/assets/images/ExcelFile_Icon.svg";
 import plusIcon from "/assets/images/Plus.svg";
 import SearchBar from "@csm/components/SearchBar";
+import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
 
 type AdminHeaderProps = {
   page: number;
@@ -75,7 +75,7 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
             ml: "auto",
           }}
         >
-          <ButtonAdmin
+          <ButtonRound
             variant="contained"
             sx={{
               backgroundColor: "var(--text-color)",
@@ -87,12 +87,13 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
                 marginRight: matches ? "8px" : "0",
                 marginLeft: matches ? "-4px" : "0",
               },
+              borderRadius: "30px",
             }}
             startIcon={<img src={ExcelFileIcon} alt={"ExcelFile icon"} />}
           >
             {matches ? <IntlMessages id="superAdmin.user.exportExcel" /> : ""}
-          </ButtonAdmin>
-          <ButtonAdmin
+          </ButtonRound>
+          <ButtonRound
             variant="contained"
             onClick={() => navigate(navigateUrl)}
             sx={{
@@ -101,11 +102,13 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
                 marginRight: matches ? "8px" : "0",
                 marginLeft: matches ? "-4px" : "0",
               },
+              borderRadius: "30px",
+              ml: "10px",
             }}
             startIcon={<img src={plusIcon} alt={"plus icon"} />}
           >
             {matches ? <IntlMessages id="superAdmin.user.create" /> : ""}
-          </ButtonAdmin>
+          </ButtonRound>
           <Hidden smDown>
             <AppsPagination
               rowsPerPage={10}
