@@ -1,6 +1,6 @@
 import { Box, Checkbox, ListSubheader, Stack } from "@mui/material";
 import React, { useState } from "react";
-import { Category, Customer } from "@csm/constants/AppInterfaces.ts";
+import { CategoryAssign, Customer } from "@csm/constants/AppInterfaces.ts";
 import { useIntl } from "react-intl";
 import AppGridContainer from "@crema/components/AppGridContainer";
 import Grid from "@mui/material/Grid";
@@ -55,7 +55,7 @@ export const CustomerCategoryAssignTab = () => {
   const checkedIcon = <CheckBox fontSize="small" />;
   const [collapsedGroups, setCollapsedGroups] = useState({});
   const [categorySelectedItems, setCategorySelectedItems] = useState<
-    Category[]
+    CategoryAssign[]
   >([]);
   const [customerSelectedItems, setCustomerSelectedItems] = useState<
     Customer[]
@@ -67,17 +67,17 @@ export const CustomerCategoryAssignTab = () => {
     }));
   };
 
-  const isGroupSelected = (groupOptions: Category[]) => {
+  const isGroupSelected = (groupOptions: CategoryAssign[]) => {
     return groupOptions.every((option) =>
       categorySelectedItems.includes(option),
     );
   };
 
   const handleSelectAll = (
-    groupOptions: Category[],
+    groupOptions: CategoryAssign[],
     field: ControllerRenderProps<FieldValues, "categories">,
   ) => {
-    let newSelectedItems: Category[];
+    let newSelectedItems: CategoryAssign[];
     const allSelected = isGroupSelected(groupOptions);
 
     if (allSelected) {
@@ -156,7 +156,7 @@ export const CustomerCategoryAssignTab = () => {
                 renderGroup={(params) => {
                   const { group, children } = params;
                   const isCollapsed = collapsedGroups[group] || false;
-                  const groupOptions: Category[] = options2.filter(
+                  const groupOptions: CategoryAssign[] = options2.filter(
                     (option) => option.group === group,
                   );
 
