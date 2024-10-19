@@ -85,6 +85,7 @@ const useCommonGetList = <T, D = T>({
     loading,
     category,
     handleSearch,
+    getData,
     handleUpdateStatus,
     handleRemove,
     setQueryParams,

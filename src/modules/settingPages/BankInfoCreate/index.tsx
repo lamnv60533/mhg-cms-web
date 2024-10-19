@@ -1,27 +1,35 @@
-import { Fonts } from "@crema/constants/AppEnums";
-import IntlMessages from "@crema/helpers/IntlMessages";
-import ButtonRound from "@csm/components/Button/ButtonRound";
-import SelectionSearch from "@csm/components/Selection/SelectionSearch";
-import { Box } from "@mui/material";
-import { Controller, FormProvider, useForm } from "react-hook-form";
-import { useIntl } from "react-intl";
-import { useNavigate } from "react-router-dom";
-import UIInput from "../../../@csm/form-components/UIInput";
-import UISelect from "../../../@csm/form-components/UISelect";
-import { bankList } from "../../../utils/constant";
+import { Fonts } from "@crema/constants/AppEnums"
+import IntlMessages from "@crema/helpers/IntlMessages"
+import ButtonRound from "@csm/components/Button/ButtonRound"
+import SelectionSearch from "@csm/components/Selection/SelectionSearch"
+import { Box } from "@mui/material"
+import { Controller, FormProvider, useForm } from "react-hook-form"
+import { useIntl } from "react-intl"
+import { useNavigate } from "react-router-dom"
+import UIInput from "../../../@csm/form-components/UIInput"
+import UISelect from "../../../@csm/form-components/UISelect"
+import { bankList } from "../../../utils/constant"
 
 const BankInfoCreate = () => {
-  const { messages } = useIntl();
-  const navigate = useNavigate();
-  const methods = useForm();
+  const { messages } = useIntl()
+  const navigate = useNavigate()
+  const methods = useForm({
+    defaultValues: {
+      bank: "",
+      accountNumber: "",
+      accountName: "",
+      status: "",
+      note: "",
+    },
+  })
 
   const handleBack = () => {
-    navigate(-1);
-  };
+    navigate(-1)
+  }
 
   const onSubmit = (data) => {
-    console.log(data);
-  };
+    console.log(data)
+  }
 
   return (
     <>
@@ -62,11 +70,12 @@ const BankInfoCreate = () => {
         >
           <Controller
             name="bank"
+            rules={{ required: "Vui lòng chọn ngân hàng" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <SelectionSearch
                 name="bank"
-                label={`${messages["settings.bank.bank"] as string} (*)`}
+                label={`${messages["settings.bank.bank"]}`}
                 placeholder={messages["settings.bank.bank"] as string}
                 options={bankList}
               />
@@ -74,6 +83,7 @@ const BankInfoCreate = () => {
           />
           <Controller
             name="accountNumber"
+            rules={{ required: "Vui lòng nhập số tài khoản" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
@@ -87,6 +97,7 @@ const BankInfoCreate = () => {
           />
           <Controller
             name="accountName"
+            rules={{ required: "Vui lòng nhập tên tài khoản" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
@@ -114,7 +125,7 @@ const BankInfoCreate = () => {
                     label: "Ngưng sử dụng",
                   },
                 ]}
-                label={`${messages["settings.bank.status"] as string} (*)`}
+                label={`${messages["settings.bank.status"] as string}`}
               />
             )}
           />
@@ -134,7 +145,7 @@ const BankInfoCreate = () => {
         </Box>
       </FormProvider>
     </>
-  );
-};
+  )
+}
 
-export default BankInfoCreate;
+export default BankInfoCreate

@@ -14,7 +14,7 @@ import ProductCellColumn from "./ProductCellColumn";
 
 const ProductList = () => {
   const { messages } = useIntl();
-  const { data: orderData, handleSearch, total, page } = useProducts();
+  const { data: orderData, handleSearch, total, page, loading } = useProducts();
 
   return (
     <AppsContainer title={messages["sidebar.ecommerce.products"] as string}>
@@ -37,6 +37,7 @@ const ProductList = () => {
       >
         <AppTableContainer>
           <CoreTable
+            loading={loading}
             tableName="productList"
             tableData={orderData}
             defaultValue={{
