@@ -10,3 +10,4 @@ import "./todo";
 import "./userList";
 import "./wall";
 import "./admin";
+import "./notify";

@@ -5,15 +5,20 @@
     --bg-color4: #005CE8;
     --bg-color5: #FFFFFF;
     --bg-color6: #F0F6FF;
+    --bg-color7: #66A8AD;
+    --bg-color8: #FDEDED;
 
     --text-color: #0A8A30;
     --text-color2: #F35F4C;
     --text-color3: #757B82;
     --text-color4: #E12828;
     --text-color5: #191B1C;
+    --text-color6: #E84646;
 
 
     --border-color: #0000001A;
+    --border-color1: #ECEBEB;
+    --border-color2: #F2F3F4;
 
     --hover-color: rgba(0, 0, 0, 0.04)
 }

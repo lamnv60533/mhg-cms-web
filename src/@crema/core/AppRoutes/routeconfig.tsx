@@ -30,6 +30,7 @@ import {
   RiTodoLine,
 } from "react-icons/ri";
 import { TbFileInvoice } from "react-icons/tb";
+import { IoIosNotificationsOutline } from "react-icons/io";
 
 const routesConfig = [
   {
@@ -211,6 +212,31 @@ const routesConfig = [
             url: "/admin/role",
           },
         ],
+      },
+    ],
+  },
+  {
+    id: "notification",
+    title: "Notification",
+    messageId: "sidebar.notifySetting",
+    type: "collapse",
+    icon: <IoIosNotificationsOutline />,
+    children: [
+      {
+        id: "notification-manual",
+        title: "Notification Manual",
+        messageId: "sidebar.notifyManual",
+        type: "item",
+        permittedRole: [RoutePermittedRole.User],
+        url: "/notification-manual",
+      },
+      {
+        id: "notification-history",
+        title: "Notification History",
+        messageId: "sidebar.notifyHistory",
+        type: "item",
+        permittedRole: [RoutePermittedRole.User],
+        url: "/notification-history",
       },
     ],
   },

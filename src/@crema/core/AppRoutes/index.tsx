@@ -18,6 +18,7 @@ import { thirdPartyConfigs } from "./ThirdPartyRoutes";
 import { trainingConfigs } from "./TrainingRoutes";
 import { userListConfig } from "./UserListRoutes";
 import { userPagesConfig } from "./UserPagesRoutes";
+import { notifyConfigs } from "./NotificationRoutes.tsx";
 
 const authorizedStructure = (loginUrl: string) => {
   return {
@@ -39,6 +40,7 @@ const authorizedStructure = (loginUrl: string) => {
       ...trainingConfigs,
       ...surveyPagesConfigs,
       ...campaignConfig,
+      ...notifyConfigs,
     ],
   };
 };

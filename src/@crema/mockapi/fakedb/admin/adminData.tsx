@@ -9,7 +9,7 @@ import {
   RecentOrdersType,
   RoleDataType,
   UserDataType,
-} from "@csm/types/admin/UserApp";
+} from "@csm/types/UserApp.ts";
 
 export const productCategory = [
   {
