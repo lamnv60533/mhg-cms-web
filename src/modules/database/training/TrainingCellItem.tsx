@@ -1,4 +1,6 @@
+import { mediaSliderConfig } from "@crema/constants/defaultConfig";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
+import MediaSliderContainer from "@csm/components/Container/MediaSliderContainer";
 import MenuAction from "@csm/components/MenuAction";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
@@ -9,62 +11,6 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick-theme.css";
 import "slick-carousel/slick/slick.css";
 import { getThumbnailImg } from "../../../utils/helper";
-
-const MediaSlider = ({ children }: any) => {
-  return (
-    <Box
-      sx={{
-        width: "100%",
-        "& .slick-slider": {
-          pb: 5,
-        },
-        "& .slick-track": {
-          display: "flex",
-          "& .slick-slide": {
-            "& > div": {
-              height: "100%",
-            },
-          },
-        },
-        "& .slick-slide img": {
-          display: "inline-block",
-        },
-        "& .slick-dots": {
-          width: "100%",
-          bottom: 10,
-          "& li": {
-            flex: 1,
-            width: 100,
-            height: 5,
-            "& button": {
-              height: 5,
-              padding: 0,
-              width: 100,
-            },
-            "& button:before": {
-              fontSize: 0,
-              backgroundColor: (theme) => theme.palette.primary.light,
-              width: 100,
-
-              height: 5,
-            },
-          },
-        },
-      }}
-    >
-      {children}
-    </Box>
-  );
-};
-
-const settings = {
-  dots: true,
-  infinite: true,
-  speed: 500,
-  slidesToShow: 1,
-  slidesToScroll: 1,
-  autoplay: false,
-};
 
 const TrainingCellItem = ({
   item,
@@ -88,14 +34,14 @@ const TrainingCellItem = ({
       }
     >
       {item.link_URL && (
-        <MediaSlider
+        <MediaSliderContainer
           sx={{
             width: "100%",
             mx: "auto", // Center horizontally
             overflow: "hidden",
           }}
         >
-          <Slider {...settings}>
+          <Slider {...mediaSliderConfig}>
             {[item?.link_URL].map((url, index) => (
               <ReactPlayer
                 key={"video" + index}
@@ -107,7 +53,7 @@ const TrainingCellItem = ({
               />
             ))}
           </Slider>
-        </MediaSlider>
+        </MediaSliderContainer>
       )}
       <Box display="flex" flexDirection="column" px={5}>
         <Typography fontSize={20} fontWeight={600}>

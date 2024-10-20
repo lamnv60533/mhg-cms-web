@@ -1005,5 +1005,16 @@
   "superAdmin.user.addRole.receiveRankingNotify": "Nhận thông báo xếp hạng",
   "common.active": "Hoạt động",
   "common.inactive": "Ngưng hoạt động",
-  "sidebar.data.campaign": "Chiến dịch"
+  "sidebar.data.campaign": "Chiến dịch",
+  "campaign.add": "Tạo mới chiến dịch",
+  "campaign.edit": "Chỉnh sửa chiến dịch",
+  "campaign.name": "Tiêu đề chiến dịch",
+  "campaign.target": "Mục tiêu chiến dịch",
+  "campaign.time": "Vào lúc",
+  "campaign.start": "Ngày bắt đầu",
+  "campaign.end": "Ngày kết thúc",
+  "campaign.training": "Khóa đào tạo",
+  "campaign.survey": "Khảo sát",
+  "campaign.notificationTime": "Thời điểm gửi thông báo",
+  "campaign.point": "Điểm chiến dịch"
 }

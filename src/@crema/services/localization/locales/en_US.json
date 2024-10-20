@@ -991,5 +991,16 @@
   "superAdmin.user.addRole.receiveRankingNotify": "Receive ranking notify",
   "common.active": "Active",
   "common.inactive": "Inactive",
-  "sidebar.data.campaign": "Campaign"
+  "sidebar.data.campaign": "Campaign",
+  "campaign.add": "Add New Campaign",
+  "campaign.edit": "Edit Campaign",
+  "campaign.name": "Campaign Name",
+  "campaign.target": "Campaign Target",
+  "campaign.time": "At Time",
+  "campaign.start": "Start Date",
+  "campaign.end": "End Date",
+  "campaign.training": "Training",
+  "campaing.survey": "Survey",
+  "campaign.notificationTime": "Notification Time",
+  "campaign.point": "Campaign Point"
 }

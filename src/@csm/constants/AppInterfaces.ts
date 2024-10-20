@@ -1,3 +1,4 @@
+import { SurveyInfoTable } from "@csm/types/survey/SurveyType";
 import { Dayjs } from "dayjs";
 import { Status } from "./AppEnums";
 
@@ -134,4 +135,31 @@ export interface UnitItem {
 export interface BaseListResponse<T> {
   data?: { items: T[]; total: number };
   statusCode?: number;
+}
+export interface BaseResponse<T> {
+  data?: T;
+  statusCode?: number;
+}
+
+export interface CampaignItem {
+  id: string;
+  name: string;
+  descriptions: string;
+  start_date: string;
+  end_date: string;
+  is_schedule: boolean;
+  created_at: string;
+  updated_at: string;
+  modify_at: string;
+  modify_by: string;
+  scheduled_at: string;
+  point_amount: string;
+  type: number;
+  custom_fields: any;
+  surveyId: string;
+  trainingId: string;
+  subCategoryId: string | null;
+  survey?: SurveyInfoTable;
+  training?: TrainingItem;
+  SubCategory?: SubCategory | null;
 }
