@@ -13,6 +13,10 @@ const PointsSetting = React.lazy(
   () => import("../../../modules/pointsPage/pointsSetting")
 )
 
+const GiftsCreate = React.lazy(
+  () => import("../../../modules/pointsPage/giftsCreate")
+)
+
 
 export const pointsPagesConfigs = [
   {
@@ -34,5 +38,15 @@ export const pointsPagesConfigs = [
     permittedRole: RoutePermittedRole.User,
     path: "/gifts",
     element: <GiftsSetting />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User, 
+    path: "/gifts/create",
+    element: <GiftsCreate isEdit={false}/>,
+  },
+  {
+    permittedRole: RoutePermittedRole.User, 
+    path: "/gifts/edit/:id",
+    element: <GiftsCreate isEdit={true}/>,
   },
 ]
