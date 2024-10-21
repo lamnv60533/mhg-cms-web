@@ -1038,12 +1038,15 @@
   "points.form.edit": "Chỉnh sửa tích điểm",
   "points.form.title": "Tiêu đề",
   "points.form.present": "Diễn giả",
-  "points.form.note": "Hình thức",
+  "points.form.method": "Hình thức",
   "points.form.dateFrom": "Từ ngày áp dụng",
   "points.form.dateTo": "Đến ngày áp dụng",
   "points.form.subIndustry": "Ngành hàng con áp dụng",
   "points.form.money": "Giá trị tiền",
   "points.form.point": "Số điểm quy đổi",
   "points.form.status": "Trạng thái",
-  "points.form.method": "Trạng thái"
+  "gifts.title": "Cài đặt quy đổi quà",
+  "sidebar.points": "Tích lũy điểm",
+  "sidebar.setting.points": "Cài đặt tích lũy điểm",
+  "sidebar.setting.gifts": "Cài đặt quy đổi quà"
 }

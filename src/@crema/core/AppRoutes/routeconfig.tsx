@@ -22,6 +22,7 @@ import {
   MdOutlineContactSupport,
   MdOutlineManageAccounts,
 } from "react-icons/md";
+import { PiLeaf } from "react-icons/pi";
 // import PersonIcon from '@mui/icons-material/Person';
 import {
   RiFileUploadLine,
@@ -175,6 +176,32 @@ const routesConfig = [
             type: "item",
             permittedRole: [RoutePermittedRole.User],
             url: "/survey-info",
+          },
+        ],
+      },
+      {
+        id: "points",
+        title: "Points",
+        messageId: "sidebar.points",
+        icon: <PiLeaf />,
+        type: "collapse",
+        url: "",
+        children: [
+          {
+            id: "setting-points",
+            title: "Cài đặt tích lũy điểm",
+            messageId: "sidebar.setting.points",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/points",
+          },
+          {
+            id: "setting-gifts",
+            title: "Cài đặt quy đổi quà",
+            messageId: "sidebar.setting.gifts",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/gifts",
           },
         ],
       },

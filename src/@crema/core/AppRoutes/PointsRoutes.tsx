@@ -22,7 +22,7 @@ export const pointsPagesConfigs = [
   },
   {
     permittedRole: RoutePermittedRole.User,
-    path: "/points/edit/:id",
+    path: "/points/edit",
     element: <PointsCreate isEdit={true}/>,
   },
   {

@@ -1,6 +1,7 @@
 import { Fonts } from "@crema/constants/AppEnums"
 import IntlMessages from "@crema/helpers/IntlMessages"
 import ButtonRound from "@csm/components/Button/ButtonRound"
+import UIDatePicker from "@csm/form-components/UIDatePicker"
 import UIInput from "@csm/form-components/UIInput"
 import UISelect from "@csm/form-components/UISelect"
 import { Box } from "@mui/material"
@@ -14,10 +15,32 @@ interface PointsTypeCreateProps {
   isEdit: boolean
 }
 
+const optionSubIndustry = [
+  {
+    label: "Ngành hàng con 1",
+    value: "Ngành hàng con 1",
+  },
+  {
+    label: "Ngành hàng con 2",
+    value: "Ngành hàng con 2",
+  },
+  {
+    label: "Ngành hàng con 3",
+    value: "Ngành hàng con 3",
+  },
+]
+
+const optionMethod = [
+  {
+    label: "Chiết khấu trên tổng đơn hàng",
+    value: "Chiết khấu trên tổng đơn hàng",
+  },
+]
+
 const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
   const location = useLocation()
-  const { surveyProp } = location.state || {}
-  const defaultValues = isEdit ? surveyProp : defaultPoints
+  const { pointsProp } = location.state || {}
+  const defaultValues = isEdit ? pointsProp : defaultPoints
   const { messages } = useIntl()
   const { methods, handleBack, onSubmit } = usePointsForm({ defaultValues })
 
@@ -88,13 +111,13 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
             )}
           />
           <Controller
-            name="status"
+            name="method"
             control={methods.control}
             render={({ field, fieldState }) => (
               <UISelect
                 fieldState={fieldState}
                 name="method"
-                options={optionStatus}
+                options={optionMethod}
                 label={`${messages["points.form.method"] as string}`}
                 {...field}
               />
@@ -106,7 +129,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
             render={({ field, fieldState }) => (
               <UISelect
                 fieldState={fieldState}
-                options={optionStatus}
+                options={optionSubIndustry}
                 label={`${messages["points.form.subIndustry"] as string}`}
                 {...field}
               />
@@ -116,11 +139,10 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
             name="dateFrom"
             control={methods.control}
             render={({ field, fieldState }) => (
-              <UIInput
-                field={field}
-                fieldState={fieldState}
+              <UIDatePicker
                 label={`${messages["points.form.dateFrom"] as string}`}
-                placeholder={messages["points.form.dateFrom"] as string}
+                fieldState={fieldState}
+                field={field}
               />
             )}
           />
@@ -128,11 +150,10 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
             name="dateTo"
             control={methods.control}
             render={({ field, fieldState }) => (
-              <UIInput
-                field={field}
-                fieldState={fieldState}
+              <UIDatePicker
                 label={`${messages["points.form.dateTo"] as string}`}
-                placeholder={messages["points.form.dateTo"] as string}
+                fieldState={fieldState}
+                field={field}
               />
             )}
           />

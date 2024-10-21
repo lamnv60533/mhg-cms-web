@@ -32,7 +32,7 @@ const PointsSetting = () => {
     {
       title: "Điểm cho Gà vũ trụ",
       present: "Diễn giải",
-      dateFrom: "01/01/2021",
+      dateFrom: "01/02/2021",
       dateTo: "01/01/2022",
       subIndustry: "Bánh mì",
       money: "10,000",
@@ -81,7 +81,7 @@ const PointsSetting = () => {
             tableData={Array.isArray(dataTemp) ? dataTemp : []}
             isOrderAction
             handleEdit={(item) => {
-              navigate(`/gifts/edit/`, { state: { giftsProp: item } })
+              navigate(`/points/edit`, { state: { pointsProp: item } })
             }}
             handleRemove={(item) => {
               throw new Error("Function not implemented.")

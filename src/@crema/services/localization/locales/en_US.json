@@ -1024,11 +1024,15 @@
   "points.form.edit": "Edit Points",
   "points.form.title": "Title",
   "points.form.present": "Presenter",
-  "points.form.note": "Form",
+  "points.form.method": "Method",
   "points.form.dateFrom": "From Date",
   "points.form.dateTo": "To Date",
   "points.form.subIndustry": "Applicable Sub-industry",
   "points.form.money": "Monetary Value",
   "points.form.point": "Conversion Points",
-  "points.form.status": "Status"
+  "points.form.status": "Status",
+  "gifts.title": "Gift Redemption Settings",
+  "sidebar.points": "Points Accumulation",
+  "sidebar.setting.points": "Points Accumulation Settings",
+  "sidebar.setting.gifts": "Gift Redemption Settings"
 }

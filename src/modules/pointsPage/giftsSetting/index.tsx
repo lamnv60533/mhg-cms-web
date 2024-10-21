@@ -42,7 +42,7 @@ const GiftSetting = () => {
   ]
 
   return (
-    <AppsContainer title={messages["survey.type.title"] as string}>
+    <AppsContainer title={messages["gifts.title"] as string}>
       <AppsHeader>
         <CardTableHeader
           onSearch={handleSearch}
@@ -54,7 +54,7 @@ const GiftSetting = () => {
           totalProducts={total}
           page={0}
           trailingButton={
-            <ButtonRound onClick={() => navigate("/survey-type/create")}>
+            <ButtonRound onClick={() => navigate("/gifts/create")}>
               <BsPlusLg
                 style={{
                   marginRight: 5,
