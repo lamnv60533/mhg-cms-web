@@ -1,13 +1,8 @@
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CloseIcon from '@mui/icons-material/Close';
-import ErrorIcon from '@mui/icons-material/Error';
-import InfoIcon from '@mui/icons-material/Info';
-import WarningIcon from '@mui/icons-material/Warning';
 import { Alert, AlertTitle, Slide, Typography } from '@mui/material';
 import { amber, green } from '@mui/material/colors';
 import IconButton from '@mui/material/IconButton';
 import Snackbar from '@mui/material/Snackbar';
-import SnackbarContent from '@mui/material/SnackbarContent';
 import { styled } from '@mui/material/styles';
 import clsx from 'clsx';
 import React, { useEffect } from 'react';
@@ -15,7 +10,6 @@ import InfoRoundedIcon from '@mui/icons-material/InfoRounded';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import ErrorRoundedIcon from '@mui/icons-material/ErrorRounded';
 import WarningRoundedIcon from '@mui/icons-material/WarningRounded';
-import { BorderColorOutlined } from '@mui/icons-material';
 
 
 const PREFIX = 'AppMessageView';
@@ -169,49 +163,6 @@ const AppMessageView: React.FC<AppMessageViewProps> = (props) => {
         </Typography>
       </Alert>
     </StyledSnackbar>
-
-    // <StyledSnackbar
-    //   anchorOrigin={{
-    //     vertical: 'bottom',
-    //     horizontal: 'right',
-    //   }}
-    //   open={open}
-    //   onClose={onClose}
-    //   //autoHideDuration={3500}
-    //   TransitionComponent={TransitionLeft}
-    // >
-    //   <SnackbarContent
-    //     className={clsx(classes[variant], className)}
-    //     aria-describedby='client-snackbar'
-    //     message={
-    //       <span id='client-snackbar' className={classes.message}>
-    //         <Icon className={clsx(classes.icon, classes.iconVariant)} />
-    //         {message}
-    //         {clsx(classes[variant], className)}
-    //       </span>
-    //     }
-    //     action={[
-    //       <IconButton
-    //         key='close'
-    //         aria-label='close'
-    //         color='inherit'
-    //         onClick={onClose}
-    //         size='large'
-    //       >
-    //         <CloseIcon className={classes.icon} />
-    //       </IconButton>,
-    //     ]}
-    //     {...other}
-    //     sx={{
-    //       width: "420px",
-    //       backgroundColor: "white",
-    //       color: "black",
-    //       //checkType(variant)
-    //     }}
-    //   >
-
-    //   </SnackbarContent>
-    // </StyledSnackbar >
   );
 };
 
