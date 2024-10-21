@@ -35,7 +35,6 @@ const AuthWrapper: React.FC<AuthWrapperProps> = ({ children }) => {
           }}
           src={BackgroundImage} alt=""
         >
-          {/* <img src={BackgroundImage} alt="" /> */}
         </Box>
         <Box
           sx={{
@@ -58,6 +57,7 @@ const AuthWrapper: React.FC<AuthWrapperProps> = ({ children }) => {
               display: "flex",
               left: { lg: "207px" },
               flexDirection: "column",
+              borderRadius: "20px"
             }}
           >
             <Box

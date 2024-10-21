@@ -17,8 +17,6 @@ const SigninJwtAuth = () => {
   const { signInUser } = useJWTAuthActions();
   const { messages } = useIntl();
 
-
-
   const methods = useForm({
     defaultValues: {
       email: "crema.demo@gmail.com",
