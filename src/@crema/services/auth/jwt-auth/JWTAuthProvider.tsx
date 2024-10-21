@@ -78,7 +78,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         return;
       }
       setAuthToken(token);
-      // await afterLoginProcess();
+      await afterLoginProcess();
       setJWTAuthData({
         user: {
           id: 1,
@@ -92,7 +92,6 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         isAuthenticated: true,
         isLoading: false,
       });
-      infoViewActionsContext.showMessage('aaaaaaa')
       //TODO: API CALL HERE
       // jwtAxios
       //   .get("/auth")
