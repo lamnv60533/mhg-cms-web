@@ -1,0 +1,124 @@
+import { mediaSliderConfig } from "@crema/constants/defaultConfig";
+import BadgeCustom from "@csm/components/Badge/BadgeCustom";
+import MediaSliderContainer from "@csm/components/Container/MediaSliderContainer";
+import MenuAction from "@csm/components/MenuAction";
+import { Status, mapStatus } from "@csm/constants/AppEnums";
+import { CampaignItem } from "@csm/constants/AppInterfaces";
+import { Box, Typography } from "@mui/material";
+import { BsCalendar2Check, BsClock, BsDatabase } from "react-icons/bs";
+import ReactPlayer from "react-player";
+import { useNavigate } from "react-router-dom";
+import Slider from "react-slick";
+import { getThumbnailImg } from "../../../utils/helper";
+
+const CampaignCell = ({
+  item,
+  onDelete,
+  onActive,
+}: {
+  item: CampaignItem;
+  onDelete: (id: string) => void;
+  onActive: (id: string, value: Status) => void;
+}) => {
+  const navigate = useNavigate();
+
+  return (
+    <Box
+      width={345}
+      height={"fit-content"}
+      borderRadius={"10px"}
+      overflow="hidden"
+      boxShadow={
+        "0px 2px 4px rgba(0, 0, 0, 0.05), 0px 4px 8px rgba(0, 0, 0, 0.05)"
+      }
+    >
+      {item.training.link_URL && (
+        <MediaSliderContainer
+          sx={{
+            width: "100%",
+            mx: "auto", // Center horizontally
+            overflow: "hidden",
+          }}
+        >
+          <Slider {...mediaSliderConfig}>
+            {[item?.training?.link_URL].map((url, index) => (
+              <ReactPlayer
+                key={"video" + index}
+                controls={false}
+                width={345}
+                height={246}
+                light={item?.training?.link_thumbnail ?? getThumbnailImg(url)}
+                url={url}
+              />
+            ))}
+          </Slider>
+        </MediaSliderContainer>
+      )}
+      <Box display="flex" flexDirection="column" px={5}>
+        <Typography fontSize={20} fontWeight={600}>
+          {item.name}
+        </Typography>
+        <Typography paddingY={2} fontSize={15}>
+          {item.descriptions}
+        </Typography>
+        <Box display="flex" alignItems="center" gap={2}>
+          <BsClock
+            size={12}
+            style={{
+              marginTop: 2,
+            }}
+          />
+          <Typography fontSize={12}>{"Diễn ra lúc : 10h00"}</Typography>
+        </Box>
+        <Box display="flex" alignItems="center" paddingY={2} gap={2}>
+          <BsCalendar2Check
+            style={{
+              marginTop: 2,
+            }}
+            size={12}
+          />
+          <Typography fontSize={12}>
+            <i>{"29/11/2024 - 30/11/2024"}</i>
+          </Typography>
+        </Box>
+        <Box
+          display="flex"
+          height="fit-content"
+          justifyContent="space-between"
+          alignItems="center"
+          pb={3}
+        >
+          <BadgeCustom
+            p={2.5}
+            width="fit-content"
+            color={mapStatus[Status.active]?.color}
+            value={mapStatus[Status.active].text}
+          />
+          <Box display="flex" alignItems="center" gap={2}>
+            <BadgeCustom
+              p={2.5}
+              width="fit-content"
+              color={"#FFC542"}
+              value={
+                <Box fontSize={12}>
+                  <BsDatabase /> 20 điểm
+                </Box>
+              }
+            />
+            <MenuAction
+              style={undefined}
+              onEdit={function (): void {
+                navigate(`/campaign/edit`, { state: { selectedProd: item } });
+              }}
+              status={Status.active}
+              onDelete={() => onDelete(item.id)}
+              onStop={(value) => onActive(item.id, value)}
+            />
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+  );
+};
+
+export default CampaignCell;

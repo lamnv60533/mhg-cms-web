@@ -5,9 +5,12 @@ import { FormContainerStyle } from "./Survey.styles"
 const ItemType = "FORM_CONTAINER"
 
 const DraggableFormContainer = ({ item, index, moveItem, children }) => {
-  const [, ref, preview] = useDrag({
+  const [{ isDragging }, ref, preview] = useDrag({
     type: ItemType,
     item: { index },
+    collect: (monitor) => ({
+      isDragging: monitor.isDragging(),
+    }),
   })
 
   const [, drop] = useDrop({
@@ -21,7 +24,12 @@ const DraggableFormContainer = ({ item, index, moveItem, children }) => {
   })
 
   return (
-    <Box ref={(node: HTMLElement) => preview(drop(node))}>
+    <Box
+      ref={(node: HTMLElement) => preview(drop(node))}
+      sx={{
+        opacity: isDragging ? 0.5 : 1,
+      }}
+    >
       <FormContainerStyle>{children(ref)}</FormContainerStyle>
     </Box>
   )

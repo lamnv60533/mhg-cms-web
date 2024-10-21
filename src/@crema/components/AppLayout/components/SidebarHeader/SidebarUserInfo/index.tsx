@@ -47,7 +47,7 @@ const SidebarUserInfo = () => {
         borderBottom: `dashed 1px ${alpha(borderColor!, 0.4)}`,
       }}
     >
-      {user.photoURL ? (
+      {user?.photoURL ? (
         <Box
           sx={{
             position: "relative",

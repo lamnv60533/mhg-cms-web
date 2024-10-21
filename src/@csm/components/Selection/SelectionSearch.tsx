@@ -10,6 +10,7 @@ interface SelectionSearch {
   label: string;
   placeholder: string;
   options: { title: string; value: string }[];
+  rules?: any; // Add rules prop to the interface
 }
 
 export default function UISelectSearch({
@@ -17,6 +18,7 @@ export default function UISelectSearch({
   label,
   placeholder,
   options,
+  rules, // Destructure rules prop
 }: SelectionSearch) {
   const { control } = useFormContext();
   const {
@@ -36,7 +38,8 @@ export default function UISelectSearch({
     <Controller
       name={name}
       control={control}
-      render={({ field }) => (
+      rules={rules} // Pass rules to the Controller
+      render={({ field, fieldState }) => (
         <Box position={"relative"}>
           <Box {...getRootProps()}>
             <Label {...getInputLabelProps()}>{label}</Label>
@@ -86,6 +89,11 @@ export default function UISelectSearch({
               })}
             </Listbox>
           ) : null}
+          {fieldState.error && (
+            <Box component={"span"} style={{ color: "red", fontSize: "12px" }}>
+              {fieldState.error.message}
+            </Box>
+          )}
         </Box>
       )}
     />

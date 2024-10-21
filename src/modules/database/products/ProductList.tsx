@@ -14,19 +14,19 @@ import ProductCellColumn from "./ProductCellColumn";
 
 const ProductList = () => {
   const { messages } = useIntl();
-  const { data: orderData, handleSearch } = useProducts();
+  const { data: orderData, handleSearch, total, page, loading } = useProducts();
 
   return (
     <AppsContainer title={messages["sidebar.ecommerce.products"] as string}>
       <AppsHeader>
         <CardTableHeader
           onSearch={handleSearch}
-          onPageChange={function (event: any, value: number): void {
-            throw new Error("Function not implemented.");
+          onPageChange={(_, value: number) => {
+            page.value = value;
           }}
           listLength={orderData.length}
-          totalProducts={1}
-          page={0}
+          totalProducts={total}
+          page={page.value}
         />
       </AppsHeader>
       <AppsContent
@@ -37,6 +37,7 @@ const ProductList = () => {
       >
         <AppTableContainer>
           <CoreTable
+            loading={loading}
             tableName="productList"
             tableData={orderData}
             defaultValue={{

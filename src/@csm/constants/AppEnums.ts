@@ -4,17 +4,44 @@ import { createIntl, createIntlCache } from "react-intl";
 const cache = createIntlCache();
 const intl = createIntl({ locale: "vi-VN", messages: messageVi }, cache);
 export enum Status {
-  active = "active",
-  inactive = "inactive",
+  active = "ACTIVE",
+  inactive = "INACTIVE",
+}
+
+export enum QuestionEnum {
+  SINGLE_CHOICE = "SINGLE_CHOICE",
+  MULTIPLE_CHOICE = "MULTIPLE_CHOICE",
+  SHORT_ANSWER = "SHORT_ANSWER",
+  GET_PICTURE = "GET_PICTURE",
 }
 
 export const mapStatus = {
   [Status.active]: {
     text: intl.formatMessage({ id: "common.active" }),
     color: "#0A8A30",
+    oposite: Status.inactive,
+  },
+  [Status.active.toLocaleLowerCase()]: {
+    text: intl.formatMessage({ id: "common.active" }),
+    color: "#0A8A30",
+    oposite: Status.inactive,
   },
   [Status.inactive]: {
     text: intl.formatMessage({ id: "common.inactive" }),
     color: "#F35F4C",
+    oposite: Status.active,
   },
+  [Status.inactive.toLocaleLowerCase()]: {
+    text: intl.formatMessage({ id: "common.inactive" }),
+    color: "#F35F4C",
+    oposite: Status.active,
+  },
+};
+
+export const CampaignProcessStatus = {
+  ALL: "ALL",
+  INPROCESS: "INPROCESS",
+  INCOMMING: "INCOMMING",
+  COMPLETED: "COMPLETED",
+  PENDING: "PENDING",
 };

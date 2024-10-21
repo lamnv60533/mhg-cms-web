@@ -28,13 +28,12 @@ const useUnit = () => {
   }, [page.value, category.value]);
 
   const [{ apiData, initialUrl, loading }, { setQueryParams }] =
-    useGetDataApi<UnitsResponse>("/v1/unit", undefined, false, false);
+    useGetDataApi<UnitsResponse>("/unit", undefined, false, false);
 
   const handleSearch = useCallback(
     debounce(
       async (value: string) => {
         batch(() => {
-          console.log("handleSearch: ", value);
           name.value = value;
           page.value = 0;
         });
@@ -60,7 +59,7 @@ const useUnit = () => {
 
   return {
     data,
-    total: apiData.data ?? 0,
+    total: apiData.data?.length ?? 0,
     page: page,
     initialUrl,
     loading,

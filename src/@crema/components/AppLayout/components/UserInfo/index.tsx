@@ -1,12 +1,12 @@
-import React from "react";
-import orange from "@mui/material/colors/orange";
+import { Fonts } from "@crema/constants/AppEnums";
 import { useAuthMethod, useAuthUser } from "@crema/hooks/AuthHooks";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { Box } from "@mui/material";
 import Avatar from "@mui/material/Avatar";
+import orange from "@mui/material/colors/orange";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import { Fonts } from "@crema/constants/AppEnums";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 
 type UserInfoProps = {
@@ -51,7 +51,7 @@ const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
         className="user-info-view"
       >
         <Box sx={{ py: 0.5 }}>
-          {user.photoURL ? (
+          {user?.photoURL ? (
             <Avatar
               sx={{
                 height: 40,

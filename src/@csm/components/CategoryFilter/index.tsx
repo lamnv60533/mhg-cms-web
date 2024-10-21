@@ -3,10 +3,12 @@ import { Box, Button } from "@mui/material";
 
 const CategorySelect = ({
   selectedItem,
+  categoriesList,
   handleButtonClick,
 }: {
+  categoriesList?: { id: string | number; name: string }[];
   selectedItem: number;
-  handleButtonClick: (id: number) => void;
+  handleButtonClick: (id: string | number) => void;
 }) => {
   return (
     <Box
@@ -17,10 +19,12 @@ const CategorySelect = ({
         padding: 2.5,
       }}
     >
-      {[
-        { id: -1, name: "Tất cả khoá đào tạo" },
-        ...categories.value.map((item) => ({ id: item.id, name: item.name })),
-      ].map((item) => (
+      {(
+        categoriesList ?? [
+          { id: -1, name: "Tất cả khoá đào tạo" },
+          ...categories.value.map((item) => ({ id: item.id, name: item.name })),
+        ]
+      ).map((item) => (
         <Button
           key={item.id}
           variant={"contained"}
