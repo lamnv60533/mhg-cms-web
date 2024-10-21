@@ -60,3 +60,15 @@ export const defaultSurveyInfo = {
   typeSurvey: "",
   question_ids: [],
 }
+
+export const defaultPoints = {
+  title: "",
+  present: "",
+  method: "",
+  dateFrom: "",
+  dateTo: "",
+  subIndustry: "",
+  money: "",
+  point: "",
+  status: "active",
+}
