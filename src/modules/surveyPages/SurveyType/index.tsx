@@ -3,35 +3,43 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent"
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
 import AppsPagination from "@crema/components/AppsPagination"
 import AppTableContainer from "@crema/components/AppTableContainer"
+import BadgeCustom from "@csm/components/Badge/BadgeCustom"
 import ButtonRound from "@csm/components/Button/ButtonRound"
 import CardTableHeader from "@csm/components/CardHeaderWithSearch"
 import CoreTable from "@csm/components/Table/CoreTable"
-import { adminStatus } from "@csm/constants/AppEnums"
-import { Hidden, Link, Stack, Typography } from "@mui/material"
+import { mapStatus, Status } from "@csm/constants/AppEnums"
+import { SurveyTable } from "@csm/types/survey/SurveyType"
+import { Hidden, Link, Typography } from "@mui/material"
 import { BsPlusLg } from "react-icons/bs"
 import { useIntl } from "react-intl"
 import { useNavigate } from "react-router-dom"
-import { useSurveyType } from "../../../hooks/useSurveyType"
-import { getStatus } from "../../../utils/helper"
+import { useSurveyType } from "../../../hooks/survey/useSurveyType"
 
 const SurveyType = () => {
   const { messages } = useIntl()
   const navigate = useNavigate()
-  const { surveyType, surveyCount, handleRemove, handleDelete } =
-    useSurveyType()
+  const {
+    loading,
+    page,
+    data,
+    total,
+    handleSearch,
+    handleRemove,
+    handleUpdateStatus,
+  } = useSurveyType()
+
+  console.log({ data })
 
   return (
     <AppsContainer title={messages["survey.type.title"] as string}>
       <AppsHeader>
         <CardTableHeader
-          onSearch={function (e: string): void {
-            throw new Error("Function not implemented.")
+          onSearch={handleSearch}
+          onPageChange={(_, value: number) => {
+            page.value = value
           }}
-          onPageChange={function (event: any, value: number): void {
-            throw new Error("Function not implemented.")
-          }}
-          listLength={surveyType.length}
-          totalProducts={1}
+          listLength={data?.length}
+          totalProducts={total}
           page={0}
           trailingButton={
             <ButtonRound onClick={() => navigate("/survey-type/create")}>
@@ -56,24 +64,25 @@ const SurveyType = () => {
       >
         <AppTableContainer>
           <CoreTable
+            loading={loading}
             tableName="survey"
-            tableData={surveyType}
+            tableData={Array.isArray(data) ? data : []}
             isOrderAction
-            handleEdit={(item) => {
+            handleEdit={(item: SurveyTable) => {
               navigate(`/survey-type/edit/`, { state: { surveyProp: item } })
             }}
-            handleRemove={(item) => {
-              handleDelete(item.id)
-            }}
-            handleStop={(item) => {
+            handleRemove={(item: SurveyTable) => {
               handleRemove(item.id)
+            }}
+            handleStop={(item: SurveyTable) => {
+              handleUpdateStatus(item.id, mapStatus[item.status].oposite)
             }}
             defaultValue={{
               name: "",
-              description: "",
-              status: "",
+              describe: "",
+              status: Status.active,
               note: "",
-              date: "",
+              created_at: "",
             }}
             customColumns={{
               name: {
@@ -88,27 +97,12 @@ const SurveyType = () => {
                 ),
               },
               status: {
-                cell: (info) => (
-                  <Stack
-                    alignItems="center"
-                    justifyContent="center"
-                    sx={{
-                      borderRadius: "10px",
-                      width: "140px",
-                      height: "40px",
-                      backgroundColor:
-                        getStatus(info.getValue()) === adminStatus.running
-                          ? "var(--bg-color)"
-                          : "var(--bg-color2)",
-                      color:
-                        getStatus(info.getValue()) === adminStatus.running
-                          ? "var(--text-color)"
-                          : "var(--text-color2)",
-                    }}
-                  >
-                    {getStatus(info.getValue())}
-                  </Stack>
-                ),
+                cell: (info) => {
+                  const value = mapStatus[info.getValue() as Status]
+                  return (
+                    <BadgeCustom color={value?.color} value={value?.text} />
+                  )
+                },
               },
             }}
           />

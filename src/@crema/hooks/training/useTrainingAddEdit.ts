@@ -7,7 +7,7 @@ const useTrainingAddEdit = () => {
   const infoViewActionsContext = useInfoViewActionsContext();
 
   const addEditTraining = useCallback((data: TrainingItem) => {
-    return postDataApi("/v1/training", infoViewActionsContext, data);
+    return postDataApi("/training", infoViewActionsContext, data);
   }, []);
 
   return { addEditTraining };

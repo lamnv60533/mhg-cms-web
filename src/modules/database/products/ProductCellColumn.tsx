@@ -1,5 +1,5 @@
 import { ProductDataInterface } from "@crema/types/models/products/Products";
-import { Box, Link } from "@mui/material";
+import { Avatar, Box, Link } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
 const ProductCellColumn = ({ data }: { data: ProductDataInterface }) => {
@@ -15,13 +15,14 @@ const ProductCellColumn = ({ data }: { data: ProductDataInterface }) => {
       width={"fit-content"}
       onClick={() => navigate(`/products/product-info/${data.id}`)}
     >
-      <Box
-        component={"img"}
-        width={"fit-content"}
-        src={data.img}
-        alt="Product"
+      <Avatar
+        src="https://example.com/non-existing-image.jpg"
+        alt="Profile Image"
         sx={{ width: 50, height: 50, objectFit: "cover", mr: 2 }}
-      />
+      >
+        {data.name.charAt(0)}
+      </Avatar>
+
       <Link
         minWidth={"fit-content !important"}
         sx={{

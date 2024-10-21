@@ -1,4 +1,6 @@
+import { SurveyInfoTable } from "@csm/types/survey/SurveyType";
 import { Dayjs } from "dayjs";
+import { Status } from "./AppEnums";
 
 export interface UserForm {
   lastName: string;
@@ -51,16 +53,113 @@ export interface SubCategory {
   created_date: string;
 }
 
+export interface Category {
+  id: number;
+  async_id: string;
+  name: string;
+  created_by: string;
+  created_date: string;
+}
 export interface TrainingItem {
   id: string;
   name: string;
   target: string;
   object_train: string;
-  content_train: string;
-  status_train: boolean;
+  content: string;
+  status: Status;
   form_train: string;
   link_thumbnail?: string;
   link_URL: string;
   sub_categories?: SubCategory[];
   subsidiary_bank?: string[];
+}
+
+export interface ProductItem {
+  id: string;
+  async_id: string;
+  conversion_rate: number;
+  created_by: string;
+  created_date: string;
+  customer_type: string;
+  description: string;
+  form_layout_id: number;
+  form_layout_name: string;
+  image_url: string;
+  inactive: boolean;
+  is_deleted: boolean;
+  is_follow_serial_number: boolean;
+  is_hidden: boolean;
+  is_public: boolean;
+  is_use_tax: boolean;
+  label: string;
+  layout_order_id: number;
+  modified_by: string;
+  modified_date: string;
+  organization_unit_id: number;
+  owner_id: number;
+  owner_name: string;
+  price_after_tax: boolean;
+  product_code: string;
+  product_name: string;
+  product_properties: string;
+  purchased_price: number;
+  quantity_demanded: number;
+  quantity_instock: number;
+  quantity_ordered: number;
+  tax_id_text: string;
+  taxable: boolean;
+  unit_cost: number;
+  unit_price: number;
+  unit_price1: number;
+  unit_price2: number;
+  unit_price_fixed: number;
+  usage_unit_id_text: string;
+  vendor_name_id: number;
+  version_support: string;
+  status: boolean;
+  categoryId: number;
+  subCategoryId: number;
+  category: Category;
+  SubCategory: SubCategory;
+}
+
+export interface UnitItem {
+  id: number;
+  name: string;
+  code: string;
+  created_by: string;
+  created_at: string;
+  description: string;
+}
+
+export interface BaseListResponse<T> {
+  data?: { items: T[]; total: number };
+  statusCode?: number;
+}
+export interface BaseResponse<T> {
+  data?: T;
+  statusCode?: number;
+}
+
+export interface CampaignItem {
+  id: string;
+  name: string;
+  descriptions: string;
+  start_date: string;
+  end_date: string;
+  is_schedule: boolean;
+  created_at: string;
+  updated_at: string;
+  modify_at: string;
+  modify_by: string;
+  scheduled_at: string;
+  point_amount: string;
+  type: number;
+  custom_fields: any;
+  surveyId: string;
+  trainingId: string;
+  subCategoryId: string | null;
+  survey?: SurveyInfoTable;
+  training?: TrainingItem;
+  SubCategory?: SubCategory | null;
 }

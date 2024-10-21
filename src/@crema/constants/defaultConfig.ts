@@ -239,6 +239,7 @@ export const LightSidebar: SidebarData = {
   mode: ThemeMode.LIGHT,
 };
 const defaultConfig = {
+  borderColor: "rgba(0, 0, 0, 0.12)",
   border: "1px solid rgba(0, 0, 0, 0.12)",
   sidebar: {
     borderColor: "#757575",
@@ -326,6 +327,15 @@ export const joditConfig = {
       color: "rgba(255,255,255,0.5)",
     },
   },
+};
+
+export const mediaSliderConfig = {
+  dots: true,
+  infinite: true,
+  speed: 500,
+  slidesToShow: 1,
+  slidesToScroll: 1,
+  autoplay: false,
 };
 
 export default defaultConfig;

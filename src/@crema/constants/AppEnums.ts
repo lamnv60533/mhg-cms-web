@@ -92,8 +92,3 @@ export enum RoutePermittedRole {
 export enum TrainingType {
   ONLINE = "online",
 }
-
-export enum adminStatus {
-  running = 'Đang hoạt động',
-  stop = 'Ngưng hoạt động'
-}

@@ -1,13 +1,12 @@
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider"
+import { postDataApi } from "@crema/hooks/APIHooks"
+import { QuestionEnum } from "@csm/constants/AppEnums"
 import { SelectChangeEvent } from "@mui/material"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { useNavigate } from "react-router-dom"
 import { v4 as uuidv4 } from "uuid"
-import { defaultSurveyInfo } from "../utils/constant"
-
-interface Answer {
-  title: string
-}
+import { defaultSurveyInfo } from "../../utils/constant"
 
 interface Survey {
   id: string
@@ -15,32 +14,47 @@ interface Survey {
   type: string
   isRequired: boolean
   isOther?: boolean
-  answers: Answer[]
+  answers: string[]
 }
 
-const answerTemplate: Answer = {
-  title: "",
-}
+const answerTemplate = ""
 
 const surveyTemplate: Omit<Survey, "id"> = {
   question: "Câu hỏi 1",
-  type: "checkbox",
+  type: QuestionEnum["MULTIPLE_CHOICE"],
   isRequired: true,
   isOther: false,
-  answers: [{ ...answerTemplate }],
+  answers: [answerTemplate],
 }
 
-const useSurvey = ({ defaultValues = defaultSurveyInfo }) => {
-  const [surveyData, setSurveyData] = useState<Survey[]>([
-    { ...surveyTemplate, id: uuidv4() },
-  ])
+const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
+  const infoViewActionsContext = useInfoViewActionsContext()
   const navigate = useNavigate()
   const methods = useForm({
-    defaultValues,
+    defaultValues: {
+      name: valueSurveys.name,
+      describe: valueSurveys.describe,
+      note: valueSurveys.note,
+      status: valueSurveys.status,
+      typeSurvey: valueSurveys.typeSurvey,
+    },
   })
 
+  const questionDefault = valueSurveys.question_ids.map((question) => ({
+    id: question.id,
+    question: question.name,
+    type: question.type,
+    answers: question.answers,
+    isRequired: question.is_required,
+    isOther: question.answers.includes("khác"),
+  }))
+
+  const [surveyData, setSurveyData] = useState<Survey[]>(
+    isEdit ? questionDefault : [{ ...surveyTemplate, id: uuidv4() }]
+  )
+
   const handleBack = () => {
-    navigate(-1)
+    navigate("/survey-info", { replace: true })
   }
 
   const updateSurvey = (id: string, updateFn: (survey: Survey) => Survey) => {
@@ -50,12 +64,16 @@ const useSurvey = ({ defaultValues = defaultSurveyInfo }) => {
   }
 
   const handleChangeType = (event: SelectChangeEvent<string>, id: string) => {
+    console.log(event.target.value, id)
+    const { value } = event.target
+    const noChoice =
+      value === QuestionEnum["SHORT_ANSWER"] ||
+      value === QuestionEnum["GET_PICTURE"]
     updateSurvey(id, (survey) => ({
       ...survey,
-      type: event.target.value as string,
-      isOther: false,
-      answers:
-        event.target.value === "input" ? [answerTemplate] : [...survey.answers],
+      type: value as string,
+      isOther: noChoice ? false : survey.isOther,
+      answers: noChoice ? [""] : [...survey.answers],
     }))
   }
 
@@ -104,7 +122,7 @@ const useSurvey = ({ defaultValues = defaultSurveyInfo }) => {
   const handleAddAnswer = (id: string) => {
     updateSurvey(id, (survey) => ({
       ...survey,
-      answers: [...survey.answers, { ...answerTemplate }],
+      answers: [...survey.answers, answerTemplate],
     }))
   }
 
@@ -124,7 +142,7 @@ const useSurvey = ({ defaultValues = defaultSurveyInfo }) => {
     updateSurvey(id, (survey) => ({
       ...survey,
       answers: survey.answers.map((answer, index) =>
-        index === answerId ? { ...answer, title: value } : answer
+        index === answerId ? value : answer
       ),
     }))
   }
@@ -136,9 +154,49 @@ const useSurvey = ({ defaultValues = defaultSurveyInfo }) => {
     }))
   }
 
-  const handleSubmit = (data) => {
-    console.log({ surveyData, data })
-  }
+  const handleSubmit = async (data) => {
+    const formatSurvey = (survey) => {
+      const answers = survey.answers.map((answer) => answer.toString());
+      if (survey.isOther) {
+        answers.push("khác");
+      }
+      return {
+        id: isEdit ? survey.id : undefined,
+        name: survey.question,
+        type: survey.type,
+        answers: answers,
+        is_required: survey.isRequired,
+        correct_answers: [""],
+        point: 0,
+      };
+    };
+  
+    const totalData = {
+      name: data.name,
+      descriptions: data.describe,
+      note: data.note,
+      status: data.status,
+      kind_survey: { id: data.typeSurvey },
+      questionIds: surveyData.map(formatSurvey),
+    };
+  
+    const totalEdit = {
+      id: valueSurveys?.id || "",
+      ...totalData,
+    };
+  
+    try {
+      await postDataApi(
+        "surveys",
+        infoViewActionsContext,
+        isEdit ? totalEdit : totalData
+      );
+      infoViewActionsContext.showMessage("Survey type created successfully!");
+      navigate("/survey-info");
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   return {
     methods,

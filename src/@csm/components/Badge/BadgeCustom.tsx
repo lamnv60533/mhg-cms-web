@@ -1,13 +1,15 @@
 import { Box, BoxProps } from "@mui/material";
+import { ReactNode } from "react";
 
 const BadgeCustom = ({
   color,
   value,
   ...props
-}: { color: string; value?: string | number | boolean } & BoxProps) => {
+}: { color: string; value?: ReactNode } & BoxProps) => {
   return (
     <Box
       sx={{
+        whiteSpace: "nowrap",
         color: color,
         backgroundColor: color + "30",
         padding: "3px 6px",

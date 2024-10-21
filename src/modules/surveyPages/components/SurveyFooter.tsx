@@ -37,15 +37,15 @@ const SurveyFooter = ({
       >
         <AddIcon
           onClick={onAddQuestion}
-          sx={{ fontSize: "18px", color: "#9F9A9A", cursor: "pointer" }}
+          sx={{ fontSize: "24px", color: "#9F9A9A", cursor: "pointer" }}
         />
         <ContentCopyIcon
           onClick={onCopy}
-          sx={{ fontSize: "18px", color: "#9F9A9A", cursor: "pointer" }}
+          sx={{ fontSize: "24px", color: "#9F9A9A", cursor: "pointer" }}
         />
         <DeleteOutlineIcon
           onClick={onDelete}
-          sx={{ fontSize: "18px", color: "#9F9A9A", cursor: "pointer" }}
+          sx={{ fontSize: "24px", color: "#9F9A9A", cursor: "pointer" }}
         />
       </Box>
       <FormGroup>

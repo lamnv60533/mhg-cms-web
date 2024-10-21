@@ -9,6 +9,7 @@ import IntlMessages from "@crema/helpers/IntlMessages";
 import useTrainingAddEdit from "@crema/hooks/training/useTrainingAddEdit";
 import { categories } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
+import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
 import FormContainer from "@csm/form-components/FormContainer";
 import UIInput from "@csm/form-components/UIInput";
@@ -17,6 +18,7 @@ import { Label } from "@csm/form-components/UISelect/UISelect.styles";
 import JoditEditor from "jodit-react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
+import { getThumbnailImg } from "../../../../utils/helper";
 
 export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
   const location = useLocation();
@@ -29,14 +31,14 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
   const { control, handleSubmit } = useForm({
     defaultValues: {
       name: selectedProd?.name,
-      status_train: selectedProd?.status_train,
-      form_train: "START", // TrainingType.ONLINE,
+      status: selectedProd?.status ?? Status.active,
+      form_train: TrainingType.ONLINE,
       link_thumbnail: selectedProd?.link_thumbnail,
       link_URL: selectedProd?.link_URL,
       sub_categories: selectedProd?.sub_categories.map((item) => item.id) ?? [],
       target: selectedProd?.target,
       object_train: selectedProd?.object_train,
-      content_train: selectedProd?.content_train,
+      content: selectedProd?.content,
       id: selectedProd?.id,
     },
   });
@@ -46,8 +48,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
     //TODO handle form data
     addEditTraining({
       ...data,
-      form_train: "START",
-      status_train: Boolean(data.status_train),
+      link_thumbnail: data.link_thumbnail ?? getThumbnailImg(data.link_URL),
       sub_categories: data.sub_categories.map((item) => ({
         id: item,
       })),
@@ -118,10 +119,8 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                     <UIInput
                       field={field}
                       fieldState={fieldState}
-                      label={`Tiêu đề`}
-                      placeholder={
-                        messages["settings.bank.accountNumber"] as string
-                      }
+                      label={messages["common.title"] as string}
+                      placeholder={messages["common.title"] as string}
                     />
                   )}
                 />
@@ -161,6 +160,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                 />
                 <Controller
                   name="object_train"
+                  rules={{ required: "Đối tượng đào tạo không được để trống" }}
                   control={control}
                   render={({ field, fieldState }) => (
                     <UIInput
@@ -192,24 +192,25 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                   )}
                 />
                 <Controller
-                  name="status_train"
-                  rules={{ required: true }}
+                  name="status"
+                  rules={{ required: "Trạng thái không được để trống" }}
                   control={control}
                   render={({ field, fieldState }) => (
                     <UISelect
                       fieldState={fieldState}
-                      name="status_train"
+                      name="status"
                       options={[
                         {
-                          value: "true",
+                          value: Status.active,
                           label: messages["common.active"].toString(),
                         },
                         {
-                          value: "false",
+                          value: Status.inactive,
                           label: messages["common.inactive"].toString(),
                         },
                       ]}
                       label={messages["common.status"].toString()}
+                      renderValue={(value) => mapStatus[value as Status].text}
                       {...field}
                     />
                   )}
@@ -227,8 +228,8 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                   )}
                 />
                 <Controller
+                  rules={{ required: "Link video không được để trống" }}
                   name="link_URL"
-                  rules={{ required: "Link Youtube không được để trống" }}
                   control={control}
                   render={({ field, fieldState }) => (
                     <UIInput
@@ -244,7 +245,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                 <IntlMessages id="training.trainingContent" />
               </Label>
               <Controller
-                name="content_train"
+                name="content"
                 control={control}
                 render={({ field }) => (
                   <Box

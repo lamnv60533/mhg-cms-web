@@ -3,7 +3,7 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
-import { ProductDataInterface } from "@crema/types/models/products/Products";
+import useUnit from "@crema/hooks/products/useUnit";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Hidden, Link } from "@mui/material";
@@ -11,26 +11,19 @@ import { useIntl } from "react-intl";
 
 const ProductUnits = () => {
   const { messages } = useIntl();
-  const orderData: ProductDataInterface[] = [
-    {
-      unitName: "Gói",
-      unitCode: "GOI",
-      description: "Đơn vị dùng để giao dịch",
-    },
-  ];
+  const { data, handleSearch, page, total } = useUnit();
+
   return (
     <AppsContainer title={messages["sidebar.data.unitsInfo"] as string}>
       <AppsHeader>
         <CardTableHeader
-          onSearch={function (e: string): void {
-            throw new Error("Function not implemented.");
+          onSearch={handleSearch}
+          onPageChange={(_, value: number) => {
+            page.value = value;
           }}
-          onPageChange={function (event: any, value: number): void {
-            throw new Error("Function not implemented.");
-          }}
-          listLength={orderData.length}
-          totalProducts={1}
-          page={0}
+          listLength={data.length}
+          totalProducts={total}
+          page={page.value}
         />
       </AppsHeader>
       <AppsContent
@@ -42,7 +35,7 @@ const ProductUnits = () => {
         <AppTableContainer>
           <CoreTable
             tableName="productList"
-            tableData={orderData}
+            tableData={data}
             defaultValue={{
               unitName: "",
               unitCode: "",

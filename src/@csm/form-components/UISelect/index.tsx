@@ -1,4 +1,5 @@
 // src/modules/settingPages/components/UISelect/index.tsx
+import { textLight } from "@crema/constants/defaultConfig";
 import { Box } from "@mui/material";
 import MenuItem from "@mui/material/MenuItem";
 import Select, { SelectProps } from "@mui/material/Select";
@@ -30,21 +31,28 @@ const UISelect = forwardRef(
             borderRadius: "4px",
             color: "#000",
             boxShadow: "none",
+
             "::placeholder": {
               color: "#959FA3",
             },
-            "&:focus": {
-              border: "1px solid #E5E7E8",
+            ".MuiOutlinedInput-notchedOutline": {
+              borderColor: fieldState?.error ? "red" : "rgba(0, 0, 0, 0.12)",
+            },
+            "&:hover&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+              borderColor: "rgb(0, 95, 204)",
+            },
+            "&:hover .MuiOutlinedInput-notchedOutline": {
+              borderColor: fieldState?.error ? "red" : "rgba(0, 0, 0, 0.12)",
             },
           }}
-          MenuProps={{
-            disablePortal: true, // Prevents menu from moving out of parent container
-            PaperProps: {
-              style: {
-                maxHeight: 200,
-              },
+          SelectDisplayProps={{
+            style: {
+              color: !field.value ? textLight.secondary : undefined,
             },
           }}
+          renderValue={(value) =>
+            !value ? field.placeholder : value.toString()
+          }
           {...field}
         >
           {options.map((option) => (
@@ -55,7 +63,7 @@ const UISelect = forwardRef(
         </Select>
         {fieldState?.error && (
           <Box component={"span"} style={{ color: "red", fontSize: "12px" }}>
-            {fieldState.error.message}
+            {fieldState?.error.message}
           </Box>
         )}
       </Box>

@@ -1,13 +1,14 @@
-import { RoutePermittedRole } from "@crema/constants/AppEnums"
-import HomeOutlined from "@mui/icons-material/HomeOutlined"
-import { AiOutlineEdit, AiOutlineUnorderedList } from "react-icons/ai"
-import { BiCarousel, BiCartAlt, BiErrorAlt, BiTask } from "react-icons/bi"
+import { RoutePermittedRole } from "@crema/constants/AppEnums";
+import HomeOutlined from "@mui/icons-material/HomeOutlined";
+import { AiOutlineEdit, AiOutlineUnorderedList } from "react-icons/ai";
+import { BiCarousel, BiCartAlt, BiErrorAlt, BiTask } from "react-icons/bi";
 import {
   BsBook,
   BsBox2,
   BsBriefcase,
   BsChatDots,
   BsDatabaseDash,
+  BsLightning,
   BsQuestionDiamond,
 } from "react-icons/bs";
 import { CgFeed } from "react-icons/cg";
@@ -20,15 +21,15 @@ import {
   MdOutlineContactPhone,
   MdOutlineContactSupport,
   MdOutlineManageAccounts,
-} from "react-icons/md"
+} from "react-icons/md";
 // import PersonIcon from '@mui/icons-material/Person';
 import {
   RiFileUploadLine,
   RiHome2Line,
   RiShieldUserLine,
   RiTodoLine,
-} from "react-icons/ri"
-import { TbFileInvoice } from "react-icons/tb"
+} from "react-icons/ri";
+import { TbFileInvoice } from "react-icons/tb";
 
 const routesConfig = [
   {
@@ -142,6 +143,14 @@ const routesConfig = [
         icon: <BsBook />,
         type: "item",
         url: "/training",
+      },
+      {
+        id: "campaign",
+        title: "Campaign",
+        messageId: "sidebar.data.campaign",
+        icon: <BsLightning />,
+        type: "item",
+        url: "/campaign",
       },
       {
         id: "survey",
@@ -904,5 +913,5 @@ const routesConfig = [
       },
     ],
   },
-]
-export default routesConfig
+];
+export default routesConfig;
