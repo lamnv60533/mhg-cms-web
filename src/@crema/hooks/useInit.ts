@@ -16,12 +16,15 @@ export const categories = signal<Category[]>([]);
 const useInitMasterData = () => {
   const infoViewActionsContext = useInfoViewActionsContext();
   const afterLoginProcess = useCallback(async () => {
-    const response = await getDataApi<{
-      data: Category[];
-    }>("/sub-category", infoViewActionsContext, {}, false);
-    const data = response.data;
-
-    categories.value = data;
+    try {
+      const response = await getDataApi<{
+        data: Category[];
+      }>("/sub-category", infoViewActionsContext, {}, false);
+      const data = response.data;
+      categories.value = data;
+    } catch {
+      //
+    }
   }, []);
 
   return { afterLoginProcess };

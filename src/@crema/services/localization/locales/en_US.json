@@ -974,5 +974,14 @@
   "superAdmin.user.addRole.receivePointNotify": "Receive point notify",
   "superAdmin.user.addRole.receiveRankingNotify": "Receive ranking notify",
   "common.active": "Active",
-  "common.inactive": "Inactive"
+  "common.inactive": "Inactive",
+  "login.title": "Login",
+  "login.welcome": "Welcome back!!!",
+  "login.button": "LOGIN",
+  "login.username.title": "Username",
+  "login.username.placeholder": "Enter your email",
+  "login.password.title": "Password",
+  "login.password.placeholder": "Enter your password",
+  "forgetPassword.title": "Forget password",
+  "forgetPassword.button": "Send email"
 }

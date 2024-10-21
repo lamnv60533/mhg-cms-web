@@ -36,19 +36,19 @@ const classes = {
 
 const StyledSnackbar = styled(Snackbar)(({ theme }) => ({
   [`& .${classes.success}`]: {
-    borderColor: green[600],
+    borderColor: green[100],
   },
   
   [`& .${classes.error}`]: {
-    borderColor: theme.palette.error.main, 
+    borderColor: "rgba(139, 42, 42, 0.12)", 
   },
 
   [`& .${classes.info}`]: {
-    borderColor: theme.palette.primary.light,
+    borderColor: "rgba(8, 57, 130, 0.12)",
   },
 
   [`& .${classes.warning}`]: {
-    borderColor: amber[700], 
+    borderColor: amber[200], 
   },
 
   [`& .${classes.iconSuccess}`]: {
@@ -126,7 +126,7 @@ const AppMessageView: React.FC<AppMessageViewProps> = (props) => {
     <StyledSnackbar
       open={open}
       onClose={onClose}
-      //autoHideDuration={3500}
+      autoHideDuration={3500}
       TransitionComponent={TransitionLeft}
       anchorOrigin={{
         vertical: 'bottom',
