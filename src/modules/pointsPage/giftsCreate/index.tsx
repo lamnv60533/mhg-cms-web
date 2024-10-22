@@ -49,8 +49,8 @@ const optionSubIndustry = [
 
 const GiftsCreate = ({ isEdit }: GiftsTypeCreateProps) => {
     const location = useLocation()
-    const { surveyProp } = location.state || {}
-    const defaultValues = isEdit ? surveyProp : defaultGifts
+    const { giftsProp } = location.state || {}
+    const defaultValues = isEdit ? giftsProp : defaultGifts
     const { messages } = useIntl()
     const { methods, handleBack, onSubmit } = useGiftsForm({ defaultValues })
 
@@ -135,7 +135,7 @@ const GiftsCreate = ({ isEdit }: GiftsTypeCreateProps) => {
                     />
                     <Controller
                         rules={{ required: "Trường này bắt buộc nhập" }}
-                        name="point"
+                        name="pointConvert"
                         control={methods.control}
                         render={({ field, fieldState }) => (
                             <UIInput

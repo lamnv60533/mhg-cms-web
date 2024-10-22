@@ -1049,5 +1049,14 @@
   "gifts.form.point": "Số điểm quy đổi",
   "gifts.form.industry": "Ngành hàng",
   "gifts.form.subIndustry": "Ngành hàng con",
-  "gifts.form.status": "Trạng thái"
+  "gifts.form.status": "Trạng thái",
+  "table.gifts.name": "Tên sản phẩm",
+  "table.gifts.code": "Mã sản phẩm",
+  "table.gifts.numberConvert": "SL quy đổi",
+  "table.gifts.unitConvert": "Đơn vị quy đổi",
+  "table.gifts.pointConvert": "Số điểm quy đổi",
+  "table.gifts.industry": "Ngành hàng",
+  "table.gifts.subIndustry": "Ngành hàng con",
+  "table.gifts.status": "Trạng thái"
+
 }

@@ -1035,5 +1035,13 @@
   "gifts.form.point": "Redemption points",
   "gifts.form.industry": "Industry",
   "gifts.form.subIndustry": "Sub-industry",
-  "gifts.form.status": "Status"
+  "gifts.form.status": "Status",
+  "table.gifts.name": "Product Name",
+  "table.gifts.code": "Product Code",
+  "table.gifts.numberConvert": "Conversion Quantity",
+  "table.gifts.unitConvert": "Conversion Unit",
+  "table.gifts.pointConvert": "Conversion Points",
+  "table.gifts.industry": "Industry",
+  "table.gifts.subIndustry": "Sub-industry",
+  "table.gifts.status": "Status"
 }

@@ -15,7 +15,7 @@ export const useGiftsForm = ({ defaultValues = defaultGifts }) => {
     name: string
     numberConvert: string
     unitConvert: string
-    point: string
+    pointConvert: string
     industry: string
     subIndustry: string
     status: string

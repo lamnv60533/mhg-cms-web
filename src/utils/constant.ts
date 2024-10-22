@@ -77,7 +77,7 @@ export const defaultGifts = {
   name: "",
   numberConvert: "",
   unitConvert: "",
-  point: "",
+  pointConvert: "",
   industry: "",
   subIndustry: "",
   status: "active"

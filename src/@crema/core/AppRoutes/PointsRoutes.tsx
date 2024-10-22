@@ -46,7 +46,7 @@ export const pointsPagesConfigs = [
   },
   {
     permittedRole: RoutePermittedRole.User, 
-    path: "/gifts/edit/:id",
+    path: "/gifts/edit/",
     element: <GiftsCreate isEdit={true}/>,
   },
 ]
