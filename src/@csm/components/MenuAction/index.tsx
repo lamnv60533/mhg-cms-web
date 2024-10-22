@@ -13,7 +13,7 @@ import StopIcon from "/src/assets/icon/page_stop.svg";
 import TrashIcon from "/src/assets/icon/trash.svg";
 
 interface MenuActionProps {
-  style: CSSProperties;
+  style?: CSSProperties;
   onEdit: () => void;
   onDelete: () => void;
   onStop?: (value: Status) => void;

@@ -1017,5 +1017,13 @@
   "campaign.survey": "Khảo sát",
   "campaign.notificationTime": "Thời điểm gửi thông báo",
   "campaign.point": "Điểm chiến dịch",
-  "common.close": "Đóng"
+  "campaign.startAt": "Diễn ra lúc : {time}",
+  "campaign.filter.all": "Tất cả",
+  "campaign.filter.incomming": "Sắp diễn ra",
+  "campaign.filter.completed": "Đã kết thúc",
+  "campaign.filter.inprocess": "Đang diễn ra",
+  "campaign.filter.suspended": "Đã ngưng",
+  "common.preview": "Xem trước",
+  "common.close": "Đóng",
+  "common.fetchDataFailed": "Lấy dữ liệu thất bại"
 }

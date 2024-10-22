@@ -71,7 +71,9 @@ const Campaign = () => {
               categoriesList={Object.values(CampaignProcessStatus).map(
                 (item) => ({
                   id: item,
-                  name: item,
+                  name: messages[
+                    `campaign.filter.${item.toLocaleLowerCase()}`
+                  ] as string,
                 })
               )}
               selectedItem={selectedItem}

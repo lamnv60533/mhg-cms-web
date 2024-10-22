@@ -7,9 +7,11 @@ import {
 import { SurveyInfoTable } from "@csm/types/survey/SurveyType";
 import { useSignal } from "@preact/signals-react";
 import { useCallback, useEffect } from "react";
+import { useIntl } from "react-intl";
 import { getDataApi, postDataApi } from "../APIHooks";
 
 const useAddEditCampaign = () => {
+  const { messages } = useIntl();
   const infoViewActionsContext = useInfoViewActionsContext();
   const training = useSignal<TrainingItem[] | null>([]);
   const survey = useSignal<SurveyInfoTable[] | null>([]);
@@ -39,11 +41,11 @@ const useAddEditCampaign = () => {
     } catch (error) {
       isLoading.value = false;
       setTimeout(() => {
-        infoViewActionsContext.fetchError("Lấy dữ liệu thất bại");
+        infoViewActionsContext.fetchError(
+          messages["common.fetchDataFailed"] as string
+        );
       }, 500);
     }
-
-    // training.value = trainingData;
   };
   useEffect(() => {
     getInitialData();

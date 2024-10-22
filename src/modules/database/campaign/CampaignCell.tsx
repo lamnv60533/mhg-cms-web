@@ -7,6 +7,7 @@ import { CampaignItem } from "@csm/constants/AppInterfaces";
 import { Box, MenuItem, Typography } from "@mui/material";
 import moment from "moment";
 import { BsCalendar2Check, BsClock, BsDatabase, BsEye } from "react-icons/bs";
+import { FormattedMessage } from "react-intl";
 import ReactPlayer from "react-player";
 import { useNavigate } from "react-router-dom";
 import Slider from "react-slick";
@@ -36,7 +37,7 @@ const CampaignCell = ({
         <MediaSliderContainer
           sx={{
             width: "100%",
-            mx: "auto", // Center horizontally
+            mx: "auto",
             overflow: "hidden",
           }}
         >
@@ -68,9 +69,14 @@ const CampaignCell = ({
               marginTop: 2,
             }}
           />
-          <Typography
-            fontSize={12}
-          >{`Diễn ra lúc : ${moment(item.start_date).format("HH:mm")}`}</Typography>
+          <Typography fontSize={12}>
+            <FormattedMessage
+              id={"campaign.startAt"}
+              values={{
+                time: moment(item.start_date).format("HH:mm"),
+              }}
+            />
+          </Typography>
         </Box>
         <Box display="flex" alignItems="center" paddingY={2} gap={2}>
           <BsCalendar2Check
@@ -108,7 +114,6 @@ const CampaignCell = ({
               }
             />
             <MenuAction
-              style={undefined}
               onEdit={function (): void {
                 navigate(`/campaign/edit`, { state: { selectedProd: item } });
               }}
@@ -132,7 +137,7 @@ const CampaignCell = ({
                       marginRight: "8px",
                     }}
                   />
-                  {"Xem trước"}
+                  <FormattedMessage id={"common.preview"} />
                 </MenuItem>,
               ]}
             />

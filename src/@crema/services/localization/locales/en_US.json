@@ -1003,5 +1003,13 @@
   "campaing.survey": "Survey",
   "campaign.notificationTime": "Notification Time",
   "campaign.point": "Campaign Point",
-  "common.close": "Close"
+  "campaign.startAt": "Start at: {time}",
+  "campaign.filter.all": "All",
+  "campaign.filter.incomming": "Incomming",
+  "campaign.filter.completed": "Completed",
+  "campaign.filter.inprocess": "In Process",
+  "campaign.filter.suspended": "Suspended",
+  "common.preview": "Preview",
+  "common.close": "Close",
+  "common.fetchDataFailed": "Failed to fetch data"
 }
