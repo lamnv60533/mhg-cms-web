@@ -1,8 +1,8 @@
-import messageVi from "@crema/services/localization/locales/vi_VN.json"
-import { createIntl, createIntlCache } from "react-intl"
+import messageVi from "@crema/services/localization/locales/vi_VN.json";
+import { createIntl, createIntlCache } from "react-intl";
 
-const cache = createIntlCache()
-const intl = createIntl({ locale: "vi-VN", messages: messageVi }, cache)
+const cache = createIntlCache();
+const intl = createIntl({ locale: "vi-VN", messages: messageVi }, cache);
 export enum Status {
   active = "ACTIVE",
   inactive = "INACTIVE",
@@ -36,4 +36,12 @@ export const mapStatus = {
     color: "#F35F4C",
     oposite: Status.active,
   },
-}
+};
+
+export const CampaignProcessStatus = {
+  ALL: "ALL",
+  INPROCESS: "INPROCESS",
+  INCOMMING: "INCOMMING",
+  COMPLETED: "COMPLETED",
+  PENDING: "PENDING",
+};

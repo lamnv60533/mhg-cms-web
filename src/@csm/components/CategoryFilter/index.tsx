@@ -6,9 +6,9 @@ const CategorySelect = ({
   categoriesList,
   handleButtonClick,
 }: {
-  categoriesList?: { id: number; name: string }[];
+  categoriesList?: { id: string | number; name: string }[];
   selectedItem: number;
-  handleButtonClick: (id: number) => void;
+  handleButtonClick: (id: string | number) => void;
 }) => {
   return (
     <Box

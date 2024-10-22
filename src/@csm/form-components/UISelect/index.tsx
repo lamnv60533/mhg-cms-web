@@ -1,4 +1,5 @@
 // src/modules/settingPages/components/UISelect/index.tsx
+import { textLight } from "@crema/constants/defaultConfig";
 import { Box } from "@mui/material";
 import MenuItem from "@mui/material/MenuItem";
 import Select, { SelectProps } from "@mui/material/Select";
@@ -44,14 +45,14 @@ const UISelect = forwardRef(
               borderColor: fieldState?.error ? "red" : "rgba(0, 0, 0, 0.12)",
             },
           }}
-          MenuProps={{
-            disablePortal: true, // Prevents menu from moving out of parent container
-            PaperProps: {
-              style: {
-                maxHeight: 200,
-              },
+          SelectDisplayProps={{
+            style: {
+              color: !field.value ? textLight.secondary : undefined,
             },
           }}
+          renderValue={(value) =>
+            !value ? field.placeholder : value.toString()
+          }
           {...field}
         >
           {options.map((option) => (

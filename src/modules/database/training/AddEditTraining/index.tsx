@@ -9,7 +9,7 @@ import IntlMessages from "@crema/helpers/IntlMessages";
 import useTrainingAddEdit from "@crema/hooks/training/useTrainingAddEdit";
 import { categories } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
-import { Status } from "@csm/constants/AppEnums";
+import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
 import FormContainer from "@csm/form-components/FormContainer";
 import UIInput from "@csm/form-components/UIInput";
@@ -210,6 +210,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                         },
                       ]}
                       label={messages["common.status"].toString()}
+                      renderValue={(value) => mapStatus[value as Status].text}
                       {...field}
                     />
                   )}
