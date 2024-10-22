@@ -153,7 +153,7 @@ export interface CampaignItem {
   modify_at: string;
   modify_by: string;
   scheduled_at: string;
-  point_amount: string;
+  point_amount: string | number;
   type: number;
   custom_fields: any;
   surveyId: string;
@@ -162,4 +162,7 @@ export interface CampaignItem {
   survey?: SurveyInfoTable;
   training?: TrainingItem;
   SubCategory?: SubCategory | null;
+  time?: string;
+  status?: Status;
+  sub_categories?: SubCategory[];
 }

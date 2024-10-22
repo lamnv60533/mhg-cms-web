@@ -18,6 +18,7 @@ interface MenuActionProps {
   onDelete: () => void;
   onStop?: (value: Status) => void;
   status?: Status;
+  options?: React.ReactNode[];
 }
 
 const StyledMenu = styled((props: MenuProps) => (
@@ -67,6 +68,7 @@ const MenuAction = ({
   onEdit,
   onDelete,
   onStop,
+  options,
 }: MenuActionProps) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -109,6 +111,7 @@ const MenuAction = ({
         open={open}
         onClose={handleClose}
       >
+        {...options}
         <MenuItem
           sx={{
             color: "#328EB2",

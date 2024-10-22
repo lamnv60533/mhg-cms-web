@@ -4,8 +4,8 @@ import MediaSliderContainer from "@csm/components/Container/MediaSliderContainer
 import MenuAction from "@csm/components/MenuAction";
 import { Status, mapStatus } from "@csm/constants/AppEnums";
 import { CampaignItem } from "@csm/constants/AppInterfaces";
-import { Box, Typography } from "@mui/material";
-import { BsCalendar2Check, BsClock, BsDatabase } from "react-icons/bs";
+import { Box, MenuItem, Typography } from "@mui/material";
+import { BsCalendar2Check, BsClock, BsDatabase, BsEye } from "react-icons/bs";
 import ReactPlayer from "react-player";
 import { useNavigate } from "react-router-dom";
 import Slider from "react-slick";
@@ -113,6 +113,26 @@ const CampaignCell = ({
               status={Status.active}
               onDelete={() => onDelete(item.id)}
               onStop={(value) => onActive(item.id, value)}
+              options={[
+                <MenuItem
+                  sx={{
+                    color: "green",
+                  }}
+                  onClick={() => {
+                    //
+                  }}
+                  disableRipple
+                >
+                  <BsEye
+                    style={{
+                      marginTop: "2px",
+                      width: "20px",
+                      marginRight: "8px",
+                    }}
+                  />
+                  {"Xem trước"}
+                </MenuItem>,
+              ]}
             />
           </Box>
         </Box>

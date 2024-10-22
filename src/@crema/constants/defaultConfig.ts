@@ -271,6 +271,7 @@ export const joditConfig = {
   minHeight: 300,
   maxHeight: 500,
   hidePoweredByJodit: true,
+  allowResizeY: true,
   buttons: [
     "source",
     "|",
@@ -290,8 +291,6 @@ export const joditConfig = {
     "brush",
     "paragraph",
     "|",
-    "image",
-    "video",
     "table",
     "link",
     "|",
@@ -321,7 +320,12 @@ export const joditConfig = {
       };
     },
   },
+  cleanHTML: {
+    removeEmptyTags: true, // Prevent the editor from cleaning empty tags
+  },
   style: {
+    margin: true, // Allow inline margins
+    padding: true, // Allow inline padding
     "& .jodit .jodit-status-bar": {
       background: "#29572E",
       color: "rgba(255,255,255,0.5)",

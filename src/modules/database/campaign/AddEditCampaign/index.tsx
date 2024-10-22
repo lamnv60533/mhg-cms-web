@@ -1,6 +1,5 @@
 import { Fonts } from "@crema/constants/AppEnums";
 import { Box, Card, Slide } from "@mui/material";
-import { useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import AppInfoView from "@crema/components/AppInfoView";
@@ -17,16 +16,17 @@ import UISelect from "@csm/form-components/UISelect";
 import moment from "moment";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
+import PreviewCampaign from "../PreviewCampaign";
 
 export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
   const location = useLocation();
   const { messages } = useIntl();
   const { selectedProd }: { selectedProd?: CampaignItem } =
     location.state || {}; // Access passed data
-  const editor = useRef(null);
   const navigate = useNavigate();
   const { loading, survey, training } = useAddEditCampaign();
-  const { control, handleSubmit } = useForm({
+
+  const { control, getValues, handleSubmit } = useForm<CampaignItem>({
     defaultValues: {
       time: moment().format("07:00"),
       name: selectedProd?.name,
@@ -72,6 +72,11 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
             />
             <Box display="flex" gap={5}>
               <Box display={"flex"} gap={2}>
+                <PreviewCampaign
+                  training={training}
+                  survey={survey}
+                  getData={getValues}
+                />
                 <ButtonRound
                   onClick={() => navigate(-1)}
                   customVariant="secondary"
