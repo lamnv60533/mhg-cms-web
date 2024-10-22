@@ -111,7 +111,7 @@ const MenuAction = ({
         open={open}
         onClose={handleClose}
       >
-        {...options}
+        {...options ?? []}
         <MenuItem
           sx={{
             color: "#328EB2",

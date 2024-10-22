@@ -38,12 +38,12 @@ const PreviewCampaign = ({
   const handleClose = () => setOpen(false);
   const trainingItem = useMemo(() => {
     return training.find((item) => item.id === data.value.trainingId);
-  }, [data.value.trainingId]);
+  }, [data.value.trainingId, training]);
 
   const surveyItem = useMemo(() => {
     return survey.find((item) => item.id === data.value.surveyId);
-  }, [data.value.surveyId]);
-  console.log("surveyItem", surveyItem);
+  }, [data.value.surveyId, survey]);
+
   return (
     <Box>
       <AppConfirmDialog

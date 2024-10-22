@@ -21,15 +21,15 @@ export type Question = {
 
 export type SurveyInfoTable = {
   category_type?: string;
-  descriptions: string;
-  id: string;
-  images_link: string[];
-  kind_surveyId: string;
-  name: string;
+  descriptions?: string;
+  id?: string;
+  images_link?: string[];
+  kind_surveyId?: string;
+  name?: string;
   note?: string;
-  question_ids: Question[];
-  status: string;
-  type: string;
-  videos_link: string[];
-  describe: string;
+  question_ids?: Question[];
+  status?: string;
+  type?: string;
+  videos_link?: string[];
+  describe?: string;
 };

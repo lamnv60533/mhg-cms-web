@@ -20,11 +20,7 @@ const useInitMasterData = () => {
     const response = await getDataApi<BaseListResponse<Category>>(
       "/sub-category",
       infoViewActionsContext,
-      {
-        //TODO: Remove
-        page: 1,
-        perPage: 100,
-      },
+      {},
       false
     );
     const data = response;
