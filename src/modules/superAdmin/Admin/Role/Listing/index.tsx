@@ -13,19 +13,8 @@ import AppTableContainer from "@crema/components/AppTableContainer";
 const Roles = () => {
   const { messages } = useIntl();
 
-  const { page, roles, roleCount, onPageChange, onSearchCustomer } =
+  const { page, roles, roleCount, loading, onPageChange, onSearchCustomer } =
     useRoleList();
-  // const {
-  //   loading,
-  //   data: roles,
-  //   total: roleCount,
-  //   page,
-  //   category,
-  //   handleRemove,
-  //   handleSearch,
-  // } = useCommonGetList<RoleType, RoleDataType>({
-  //   url: "/api/admin/roles",
-  // });
 
   return (
     <Container
@@ -35,18 +24,16 @@ const Roles = () => {
       }}
     >
       <AdminHeader
-        page={page}
+        page={page.value}
         pageCount={roleCount}
         handlePageChange={onPageChange}
         handleSearch={onSearchCustomer}
         navigateUrl={ADD_ROLE}
       />
 
-      {/*{loading ? (*/}
-      {/*  <AppLoader />*/}
-      {/*) : (*/}
       <AppTableContainer>
         <CoreTable
+          loading={loading}
           tableName="roleList"
           tableData={roles}
           isStop={false}
@@ -63,8 +50,6 @@ const Roles = () => {
                 <Box
                   sx={{
                     color: "primary.main",
-                    borderBottom: (theme) =>
-                      `1px solid ${theme.palette.primary.main}`,
                     display: "inline-block",
                   }}
                 >
@@ -75,13 +60,12 @@ const Roles = () => {
           }}
         />
       </AppTableContainer>
-      {/*)}*/}
 
       <Hidden smUp>
         <AppsPagination
           rowsPerPage={10}
           count={roleCount}
-          page={page}
+          page={page.value}
           onPageChange={onPageChange}
         />
       </Hidden>

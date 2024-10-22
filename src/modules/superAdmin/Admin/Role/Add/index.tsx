@@ -1,112 +1,199 @@
 import React from "react";
 import { useIntl } from "react-intl";
-import { Hidden } from "@mui/material";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
-import AppsPagination from "@crema/components/AppsPagination";
 import Box from "@mui/material/Box";
 import AppSearchBar from "@crema/components/AppSearchBar";
-import Container from "@csm/components/Container";
 import { CSMSwitch } from "@csm/components/CSMSwitch";
-import CoreTable from "@csm/components/Table/CoreTable.tsx";
 import { useRoleAdd } from "@crema/hooks/superAdmin/useRoleAdd.ts";
+import { Fonts } from "@crema/constants/AppEnums.ts";
+import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
+import { useFieldArray, Controller } from "react-hook-form";
+import Table from "@mui/material/Table";
+import { TableHead, TableCell, styled } from "@mui/material";
+import TableHeader from "@crema/components/AppTable/TableHeader.tsx";
+import TableBody from "@mui/material/TableBody";
+import TableRow from "@mui/material/TableRow";
+
+const StyledTableCell = styled(TableCell)(() => ({
+  fontSize: 14,
+  padding: 8,
+
+  "&:first-of-type": {
+    paddingLeft: 20,
+  },
+  "&:last-of-type": {
+    paddingRight: 20,
+  },
+}));
 
 const label = { inputProps: { "aria-label": "Switch " } };
 
 const AddRole = () => {
   const { messages } = useIntl();
-  const {
-    screenCount,
-    screenDataList,
-    page,
-    matches,
-    onPageChange,
-    onSearchCustomer,
-  } = useRoleAdd();
+  const { matches, methods, onSearchCustomer, handleBack, onSubmit } =
+    useRoleAdd();
+
+  const { fields } = useFieldArray({
+    control: methods.control,
+    name: "dashboard",
+  });
 
   return (
-    <Container
-      title={messages["sidebar.admin.addRole"] as string}
-      isButton
-      titleStyle={{
-        fontSize: 20,
-        cursor: "pointer",
-      }}
-    >
-      <AppsHeader>
+    <Box>
+      <Box display={"flex"} justifyContent={"space-between"} mb={9}>
         <Box
+          component="h2"
           sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            width: 1,
-            paddingLeft: matches ? "30px" : "0",
+            color: "var(--text-color5)",
+            mb: { xs: 4, sm: 4, xl: 6 },
+            fontSize: 20,
+            fontWeight: Fonts.BOLD,
           }}
         >
-          <AppSearchBar
-            overlap={false}
-            onChange={onSearchCustomer}
-            placeholder={messages["common.searchHere"] as string}
-          />
+          <IntlMessages id="sidebar.admin.addRole" onBack={handleBack} />
+        </Box>
+        <Box display={"flex"} gap={2}>
+          <ButtonRound onClick={handleBack} customVariant="secondary">
+            <IntlMessages id="common.cancel" />
+          </ButtonRound>
+          <ButtonRound
+            onClick={methods.handleSubmit(onSubmit)}
+            customVariant="primary"
+          >
+            <IntlMessages id="common.save" />
+          </ButtonRound>
+        </Box>
+      </Box>
+      <Box bgcolor="var(--bg-color5)">
+        <AppsHeader>
           <Box
             sx={{
               display: "flex",
               flexDirection: "row",
               alignItems: "center",
-              ml: "auto",
+              width: 1,
+              paddingLeft: matches ? "30px" : "0",
             }}
           >
-            <Hidden smDown>
-              <AppsPagination
-                rowsPerPage={10}
-                count={screenCount}
-                page={page}
-                onPageChange={onPageChange}
-              />
-            </Hidden>
+            <AppSearchBar
+              overlap={false}
+              onChange={onSearchCustomer}
+              placeholder={messages["common.searchHere"] as string}
+            />
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                ml: "auto",
+              }}
+            ></Box>
           </Box>
-        </Box>
-      </AppsHeader>
+        </AppsHeader>
 
-      <AppsContent
-        sx={{
-          paddingTop: 2.5,
-          paddingBottom: 2.5,
-        }}
-      >
-        <CoreTable
-          tableName="screenDataList"
-          tableData={screenDataList}
-          isOrderAction={false}
-          defaultValue={{
-            functionScreen: "",
-            view: false,
-            edit: false,
-            export: false,
+        <AppsContent
+          sx={{
+            paddingTop: 2.5,
+            paddingBottom: 2.5,
           }}
-          customColumns={{
-            view: {
-              cell: () => <CSMSwitch {...label} />,
-            },
-            edit: {
-              cell: () => <CSMSwitch {...label} />,
-            },
-            export: {
-              cell: () => <CSMSwitch {...label} />,
-            },
-          }}
-        />
-      </AppsContent>
-
-      <Hidden smUp>
-        <AppsPagination
-          rowsPerPage={10}
-          count={screenCount}
-          page={page}
-          onPageChange={onPageChange}
-        />
-      </Hidden>
-    </Container>
+        >
+          <Table sx={{ width: "100%" }} stickyHeader className="table">
+            <TableHead>
+              <TableHeader>
+                <TableCell>
+                  <Box display="flex" justifyContent="space-between">
+                    <IntlMessages id="table.screenDataList.name" />
+                  </Box>
+                </TableCell>
+                <TableCell>
+                  <Box display="flex" justifyContent="space-between">
+                    <IntlMessages id="table.screenDataList.view" />
+                  </Box>
+                </TableCell>
+                <TableCell>
+                  <Box display="flex" justifyContent="space-between">
+                    <IntlMessages id="table.screenDataList.edit" />
+                  </Box>
+                </TableCell>
+                <TableCell>
+                  <Box display="flex" justifyContent="space-between">
+                    <IntlMessages id="table.screenDataList.export" />
+                  </Box>
+                </TableCell>
+              </TableHeader>
+            </TableHead>
+            <TableBody>
+              {fields.map((field, index) => (
+                <TableRow key={field.id}>
+                  <Controller
+                    name={`dashboard.${index}.name`}
+                    control={methods.control}
+                    render={({ field }) => (
+                      <StyledTableCell>
+                        <Box
+                          display="flex"
+                          justifyContent="space-between"
+                          fontSize={{ sm: "14px" }}
+                        >
+                          {field.value}
+                        </Box>
+                      </StyledTableCell>
+                    )}
+                  />
+                  <Controller
+                    name={`dashboard.${index}.view`}
+                    control={methods.control}
+                    render={({ field }) => (
+                      <StyledTableCell>
+                        <Box
+                          display="flex"
+                          justifyContent="space-between"
+                          fontSize={{ sm: "14px" }}
+                        >
+                          <CSMSwitch {...label} {...field} />
+                        </Box>
+                      </StyledTableCell>
+                    )}
+                  />
+                  <Controller
+                    name={`dashboard.${index}.edit`}
+                    control={methods.control}
+                    render={({ field }) => (
+                      <StyledTableCell>
+                        <Box
+                          display="flex"
+                          justifyContent="space-between"
+                          fontSize={{ sm: "14px" }}
+                        >
+                          <CSMSwitch {...label} {...field} />
+                        </Box>
+                      </StyledTableCell>
+                    )}
+                  />
+                  <Controller
+                    name={`dashboard.${index}.export`}
+                    control={methods.control}
+                    render={({ field }) => (
+                      <StyledTableCell>
+                        <Box
+                          display="flex"
+                          justifyContent="space-between"
+                          fontSize={{ sm: "14px" }}
+                        >
+                          <CSMSwitch {...label} {...field} />
+                        </Box>
+                      </StyledTableCell>
+                    )}
+                  />
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </AppsContent>
+      </Box>
+    </Box>
   );
 };
 

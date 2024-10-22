@@ -940,7 +940,7 @@
   "table.survey.created_at": "Ngày tạo",
   "superAdmin.user.create": "Tạo Mới",
   "superAdmin.user.exportExcel": "Xuất File Excel",
-  "table.screenDataList.functionScreen": "Màn hình chức năng",
+  "table.screenDataList.name": "Màn hình chức năng",
   "table.screenDataList.view": "View",
   "table.screenDataList.edit": "Edit",
   "table.screenDataList.export": "Export",

@@ -118,12 +118,20 @@ export type UserDataType = {
   creationDate: string;
 };
 
-export type RoleDataType = {
+export type RoleDataTypeInterface = {
   id?: number;
   roleName: string;
   roleDescription: string;
   creator: string;
   creationDate: string;
+};
+
+export type RoleDataType = {
+  id?: number;
+  name: string;
+  roleDescription?: string;
+  creator?: string;
+  creationDate?: string;
 };
 
 export type AddFunctionDataType = {
@@ -145,13 +153,6 @@ export type ProductInfoType = {
   desc: string;
 };
 
-export type FilterType = {
-  title: string;
-  inStock: boolean[];
-  mrp: { start: number; end: number };
-  createdAt?: { start?: string; end?: string };
-};
-
 export type TagType = {
   id: number;
   name: string;
@@ -162,4 +163,11 @@ export type FileType = Partial<File> & {
   path?: string;
   src?: string;
   id?: number;
+};
+
+export type RoleType = {
+  name: string;
+  view: boolean;
+  edit: boolean;
+  export: boolean;
 };
