@@ -24,9 +24,9 @@ const useProducts = () => {
         status: item.inactive ? Status.inactive : Status.inactive,
         img: item.image_url,
         note: item.product_properties,
-        price: item.unit_price.toString(),
+        price: item.unit_price.toLocaleString(),
         unit: item.usage_unit_id_text,
-        stockNumber: item.quantity_instock.toString(),
+        stockNumber: item.quantity_instock.toLocaleString(),
       };
     },
   });

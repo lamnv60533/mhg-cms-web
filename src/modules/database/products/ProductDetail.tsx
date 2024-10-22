@@ -4,7 +4,7 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import { Fonts } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
-import { ProductDataInterface } from "@crema/types/models/products/Products";
+import useProductDetail from "@crema/hooks/products/useProductDetail";
 import ImageSlider from "@csm/components/ImageSlider";
 import InfoContainer from "@csm/components/InfoContainer";
 import { Box, Divider, Typography } from "@mui/material";
@@ -16,17 +16,7 @@ import "slick-carousel/slick/slick.css";
 const ProductDetail = () => {
   const { messages } = useIntl();
   const navigator = useNavigate();
-  const orderData: ProductDataInterface = {
-    id: 1,
-    name: "Sản phẩm 1",
-    stockNumber: "123456",
-    SKU: "SP-01",
-    description: "Apple iPhone 11 Pro Max",
-    price: (20000).toLocaleString(),
-    category: "Bánh mì",
-    subCategory: "Đồ ăn nhanh",
-    unit: "Gói",
-  };
+  const { data: orderData } = useProductDetail();
 
   return (
     <AppAnimate animation="transition.slideUpIn" delay={200}>

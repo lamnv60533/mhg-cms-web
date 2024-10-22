@@ -20,7 +20,7 @@ const InfoContainer = ({
       </Typography>
       {items.map((item) => (
         <Box mt={"20px"} key={item.name} display="flex" py={1}>
-          <Typography color="text.secondary" fontSize={16} width={200}>
+          <Typography color="text.secondary" fontSize={16} minWidth={200}>
             {item.name}
           </Typography>
           <Typography fontSize={16} ml={"30px"}>

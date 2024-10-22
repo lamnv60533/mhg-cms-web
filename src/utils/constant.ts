@@ -30,15 +30,33 @@ export const optionStatus = [
 
 export const defaultSurveyType = {
   name: "",
-  description: "",
+  describe: "",
   status: "active",
   note: "",
 }
 
+export const questionDefault = [
+  {
+    name: "",
+    answers: [""],
+    correct_answers: [""],
+    point: "0",
+    created_at: "",
+    updated_at: "",
+    modified_at: "",
+    modified_by: null,
+    is_required: true,
+    type: "",
+  },
+]
+
 export const defaultSurveyInfo = {
+  id: "",
   name: "",
-  description: "",
-  status: "active",
+  type: null,
+  describe: "",
   note: "",
+  status: "active",
   typeSurvey: "",
+  question_ids: [],
 }

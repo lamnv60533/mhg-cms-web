@@ -1,7 +1,7 @@
 import { MenuItem, Select, Typography } from "@mui/material"
 import { SurveyItem } from "./Survey.styles"
 
-const SurveyImg = ({onAnswer}) => {
+const SurveyImg = ({valueAnswer,onAnswer}) => {
   return (
     <SurveyItem>
       <Typography
@@ -18,6 +18,7 @@ const SurveyImg = ({onAnswer}) => {
         labelId="demo-controlled-open-select-label"
         id="demo-controlled-open-select"
         defaultValue={1}
+        value={+valueAnswer}
         sx={{
           "& .MuiOutlinedInput-notchedOutline": {
             border: "none",
