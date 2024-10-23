@@ -43,9 +43,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
     },
   });
 
-  const onSubmit: SubmitHandler<any> = async (data: any) => {
-    console.log(data);
-    //TODO handle form data
+  const onSubmit: SubmitHandler<any> = async (data) => {
     addEditTraining({
       ...data,
       link_thumbnail: data.link_thumbnail ?? getThumbnailImg(data.link_URL),

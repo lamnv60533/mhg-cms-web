@@ -1043,5 +1043,14 @@
   "table.gifts.pointConvert": "Conversion Points",
   "table.gifts.industry": "Industry",
   "table.gifts.subIndustry": "Sub-industry",
-  "table.gifts.status": "Status"
+  "table.gifts.status": "Status",
+  "campaign.startAt": "Start at: {time}",
+  "campaign.filter.all": "All",
+  "campaign.filter.incomming": "Incomming",
+  "campaign.filter.completed": "Completed",
+  "campaign.filter.inprocess": "In Process",
+  "campaign.filter.suspended": "Suspended",
+  "common.preview": "Preview",
+  "common.close": "Close",
+  "common.fetchDataFailed": "Failed to fetch data"
 }

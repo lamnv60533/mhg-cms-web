@@ -49,8 +49,12 @@ const UISelect = forwardRef(
               color: !field.value ? textLight.secondary : undefined,
             },
           }}
-          renderValue={(value) =>
-            !value ? field.placeholder : value.toString()
+          renderValue={
+            !field.value
+              ? (value) => {
+                  return !value ? field.placeholder : value.toString();
+                }
+              : undefined
           }
           {...field}
         >

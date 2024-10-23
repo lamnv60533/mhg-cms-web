@@ -6,7 +6,7 @@ import useCommonGetList from "@crema/hooks/useCommonGetList";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CategoryFilter from "@csm/components/CategoryFilter";
-import { CampaignProcessStatus, Status } from "@csm/constants/AppEnums";
+import { CampaignProcessStatus } from "@csm/constants/AppEnums";
 import { CampaignItem } from "@csm/constants/AppInterfaces";
 import { Box, Typography } from "@mui/material";
 import { batch } from "@preact/signals-react";
@@ -20,10 +20,17 @@ const Campaign = () => {
   const navigate = useNavigate();
   const { messages } = useIntl();
   const [selectedItem, setSelectedItem] = useState(-1);
-  const { loading, data, total, page, category, handleRemove } =
-    useCommonGetList<CampaignItem>({
-      url: "/campaigns",
-    });
+  const {
+    loading,
+    data,
+    total,
+    page,
+    category,
+    handleRemove,
+    handleUpdateStatus,
+  } = useCommonGetList<CampaignItem>({
+    url: "/campaigns",
+  });
   const handleButtonClick = (item: number) => {
     batch(() => {
       category.value = item;
@@ -64,7 +71,9 @@ const Campaign = () => {
               categoriesList={Object.values(CampaignProcessStatus).map(
                 (item) => ({
                   id: item,
-                  name: item,
+                  name: messages[
+                    `campaign.filter.${item.toLocaleLowerCase()}`
+                  ] as string,
                 })
               )}
               selectedItem={selectedItem}
@@ -92,9 +101,7 @@ const Campaign = () => {
                 key={item.id}
                 item={item}
                 onDelete={handleRemove}
-                onActive={function (id: string, value: Status): void {
-                  throw new Error("Function not implemented.");
-                }}
+                onActive={handleUpdateStatus}
               />
             ))}
           </Box>
