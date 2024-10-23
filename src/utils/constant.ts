@@ -1,3 +1,5 @@
+import { Status } from "@csm/constants/AppEnums";
+
 export const bankList = [
   {
     title: "Ngân hàng TMCP Ngoại Thương Việt Nam (Vietcombank)",
@@ -24,8 +26,8 @@ export const bankList = [
 ];
 
 export const optionStatus = [
-  { label: "Đang hoạt động", value: "active" },
-  { label: "Ngưng hoạt động", value: "inactive" },
+  { label: "Đang hoạt động", value: Status.active },
+  { label: "Ngưng hoạt động", value: Status.inactive },
 ];
 
 export const defaultSurveyType = {

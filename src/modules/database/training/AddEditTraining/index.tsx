@@ -14,7 +14,7 @@ import { TrainingItem } from "@csm/constants/AppInterfaces";
 import FormContainer from "@csm/form-components/FormContainer";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
-import { Label } from "@csm/form-components/UISelect/UISelect.styles";
+import { Label } from "@csm/form-components/UI.styles";
 import JoditEditor from "jodit-react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
