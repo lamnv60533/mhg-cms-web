@@ -1,6 +1,6 @@
 import AppGridContainer from "@crema/components/AppGridContainer";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
-import { Category, Customer } from "@csm/constants/AppInterfaces.ts";
+import { Customer } from "@csm/constants/AppInterfaces.ts";
 import {
   CheckBox,
   CheckBoxOutlineBlank,
@@ -24,6 +24,11 @@ const options = [
   { label: "KH001 - Đơn vị nhường quyền 1", value: "1" },
   { label: "KH001 - Đơn vị nhường quyền 2", value: "2" },
 ];
+interface Category {
+  group: string;
+  label: string;
+  value: string;
+}
 
 const options2 = [
   {
