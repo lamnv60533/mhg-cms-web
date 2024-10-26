@@ -1,6 +1,6 @@
 import { useGetDataApi } from "@crema/hooks/APIHooks.tsx";
 import { useEffect, useState } from "react";
-import { RoleDataType } from "@csm/types/admin/UserApp.ts";
+import { RoleDataType } from "@csm/types/UserApp.ts";
 
 type RoleType = {
   roleCount: number;
