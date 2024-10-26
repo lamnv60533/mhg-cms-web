@@ -99,7 +99,7 @@ const PreviewCampaign = ({
               <>
                 <ReactPlayer
                   controls={false}
-                  width={430}
+                  width={445}
                   height={241}
                   light={
                     trainingItem.link_thumbnail ??
@@ -107,19 +107,17 @@ const PreviewCampaign = ({
                   }
                   url={trainingItem.link_URL}
                 />
-                <Box
-                  flexDirection="column"
-                  display="flex"
-                  alignItems={"center"}
-                >
+                <Box flexDirection="column" display="flex" width="100%">
                   <Typography
                     fontSize={19}
                     fontWeight={600}
+                    alignSelf="center"
                     sx={{ my: "16px" }}
                   >
                     {trainingItem.name}
                   </Typography>
                   <Box
+                    id="joditEditor"
                     dangerouslySetInnerHTML={{ __html: trainingItem.content }} // Rendering HTML
                   />
                 </Box>
@@ -127,7 +125,6 @@ const PreviewCampaign = ({
             )}
             {surveyItem && (
               <Box
-                px={"20px"}
                 flexDirection="column"
                 alignSelf="flex-start"
                 display="flex"

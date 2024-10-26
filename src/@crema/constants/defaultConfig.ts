@@ -269,6 +269,7 @@ export const joditConfig = {
   readonly: false, // all options from https://xdsoft.net/jodit/doc/
   toolbar: true,
   minHeight: 300,
+  id: "myjoditEditor",
   maxHeight: 500,
   hidePoweredByJodit: true,
   allowResizeY: true,
