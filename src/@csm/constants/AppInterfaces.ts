@@ -27,9 +27,9 @@ export interface RoleAssignForm {
 
 export interface CustomerCategoryAssignForm {
   customerIds: Customer[];
-  categories: Category[];
+  categories: CategoryAssign[];
 }
-export interface Category {
+export interface CategoryAssign {
   group: string;
   label: string;
   value: string;
