@@ -18,3 +18,21 @@ export type ProductDataInterface = {
   unitCode?: string;
   img?: string;
 };
+
+export type ProductDetailInterface = {
+  code: string;
+  name: string;
+  source: string;
+  type: string;
+  category: string;
+  subCategory: string;
+  unit: string;
+  status: Status;
+  packaging: string;
+  ingredients: string;
+  usageInstructions: string;
+  storageInstructions: string;
+  expiryDate: string;
+  warningInfo: string;
+  shippingInfo: string;
+}
