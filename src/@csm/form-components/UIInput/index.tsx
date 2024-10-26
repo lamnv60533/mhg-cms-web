@@ -1,16 +1,16 @@
-import defaultConfig from "@crema/constants/defaultConfig";
-import { Box, InputProps, styled } from "@mui/material";
-import { FieldError } from "react-hook-form";
-import { Label } from "../UISelect/UISelect.styles";
+import defaultConfig from "@crema/constants/defaultConfig"
+import { Box, InputProps, styled } from "@mui/material"
+import { FieldError } from "react-hook-form"
+import { Label } from "../UI.styles"
 
 interface UIInputProps {
-  label: string;
-  placeholder: string;
-  isAsterisk?: boolean;
-  fieldState: { error?: FieldError };
+  label: string
+  placeholder: string
+  isAsterisk?: boolean
+  fieldState: { error?: FieldError }
   field: Omit<InputProps, "ref" | "size" | "defaultValue"> & {
-    value?: string | number;
-  };
+    value?: string | number
+  }
 }
 
 const Input = styled("input")(() => ({
@@ -23,7 +23,7 @@ const Input = styled("input")(() => ({
   "::placeholder": {
     color: "#959FA3",
   },
-}));
+}))
 
 const UIInput = ({
   label,
@@ -56,7 +56,7 @@ const UIInput = ({
         </span>
       )}
     </Box>
-  );
-};
+  )
+}
 
-export default UIInput;
+export default UIInput

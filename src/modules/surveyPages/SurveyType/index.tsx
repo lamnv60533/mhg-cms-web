@@ -28,8 +28,6 @@ const SurveyType = () => {
     handleUpdateStatus,
   } = useSurveyType()
 
-  console.log({ data })
-
   return (
     <AppsContainer title={messages["survey.type.title"] as string}>
       <AppsHeader>

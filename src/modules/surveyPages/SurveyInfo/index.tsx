@@ -29,8 +29,6 @@ const SurveyInfo = () => {
     handleUpdateStatus,
   } = useSurveyInfo()
 
-  console.log({ data })
-
   return (
     <AppsContainer title={messages["survey.info.title"] as string}>
       <AppsHeader>

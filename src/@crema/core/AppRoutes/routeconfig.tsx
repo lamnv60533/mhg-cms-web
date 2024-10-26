@@ -1,11 +1,12 @@
-import { RoutePermittedRole } from "@crema/constants/AppEnums";
-import HomeOutlined from "@mui/icons-material/HomeOutlined";
-import { AiOutlineUnorderedList } from "react-icons/ai";
-import { BsBook, BsBox2, BsDatabaseDash, BsLightning } from "react-icons/bs";
-import { GrUserAdmin } from "react-icons/gr";
-import { IoSettingsOutline } from "react-icons/io5";
+import { RoutePermittedRole } from "@crema/constants/AppEnums"
+import HomeOutlined from "@mui/icons-material/HomeOutlined"
+import { AiOutlineUnorderedList } from "react-icons/ai"
+import { BsBook, BsBox2, BsDatabaseDash, BsLightning } from "react-icons/bs"
+import { GrUserAdmin } from "react-icons/gr"
+import { IoSettingsOutline } from "react-icons/io5"
+import { PiLeaf } from "react-icons/pi"
 // import PersonIcon from '@mui/icons-material/Person';
-import { RiHome2Line } from "react-icons/ri";
+import { RiHome2Line } from "react-icons/ri"
 
 const routesConfig = [
   {
@@ -180,7 +181,33 @@ const routesConfig = [
           },
         ],
       },
+      {
+        id: "points",
+        title: "Points",
+        messageId: "sidebar.points",
+        icon: <PiLeaf />,
+        type: "collapse",
+        url: "",
+        children: [
+          {
+            id: "setting-points",
+            title: "Cài đặt tích lũy điểm",
+            messageId: "sidebar.setting.points",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/points",
+          },
+          {
+            id: "setting-gifts",
+            title: "Cài đặt quy đổi quà",
+            messageId: "sidebar.setting.gifts",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/gifts",
+          },
+        ],
+      },
     ],
   },
-];
-export default routesConfig;
+]
+export default routesConfig
