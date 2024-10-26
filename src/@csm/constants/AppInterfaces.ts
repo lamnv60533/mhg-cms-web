@@ -46,11 +46,11 @@ export interface RoleAssign {
 }
 
 export interface SubCategory {
-  id: number;
-  async_id: string;
-  name: string;
-  created_by: string;
-  created_date: string;
+  id?: number | string;
+  async_id?: string;
+  name?: string;
+  created_by?: string;
+  created_date?: string;
 }
 
 export interface Category {
@@ -62,14 +62,14 @@ export interface Category {
 }
 export interface TrainingItem {
   id: string;
-  name: string;
-  target: string;
-  object_train: string;
-  content: string;
-  status: Status;
-  form_train: string;
+  name?: string;
+  target?: string;
+  object_train?: string;
+  content?: string;
+  status?: Status;
+  form_train?: string;
   link_thumbnail?: string;
-  link_URL: string;
+  link_URL?: string;
   sub_categories?: SubCategory[];
   subsidiary_bank?: string[];
 }
@@ -153,13 +153,42 @@ export interface CampaignItem {
   modify_at: string;
   modify_by: string;
   scheduled_at: string;
-  point_amount: string;
+  point_amount: string | number;
   type: number;
   custom_fields: any;
   surveyId: string;
   trainingId: string;
-  subCategoryId: string | null;
+  subCategoryId?: SubCategory[];
+  survey?: SurveyInfoTable;
+  training?: TrainingItem;
+  subCategory?: SubCategory[];
+  time?: string;
+  status?: Status;
+  sub_categories?: (string | number)[];
+}
+
+export interface CampaignItemRequest {
+  id: string;
+  name: string;
+  descriptions: string;
+  start_date: string;
+  end_date: string;
+  is_schedule: boolean;
+  created_at: string;
+  updated_at: string;
+  modify_at: string;
+  modify_by: string;
+  scheduled_at: string;
+  point_amount: string | number;
+  type: number;
+  custom_fields: any;
+  surveyId: SurveyInfoTable;
+  trainingId: TrainingItem;
+  subCategoryId: SubCategory | null;
   survey?: SurveyInfoTable;
   training?: TrainingItem;
   SubCategory?: SubCategory | null;
+  time?: string;
+  status?: Status;
+  sub_categories?: SubCategory[];
 }

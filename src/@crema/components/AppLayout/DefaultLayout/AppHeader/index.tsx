@@ -11,8 +11,6 @@ import { alpha } from "@mui/material/styles";
 import Toolbar from "@mui/material/Toolbar";
 import React from "react";
 import AppLngSwitcher from "../../../AppLngSwitcher";
-import AppNotifications from "../../../AppNotifications";
-import AppSearchBar from "../../../AppSearchBar";
 import AppTooltip from "../../../AppTooltip";
 
 type Props = {
@@ -72,7 +70,6 @@ const AppHeader = ({ toggleNavCollapsed }: Props) => {
           </IconButton>
         </Hidden>
 
-        <AppSearchBar iconPosition="right" placeholder="Search…" />
         <Box
           sx={{
             flexGrow: 1,
@@ -83,26 +80,6 @@ const AppHeader = ({ toggleNavCollapsed }: Props) => {
         )}
 
         <Box sx={{ ml: 4 }}>
-          <Hidden smDown>
-            <Box
-              sx={{
-                position: "relative",
-                display: "flex",
-                alignItems: "center",
-                marginLeft: -2,
-                marginRight: -2,
-              }}
-            >
-              <Box
-                sx={{
-                  px: 1.85,
-                }}
-              >
-                <AppNotifications />
-              </Box>
-            </Box>
-          </Hidden>
-
           <Hidden smUp>
             <Box
               sx={{
@@ -153,9 +130,6 @@ const AppHeader = ({ toggleNavCollapsed }: Props) => {
             open={Boolean(anchorEl)}
             onClose={handleClose}
           >
-            <MenuItem>
-              <AppNotifications isMenu />
-            </MenuItem>
             <MenuItem>Setting</MenuItem>
           </Menu>
         </Box>

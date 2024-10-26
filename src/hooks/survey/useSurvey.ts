@@ -156,9 +156,9 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
 
   const handleSubmit = async (data) => {
     const formatSurvey = (survey) => {
-      const answers = survey.answers.map((answer) => answer.toString());
+      const answers = survey.answers.map((answer) => answer.toString())
       if (survey.isOther) {
-        answers.push("khác");
+        answers.push("khác")
       }
       return {
         id: isEdit ? survey.id : undefined,
@@ -168,35 +168,27 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
         is_required: survey.isRequired,
         correct_answers: [""],
         point: 0,
-      };
-    };
-  
+      }
+    }
+
     const totalData = {
+      id: isEdit ? valueSurveys.id : undefined,
       name: data.name,
       descriptions: data.describe,
       note: data.note,
       status: data.status,
       kind_survey: { id: data.typeSurvey },
       questionIds: surveyData.map(formatSurvey),
-    };
-  
-    const totalEdit = {
-      id: valueSurveys?.id || "",
-      ...totalData,
-    };
-  
-    try {
-      await postDataApi(
-        "surveys",
-        infoViewActionsContext,
-        isEdit ? totalEdit : totalData
-      );
-      infoViewActionsContext.showMessage("Survey type created successfully!");
-      navigate("/survey-info");
-    } catch (error) {
-      console.error(error);
     }
-  };
+
+    try {
+      await postDataApi("surveys", infoViewActionsContext, totalData)
+      infoViewActionsContext.showMessage("Survey type created successfully!")
+      navigate("/survey-info")
+    } catch (error) {
+      console.error(error)
+    }
+  }
 
   return {
     methods,

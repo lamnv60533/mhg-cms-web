@@ -1,6 +1,5 @@
 import { Fonts } from "@crema/constants/AppEnums";
 import { Box, Card, Slide } from "@mui/material";
-import { useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import AppInfoView from "@crema/components/AppInfoView";
@@ -15,39 +14,63 @@ import FormContainer from "@csm/form-components/FormContainer";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
 import moment from "moment";
-import { Controller, SubmitHandler, useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
+import PreviewCampaign from "../PreviewCampaign";
 
 export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
   const location = useLocation();
   const { messages } = useIntl();
   const { selectedProd }: { selectedProd?: CampaignItem } =
     location.state || {}; // Access passed data
-  const editor = useRef(null);
   const navigate = useNavigate();
-  const { loading, survey, training } = useAddEditCampaign();
-  const { control, handleSubmit } = useForm({
+  const { loading, survey, training, addEditCampaign } = useAddEditCampaign();
+
+  const { control, getValues, handleSubmit } = useForm<CampaignItem>({
     defaultValues: {
       time: moment().format("07:00"),
       name: selectedProd?.name,
       status: Status.active,
-      start_date: selectedProd?.start_date ?? moment().format("YYYY-MM-DD"),
-      end_date:
-        selectedProd?.end_date ?? moment().add(1, "month").format("YYYY-MM-DD"),
-      sub_categories: [],
+      start_date: (selectedProd?.start_date
+        ? moment(selectedProd?.start_date)
+        : moment()
+      ).format("YYYY-MM-DD"),
+      end_date: (selectedProd?.end_date
+        ? moment(selectedProd?.end_date)
+        : moment().add(1, "month")
+      ).format("YYYY-MM-DD"),
+      sub_categories: selectedProd?.subCategory.map((item) => item.id) ?? [],
       descriptions: selectedProd?.descriptions,
       id: selectedProd?.id,
       trainingId: selectedProd?.trainingId,
       surveyId: selectedProd?.surveyId,
       point_amount: selectedProd?.point_amount ?? 0,
-      scheduled_at:
-        selectedProd?.scheduled_at ?? moment().format("YYYY-MM-DD HH:mm"),
+      scheduled_at: (selectedProd?.scheduled_at
+        ? moment(selectedProd?.scheduled_at)
+        : moment()
+      ).format("YYYY-MM-DD HH:mm"),
     },
   });
 
-  const onSubmit: SubmitHandler<any> = async (data: any) => {
-    console.log(data);
-    //TODO handle form data
+  const onSubmit = async (data) => {
+    addEditCampaign({
+      ...data,
+      trainingId: {
+        id: data.trainingId,
+      },
+      surveyId: {
+        id: data.surveyId,
+      },
+      subCategoryId: data.sub_categories.map((item) => ({
+        id: item,
+      })),
+      pointAmount: data.point_amount,
+      startDate: moment(`${data.start_date} ${data.time}`).toDate(),
+      endDate: moment(data.end_date).toDate(),
+      scheduledAt: moment(data.scheduled_at).toDate(),
+    }).then(() => {
+      navigate("/campaign");
+    });
   };
 
   return (
@@ -72,6 +95,11 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
             />
             <Box display="flex" gap={5}>
               <Box display={"flex"} gap={2}>
+                <PreviewCampaign
+                  training={training}
+                  survey={survey}
+                  getData={getValues}
+                />
                 <ButtonRound
                   onClick={() => navigate(-1)}
                   customVariant="secondary"
