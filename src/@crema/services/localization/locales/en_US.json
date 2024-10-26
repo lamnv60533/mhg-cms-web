@@ -1052,5 +1052,22 @@
   "campaign.filter.suspended": "Suspended",
   "common.preview": "Preview",
   "common.close": "Close",
-  "common.fetchDataFailed": "Failed to fetch data"
+  "common.fetchDataFailed": "Failed to fetch data",
+  "product.code": "Product Code",
+  "product.name": "Product Name",
+  "product.source": "Source",
+  "product.type": "Product Type",
+  "product.category": "Category",
+  "product.subCategory": "Sub-category",
+  "product.unit": "Transaction Unit",
+  "product.status": "Status",
+  "product.title.info": "General Information",
+  "product.title.description": "Product Description",
+  "product.packaging": "Packaging Specifications",
+  "product.ingredients": "Ingredients",
+  "product.usageInstructions": "Usage Instructions",
+  "product.storageInstructions": "Storage Instructions",
+  "product.expiryDate": "Expiry Date",
+  "product.warningInfo": "Warning Information",
+  "product.shippingInfo": "Shipping Information"
 }
