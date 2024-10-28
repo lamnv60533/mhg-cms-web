@@ -1,11 +1,17 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
-import { BaseListResponse, TrainingItem } from "@csm/constants/AppInterfaces";
+import {
+  BaseListResponse,
+  CampaignItemRequest,
+  TrainingItem,
+} from "@csm/constants/AppInterfaces";
 import { SurveyInfoTable } from "@csm/types/survey/SurveyType";
 import { useSignal } from "@preact/signals-react";
-import { useEffect } from "react";
-import { getDataApi } from "../APIHooks";
+import { useCallback, useEffect } from "react";
+import { useIntl } from "react-intl";
+import { getDataApi, postDataApi } from "../APIHooks";
 
 const useAddEditCampaign = () => {
+  const { messages } = useIntl();
   const infoViewActionsContext = useInfoViewActionsContext();
   const training = useSignal<TrainingItem[] | null>([]);
   const survey = useSignal<SurveyInfoTable[] | null>([]);
@@ -15,12 +21,15 @@ const useAddEditCampaign = () => {
       isLoading.value = true;
       const trainingRes = getDataApi<BaseListResponse<TrainingItem>>(
         "/training",
-        infoViewActionsContext
+        infoViewActionsContext,
+        {},
+        true
       );
       const surveyRes = getDataApi<BaseListResponse<SurveyInfoTable>>(
         "/surveys",
         infoViewActionsContext,
-        { page: 1, perPage: 100 }
+        {},
+        true
       );
       const [trainingData, surveyData] = await Promise.all([
         trainingRes,
@@ -31,18 +40,26 @@ const useAddEditCampaign = () => {
       isLoading.value = false;
     } catch (error) {
       isLoading.value = false;
-      infoViewActionsContext.fetchError("Lấy dữ liệu thất bại");
+      setTimeout(() => {
+        infoViewActionsContext.fetchError(
+          messages["common.fetchDataFailed"] as string
+        );
+      }, 500);
     }
-    // training.value = trainingData;
   };
   useEffect(() => {
     getInitialData();
-    //
   }, []);
+
+  const addEditCampaign = useCallback((data: CampaignItemRequest) => {
+    return postDataApi("/campaigns", infoViewActionsContext, data);
+  }, []);
+
   return {
     loading: isLoading.value,
     training: training.value,
     survey: survey.value,
+    addEditCampaign,
   };
 };
 

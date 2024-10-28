@@ -1,3 +1,5 @@
+import { Status } from "@csm/constants/AppEnums";
+
 export const bankList = [
   {
     title: "Ngân hàng TMCP Ngoại Thương Việt Nam (Vietcombank)",
@@ -21,19 +23,19 @@ export const bankList = [
     value: "Sacombank",
   },
   { title: "Ngân hàng TMCP Quân Đội (MB Bank)", value: "MB Bank" },
-]
+];
 
 export const optionStatus = [
-  { label: "Đang hoạt động", value: "active" },
-  { label: "Ngưng hoạt động", value: "inactive" },
-]
+  { label: "Đang hoạt động", value: Status.active },
+  { label: "Ngưng hoạt động", value: Status.inactive },
+];
 
 export const defaultSurveyType = {
   name: "",
   describe: "",
   status: "active",
   note: "",
-}
+};
 
 export const questionDefault = [
   {
@@ -48,7 +50,7 @@ export const questionDefault = [
     is_required: true,
     type: "",
   },
-]
+];
 
 export const defaultSurveyInfo = {
   id: "",
@@ -59,4 +61,26 @@ export const defaultSurveyInfo = {
   status: "active",
   typeSurvey: "",
   question_ids: [],
-}
+};
+
+export const defaultPoints = {
+  title: "",
+  present: "",
+  method: "",
+  dateFrom: "",
+  dateTo: "",
+  subIndustry: "",
+  money: "",
+  point: "",
+  status: "active",
+};
+
+export const defaultGifts = {
+  name: "",
+  numberConvert: "",
+  unitConvert: "",
+  pointConvert: "",
+  industry: "",
+  subIndustry: "",
+  status: "active"
+};

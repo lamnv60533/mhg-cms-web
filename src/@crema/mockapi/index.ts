@@ -1,6 +1,5 @@
-import mock from './apis/MockConfig';
-import './apis/index';
+import mock from "./apis/MockConfig";
+import "./apis/index";
 
-export * from './fakedb/account';
-export * from './fakedb/account/countries';
+export * from "./fakedb/account";
 mock.onAny().passThrough();

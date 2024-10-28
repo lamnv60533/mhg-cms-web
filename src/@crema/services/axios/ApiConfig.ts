@@ -1,7 +1,8 @@
+import { baseURL } from "@crema/constants/AppConst";
 import axios from "axios";
 
 const apiConfig = axios.create({
-  baseURL: "http://localhost:3000/api/v1",
+  baseURL: baseURL,
   headers: {
     "tenant-id": "mhg-banhmy",
     "Content-Type": "application/json",

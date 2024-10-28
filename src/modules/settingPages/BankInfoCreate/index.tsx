@@ -74,7 +74,9 @@ const BankInfoCreate = () => {
             control={methods.control}
             render={({ field, fieldState }) => (
               <SelectionSearch
-                name="bank"
+                isAsterisk={true}
+                field={field}
+                fieldState={fieldState}
                 label={`${messages["settings.bank.bank"]}`}
                 placeholder={messages["settings.bank.bank"] as string}
                 options={bankList}

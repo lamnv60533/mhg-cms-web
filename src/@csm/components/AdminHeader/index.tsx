@@ -15,6 +15,9 @@ type AdminHeaderProps = {
   page: number;
   pageCount: number;
   navigateUrl?: string;
+  createTitle?: string;
+  isExport?: boolean;
+  isSearch?: boolean;
   handlePageChange: (
     event: React.MouseEvent<HTMLButtonElement> | null,
     page: number,
@@ -30,6 +33,9 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
   handlePageChange,
   handleSearch,
   navigateUrl = ADD_USER,
+  isExport = true,
+  isSearch = true,
+  createTitle = "superAdmin.user.create",
   ...rest
 }) => {
   const { messages } = useIntl();
@@ -62,11 +68,13 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
           paddingLeft: matches ? "30px" : "0",
         }}
       >
-        <SearchBar
-          overlap={false}
-          onChange={handleSearch}
-          placeholder={messages["common.searchHere"] as string}
-        />
+        {isSearch && (
+          <SearchBar
+            overlap={false}
+            onChange={handleSearch}
+            placeholder={messages["common.searchHere"] as string}
+          />
+        )}
         <Box
           sx={{
             display: "flex",
@@ -75,6 +83,7 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
             ml: "auto",
           }}
         >
+            {isExport && (
           <ButtonRound
             variant="contained"
             sx={{
@@ -93,6 +102,7 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
           >
             {matches ? <IntlMessages id="superAdmin.user.exportExcel" /> : ""}
           </ButtonRound>
+                )}
           <ButtonRound
             variant="contained"
             onClick={() => navigate(navigateUrl)}
@@ -105,7 +115,9 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
               borderRadius: "30px",
               ml: "10px",
             }}
-            startIcon={<img src={plusIcon} alt={"plus icon"} />}
+            startIcon={
+              createTitle ? null : <img src={plusIcon} alt={"plus icon"} />
+            }
           >
             {matches ? <IntlMessages id="superAdmin.user.create" /> : ""}
           </ButtonRound>

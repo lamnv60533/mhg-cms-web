@@ -79,3 +79,19 @@ p {
 .pointer {
   cursor: pointer;
 }
+
+#joditEditor {
+  .jodit-wysiwyg {
+    padding-left: 10px;
+  }
+  ul {
+    list-style: inside;
+  }
+  ol {
+    list-style: inside;
+    list-style-type: number;
+  }
+  td {
+    border: solid 1px;
+  }
+}

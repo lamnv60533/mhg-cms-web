@@ -14,7 +14,7 @@ import { TrainingItem } from "@csm/constants/AppInterfaces";
 import FormContainer from "@csm/form-components/FormContainer";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
-import { Label } from "@csm/form-components/UISelect/UISelect.styles";
+import { Label } from "@csm/form-components/UI.styles";
 import JoditEditor from "jodit-react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
@@ -43,12 +43,10 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
     },
   });
 
-  const onSubmit: SubmitHandler<any> = async (data: any) => {
-    console.log(data);
-    //TODO handle form data
+  const onSubmit: SubmitHandler<any> = async (data) => {
     addEditTraining({
       ...data,
-      link_thumbnail: data.link_thumbnail ?? getThumbnailImg(data.link_URL),
+      link_thumbnail: data.link_thumbnail || getThumbnailImg(data.link_URL),
       sub_categories: data.sub_categories.map((item) => ({
         id: item,
       })),
@@ -249,6 +247,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                 control={control}
                 render={({ field }) => (
                   <Box
+                    id="joditEditor"
                     sx={{
                       width: "100%",
                     }}
