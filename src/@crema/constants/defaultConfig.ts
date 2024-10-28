@@ -269,9 +269,10 @@ export const joditConfig = {
   readonly: false, // all options from https://xdsoft.net/jodit/doc/
   toolbar: true,
   minHeight: 300,
+  id: "myjoditEditor",
   maxHeight: 500,
   hidePoweredByJodit: true,
-  allowResizeY: true,
+  allowResizeY: false,
   buttons: [
     "source",
     "|",
@@ -306,7 +307,7 @@ export const joditConfig = {
     "hr",
   ],
   uploader: {
-    insertImageAsBase64URI: true,
+    insertImageAsBase64URI: false,
     url: "/api/upload",
     format: "json",
     imagesExtensions: ["jpg", "png", "jpeg", "gif"],

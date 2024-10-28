@@ -7,6 +7,7 @@ import { IoSettingsOutline } from "react-icons/io5"
 import { PiLeaf } from "react-icons/pi"
 // import PersonIcon from '@mui/icons-material/Person';
 import { RiHome2Line } from "react-icons/ri"
+import { IoIosNotificationsOutline } from "react-icons/io";
 
 const routesConfig = [
   {
@@ -207,6 +208,31 @@ const routesConfig = [
           },
         ],
       },
+        {
+            id: "notification",
+            title: "Notification",
+            messageId: "sidebar.notifySetting",
+            type: "collapse",
+            icon: <IoIosNotificationsOutline />,
+            children: [
+                {
+                    id: "notification-manual",
+                    title: "Notification Manual",
+                    messageId: "sidebar.notifyManual",
+                    type: "item",
+                    permittedRole: [RoutePermittedRole.User],
+                    url: "/notification-manual",
+                },
+                {
+                    id: "notification-history",
+                    title: "Notification History",
+                    messageId: "sidebar.notifyHistory",
+                    type: "item",
+                    permittedRole: [RoutePermittedRole.User],
+                    url: "/notification-history",
+                },
+            ],
+        },
     ],
   },
 ]

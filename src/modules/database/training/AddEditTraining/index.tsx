@@ -46,7 +46,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
   const onSubmit: SubmitHandler<any> = async (data) => {
     addEditTraining({
       ...data,
-      link_thumbnail: data.link_thumbnail ?? getThumbnailImg(data.link_URL),
+      link_thumbnail: data.link_thumbnail || getThumbnailImg(data.link_URL),
       sub_categories: data.sub_categories.map((item) => ({
         id: item,
       })),
@@ -247,6 +247,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                 control={control}
                 render={({ field }) => (
                   <Box
+                    id="joditEditor"
                     sx={{
                       width: "100%",
                     }}
