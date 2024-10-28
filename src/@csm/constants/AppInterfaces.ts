@@ -120,7 +120,7 @@ export interface ProductItem {
   categoryId: number;
   subCategoryId: number;
   category: Category;
-  SubCategory: SubCategory;
+  subCategory: SubCategory;
 }
 
 export interface UnitItem {

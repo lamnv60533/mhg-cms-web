@@ -1,27 +1,26 @@
-import AppAnimate from "@crema/components/AppAnimate"
-import AppsContainer from "@crema/components/AppsContainer"
-import AppsContent from "@crema/components/AppsContainer/AppsContent"
-import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
-import { Fonts } from "@crema/constants/AppEnums"
-import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider"
-import IntlMessages from "@crema/helpers/IntlMessages"
-import { postDataApi } from "@crema/hooks/APIHooks"
-import useProductDetail from "@crema/hooks/products/useProductDetail"
-import { ProductDetailInterface } from "@crema/types/models/products/Products"
-import ButtonRound from "@csm/components/Button/ButtonRound"
-import ImageSlider from "@csm/components/ImageSlider"
-import { Status } from "@csm/constants/AppEnums"
-import { Box, Button, Divider, Typography } from "@mui/material"
-import { useState } from "react"
-import { FormProvider, SubmitHandler, useForm } from "react-hook-form"
-import { useIntl } from "react-intl"
-import { useLocation, useNavigate } from "react-router-dom"
-import "slick-carousel/slick/slick-theme.css"
-import "slick-carousel/slick/slick.css"
-import DescDetail from "./components/DescDetail"
-import InfoDetail from "./components/InfoDetail"
-import defaultIcon from "/assets/images/Profile.svg"
-import uploadIcon from "/assets/images/UploadSimple.svg"
+import AppAnimate from "@crema/components/AppAnimate";
+import AppsContainer from "@crema/components/AppsContainer";
+import AppsContent from "@crema/components/AppsContainer/AppsContent";
+import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import { Fonts } from "@crema/constants/AppEnums";
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import IntlMessages from "@crema/helpers/IntlMessages";
+import useProductDetail from "@crema/hooks/products/useProductDetail";
+import { ProductDetailInterface } from "@crema/types/models/products/Products";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import ImageSlider from "@csm/components/ImageSlider";
+import { Status } from "@csm/constants/AppEnums";
+import { Box, Button, Divider, Typography } from "@mui/material";
+import { useState } from "react";
+import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
+import { useIntl } from "react-intl";
+import { useLocation, useNavigate } from "react-router-dom";
+import "slick-carousel/slick/slick-theme.css";
+import "slick-carousel/slick/slick.css";
+import DescDetail from "./components/DescDetail";
+import InfoDetail from "./components/InfoDetail";
+import defaultIcon from "/assets/images/Profile.svg";
+import uploadIcon from "/assets/images/UploadSimple.svg";
 
 const fakeProduct: ProductDetailInterface = {
   code: "SP001",
@@ -41,25 +40,25 @@ const fakeProduct: ProductDetailInterface = {
   expiryDate: "30 ngày kể từ ngày sản xuất.",
   warningInfo: "Không sử dụng sản phẩm quá hạn sử dụng.",
   shippingInfo: "Thứ 2 - Thứ 6, Chỉ giao nội thành HCM trong giờ hành chính ",
-}
+};
 
 const ProductDetail = () => {
-  const location = useLocation()
-  const infoViewActionsContext = useInfoViewActionsContext()
-  const { messages } = useIntl()
-  const navigator = useNavigate()
+  const location = useLocation();
+  const infoViewActionsContext = useInfoViewActionsContext();
+  const { messages } = useIntl();
+  const navigator = useNavigate();
   const { productProd }: { productProd: ProductDetailInterface } =
-    location.state || { productProd: fakeProduct }
-  const { data: orderData } = useProductDetail()
-  const [selectedImage, setSelectedImage] = useState(defaultIcon)
+    location.state || { productProd: fakeProduct };
+  const { data: orderData } = useProductDetail();
+  const [selectedImage, setSelectedImage] = useState(defaultIcon);
 
   // Handle file upload
   const handleImageChange = (event) => {
-    const file = event.target.files[0]
+    const file = event.target.files[0];
     if (file) {
-      setSelectedImage(URL.createObjectURL(file))
+      setSelectedImage(URL.createObjectURL(file));
     }
-  }
+  };
 
   const methods = useForm({
     defaultValues: {
@@ -79,16 +78,16 @@ const ProductDetail = () => {
       warningInfo: productProd?.warningInfo,
       shippingInfo: productProd?.shippingInfo,
     },
-  })
+  });
 
   const onSubmit: SubmitHandler<any> = async (data) => {
-    console.log({ data })
+    console.log({ data });
     // postDataApi("/product-detail", infoViewActionsContext, data)
-  }
+  };
 
   return (
     <AppAnimate animation="transition.slideUpIn" delay={200}>
-      <Box display={"flex"} justifyContent={"space-between"} mb={9}>
+      <Box display={"flex"} justifyContent={"space-between"}>
         <Box
           component="h2"
           sx={{
@@ -118,12 +117,12 @@ const ProductDetail = () => {
       <Box
         component="h2"
         sx={{
-          mb: 4,
           fontSize: 20,
           fontWeight: Fonts.BOLD,
         }}
       ></Box>
       <AppsContainer
+        sxStyle={{ margin: -7 }}
         title={messages["sidebar.data.ProductDetailInfo"] as string}
       >
         <AppsHeader>
@@ -218,7 +217,7 @@ const ProductDetail = () => {
         </AppsContent>
       </AppsContainer>
     </AppAnimate>
-  )
-}
+  );
+};
 
-export default ProductDetail
+export default ProductDetail;

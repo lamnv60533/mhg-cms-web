@@ -24,7 +24,7 @@ const useProductDetail = () => {
       name: item.product_name,
       SKU: item.product_code,
       source: item.description,
-      subCategory: item.SubCategory.name,
+      subCategory: item.subCategory.name,
       category: item.category.name,
       status: item.inactive ? Status.inactive : Status.inactive,
       img: item.image_url,
