@@ -11,9 +11,11 @@ import { AdminTab } from "@csm/containers/admin/tab";
 import { FormProvider } from "react-hook-form";
 import { UserInfo } from "@csm/containers/admin/userInfoTab";
 import { useUserAdd } from "@crema/hooks/superAdmin/useUserAdd.ts";
+import { UserTab } from "@csm/constants/AppEnums.ts";
 
-const AddUser = () => {
-  const { value, methods, setValue, handleBack, onSubmit } = useUserAdd();
+const AddUser = ({ isEdit }: { isEdit: boolean }) => {
+  const { value, methods, customers, setValue, handleBack, onSubmit } =
+    useUserAdd(isEdit);
 
   return (
     <Box minWidth={1070}>
@@ -28,7 +30,7 @@ const AddUser = () => {
           }}
         >
           <IntlMessages
-            id="superAdmin.user.add.userCreate"
+            id={`superAdmin.user.add.${isEdit ? "userEdit" : "userCreate"}`}
             onBack={handleBack}
           />
         </Box>
@@ -52,11 +54,13 @@ const AddUser = () => {
         >
           <FormProvider {...methods}>
             <form onSubmit={methods.handleSubmit(onSubmit)}>
-              {value === 0 && <UserInfo />}
-              {value === 1 && <MoreInfoTab />}
-              {value === 2 && <RoleAssignTab />}
-              {value === 3 && <CustomerCategoryAssignTab />}
-              {value === 4 && <NotifyTab />}
+              {value === UserTab.User && <UserInfo />}
+              {value === UserTab.MoreInfo && <MoreInfoTab />}
+              {value === UserTab.RoleAssign && <RoleAssignTab />}
+              {value === UserTab.CustomerCategoryAssign && (
+                <CustomerCategoryAssignTab customers={customers} />
+              )}
+              {value === UserTab.Notify && <NotifyTab />}
             </form>
           </FormProvider>
         </Box>

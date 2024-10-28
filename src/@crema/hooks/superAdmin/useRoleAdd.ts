@@ -3,10 +3,10 @@ import { useMediaQuery, useTheme } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { useIntl } from "react-intl";
 import { useForm } from "react-hook-form";
-import { RoleType } from "@csm/types/admin/UserApp.ts";
 import { postDataApi } from "@crema/hooks/APIHooks.tsx";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
 import { ROLE } from "@csm/constants/AppConstant.ts";
+import { RoleType } from "@csm/types/UserApp.ts";
 
 export const useRoleAdd = () => {
   const theme = useTheme();

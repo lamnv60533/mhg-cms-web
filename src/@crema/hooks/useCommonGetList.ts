@@ -52,7 +52,7 @@ const useCommonGetList = <T, D = T>({
       },
     },
     false,
-    false
+    false,
   );
 
   const handleSearch = useCallback(
@@ -64,9 +64,9 @@ const useCommonGetList = <T, D = T>({
         });
       },
       200,
-      { leading: true }
+      { leading: true },
     ),
-    []
+    [],
   );
 
   const data: D[] = useMemo(
@@ -74,7 +74,7 @@ const useCommonGetList = <T, D = T>({
       mapData
         ? apiData.data.items.map(mapData)
         : (apiData.data.items as unknown as D[]),
-    [apiData.data]
+    [apiData.data],
   );
 
   return {

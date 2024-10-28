@@ -105,8 +105,8 @@ export type FilterDataType = {
   rating: number[];
 };
 
-export type UserDataType = {
-  id?: number;
+export type UserDataTypeInterface = {
+  id?: string;
   fullName: string;
   userName: string;
   email: string;
@@ -118,6 +118,30 @@ export type UserDataType = {
   creationDate: string;
 };
 
+export type UserDataType = {
+  id?: string;
+  email: string;
+  password: string;
+  device_arn: [string];
+  role: RoleDataType[];
+  ranking: string;
+  created_by: string;
+  created_at: string;
+  surname: string;
+  name: string;
+  user_name: string;
+  telephone_number: string;
+  status: string;
+  sex: string;
+  date_of_birth: string;
+  note: string;
+  website: string;
+  is_force_password_change: boolean;
+  customer: {
+    id: string;
+  };
+};
+
 export type RoleDataTypeInterface = {
   id?: number;
   roleName: string;
@@ -127,11 +151,11 @@ export type RoleDataTypeInterface = {
 };
 
 export type RoleDataType = {
-  id?: number;
+  id?: string;
   name: string;
-  roleDescription?: string;
-  creator?: string;
-  creationDate?: string;
+  description?: string;
+  created_by?: string;
+  created_at?: string;
 };
 
 export type AddFunctionDataType = {

@@ -1,49 +1,47 @@
-import { useGetDataApi } from "@crema/hooks/APIHooks.tsx";
-import { useEffect, useState } from "react";
-import { UserDataType } from "@csm/types/UserApp.ts";
-
-type UserType = {
-  userCount: number;
-  users: UserDataType[];
-};
+import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
+import { getFormattedDate } from "@crema/helpers/DateHelper.ts";
+import { UserDataType, UserDataTypeInterface } from "@csm/types/UserApp.ts";
 
 export const useUserList = () => {
-  const [
-    {
-      apiData: { users, userCount },
+  const {
+    loading,
+    data: users,
+    total: userCount,
+    page,
+    category,
+    handleRemove,
+    handleSearch,
+    handleUpdateStatus,
+  } = useCommonGetList<UserDataType, UserDataTypeInterface>({
+    url: "/users",
+    mapData: (item) => {
+      return {
+        id: item.id,
+        fullName: `${item.surname} ${item.name}`,
+        userName: item.user_name,
+        email: item.email,
+        phoneNumber: item.telephone_number,
+        birthDay: getFormattedDate(item.date_of_birth, "DD/MM/YYYY"),
+        role: item.role.map((item) => item.name).join(", "),
+        status: item.status,
+        creator: item.created_by,
+        creationDate: getFormattedDate(item.created_at, "DD/MM/YYYY"),
+      };
     },
-    { setQueryParams },
-  ] = useGetDataApi<UserType>(
-    "/api/admin/users",
-    {
-      users: [],
-      userCount: 0,
-    } as UserType,
-    {},
-    false,
-  );
-  const [page, setPage] = useState(0);
-  const [search, setSearchQuery] = useState("");
+  });
 
   const onPageChange = (event: any, value: number) => {
-    setPage(value);
+    // setPage(value);
   };
-
-  const onSearchCustomer = (e: any) => {
-    setSearchQuery(e.target.value);
-    console.log("onSearchCustomer: ", e.target.value);
-    setPage(0);
-  };
-
-  useEffect(() => {
-    setQueryParams({ search, page });
-  }, [search, page]);
 
   return {
+    loading,
     users,
     userCount,
     page,
+    handleSearch,
+    handleRemove,
+    handleUpdateStatus,
     onPageChange,
-    onSearchCustomer,
   };
 };

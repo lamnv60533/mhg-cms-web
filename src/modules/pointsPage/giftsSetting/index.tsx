@@ -1,23 +1,23 @@
-import AppsContainer from "@crema/components/AppsContainer"
-import AppsContent from "@crema/components/AppsContainer/AppsContent"
-import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
-import AppsPagination from "@crema/components/AppsPagination"
-import AppTableContainer from "@crema/components/AppTableContainer"
-import BadgeCustom from "@csm/components/Badge/BadgeCustom"
-import ButtonRound from "@csm/components/Button/ButtonRound"
-import CardTableHeader from "@csm/components/CardHeaderWithSearch"
-import CoreTable from "@csm/components/Table/CoreTable"
-import { mapStatus, Status } from "@csm/constants/AppEnums"
-import { GiftTable } from "@csm/types/points/PointGift"
-import { Avatar, Box, Hidden, Link, Typography } from "@mui/material"
-import { BsPlusLg } from "react-icons/bs"
-import { useIntl } from "react-intl"
-import { useNavigate } from "react-router-dom"
-import { useSurveyType } from "../../../hooks/survey/useSurveyType"
+import AppsContainer from "@crema/components/AppsContainer";
+import AppsContent from "@crema/components/AppsContainer/AppsContent";
+import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import AppsPagination from "@crema/components/AppsPagination";
+import AppTableContainer from "@crema/components/AppTableContainer";
+import BadgeCustom from "@csm/components/Badge/BadgeCustom";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import CardTableHeader from "@csm/components/CardHeaderWithSearch";
+import CoreTable from "@csm/components/Table/CoreTable";
+import { mapStatus, Status } from "@csm/constants/AppEnums";
+import { GiftTable } from "@csm/types/points/PointGift";
+import { Avatar, Box, Hidden, Link, Typography } from "@mui/material";
+import { BsPlusLg } from "react-icons/bs";
+import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
+import { useSurveyType } from "../../../hooks/survey/useSurveyType";
 
 const GiftSetting = () => {
-  const { messages } = useIntl()
-  const navigate = useNavigate()
+  const { messages } = useIntl();
+  const navigate = useNavigate();
   const {
     loading,
     page,
@@ -26,7 +26,7 @@ const GiftSetting = () => {
     handleSearch,
     handleRemove,
     handleUpdateStatus,
-  } = useSurveyType()
+  } = useSurveyType();
 
   const dataTemp: GiftTable[] = [
     {
@@ -39,7 +39,7 @@ const GiftSetting = () => {
       subIndustry: "Bánh mì",
       status: Status.active,
     },
-  ]
+  ];
 
   return (
     <AppsContainer title={messages["gifts.title"] as string}>
@@ -47,8 +47,8 @@ const GiftSetting = () => {
         <CardTableHeader
           onSearch={handleSearch}
           onPageChange={(_, value: number) => {
-            throw new Error("Function not implemented.")
-            page.value = value
+            throw new Error("Function not implemented.");
+            page.value = value;
           }}
           listLength={dataTemp?.length}
           totalProducts={total}
@@ -81,15 +81,15 @@ const GiftSetting = () => {
             tableData={Array.isArray(dataTemp) ? dataTemp : []}
             isOrderAction
             handleEdit={(item) => {
-              navigate(`/gifts/edit/`, { state: { giftsProp: item } })
+              navigate(`/gifts/edit/`, { state: { giftsProp: item } });
             }}
             handleRemove={(item) => {
-              throw new Error("Function not implemented.")
-              handleRemove(item.id)
+              throw new Error("Function not implemented.");
+              handleRemove(item.id);
             }}
             handleStop={(item) => {
-              throw new Error("Function not implemented.")
-              handleUpdateStatus(item.id, mapStatus[item.status].oposite)
+              throw new Error("Function not implemented.");
+              handleUpdateStatus(item.id, mapStatus[item.status].oposite);
             }}
             defaultValue={{
               name: "",
@@ -130,10 +130,10 @@ const GiftSetting = () => {
               },
               status: {
                 cell: (info) => {
-                  const value = mapStatus[info.getValue() as Status]
+                  const value = mapStatus[info.getValue() as Status];
                   return (
                     <BadgeCustom color={value?.color} value={value?.text} />
-                  )
+                  );
                 },
               },
             }}
@@ -147,12 +147,12 @@ const GiftSetting = () => {
           count={1}
           page={0}
           onPageChange={(event: any, value: number) => {
-            throw new Error("Function not implemented.")
+            throw new Error("Function not implemented.");
           }}
         />
       </Hidden>
     </AppsContainer>
-  )
-}
+  );
+};
 
-export default GiftSetting
+export default GiftSetting;

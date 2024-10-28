@@ -30,7 +30,7 @@ const StyledTableCell = styled(TableCell)(() => ({
 
 const label = { inputProps: { "aria-label": "Switch " } };
 
-const AddRole = () => {
+const AddRole = ({ isEdit }: { isEdit: boolean }) => {
   const { messages } = useIntl();
   const { matches, methods, onSearchCustomer, handleBack, onSubmit } =
     useRoleAdd();

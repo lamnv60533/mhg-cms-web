@@ -48,7 +48,7 @@ function createColumnsFromType<
   obj: T,
   customColumn?: {
     [key: string]: Partial<ColumnDef<T, string | number | boolean>>;
-  }
+  },
 ): ColumnDef<T, string | number | boolean>[] {
   const keys = Object.keys(obj);
   return keys.map((key) => ({
@@ -135,7 +135,7 @@ export default function CoreTable<
                   <Box display="flex" justifyContent="space-between">
                     {flexRender(
                       header.column.columnDef.header,
-                      header.getContext()
+                      header.getContext(),
                     )}
                     <Box paddingRight="5px">
                       {(header.column.getCanSort() &&
@@ -184,7 +184,7 @@ export default function CoreTable<
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </Box>
                   </StyledTableCell>

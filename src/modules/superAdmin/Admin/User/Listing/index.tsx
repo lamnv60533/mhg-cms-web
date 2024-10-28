@@ -9,11 +9,21 @@ import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { Hidden } from "@mui/material";
 import Box from "@mui/material/Box";
 import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
+import { EDIT_USER } from "@csm/constants/AppConstant.ts";
 
 const Users = () => {
   const { messages } = useIntl();
-  const { users, userCount, page, onPageChange, onSearchCustomer } =
-    useUserList();
+  const navigate = useNavigate();
+  const {
+    users,
+    userCount,
+    page,
+    handleSearch,
+    handleRemove,
+    handleUpdateStatus,
+    onPageChange,
+  } = useUserList();
 
   return (
     <Container
@@ -23,10 +33,10 @@ const Users = () => {
       }}
     >
       <AdminHeader
-        page={page}
+        page={page.value}
         pageCount={userCount}
         handlePageChange={onPageChange}
-        handleSearch={onSearchCustomer}
+        handleSearch={(event) => handleSearch(event.target.value)}
       />
 
       <AppsContent
@@ -39,6 +49,11 @@ const Users = () => {
           tableName="userList"
           tableData={users}
           isOrderAction
+          handleEdit={(item) => navigate(EDIT_USER, { state: { id: item.id } })}
+          handleRemove={(item) => handleRemove(item.id)}
+          handleStop={(item) =>
+            handleUpdateStatus(item.id, mapStatus[item.status].oposite)
+          }
           defaultValue={{
             fullName: "",
             userName: "",
@@ -80,7 +95,7 @@ const Users = () => {
         <AppsPagination
           rowsPerPage={10}
           count={userCount}
-          page={page}
+          page={page.value}
           onPageChange={onPageChange}
         />
       </Hidden>

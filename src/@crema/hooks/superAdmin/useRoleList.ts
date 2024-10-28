@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
-import {
-  RoleDataType,
-  RoleDataTypeInterface,
-} from "@csm/types/admin/UserApp.ts";
 import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
+import { getFormattedDate } from "@crema/helpers/DateHelper.ts";
+import { RoleDataType, RoleDataTypeInterface } from "@csm/types/UserApp.ts";
 
 export const useRoleList = () => {
   const {
@@ -19,9 +17,9 @@ export const useRoleList = () => {
     mapData: (item) => {
       return {
         roleName: item.name,
-        roleDescription: item.roleDescription,
-        creator: item.creator,
-        creationDate: item.creationDate,
+        roleDescription: item.description,
+        creator: item.created_by,
+        creationDate: getFormattedDate(item.created_at, "DD/MM/YYYY"),
       };
     },
   });

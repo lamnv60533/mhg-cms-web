@@ -8,6 +8,11 @@ export enum Status {
   inactive = "INACTIVE",
 }
 
+export enum Gender {
+  male = "MALE",
+  female = "FEMALE",
+}
+
 export enum QuestionEnum {
   SINGLE_CHOICE = "SINGLE_CHOICE",
   MULTIPLE_CHOICE = "MULTIPLE_CHOICE",
@@ -43,5 +48,18 @@ export const CampaignProcessStatus = {
   INPROCESS: "INPROCESS",
   INCOMMING: "INCOMMING",
   COMPLETED: "COMPLETED",
-  SUSPENDED: "SUSPENDED",
+  PENDING: "PENDING",
 };
+
+export const GenderStatus = {
+  [Gender.male.toString()]: intl.formatMessage({ id: "common.male" }),
+  [Gender.female.toString()]: intl.formatMessage({ id: "common.female" }),
+};
+
+export enum UserTab {
+  User,
+  MoreInfo,
+  RoleAssign,
+  CustomerCategoryAssign,
+  Notify,
+}
