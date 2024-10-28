@@ -1,9 +1,7 @@
 import { Box, Checkbox, ListSubheader, Stack } from "@mui/material";
 import React, { useState } from "react";
-import { Category, Customer } from "@csm/constants/AppInterfaces.ts";
-import { useIntl } from "react-intl";
+import { CategoryAssign, Customer } from "@csm/constants/AppInterfaces.ts";
 import AppGridContainer from "@crema/components/AppGridContainer";
-import Grid from "@mui/material/Grid";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import {
   CheckBox,
@@ -11,14 +9,16 @@ import {
   ExpandLess,
   ExpandMore,
 } from "@mui/icons-material";
-import TextField from "@mui/material/TextField";
 import Autocomplete from "@mui/material/Autocomplete";
+import Grid from "@mui/material/Grid";
+import TextField from "@mui/material/TextField";
 import {
   Controller,
   ControllerRenderProps,
   FieldValues,
   useFormContext,
 } from "react-hook-form";
+import { useIntl } from "react-intl";
 
 const options = [
   { label: "KH001 - Đơn vị nhường quyền 1", value: "1" },
@@ -55,7 +55,7 @@ export const CustomerCategoryAssignTab = () => {
   const checkedIcon = <CheckBox fontSize="small" />;
   const [collapsedGroups, setCollapsedGroups] = useState({});
   const [categorySelectedItems, setCategorySelectedItems] = useState<
-    Category[]
+    CategoryAssign[]
   >([]);
   const [customerSelectedItems, setCustomerSelectedItems] = useState<
     Customer[]
@@ -67,29 +67,29 @@ export const CustomerCategoryAssignTab = () => {
     }));
   };
 
-  const isGroupSelected = (groupOptions: Category[]) => {
+  const isGroupSelected = (groupOptions: CategoryAssign[]) => {
     return groupOptions.every((option) =>
-      categorySelectedItems.includes(option),
+      categorySelectedItems.includes(option)
     );
   };
 
   const handleSelectAll = (
-    groupOptions: Category[],
+    groupOptions: CategoryAssign[],
     field: ControllerRenderProps<FieldValues, "categories">,
   ) => {
-    let newSelectedItems: Category[];
+    let newSelectedItems: CategoryAssign[];
     const allSelected = isGroupSelected(groupOptions);
 
     if (allSelected) {
       newSelectedItems = categorySelectedItems.filter(
-        (item) => !groupOptions.some((option) => option.value === item.value),
+        (item) => !groupOptions.some((option) => option.value === item.value)
       );
     } else {
       newSelectedItems = [
         ...categorySelectedItems,
         ...groupOptions.filter(
           (option) =>
-            !categorySelectedItems.some((item) => item.value === option.value),
+            !categorySelectedItems.some((item) => item.value === option.value)
         ),
       ];
     }
@@ -156,7 +156,7 @@ export const CustomerCategoryAssignTab = () => {
                 renderGroup={(params) => {
                   const { group, children } = params;
                   const isCollapsed = collapsedGroups[group] || false;
-                  const groupOptions: Category[] = options2.filter(
+                  const groupOptions: CategoryAssign[] = options2.filter(
                     (option) => option.group === group,
                   );
 
@@ -180,7 +180,7 @@ export const CustomerCategoryAssignTab = () => {
                         checked={isGroupSelected(groupOptions)}
                         indeterminate={
                           groupOptions.some((option) =>
-                            categorySelectedItems.includes(option),
+                            categorySelectedItems.includes(option)
                           ) && !isGroupSelected(groupOptions)
                         }
                         onClick={(e) => {

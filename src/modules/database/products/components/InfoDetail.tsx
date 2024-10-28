@@ -1,0 +1,132 @@
+import UIInput from "@csm/form-components/UIInput"
+import UISelect from "@csm/form-components/UISelect"
+import { Box, Typography } from "@mui/material"
+import { Controller } from "react-hook-form"
+import { useIntl } from "react-intl"
+import { optionStatus } from "../../../../utils/constant"
+
+const InfoDetail = ({ methods }) => {
+  const { messages } = useIntl()
+  return (
+    <Box
+      sx={{
+        padding: " 0 30px",
+      }}
+    >
+      <Typography fontSize="20px" fontWeight="600" mb="20px">
+        {messages["product.title.info"] as string}
+      </Typography>
+      <Box display="grid" gridTemplateColumns="repeat(2, 1fr)" gap={5}>
+        <Controller
+          rules={{ required: "Trường này bắt buộc nhập" }}
+          name="code"
+          control={methods.control}
+          render={({ field, fieldState }) => (
+            <UIInput
+              field={field}
+              fieldState={fieldState}
+              disabled
+              label={`${messages["product.code"] as string}`}
+              placeholder={messages["product.code"] as string}
+            />
+          )}
+        />
+        <Controller
+          rules={{ required: "Trường này bắt buộc nhập" }}
+          name="name"
+          control={methods.control}
+          render={({ field, fieldState }) => (
+            <UIInput
+              field={field}
+              fieldState={fieldState}
+              label={`${messages["product.name"] as string}`}
+              placeholder={messages["product.name"] as string}
+            />
+          )}
+        />
+        <Controller
+          rules={{ required: "Trường này bắt buộc nhập" }}
+          name="source"
+          control={methods.control}
+          render={({ field, fieldState }) => (
+            <UIInput
+              field={field}
+              fieldState={fieldState}
+              label={`${messages["product.source"] as string}`}
+              placeholder={messages["product.source"] as string}
+            />
+          )}
+        />
+        <Controller
+          rules={{ required: "Trường này bắt buộc nhập" }}
+          name="type"
+          control={methods.control}
+          render={({ field, fieldState }) => (
+            <UIInput
+              disabled
+              field={field}
+              fieldState={fieldState}
+              label={`${messages["product.type"] as string}`}
+              placeholder={messages["product.type"] as string}
+            />
+          )}
+        />
+        <Controller
+          rules={{ required: "Trường này bắt buộc nhập" }}
+          name="category"
+          control={methods.control}
+          render={({ field, fieldState }) => (
+            <UIInput
+              disabled
+              field={field}
+              fieldState={fieldState}
+              label={`${messages["product.category"] as string}`}
+              placeholder={messages["product.category"] as string}
+            />
+          )}
+        />
+        <Controller
+          rules={{ required: "Trường này bắt buộc nhập" }}
+          name="subCategory"
+          control={methods.control}
+          render={({ field, fieldState }) => (
+            <UIInput
+              disabled
+              field={field}
+              fieldState={fieldState}
+              label={`${messages["product.subCategory"] as string}`}
+              placeholder={messages["product.subCategory"] as string}
+            />
+          )}
+        />
+        <Controller
+          rules={{ required: "Trường này bắt buộc nhập" }}
+          name="unit"
+          control={methods.control}
+          render={({ field, fieldState }) => (
+            <UISelect
+              fieldState={fieldState}
+              options={optionStatus}
+              label={`${messages["product.unit"] as string}`}
+              {...field}
+            />
+          )}
+        />
+        <Controller
+          rules={{ required: "Trường này bắt buộc nhập" }}
+          name="status"
+          control={methods.control}
+          render={({ field, fieldState }) => (
+            <UISelect
+              fieldState={fieldState}
+              options={optionStatus}
+              label={`${messages["product.status"] as string}`}
+              {...field}
+            />
+          )}
+        />
+      </Box>
+    </Box>
+  )
+}
+export default InfoDetail

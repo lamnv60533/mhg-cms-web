@@ -1,6 +1,6 @@
 import { useGetDataApi } from "@crema/hooks/APIHooks.tsx";
 import { useEffect, useState } from "react";
-import { AddFunctionDataType } from "@csm/types/admin/UserApp.ts";
+import { AddFunctionDataType } from "@csm/types/UserApp.ts";
 import { useMediaQuery, useTheme } from "@mui/material";
 
 type AddType = {

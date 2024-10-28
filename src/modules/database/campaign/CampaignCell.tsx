@@ -4,8 +4,10 @@ import MediaSliderContainer from "@csm/components/Container/MediaSliderContainer
 import MenuAction from "@csm/components/MenuAction";
 import { Status, mapStatus } from "@csm/constants/AppEnums";
 import { CampaignItem } from "@csm/constants/AppInterfaces";
-import { Box, Typography } from "@mui/material";
-import { BsCalendar2Check, BsClock, BsDatabase } from "react-icons/bs";
+import { Box, MenuItem, Typography } from "@mui/material";
+import moment from "moment";
+import { BsCalendar2Check, BsClock, BsDatabase, BsEye } from "react-icons/bs";
+import { FormattedMessage } from "react-intl";
 import ReactPlayer from "react-player";
 import { useNavigate } from "react-router-dom";
 import Slider from "react-slick";
@@ -21,7 +23,6 @@ const CampaignCell = ({
   onActive: (id: string, value: Status) => void;
 }) => {
   const navigate = useNavigate();
-
   return (
     <Box
       width={345}
@@ -36,7 +37,7 @@ const CampaignCell = ({
         <MediaSliderContainer
           sx={{
             width: "100%",
-            mx: "auto", // Center horizontally
+            mx: "auto",
             overflow: "hidden",
           }}
         >
@@ -68,7 +69,14 @@ const CampaignCell = ({
               marginTop: 2,
             }}
           />
-          <Typography fontSize={12}>{"Diễn ra lúc : 10h00"}</Typography>
+          <Typography fontSize={12}>
+            <FormattedMessage
+              id={"campaign.startAt"}
+              values={{
+                time: moment(item.start_date).format("HH:mm"),
+              }}
+            />
+          </Typography>
         </Box>
         <Box display="flex" alignItems="center" paddingY={2} gap={2}>
           <BsCalendar2Check
@@ -78,7 +86,7 @@ const CampaignCell = ({
             size={12}
           />
           <Typography fontSize={12}>
-            <i>{"29/11/2024 - 30/11/2024"}</i>
+            <i>{`${moment(item.start_date).format("YYYY/MM/DD")} - ${moment(item.end_date).format("YYYY/MM/DD")}`}</i>
           </Typography>
         </Box>
         <Box
@@ -91,8 +99,8 @@ const CampaignCell = ({
           <BadgeCustom
             p={2.5}
             width="fit-content"
-            color={mapStatus[Status.active]?.color}
-            value={mapStatus[Status.active].text}
+            color={mapStatus[item.status]?.color}
+            value={mapStatus[item.status].text}
           />
           <Box display="flex" alignItems="center" gap={2}>
             <BadgeCustom
@@ -101,18 +109,37 @@ const CampaignCell = ({
               color={"#FFC542"}
               value={
                 <Box fontSize={12}>
-                  <BsDatabase /> 20 điểm
+                  <BsDatabase /> {`${item.point_amount ?? 0} điểm`}
                 </Box>
               }
             />
             <MenuAction
-              style={undefined}
               onEdit={function (): void {
                 navigate(`/campaign/edit`, { state: { selectedProd: item } });
               }}
-              status={Status.active}
+              status={item.status}
               onDelete={() => onDelete(item.id)}
               onStop={(value) => onActive(item.id, value)}
+              options={[
+                <MenuItem
+                  sx={{
+                    color: "green",
+                  }}
+                  onClick={() => {
+                    //
+                  }}
+                  disableRipple
+                >
+                  <BsEye
+                    style={{
+                      marginTop: "2px",
+                      width: "20px",
+                      marginRight: "8px",
+                    }}
+                  />
+                  <FormattedMessage id={"common.preview"} />
+                </MenuItem>,
+              ]}
             />
           </Box>
         </Box>

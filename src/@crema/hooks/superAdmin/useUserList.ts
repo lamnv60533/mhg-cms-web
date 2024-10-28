@@ -1,6 +1,6 @@
 import { useGetDataApi } from "@crema/hooks/APIHooks.tsx";
 import { useEffect, useState } from "react";
-import { UserDataType } from "@csm/types/admin/UserApp.ts";
+import { UserDataType } from "@csm/types/UserApp.ts";
 
 type UserType = {
   userCount: number;
