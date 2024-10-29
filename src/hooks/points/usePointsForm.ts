@@ -1,18 +1,21 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider"
-// import { postDataApi } from "@crema/hooks/APIHooks"
-import { getFormattedDate } from "@crema/helpers/DateHelper"
+import { patchDataApi, postDataApi } from "@crema/hooks/APIHooks"
 import dayjs from "dayjs"
 import { useForm } from "react-hook-form"
 import { useNavigate } from "react-router-dom"
 import { defaultPoints } from "../../utils/constant"
 
-export const usePointsForm = ({ defaultValues = defaultPoints }) => {
+export const usePointsForm = ({
+  defaultValues = defaultPoints,
+  isEdit = false,
+}) => {
   const navigate = useNavigate()
+
   const methods = useForm({
     defaultValues: {
       ...defaultValues,
-      dateTo: dayjs(defaultValues.dateFrom),
-      dateFrom: dayjs(defaultValues.dateTo),
+      dateTo: dayjs(defaultValues.dateTo),
+      dateFrom: dayjs(defaultValues.dateFrom),
     },
   })
   const infoViewActionsContext = useInfoViewActionsContext()
@@ -20,6 +23,7 @@ export const usePointsForm = ({ defaultValues = defaultPoints }) => {
   const handleBack = () => navigate("/points", { replace: true })
 
   const onSubmit = async (data: {
+    id?: string
     title: string
     present: string
     method: string
@@ -31,14 +35,31 @@ export const usePointsForm = ({ defaultValues = defaultPoints }) => {
     status: string
   }) => {
     try {
-      console.log({
-        ...data,
-        dateFrom: getFormattedDate(data.dateFrom, "DD/MM/YYYY"),
-        dateTo: getFormattedDate(data.dateTo, "DD/MM/YYYY"),
-      })
-      return
-      //   await postDataApi("points-create", infoViewActionsContext, data)
-      infoViewActionsContext.showMessage("Survey type created successfully!")
+      if (isEdit) {
+        await patchDataApi(`points-master/${defaultValues?.id}`, infoViewActionsContext, {
+          title: data.title,
+          accumulation_method: data.method,
+          start_date: data.dateFrom,
+          end_date: data.dateTo,
+          price: +data.money,
+          point_amount: +data.point,
+          status: data.status,
+          subCategoryId: data.subIndustry,
+          descriptions: data.present,
+        })
+      } else {
+        await postDataApi("points-master", infoViewActionsContext, {
+          title: data.title,
+          accumulation_method: data.method,
+          start_date: data.dateFrom,
+          end_date: data.dateTo,
+          price: +data.money,
+          point_amount: +data.point,
+          status: data.status,
+          subCategoryId: data.subIndustry,
+          descriptions: data.present,
+        })
+      }
       navigate("/points")
     } catch (error) {
       console.error(error)

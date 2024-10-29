@@ -18,8 +18,21 @@ export type PointsTable = {
   present: string
   dateFrom: string
   dateTo: string
-  subIndustry: string
+  subIndustry: string | number
   money: string
   point: string
   status: Status
+  method?: string
+}
+export type PointsTableRequest = {
+  id: string
+  title: string;
+  accumulation_method: string;
+  start_date: string;
+  end_date: string;
+  price: string;
+  point_amount: string;
+  status: Status;
+  subCategoryId: number;
+  descriptions: string;
 }

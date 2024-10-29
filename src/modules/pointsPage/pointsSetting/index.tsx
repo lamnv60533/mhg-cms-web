@@ -3,43 +3,48 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent"
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
 import AppsPagination from "@crema/components/AppsPagination"
 import AppTableContainer from "@crema/components/AppTableContainer"
+import { getFormattedDate } from "@crema/helpers/DateHelper"
+import useCommonGetList from "@crema/hooks/useCommonGetList"
 import BadgeCustom from "@csm/components/Badge/BadgeCustom"
 import ButtonRound from "@csm/components/Button/ButtonRound"
 import CardTableHeader from "@csm/components/CardHeaderWithSearch"
 import CoreTable from "@csm/components/Table/CoreTable"
 import { mapStatus, Status } from "@csm/constants/AppEnums"
-import { PointsTable } from "@csm/types/points/PointGift"
+import { PointsTable, PointsTableRequest } from "@csm/types/points/PointGift"
 import { Hidden, Link, Typography } from "@mui/material"
 import { BsPlusLg } from "react-icons/bs"
 import { useIntl } from "react-intl"
 import { useNavigate } from "react-router-dom"
-import { useSurveyType } from "../../../hooks/survey/useSurveyType"
+import { categories } from "@crema/hooks/useInit"
 
 const PointsSetting = () => {
   const { messages } = useIntl()
   const navigate = useNavigate()
   const {
-    loading,
-    page,
-    data,
-    total,
+    data: pointsData,
     handleSearch,
+    page,
+    total,
+    loading,
     handleRemove,
     handleUpdateStatus,
-  } = useSurveyType()
-
-  const dataTemp: PointsTable[] = [
-    {
-      title: "Điểm cho Gà vũ trụ",
-      present: "Diễn giải",
-      dateFrom: "01/02/2021",
-      dateTo: "01/01/2022",
-      subIndustry: "Bánh mì",
-      money: "10,000",
-      point: "100",
-      status: Status.active,
+  } = useCommonGetList<PointsTableRequest, PointsTable>({
+    url: "/points-master",
+    mapData: (item) => {
+      return {
+        id: item?.id || "",
+        title: item?.title || "",
+        present: item?.descriptions || "",
+        dateFrom: item?.start_date || "",
+        dateTo: item?.end_date || "",
+        subIndustry: item?.subCategoryId || "",
+        money: item?.price || "",
+        point: item?.point_amount || "",
+        status: item?.status || Status.active,
+        method: item?.accumulation_method || "",
+      }
     },
-  ]
+  })
 
   return (
     <AppsContainer title={messages["points.title"] as string}>
@@ -47,10 +52,9 @@ const PointsSetting = () => {
         <CardTableHeader
           onSearch={handleSearch}
           onPageChange={(_, value: number) => {
-            throw new Error("Function not implemented.")
             page.value = value
           }}
-          listLength={dataTemp?.length}
+          listLength={pointsData?.length}
           totalProducts={total}
           page={0}
           trailingButton={
@@ -78,17 +82,15 @@ const PointsSetting = () => {
           <CoreTable
             loading={loading}
             tableName="points"
-            tableData={Array.isArray(dataTemp) ? dataTemp : []}
+            tableData={Array.isArray(pointsData) ? pointsData : []}
             isOrderAction
             handleEdit={(item) => {
               navigate(`/points/edit`, { state: { pointsProp: item } })
             }}
             handleRemove={(item) => {
-              throw new Error("Function not implemented.")
               handleRemove(item.id)
             }}
             handleStop={(item) => {
-              throw new Error("Function not implemented.")
               handleUpdateStatus(item.id, mapStatus[item.status].oposite)
             }}
             defaultValue={{
@@ -121,6 +123,19 @@ const PointsSetting = () => {
                   )
                 },
               },
+              dateFrom: {
+                cell: (info) =>
+                  getFormattedDate(String(info.getValue()), "DD/MM/YYYY"),
+              },
+              dateTo: {
+                cell: (info) =>
+                  getFormattedDate(String(info.getValue()), "DD/MM/YYYY"),
+              },
+              subIndustry: {
+                cell: (info) => {
+                  return categories.value.find((item) => item.id === info.getValue())?.name || ""
+                },
+              }
             }}
           />
         </AppTableContainer>

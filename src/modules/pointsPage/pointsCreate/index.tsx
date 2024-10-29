@@ -1,5 +1,6 @@
 import { Fonts } from "@crema/constants/AppEnums"
 import IntlMessages from "@crema/helpers/IntlMessages"
+import { categories } from "@crema/hooks/useInit"
 import ButtonRound from "@csm/components/Button/ButtonRound"
 import UIDatePicker from "@csm/form-components/UIDatePicker"
 import UIInput from "@csm/form-components/UIInput"
@@ -15,25 +16,10 @@ interface PointsTypeCreateProps {
   isEdit: boolean
 }
 
-const optionSubIndustry = [
-  {
-    label: "Ngành hàng con 1",
-    value: "Ngành hàng con 1",
-  },
-  {
-    label: "Ngành hàng con 2",
-    value: "Ngành hàng con 2",
-  },
-  {
-    label: "Ngành hàng con 3",
-    value: "Ngành hàng con 3",
-  },
-]
-
 const optionMethod = [
   {
     label: "Chiết khấu trên tổng đơn hàng",
-    value: "Chiết khấu trên tổng đơn hàng",
+    value: "DISCOUNT_ON_TOTAL_ORDER",
   },
 ]
 
@@ -42,7 +28,11 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
   const { pointsProp } = location.state || {}
   const defaultValues = isEdit ? pointsProp : defaultPoints
   const { messages } = useIntl()
-  const { methods, handleBack, onSubmit } = usePointsForm({ defaultValues })
+  const { methods, handleBack, onSubmit } = usePointsForm({ defaultValues ,isEdit})
+  const optionSubIndustry = categories.value.map((item) => ({
+    label: item.name,
+    value: item.id,
+  }))
 
   return (
     <Box>
@@ -143,6 +133,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
                 label={`${messages["points.form.dateFrom"] as string}`}
                 fieldState={fieldState}
                 field={field}
+                format="DD/MM/YYYY"
               />
             )}
           />
@@ -162,6 +153,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
+                type="number"
                 field={field}
                 fieldState={fieldState}
                 label={`${messages["points.form.money"] as string}`}
@@ -174,6 +166,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
+                type="number"
                 field={field}
                 fieldState={fieldState}
                 label={`${messages["points.form.point"] as string}`}
