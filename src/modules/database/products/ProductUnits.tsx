@@ -11,7 +11,7 @@ import { useIntl } from "react-intl";
 
 const ProductUnits = () => {
   const { messages } = useIntl();
-  const { data, handleSearch, page, total } = useUnit();
+  const { data, handleSearch, page, total, loading } = useUnit();
 
   return (
     <AppsContainer title={messages["sidebar.data.unitsInfo"] as string}>
@@ -34,6 +34,7 @@ const ProductUnits = () => {
       >
         <AppTableContainer>
           <CoreTable
+            loading={loading}
             tableName="productList"
             tableData={data}
             defaultValue={{
