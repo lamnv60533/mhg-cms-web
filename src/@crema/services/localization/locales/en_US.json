@@ -1008,7 +1008,6 @@
   "superAdmin.user.addRole.receiveRankingNotify": "Receive ranking notify",
   "common.active": "Active",
   "common.inactive": "Inactive",
-<<<<<<< HEAD
   "login.title": "Login",
   "login.welcome": "Welcome back!!!",
   "login.button": "LOGIN",
@@ -1018,9 +1017,6 @@
   "login.password.placeholder": "Enter your password",
   "forgetPassword.title": "Forget password",
   "forgetPassword.button": "Send email",
-  "sidebar.data.campaign": "Campaign",
-=======
->>>>>>> origin/develop
   "campaign.add": "Add New Campaign",
   "campaign.edit": "Edit Campaign",
   "campaign.name": "Campaign Name",

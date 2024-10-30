@@ -1021,7 +1021,6 @@
   "superAdmin.user.addRole.receiveRankingNotify": "Nhận thông báo xếp hạng",
   "common.active": "Hoạt động",
   "common.inactive": "Ngưng hoạt động",
-<<<<<<< HEAD
 
   "login.title": "Đăng nhập",
   "login.welcome": "Chào mừng bạn quay lại!!!",
@@ -1032,9 +1031,6 @@
   "login.password.placeholder": "Nhập mật khẩu của bạn",
   "forgetPassword.title": "Quên mật khẩu",
   "forgetPassword.button": "Gửi email",
-  "sidebar.data.campaign": "Chiến dịch",
-=======
->>>>>>> origin/develop
   "campaign.add": "Tạo mới chiến dịch",
   "campaign.edit": "Chỉnh sửa chiến dịch",
   "campaign.name": "Tiêu đề chiến dịch",

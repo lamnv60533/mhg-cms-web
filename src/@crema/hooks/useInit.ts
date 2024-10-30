@@ -17,17 +17,6 @@ export const categories = signal<Category[]>([]);
 const useInitMasterData = () => {
   const infoViewActionsContext = useInfoViewActionsContext();
   const afterLoginProcess = useCallback(async () => {
-<<<<<<< HEAD
-    try {
-      const response = await getDataApi<{
-        data: Category[];
-      }>("/sub-category", infoViewActionsContext, {}, false);
-      const data = response.data;
-      categories.value = data;
-    } catch {
-      //
-    }
-=======
     const response = await getDataApi<BaseListResponse<Category>>(
       "/sub-category",
       infoViewActionsContext,
@@ -37,7 +26,6 @@ const useInitMasterData = () => {
     const data = response;
 
     categories.value = data.data.items;
->>>>>>> origin/develop
   }, []);
 
   return { afterLoginProcess };
