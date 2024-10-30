@@ -3,6 +3,7 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent"
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
 import AppsPagination from "@crema/components/AppsPagination"
 import AppTableContainer from "@crema/components/AppTableContainer"
+import useCommonGetList from "@crema/hooks/useCommonGetList"
 import BadgeCustom from "@csm/components/Badge/BadgeCustom"
 import ButtonRound from "@csm/components/Button/ButtonRound"
 import CardTableHeader from "@csm/components/CardHeaderWithSearch"
@@ -13,33 +14,36 @@ import { Avatar, Box, Hidden, Link, Typography } from "@mui/material"
 import { BsPlusLg } from "react-icons/bs"
 import { useIntl } from "react-intl"
 import { useNavigate } from "react-router-dom"
-import { useSurveyType } from "../../../hooks/survey/useSurveyType"
 
 const GiftSetting = () => {
   const { messages } = useIntl()
   const navigate = useNavigate()
   const {
-    loading,
-    page,
-    data,
-    total,
+    data: giftsData,
     handleSearch,
+    page,
+    total,
+    loading,
     handleRemove,
-    handleUpdateStatus,
-  } = useSurveyType()
-
-  const dataTemp: GiftTable[] = [
-    {
-      name: "Sản phẩm 1",
-      code: "SP001",
-      numberConvert: 1,
-      unitConvert: "Gói",
-      pointConvert: 100,
-      industry: "Đồ ăn nhanh",
-      subIndustry: "Bánh mì",
-      status: Status.active,
+    handleUpdateStatusNotId,
+  } = useCommonGetList<any, GiftTable>({
+    url: "/gift-redemption",
+    mapData: (item) => {
+      return {
+        id: item.id,
+        name: item.products.product_name,
+        productsId: item.products.id,
+        unitId: item.unit.id,
+        code: item.products.product_code,
+        numberConvert: item.redemption_quantity,
+        unitConvert: item.unit.name,
+        pointConvert: parseInt(item.redemption_points),
+        industry: item.products.category.name,
+        subIndustry: item.products.subCategory.name,
+        status: item.status,
+      }
     },
-  ]
+  })
 
   return (
     <AppsContainer title={messages["gifts.title"] as string}>
@@ -47,10 +51,9 @@ const GiftSetting = () => {
         <CardTableHeader
           onSearch={handleSearch}
           onPageChange={(_, value: number) => {
-            throw new Error("Function not implemented.")
             page.value = value
           }}
-          listLength={dataTemp?.length}
+          listLength={giftsData?.length}
           totalProducts={total}
           page={0}
           trailingButton={
@@ -78,18 +81,16 @@ const GiftSetting = () => {
           <CoreTable
             loading={loading}
             tableName="gifts"
-            tableData={Array.isArray(dataTemp) ? dataTemp : []}
+            tableData={Array.isArray(giftsData) ? giftsData : []}
             isOrderAction
             handleEdit={(item) => {
               navigate(`/gifts/edit/`, { state: { giftsProp: item } })
             }}
             handleRemove={(item) => {
-              throw new Error("Function not implemented.")
               handleRemove(item.id)
             }}
             handleStop={(item) => {
-              throw new Error("Function not implemented.")
-              handleUpdateStatus(item.id, mapStatus[item.status].oposite)
+              handleUpdateStatusNotId(item.id, mapStatus[item.status].oposite)
             }}
             defaultValue={{
               name: "",
@@ -147,7 +148,7 @@ const GiftSetting = () => {
           count={1}
           page={0}
           onPageChange={(event: any, value: number) => {
-            throw new Error("Function not implemented.")
+            page.value = value;
           }}
         />
       </Hidden>

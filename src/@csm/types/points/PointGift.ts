@@ -10,6 +10,8 @@ export type GiftTable = {
   industry: string
   subIndustry: string
   status: Status
+  productsId?: string
+  unitId?: string
 }
 
 export type PointsTable = {

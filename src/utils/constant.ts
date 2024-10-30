@@ -77,9 +77,9 @@ export const defaultPoints = {
 };
 
 export const defaultGifts = {
-  name: "",
+  productsId: "",
   numberConvert: "",
-  unitConvert: "",
+  unitId: "",
   pointConvert: "",
   industry: "",
   subIndustry: "",
