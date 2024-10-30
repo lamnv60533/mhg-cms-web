@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
 import { getFormattedDate } from "@crema/helpers/DateHelper.ts";
 import { RoleDataType, RoleDataTypeInterface } from "@csm/types/UserApp.ts";
@@ -9,13 +8,13 @@ export const useRoleList = () => {
     data: roles,
     total: roleCount,
     page,
-    category,
     handleRemove,
     handleSearch,
   } = useCommonGetList<RoleDataType, RoleDataTypeInterface>({
     url: "/role",
     mapData: (item) => {
       return {
+        id: item.id,
         roleName: item.name,
         roleDescription: item.description,
         creator: item.created_by,
@@ -24,28 +23,17 @@ export const useRoleList = () => {
     },
   });
 
-  // const [page, setPage] = useState(0);
-  const [search, setSearchQuery] = useState("");
   const onPageChange = (event: any, value: number) => {
-    // setPage(value);
+    page.value = value;
   };
-
-  const onSearchCustomer = (e: any) => {
-    setSearchQuery(e.target.value);
-    console.log("onSearchCustomer: ", e.target.value);
-    // setPage(0);
-  };
-
-  useEffect(() => {
-    // setQueryParams({ search, page });
-  }, [search, page]);
 
   return {
     roles,
     roleCount,
     page,
     loading,
+    handleRemove,
+    handleSearch,
     onPageChange,
-    onSearchCustomer,
   };
 };

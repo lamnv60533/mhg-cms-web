@@ -6,15 +6,24 @@ import Box from "@mui/material/Box";
 import Container from "@csm/components/Container";
 import AdminHeader from "@csm/components/AdminHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
-import { ADD_ROLE } from "@csm/constants/AppConstant.ts";
+import { ADD_ROLE, EDIT_ROLE } from "@csm/constants/AppConstant.ts";
 import { useRoleList } from "@crema/hooks/superAdmin/useRoleList.ts";
 import AppTableContainer from "@crema/components/AppTableContainer";
+import { useNavigate } from "react-router-dom";
 
 const Roles = () => {
   const { messages } = useIntl();
+  const navigate = useNavigate();
 
-  const { page, roles, roleCount, loading, onPageChange, onSearchCustomer } =
-    useRoleList();
+  const {
+    page,
+    roles,
+    roleCount,
+    loading,
+    handleRemove,
+    handleSearch,
+    onPageChange,
+  } = useRoleList();
 
   return (
     <Container
@@ -27,8 +36,19 @@ const Roles = () => {
         page={page.value}
         pageCount={roleCount}
         handlePageChange={onPageChange}
-        handleSearch={onSearchCustomer}
+        handleSearch={(event) => handleSearch(event.target.value)}
         navigateUrl={ADD_ROLE}
+        exportData={{
+          name: `${messages["export.name.list"].toString()} ${messages["sidebar.admin.roles"].toString()}`,
+          tableData: roles.map((role) => ({
+            [messages["table.roleList.roleName"].toString()]: role.roleName,
+            [messages["table.roleList.roleDescription"].toString()]:
+              role.roleDescription,
+            [messages["table.roleList.creator"].toString()]: role.creator,
+            [messages["table.roleList.creationDate"].toString()]:
+              role.creationDate,
+          })),
+        }}
       />
 
       <AppTableContainer>
@@ -38,6 +58,8 @@ const Roles = () => {
           tableData={roles}
           isStop={false}
           isOrderAction
+          handleRemove={(item) => handleRemove(item.id)}
+          handleEdit={(item) => navigate(EDIT_ROLE, { state: { item: item } })}
           defaultValue={{
             roleName: "",
             roleDescription: "",

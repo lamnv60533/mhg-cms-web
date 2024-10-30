@@ -134,7 +134,7 @@ export interface UnitItem {
 }
 
 export interface BaseListResponse<T> {
-  data?: { items: T[]; total: number };
+  data?: { items: T[]; total: number; item?: T[] };
   statusCode?: number;
 }
 export interface BaseResponse<T> {
@@ -232,4 +232,13 @@ export interface CustomerItem {
   sale_ordersId: string;
   sale_orders: string;
   points: string;
+}
+
+export interface NotificationMasterItem {
+  id?: string;
+  notificationMasterId?: string;
+  name?: string;
+  value?: string;
+  is_active?: boolean;
+  isActive?: boolean;
 }

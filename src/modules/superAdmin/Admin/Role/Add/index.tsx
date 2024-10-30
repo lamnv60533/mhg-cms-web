@@ -33,7 +33,7 @@ const label = { inputProps: { "aria-label": "Switch " } };
 const AddRole = ({ isEdit }: { isEdit: boolean }) => {
   const { messages } = useIntl();
   const { matches, methods, onSearchCustomer, handleBack, onSubmit } =
-    useRoleAdd();
+    useRoleAdd(isEdit);
 
   const { fields } = useFieldArray({
     control: methods.control,
@@ -52,7 +52,10 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
             fontWeight: Fonts.BOLD,
           }}
         >
-          <IntlMessages id="sidebar.admin.addRole" onBack={handleBack} />
+          <IntlMessages
+            id={`sidebar.admin.${isEdit ? "editRole" : "addRole"}`}
+            onBack={handleBack}
+          />
         </Box>
         <Box display={"flex"} gap={2}>
           <ButtonRound onClick={handleBack} customVariant="secondary">

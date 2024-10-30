@@ -37,6 +37,22 @@ const Users = () => {
         pageCount={userCount}
         handlePageChange={onPageChange}
         handleSearch={(event) => handleSearch(event.target.value)}
+        exportData={{
+          name: `${messages["export.name.list"].toString()} ${messages["sidebar.admin.users"].toString()}`,
+          tableData: users.map((user) => ({
+            [messages["table.userList.fullName"].toString()]: user.fullName,
+            [messages["table.userList.userName"].toString()]: user.userName,
+            [messages["table.userList.email"].toString()]: user.email,
+            [messages["table.userList.phoneNumber"].toString()]:
+              user.phoneNumber,
+            [messages["table.userList.birthDay"].toString()]: user.birthDay,
+            [messages["table.userList.role"].toString()]: user.role,
+            [messages["table.userList.status"].toString()]: user.status,
+            [messages["table.userList.creator"].toString()]: user.creator,
+            [messages["table.userList.creationDate"].toString()]:
+              user.creationDate,
+          })),
+        }}
       />
 
       <AppsContent

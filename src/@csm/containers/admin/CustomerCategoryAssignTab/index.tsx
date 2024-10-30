@@ -4,7 +4,6 @@ import { Customer, CategoryAssign } from "@csm/constants/AppInterfaces.ts";
 import { useIntl } from "react-intl";
 import AppGridContainer from "@crema/components/AppGridContainer";
 import Grid from "@mui/material/Grid";
-import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import {
   CheckBox,
   CheckBoxOutlineBlank,
@@ -19,6 +18,7 @@ import {
   FieldValues,
   useFormContext,
 } from "react-hook-form";
+import IntlMessages from "@crema/helpers/IntlMessages";
 
 const options2 = [
   {
@@ -209,7 +209,11 @@ export const CustomerCategoryAssignTab = ({
                 {...field}
                 options={customers}
                 disableCloseOnSelect
-                value={selectedCustomers}
+                value={
+                  selectedCustomers.value === undefined
+                    ? null
+                    : selectedCustomers
+                }
                 isOptionEqualToValue={(option, value) =>
                   option?.value === value?.value
                 }

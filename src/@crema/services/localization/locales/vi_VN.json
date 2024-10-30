@@ -726,6 +726,7 @@
   "eCommerce.countries": "Quốc gia",
   "sidebar.admin.users": "Người dùng",
   "sidebar.admin.addRole": "Tạo mới vai trò",
+  "sidebar.admin.editRole": "Chỉnh sửa vai trò",
   "sidebar.admin.roles": "Vai trò",
   "sidebar.ecommerce.products": "Sản phẩm",
   "sidebar.ecommerce.productDetail": "Chi tiết sản phẩm",
@@ -1122,5 +1123,6 @@
   "notify.dateSend": "Ngày gửi",
   "notify.timeSend": "Thời điểm gửi",
   "notify.notifyReview": "Xem trước thông báo",
-  "imageUpload.remove": "Xóa hình ảnh"
+  "imageUpload.remove": "Xóa hình ảnh",
+  "export.name.list": "Danh sách"
 }

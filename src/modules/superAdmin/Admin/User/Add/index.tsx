@@ -12,10 +12,18 @@ import { FormProvider } from "react-hook-form";
 import { UserInfo } from "@csm/containers/admin/userInfoTab";
 import { useUserAdd } from "@crema/hooks/superAdmin/useUserAdd.ts";
 import { UserTab } from "@csm/constants/AppEnums.ts";
+import { isEmpty } from "lodash";
 
 const AddUser = ({ isEdit }: { isEdit: boolean }) => {
-  const { value, methods, customers, setValue, handleBack, onSubmit } =
-    useUserAdd(isEdit);
+  const {
+    value,
+    methods,
+    customers,
+    onChanged,
+    setValue,
+    handleBack,
+    onSubmit,
+  } = useUserAdd(isEdit);
 
   return (
     <Box minWidth={1070}>
@@ -48,22 +56,26 @@ const AddUser = ({ isEdit }: { isEdit: boolean }) => {
       </Box>
       <Box marginTop="36px" width="100%">
         <AdminTab value={value} setValue={setValue} />
-        <Box
-          borderTop="1px solid var(--border-color)"
-          bgcolor="var(--bg-color5)"
-        >
-          <FormProvider {...methods}>
-            <form onSubmit={methods.handleSubmit(onSubmit)}>
-              {value === UserTab.User && <UserInfo />}
-              {value === UserTab.MoreInfo && <MoreInfoTab />}
-              {value === UserTab.RoleAssign && <RoleAssignTab />}
-              {value === UserTab.CustomerCategoryAssign && (
-                <CustomerCategoryAssignTab customers={customers} />
-              )}
-              {value === UserTab.Notify && <NotifyTab />}
-            </form>
-          </FormProvider>
-        </Box>
+        {(!isEdit ||
+          (isEdit && !isEmpty(methods.getValues().userInfo.surname))) && (
+          <Box
+            borderTop="1px solid var(--border-color)"
+            bgcolor="var(--bg-color5)"
+          >
+            <FormProvider {...methods}>
+              <form onSubmit={methods.handleSubmit(onSubmit)}>
+                {value === UserTab.User && <UserInfo onChanged={onChanged} />}
+                {value === UserTab.MoreInfo && <MoreInfoTab />}
+                {value === UserTab.RoleAssign && <RoleAssignTab />}
+                {value === UserTab.CustomerCategoryAssign &&
+                  customers.length && (
+                    <CustomerCategoryAssignTab customers={customers} />
+                  )}
+                {value === UserTab.Notify && <NotifyTab />}
+              </form>
+            </FormProvider>
+          </Box>
+        )}
       </Box>
     </Box>
   );

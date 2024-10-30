@@ -1,13 +1,14 @@
-import React, { useState, ReactNode, useMemo } from "react";
+import React, { useState, ReactNode, useMemo, useEffect } from "react";
 import { Box, Button } from "@mui/material";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import defaultIcon from "/assets/images/Profile.svg";
 import uploadIcon from "/assets/images/UploadSimple.svg";
+import { isNull, isEmpty } from "lodash";
 
 type Props = {
   note?: ReactNode;
   defaultSrc?: string;
-  onChanged?: (src: string) => void;
+  onChanged?: (file?: Blob) => void;
 };
 const ImageUpload = ({ note, defaultSrc, onChanged }: Props) => {
   const [selectedImage, setSelectedImage] = useState(defaultSrc ?? defaultIcon);
@@ -25,14 +26,20 @@ const ImageUpload = ({ note, defaultSrc, onChanged }: Props) => {
     const file = event.target.files[0];
     if (file) {
       setSelectedImage(URL.createObjectURL(file));
-      onChanged?.(URL.createObjectURL(file));
+      onChanged?.(file);
     }
   };
 
   const handleRemove = () => {
     setSelectedImage(defaultSrc ?? defaultIcon);
-    onChanged?.(defaultSrc ?? defaultIcon);
+    onChanged?.();
   };
+
+  useEffect(() => {
+    setSelectedImage(
+      !isNull(defaultSrc) && !isEmpty(defaultSrc) ? defaultSrc : defaultIcon,
+    );
+  }, [defaultSrc]);
 
   return (
     <Box

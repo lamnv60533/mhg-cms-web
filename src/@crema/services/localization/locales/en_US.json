@@ -1101,6 +1101,8 @@
   "notify.dateSend": "Date Send",
   "notify.timeSend": "Time Send",
   "notify.notifyReview": "Notify Review",
-  "imageUpload.remove": "Remove Image"
+  "imageUpload.remove": "Remove Image",
+  "export.name.list": "List"
+
 
 }

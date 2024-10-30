@@ -1,3 +1,5 @@
+import { NotificationMasterItem } from "@csm/constants/AppInterfaces.ts";
+
 export type BrandDataType = {
   id: number;
   name: string;
@@ -120,6 +122,7 @@ export type UserDataTypeInterface = {
 
 export type UserDataType = {
   id?: string;
+  avatar?: string;
   email: string;
   password: string;
   device_arn: [string];
@@ -137,13 +140,16 @@ export type UserDataType = {
   note: string;
   website: string;
   is_force_password_change: boolean;
+  notification_user_config: NotificationMasterItem[];
   customer: {
     id: string;
+    account_number?: string;
+    account_name?: string;
   };
 };
 
 export type RoleDataTypeInterface = {
-  id?: number;
+  id?: string;
   roleName: string;
   roleDescription: string;
   creator: string;
@@ -191,7 +197,19 @@ export type FileType = Partial<File> & {
 
 export type RoleType = {
   name: string;
+  description: string;
   view: boolean;
   edit: boolean;
   export: boolean;
+};
+
+export type UserInfoType = {
+  surname: string;
+  name: string;
+  user_name: string;
+  telephone_number: string;
+  password: string;
+  passwordConfirm: string;
+  status: string;
+  is_force_password_change?: boolean;
 };

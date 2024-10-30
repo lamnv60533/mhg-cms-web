@@ -95,6 +95,7 @@ export default function CoreTable<
     customColumns,
     isOrderAction,
     loading,
+    isStop = true,
     handleEdit,
     handleRemove,
     handleStop,
@@ -162,6 +163,7 @@ export default function CoreTable<
                   {/* <Index isStop={isStop} /> */}
                   <MenuAction
                     style={undefined}
+                    isStop={isStop}
                     status={row.original.status as Status}
                     onEdit={() => handleEdit(row.original)}
                     onDelete={() => handleRemove(row.original)}

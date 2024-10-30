@@ -11,14 +11,19 @@ import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
 import { Status, mapStatus } from "@csm/constants/AppEnums.ts";
 
-export const UserInfo = () => {
+export const UserInfo = ({
+  onChanged,
+}: {
+  onChanged?: (file: Blob) => void;
+}) => {
   const { messages } = useIntl();
   const { control, watch } = useFormContext();
   const password = watch("userInfo.password");
+  const avatar = watch("avatar");
 
   return (
     <Stack spacing="50px" direction="row" sx={{ p: "32px 20px" }}>
-      <ImageUpload />
+      <ImageUpload onChanged={onChanged} defaultSrc={avatar} />
       <Box flex={1}>
         <AppGridContainer>
           <Grid item xs={4}>

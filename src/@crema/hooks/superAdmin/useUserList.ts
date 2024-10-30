@@ -8,7 +8,6 @@ export const useUserList = () => {
     data: users,
     total: userCount,
     page,
-    category,
     handleRemove,
     handleSearch,
     handleUpdateStatus,
@@ -31,7 +30,7 @@ export const useUserList = () => {
   });
 
   const onPageChange = (event: any, value: number) => {
-    // setPage(value);
+    page.value = value;
   };
 
   return {

@@ -6,10 +6,10 @@ import { ADD_USER } from "@csm/constants/AppConstant.ts";
 import AppsPagination from "@crema/components/AppsPagination";
 import { useNavigate } from "react-router-dom";
 import { useIntl } from "react-intl";
-import ExcelFileIcon from "/assets/images/ExcelFile_Icon.svg";
 import plusIcon from "/assets/images/Plus.svg";
 import SearchBar from "@csm/components/SearchBar";
-import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import ExportTableToExcel from "@crema/components/ExportExcel";
 
 type AdminHeaderProps = {
   page: number;
@@ -17,6 +17,10 @@ type AdminHeaderProps = {
   navigateUrl?: string;
   createTitle?: string;
   isExport?: boolean;
+  exportData?: {
+    name: string;
+    tableData: { [x: string]: string }[];
+  };
   isSearch?: boolean;
   handlePageChange: (
     event: React.MouseEvent<HTMLButtonElement> | null,
@@ -35,6 +39,7 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
   navigateUrl = ADD_USER,
   isExport = true,
   isSearch = true,
+  exportData,
   createTitle = "superAdmin.user.create",
   ...rest
 }) => {
@@ -83,26 +88,12 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
             ml: "auto",
           }}
         >
-            {isExport && (
-          <ButtonRound
-            variant="contained"
-            sx={{
-              backgroundColor: "var(--text-color)",
-              "&:hover": {
-                backgroundColor: "var(--bg-color3)",
-                borderColor: "var(--bg-color3)",
-              },
-              ".MuiButton-icon": {
-                marginRight: matches ? "8px" : "0",
-                marginLeft: matches ? "-4px" : "0",
-              },
-              borderRadius: "30px",
-            }}
-            startIcon={<img src={ExcelFileIcon} alt={"ExcelFile icon"} />}
-          >
-            {matches ? <IntlMessages id="superAdmin.user.exportExcel" /> : ""}
-          </ButtonRound>
-                )}
+          {isExport && (
+            <ExportTableToExcel
+              name={exportData?.name}
+              tableData={exportData?.tableData}
+            />
+          )}
           <ButtonRound
             variant="contained"
             onClick={() => navigate(navigateUrl)}

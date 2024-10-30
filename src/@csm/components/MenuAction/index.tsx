@@ -19,6 +19,7 @@ interface MenuActionProps {
   onStop?: (value: Status) => void;
   status?: Status;
   options?: React.ReactNode[];
+  isStop?: boolean;
 }
 
 const StyledMenu = styled((props: MenuProps) => (
@@ -52,7 +53,7 @@ const StyledMenu = styled((props: MenuProps) => (
       "&:active": {
         backgroundColor: alpha(
           theme.palette.primary.main,
-          theme.palette.action.selectedOpacity
+          theme.palette.action.selectedOpacity,
         ),
       },
     },
@@ -69,6 +70,7 @@ const MenuAction = ({
   onDelete,
   onStop,
   options,
+  isStop = true,
 }: MenuActionProps) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -136,22 +138,24 @@ const MenuAction = ({
           <img src={TrashIcon} alt="" />
           Xóa
         </MenuItem>
-        <MenuItem
-          sx={{
-            color: "#777D7F",
-          }}
-          onClick={() => {
-            handleAction(() => onStop(mapStatus[status]?.oposite));
-          }}
-          disableRipple
-        >
-          {status == Status.active ? (
-            <img src={StopIcon} alt="" />
-          ) : (
-            <RestartAlt />
-          )}
-          {mapStatus[mapStatus[status]?.oposite]?.text}
-        </MenuItem>
+        {isStop && (
+          <MenuItem
+            sx={{
+              color: "#777D7F",
+            }}
+            onClick={() => {
+              handleAction(() => onStop(mapStatus[status]?.oposite));
+            }}
+            disableRipple
+          >
+            {status == Status.active ? (
+              <img src={StopIcon} alt="" />
+            ) : (
+              <RestartAlt />
+            )}
+            {mapStatus[mapStatus[status]?.oposite]?.text}
+          </MenuItem>
+        )}
       </StyledMenu>
     </Box>
   );

@@ -8,41 +8,33 @@ import {
   CategoryAssign,
   RoleAssign,
   BaseResponse,
+  NotificationMasterItem,
 } from "@csm/constants/AppInterfaces.ts";
-import { Status, UserTab } from "@csm/constants/AppEnums.ts";
+import { Status, UserTab, Gender } from "@csm/constants/AppEnums.ts";
 import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
-import { RoleDataType, UserDataType } from "@csm/types/UserApp.ts";
-import { USER } from "@csm/constants/AppConstant.ts";
+import {
+  RoleDataType,
+  UserDataType,
+  UserInfoType,
+} from "@csm/types/UserApp.ts";
 import dayjs from "dayjs";
+import { USER } from "@csm/constants/AppConstant.ts";
 
 interface formData {
   roles?: RoleAssign[];
   customers?: Customer;
   categories?: CategoryAssign[];
-  userInfo: {
-    surname: string;
-    name: string;
-    user_name: string;
-    telephone_number: string;
-    password: string;
-    passwordConfirm: string;
-    status: string;
-    is_force_password_change?: boolean;
-  };
+  userInfo: UserInfoType;
+  avatar?: string;
   moreInfo?: {
     email?: string;
-    sex?: string;
+    sex?: Gender;
     date_of_birth?: string;
     website?: string;
     note?: string;
   };
-  notify?: {
-    receiveOrderNotify?: boolean;
-    receiveCampaignNotify?: boolean;
-    receivePointNotify?: boolean;
-    receiveRankingNotify?: boolean;
-  };
+  notify?: NotificationMasterItem[];
 }
 
 export const useUserAdd = (isEdit: boolean) => {
@@ -56,6 +48,7 @@ export const useUserAdd = (isEdit: boolean) => {
       roles: [] as RoleAssign[],
       customers: null,
       categories: [] as CategoryAssign[],
+      avatar: "",
       userInfo: {
         surname: "",
         name: "",
@@ -65,36 +58,117 @@ export const useUserAdd = (isEdit: boolean) => {
         passwordConfirm: "",
         status: Status.active,
         is_force_password_change: true,
-      },
+      } as UserInfoType,
       moreInfo: {
         email: "",
-        sex: "",
+        sex: "" as Gender,
         date_of_birth: null,
         website: "",
         note: "",
       },
-      notify: {
-        receiveOrderNotify: false,
-        receiveCampaignNotify: false,
-        receivePointNotify: false,
-        receiveRankingNotify: false,
-      },
+      notify: [] as NotificationMasterItem[],
     },
   });
   const [customers, setCustomers] = useState<Customer[]>([]);
+  const [notificationUserConfig, setNotificationUserConfig] = useState<
+    NotificationMasterItem[]
+  >([]);
+  const [imageFile, setImageFile] = useState<Blob>();
+  const CLIENT_ID = "f687765d470de53";
 
   const handleBack = () => {
     navigate(-1);
   };
 
-  const onSubmit = async (data: formData) => {
-    console.log(methods.formState.errors, methods.formState.isValid);
+  const onChanged = async (file: Blob) => {
+    if (!file) return;
+    setImageFile(file);
+  };
+
+  const handleUpload = async () => {
+    const formData = new FormData();
+    formData.append("image", imageFile);
+
     try {
+      return await postDataApi(
+        "https://api.imgur.com/3/image",
+        infoViewActionsContext,
+        formData,
+        false,
+        {
+          Authorization: `Client-ID ${CLIENT_ID}`,
+        },
+      );
+    } catch (error) {
+      return {};
+    }
+  };
+
+  const onSubmit = async (data: formData) => {
+    if (
+      Object.values(data.userInfo).some((item) => item === "") &&
+      value !== UserTab.User
+    ) {
+      setValue(UserTab.User);
+      setTimeout(() => {
+        Object.keys(data.userInfo).forEach((item: keyof UserInfoType) => {
+          if (data.userInfo[item] === "") {
+            methods.trigger(`userInfo.${item}`);
+          }
+        });
+      });
+
+      return;
+    }
+
+    try {
+      const role = data.roles.filter((item) => item.isAssigned);
+      const customerId = data.customers?.value;
+      const notificationServices = [];
+      if (imageFile) {
+        // TBD upload to imgur sever waiting BE
+        const imageRes = (await handleUpload()) as BaseResponse<{
+          link: string;
+        }>;
+        // TBD mock link image
+        methods.setValue(
+          "avatar",
+          imageRes?.data?.link ??
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s",
+        );
+      }
+      data.notify?.forEach((item) => {
+        const notifyUserIndex = notificationUserConfig.findIndex(
+          (notifyItem) => notifyItem.notificationMasterId === item.value,
+        );
+        notificationServices.push(
+          postDataApi("/notification-user-config", infoViewActionsContext, {
+            id:
+              notifyUserIndex === -1
+                ? undefined
+                : notificationUserConfig[notifyUserIndex].id,
+            notificationMaster: { id: item.value },
+            is_active: item.isActive,
+            user: isEdit
+              ? {
+                  id: state.id,
+                }
+              : undefined,
+          }),
+        );
+      });
+      const notifyRes = (await Promise.allSettled(
+        notificationServices,
+      )) as PromiseFulfilledResult<BaseResponse<NotificationMasterItem>>[];
       await postDataApi("/users", infoViewActionsContext, {
+        id: isEdit ? state.id : null,
         ...data.userInfo,
         ...data.moreInfo,
-        customers: { id: data.customers?.value ?? null },
-        role: data.roles.filter((item) => item.isAssigned) ?? [],
+        notification_user_config: notifyRes.map((item) => item.value.data),
+        created_at: new Date().toJSON(),
+        avatar: methods.getValues().avatar,
+        customer: customerId ? { id: customerId } : null,
+        ...(role.length ? { role } : undefined),
       });
       navigate(USER);
     } catch (error) {
@@ -117,6 +191,28 @@ export const useUserAdd = (isEdit: boolean) => {
           isAssigned:
             methods.getValues().roles.find((role) => role?.role === item.name)
               ?.isAssigned ?? false,
+        };
+      }),
+    );
+  };
+
+  const getNotificationMaster = async () => {
+    const notificationMasterRes = await getDataApi<
+      BaseListResponse<NotificationMasterItem>
+    >("/notification-master", infoViewActionsContext);
+    methods.setValue(
+      "notify",
+      notificationMasterRes.data.item.map((item, index) => {
+        return {
+          label: item.name,
+          value: item.id,
+          isActive:
+            methods.getValues()?.notify[index]?.isActive ??
+            notificationUserConfig.find(
+              (notifyUserConfig) =>
+                notifyUserConfig.notificationMasterId === item.id,
+            )?.is_active ??
+            item.is_active,
         };
       }),
     );
@@ -147,14 +243,14 @@ export const useUserAdd = (isEdit: boolean) => {
       name: userRes?.data?.name ?? "",
       user_name: userRes?.data?.user_name ?? "",
       telephone_number: userRes?.data?.telephone_number ?? "",
-      password: "",
-      passwordConfirm: "",
+      password: userRes?.data?.password ?? "",
+      passwordConfirm: userRes?.data?.password ?? "",
       status: (userRes?.data?.status as Status) ?? Status.active,
       is_force_password_change: userRes?.data?.is_force_password_change ?? true,
     });
     methods.setValue("moreInfo", {
       email: userRes?.data?.email ?? "",
-      sex: userRes?.data?.sex ?? "",
+      sex: (userRes?.data?.sex ?? "") as Gender,
       date_of_birth: dayjs(userRes?.data?.date_of_birth) ?? null,
       website: userRes?.data?.website ?? "",
       note: userRes?.data?.note ?? "",
@@ -166,12 +262,18 @@ export const useUserAdd = (isEdit: boolean) => {
       isAssigned: true,
     }));
     methods.setValue("roles", roleAssign);
-    console.log("=>(useUserAdd.ts:145) userRes", userRes.data);
+    methods.setValue("avatar", userRes?.data?.avatar);
+    methods.setValue("customers", {
+      label: `${userRes?.data?.customer?.account_number} ${userRes?.data?.customer?.account_name}`,
+      value: userRes?.data?.customer?.id,
+    });
+    setNotificationUserConfig(userRes?.data?.notification_user_config);
   };
 
   useEffect(() => {
     if (value === UserTab.RoleAssign) getRoleData();
     if (value === UserTab.CustomerCategoryAssign) getCustomers();
+    if (value === UserTab.Notify) getNotificationMaster();
   }, [value]);
 
   useEffect(() => {
@@ -184,6 +286,7 @@ export const useUserAdd = (isEdit: boolean) => {
     value,
     methods,
     customers,
+    onChanged,
     setValue,
     handleBack,
     onSubmit,

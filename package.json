@@ -51,6 +51,7 @@
     "css-mediaquery": "^0.1.2",
     "date-fns": "^2.30.0",
     "dayjs": "^1.11.9",
+    "file-saver": "^2.0.5",
     "filestack-react": "^5.0.0",
     "firebase": "^10.7.2",
     "formik": "^2.4.2",
@@ -115,6 +116,7 @@
     "util": "^0.12.5",
     "velocity-animate": "^1.5.2",
     "web-vitals": "^3.4.0",
+    "xlsx": "^0.18.5",
     "yup": "^1.2.0"
   },
   "devDependencies": {

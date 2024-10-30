@@ -147,9 +147,9 @@ const handleAPIError = (
   error: APIErrorProps,
   reject: (data: APIErrorResProps) => void
 ) => {
-  console.log(url, error.response.data.message);
+  console.log(url, error?.response?.data?.message);
   fetchSuccess();
-  if (error.response.data.message) {
+  if (error.response?.data?.message) {
     return reject(error.response.data);
   } else {
     return reject(error as APIErrorResProps);
