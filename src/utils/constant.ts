@@ -64,9 +64,10 @@ export const defaultSurveyInfo = {
 };
 
 export const defaultPoints = {
+  id: "",
   title: "",
   present: "",
-  method: "",
+  method: "Chiết khấu trên tổng đơn hàng",
   dateFrom: "",
   dateTo: "",
   subIndustry: "",
@@ -76,9 +77,9 @@ export const defaultPoints = {
 };
 
 export const defaultGifts = {
-  name: "",
+  productsId: "",
   numberConvert: "",
-  unitConvert: "",
+  unitId: "",
   pointConvert: "",
   industry: "",
   subIndustry: "",

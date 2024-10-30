@@ -4,15 +4,15 @@ import { FieldError } from "react-hook-form"
 import { Label } from "../UI.styles"
 
 interface UIInputProps {
-  label: string;
-  placeholder: string;
-  isAsterisk?: boolean;
-  type?: string;
-  fieldState: { error?: FieldError };
+  label: string
+  placeholder: string
+  isAsterisk?: boolean
+  disabled?: boolean
+  fieldState: { error?: FieldError }
   field: Omit<InputProps, "ref" | "size" | "defaultValue"> & {
     value?: string | number
   }
-  disabled: boolean;
+  type?: string
 }
 
 const Input = styled("input")(() => ({
@@ -25,7 +25,17 @@ const Input = styled("input")(() => ({
   "::placeholder": {
     color: "#959FA3",
   },
-}))
+  "-moz-appearance": "textfield",
+  "&:hover": {
+    "-moz-appearance": "textfield",
+  },
+  "&:focus": {
+    "-moz-appearance": "textfield",
+  },
+  "&::-webkit-outer-spin-button, &::-webkit-inner-spin-button": {
+    "-webkit-appearance": "none",
+  },
+}));
 
 const UIInput = ({
   label,
@@ -35,6 +45,7 @@ const UIInput = ({
   isAsterisk,
   type="text",
   disabled,
+  type = "text",
 }: UIInputProps) => {
   return (
     <Box>

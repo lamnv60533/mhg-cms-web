@@ -56,10 +56,32 @@ const TrainingCellItem = ({
         </MediaSliderContainer>
       )}
       <Box display="flex" flexDirection="column" px={5}>
-        <Typography fontSize={20} fontWeight={600}>
+        <Typography
+          fontSize={20}
+          minHeight={40}
+          fontWeight={600}
+          overflow="hidden"
+          textOverflow="ellipsis"
+          sx={{
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+          }}
+        >
           {item.name}
         </Typography>
-        <Typography paddingY={3} fontSize={15}>
+        <Typography
+          paddingY={3}
+          minHeight={69}
+          fontSize={15}
+          overflow="hidden"
+          textOverflow="ellipsis"
+          sx={{
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+          }}
+        >
           {item.target}
         </Typography>
         <Box

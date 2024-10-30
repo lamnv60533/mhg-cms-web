@@ -1,7 +1,8 @@
 import { Fonts } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
-import { Box, Button, CircularProgress, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import React, { ReactNode } from "react";
+import AppLoader from "../AppLoader";
 
 type ListEmptyResultProps = {
   title?: string | ReactNode;
@@ -43,10 +44,7 @@ const ListEmptyResult: React.FC<ListEmptyResultProps> = ({
               textAlign: "center",
             }}
           >
-            <CircularProgress size={16} />
-            <Box component="span" sx={{ ml: 2 }}>
-              Loading...
-            </Box>
+            <AppLoader />
           </Box>
         )}
       </React.Fragment>
