@@ -12,6 +12,7 @@ interface UIInputProps {
   field: Omit<InputProps, "ref" | "size" | "defaultValue"> & {
     value?: string | number
   }
+  type?: string
 }
 
 const Input = styled("input")(() => ({
@@ -24,7 +25,17 @@ const Input = styled("input")(() => ({
   "::placeholder": {
     color: "#959FA3",
   },
-}))
+  "-moz-appearance": "textfield",
+  "&:hover": {
+    "-moz-appearance": "textfield",
+  },
+  "&:focus": {
+    "-moz-appearance": "textfield",
+  },
+  "&::-webkit-outer-spin-button, &::-webkit-inner-spin-button": {
+    "-webkit-appearance": "none",
+  },
+}));
 
 const UIInput = ({
   label,
@@ -33,6 +44,7 @@ const UIInput = ({
   field,
   isAsterisk,
   disabled,
+  type = "text",
 }: UIInputProps) => {
   return (
     <Box>
@@ -43,6 +55,7 @@ const UIInput = ({
         )}
       </Label>
       <Input
+        type={type}
         disabled={disabled}
         placeholder={placeholder}
         onChange={field.onChange}
