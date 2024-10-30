@@ -648,6 +648,7 @@
   "message.labelUpdatedTo": "Đã cập nhật nhãn thành công!",
   "common.searchHere": "Tìm kiếm ở đây",
   "common.notifications": "Thông báo",
+  "common.fail.notifications": "Thông báo lỗi",
   "scrumBoard.boardEdited": "Đã chỉnh sửa bảng thành công!",
   "scrumBoard.boardAdded": "Đã thêm bảng thành công!",
   "scrumBoard.listAdded": "Đã thêm danh sách thành công!",
@@ -1021,7 +1022,6 @@
   "superAdmin.user.addRole.receiveRankingNotify": "Nhận thông báo xếp hạng",
   "common.active": "Hoạt động",
   "common.inactive": "Ngưng hoạt động",
-
   "login.title": "Đăng nhập",
   "login.welcome": "Chào mừng bạn quay lại!!!",
   "login.button": "ĐĂNG NHẬP",
@@ -1031,6 +1031,7 @@
   "login.password.placeholder": "Nhập mật khẩu của bạn",
   "forgetPassword.title": "Quên mật khẩu",
   "forgetPassword.button": "Gửi email",
+  "forgetPassword.havePasswordQuestion": "Bạn đã có mật khẩu?",
   "campaign.add": "Tạo mới chiến dịch",
   "campaign.edit": "Chỉnh sửa chiến dịch",
   "campaign.name": "Tiêu đề chiến dịch",

@@ -2,21 +2,13 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import BackgroundImage from "/src/assets/login/login-background.jpg";
 import LogoImage from "/src/assets/login/Logo.jpg";
-import { createTheme, ThemeProvider } from '@mui/material/styles';
 
 type AuthWrapperProps = {
   children: any;
 };
 
-const theme = createTheme({
-  typography: {
-    fontFamily: 'Roboto',
-  },
-});
-
 const AuthWrapper: React.FC<AuthWrapperProps> = ({ children }) => {
   return (
-    <ThemeProvider theme={theme}>
       <Box
         position={"relative"}
         sx={{
@@ -73,7 +65,6 @@ const AuthWrapper: React.FC<AuthWrapperProps> = ({ children }) => {
           </Card>
         </Box>
       </Box >
-    </ThemeProvider>
   );
 };
 

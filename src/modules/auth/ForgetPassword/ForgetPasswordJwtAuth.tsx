@@ -28,106 +28,6 @@ const ForgetPasswordJwtAuth = () => {
   };
 
   return (
-    // <AuthWrapper>
-    //   <Box sx={{ width: "100%" }}>
-    //     <Box sx={{ mb: { xs: 8, xl: 10 } }}>
-    //       <Typography
-    //         variant="h2"
-    //         component="h2"
-    //         sx={{
-    //           mb: 1.5,
-    //           color: (theme) => theme.palette.text.primary,
-    //           fontWeight: Fonts.SEMI_BOLD,
-    //           fontSize: { xs: 14, xl: 16 },
-    //         }}
-    //       >
-    //         <IntlMessages id="common.forgetPassword" />
-    //       </Typography>
-
-    //       <Typography
-    //         sx={{
-    //           pt: 3,
-    //           fontSize: 15,
-    //           color: "grey.700",
-    //         }}
-    //       >
-    //         <span style={{ marginRight: 4 }}>
-    //           <IntlMessages id="common.alreadyHavePassword" />
-    //         </span>
-    //         <Box
-    //           component="span"
-    //           sx={{
-    //             fontWeight: Fonts.MEDIUM,
-    //             "& a": {
-    //               color: (theme) => theme.palette.primary.main,
-    //               textDecoration: "none",
-    //             },
-    //           }}
-    //         >
-    //           <Link to="/signin">
-    //             <IntlMessages id="common.signIn" />
-    //           </Link>
-    //         </Box>
-    //       </Typography>
-    //     </Box>
-
-    //     <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-    //       <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-    //         <Formik
-    //           validateOnChange={true}
-    //           initialValues={{
-    //             email: "",
-    //           }}
-    //           validationSchema={validationSchema}
-    //           onSubmit={(data, { setSubmitting, resetForm }) => {
-    //             setSubmitting(true);
-    //             //reset password api goes here
-    //             setSubmitting(false);
-    //             resetForm();
-    //           }}
-    //         >
-    //           {({ isSubmitting }) => (
-    //             <Form style={{ textAlign: "left" }}>
-    //               <Box sx={{ mb: { xs: 5, lg: 8 } }}>
-    //                 <AppTextField
-    //                   placeholder="Email"
-    //                   name="email"
-    //                   label={messages["common.emailAddress"] as string}
-    //                   sx={{
-    //                     width: "100%",
-    //                     "& .MuiInputBase-input": {
-    //                       fontSize: 14,
-    //                     },
-    //                   }}
-    //                   variant="outlined"
-    //                 />
-    //               </Box>
-
-    //               <div>
-    //                 <Button
-    //                   variant="contained"
-    //                   color="primary"
-    //                   disabled={isSubmitting}
-    //                   sx={{
-    //                     fontWeight: Fonts.REGULAR,
-    //                     textTransform: "capitalize",
-    //                     fontSize: 16,
-    //                     minWidth: 160,
-    //                   }}
-    //                   type="submit"
-    //                 >
-    //                   <IntlMessages id="common.sendNewPassword" />
-    //                 </Button>
-    //               </div>
-    //             </Form>
-    //           )}
-    //         </Formik>
-    //       </Box>
-
-    //       <AppInfoView />
-    //     </Box>
-    //   </Box>
-    // </AuthWrapper>
     <AuthWrapper>
       <Box sx={{ mt: "80px" }}>
         <Typography sx={{ fontWeight: Fonts.SEMI_BOLD, fontSize: "50px" }}>
@@ -147,18 +47,17 @@ const ForgetPasswordJwtAuth = () => {
                 rules={{
                   required: String(messages["validation.emailRequired"]),
                   pattern: {
-                    value: /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/,
+                    value: /^[\w-\\.]+@([\w-]+\.)+[\w-]{2,4}$/,
                     message: String(messages["validation.emailFormat"]),
                   },
                 }}
                 render={({ field, fieldState }) => (
-                  <Box sx={{ mb: "20px" }}>
+                  <Box sx={{ mb: "40px" }}>
                     <UIInput
                       label={`${messages["common.emailAddress"] as string}`}
                       placeholder={`${messages["login.username.placeholder"]}`}
                       fieldState={fieldState}
-                      field={field}
-                    />
+                      field={field} disabled={false}                    />
                   </Box>
                 )}
               />
@@ -170,7 +69,6 @@ const ForgetPasswordJwtAuth = () => {
                   backgroundColor: "rgba(244, 116, 88, 1)",
                   color: "rgba(255, 255, 255, 1)",
                   p: "14px 26px",
-                  mt: "40px",
                   borderRadius: "23px",
                   display: "flex",
                   margin: "auto",
@@ -186,13 +84,13 @@ const ForgetPasswordJwtAuth = () => {
             </Box>
           </FormProvider>
           <Box sx={{ display: "flex", justifyContent: "center", marginTop: "120px" }}>
-            <Typography display="inline">Bạn đã có mật khẩu? </Typography>
+            <Typography display="inline"><IntlMessages id="forgetPassword.havePasswordQuestion" /></Typography>
             <Typography
               display="inline"
               sx={{ color: "orange", cursor: "pointer" }}
               onClick={onGoToSignin}
             >
-              Đăng nhập
+              <IntlMessages id="common.signIn" />
             </Typography>
           </Box>
         </Box>

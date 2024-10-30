@@ -41,7 +41,7 @@ const UIInput = ({
       <Label>
         {label}
         {isAsterisk && (
-          <span style={{ color: "var(--text-color4)" }}> (*)</span>
+          <span style={{ color: "var(--text-color4)"}}> (*)</span>
         )}
       </Label>
       <Input

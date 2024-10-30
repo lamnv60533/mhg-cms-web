@@ -13,6 +13,7 @@ import { FormProvider, Controller, useForm } from "react-hook-form";
 import ArrowRight from "/src/assets/login/Vector.svg";
 
 const SigninJwtAuth = () => {
+
   const navigate = useNavigate();
   const { signInUser } = useJWTAuthActions();
   const { messages } = useIntl();
@@ -42,7 +43,6 @@ const SigninJwtAuth = () => {
         <Typography
           sx={{
             fontWeight: Fonts.REGULAR,
-            fontSize: "16px",
             color: "rgba(0, 0, 0, 0.5)",
           }}
         >
@@ -75,8 +75,7 @@ const SigninJwtAuth = () => {
                       label={`${messages["login.username.title"] as string}`}
                       placeholder={`${messages["login.username.placeholder"]}`}
                       fieldState={fieldState}
-                      field={field}
-                    />
+                      field={field} disabled={false} />
 
                   </Box>
                 )}
@@ -96,7 +95,7 @@ const SigninJwtAuth = () => {
                         right: 0,
                         opacity: 0.5,
                         fontWeight: Fonts.LIGHT,
-                        fontSize: "16px",
+                        fontSize: "14px",
                         cursor: "pointer",
                         zIndex: 1,
                         '&:hover': {
@@ -112,8 +111,7 @@ const SigninJwtAuth = () => {
                       placeholder={`${messages["login.password.placeholder"]}`}
                       fieldState={fieldState}
                       field={field}
-                      type="password"
-                    />
+                      type="password" disabled={false} />
                   </Box>
                 )}
               />
@@ -140,8 +138,8 @@ const SigninJwtAuth = () => {
             </Box>
           </FormProvider>
         </Box>
-        <AppInfoView />
       </Box>
+      <AppInfoView />
     </AuthWrapper>
   );
 };

@@ -32,9 +32,9 @@ const StyledSnackbar = styled(Snackbar)(({ theme }) => ({
   [`& .${classes.success}`]: {
     borderColor: green[100],
   },
-  
+
   [`& .${classes.error}`]: {
-    borderColor: "rgba(139, 42, 42, 0.12)", 
+    borderColor: "rgba(139, 42, 42, 0.12)",
   },
 
   [`& .${classes.info}`]: {
@@ -42,7 +42,7 @@ const StyledSnackbar = styled(Snackbar)(({ theme }) => ({
   },
 
   [`& .${classes.warning}`]: {
-    borderColor: amber[200], 
+    borderColor: amber[200],
   },
 
   [`& .${classes.iconSuccess}`]: {
@@ -95,6 +95,7 @@ function TransitionLeft(props: any) {
 type AppMessageViewProps = {
   className?: string;
   message: string;
+  title?: string;
   clearInfoView: () => void;
   variant: 'success' | 'error' | 'warning' | 'info';
 
@@ -103,7 +104,7 @@ type AppMessageViewProps = {
 
 const AppMessageView: React.FC<AppMessageViewProps> = (props) => {
   const [open, setOpen] = React.useState(false);
-  const { clearInfoView, className, message, variant, ...other } = props;
+  const { clearInfoView, className, message, variant, title, ...other } = props;
   const Icon = variantIcon[variant];
 
   const onClose = () => {
@@ -130,11 +131,11 @@ const AppMessageView: React.FC<AppMessageViewProps> = (props) => {
       <Alert
         className={clsx(classes[variant], className)}
         icon={<Icon className={clsx(
-          classes.iconVariant, 
+          classes.iconVariant,
           variant === 'success' && classes.iconSuccess,
           variant === 'warning' && classes.iconWarning,
           variant === 'info' && classes.iconInfo,
-          variant === 'error' && classes.iconError,)}/>}
+          variant === 'error' && classes.iconError,)} />}
         variant="outlined"
         sx={{
           width: '420px',
@@ -153,11 +154,13 @@ const AppMessageView: React.FC<AppMessageViewProps> = (props) => {
             size='large'
           >
             <CloseIcon className={classes.icon} sx={{ fontSize: "18px", color: "rgba(98, 108, 112, 1)" }} />
-           
+
           </IconButton>,
         ]}
       >
-        <AlertTitle sx={{ color: "rgba(25, 27, 28, 1)" }}>This is a {variant} alerts.</AlertTitle>
+        {title && <AlertTitle sx={{ color: "rgba(25, 27, 28, 1)" }}>
+          {title} 
+        </AlertTitle>}
         <Typography sx={{ color: "rgba(98, 108, 112, 1)" }}>
           {message}
         </Typography>
