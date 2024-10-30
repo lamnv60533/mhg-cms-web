@@ -1,58 +1,56 @@
-import { Fonts } from "@crema/constants/AppEnums"
 import IntlMessages from "@crema/helpers/IntlMessages"
+import useProducts from "@crema/hooks/products/useProducts"
+import useUnit from "@crema/hooks/products/useUnit"
 import ButtonRound from "@csm/components/Button/ButtonRound"
 import UIInput from "@csm/form-components/UIInput"
 import UISelect from "@csm/form-components/UISelect"
 import { Box } from "@mui/material"
+import { useCallback, useMemo } from "react"
 import { Controller, FormProvider } from "react-hook-form"
 import { useIntl } from "react-intl"
 import { useLocation } from "react-router-dom"
 import { useGiftsForm } from "../../../hooks/gifts/useGiftsForm"
 import { defaultGifts, optionStatus } from "../../../utils/constant"
 
-interface GiftsTypeCreateProps {
-  isEdit: boolean
-}
-
-const optionUnitConvert = [
-  {
-    label: "Đơn vị 1",
-    value: "Đơn vị 1",
-  },
-  {
-    label: "Đơn vị 2",
-    value: "Đơn vị 2",
-  },
-]
-
-const optionIndustry = [
-  {
-    label: "Ngành hàng 1",
-    value: "Ngành hàng 1",
-  },
-  {
-    label: "Ngành hàng 2",
-    value: "Ngành hàng 2",
-  },
-]
-
-const optionSubIndustry = [
-  {
-    label: "Ngành hàng phụ 1",
-    value: "Ngành hàng phụ 1",
-  },
-  {
-    label: "Ngành hàng phụ 2",
-    value: "Ngành hàng phụ 2",
-  },
-]
-
-const GiftsCreate = ({ isEdit }: GiftsTypeCreateProps) => {
+const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
   const location = useLocation()
   const { giftsProp } = location.state || {}
   const defaultValues = isEdit ? giftsProp : defaultGifts
   const { messages } = useIntl()
-  const { methods, handleBack, onSubmit } = useGiftsForm({ defaultValues })
+  const { methods, handleBack, onSubmit } = useGiftsForm({
+    defaultValues,
+    isEdit,
+  })
+  const { data: productsData } = useProducts()
+  const { data: unitData } = useUnit()
+  const { setValue } = methods
+
+  const optionProduct = useMemo(
+    () =>
+      productsData.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
+    [productsData]
+  )
+
+  const optionUnitConvert = useMemo(
+    () =>
+      unitData.map((item) => ({
+        label: item.unitName,
+        value: item.id,
+      })),
+    [unitData]
+  )
+
+  const renderCategory = useCallback(
+    (id: string) => {
+      const product = productsData.find((item) => item.id === id)
+      setValue("industry", product?.category || "")
+      setValue("subIndustry", product?.subCategory || "")
+    },
+    [productsData, setValue]
+  )
 
   return (
     <Box>
@@ -62,7 +60,7 @@ const GiftsCreate = ({ isEdit }: GiftsTypeCreateProps) => {
             color: "#191B1C",
             mb: { xs: 4, sm: 4, xl: 6 },
             fontSize: 20,
-            fontWeight: Fonts.BOLD,
+            fontWeight: "bold",
           }}
         >
           <IntlMessages
@@ -74,10 +72,7 @@ const GiftsCreate = ({ isEdit }: GiftsTypeCreateProps) => {
           <ButtonRound onClick={handleBack} customVariant="secondary">
             {messages["common.cancel"] as string}
           </ButtonRound>
-          <ButtonRound
-            onClick={methods.handleSubmit(onSubmit)}
-            customVariant="primary"
-          >
+          <ButtonRound onClick={methods.handleSubmit(onSubmit)}>
             {messages["common.save"] as string}
           </ButtonRound>
         </Box>
@@ -95,16 +90,19 @@ const GiftsCreate = ({ isEdit }: GiftsTypeCreateProps) => {
           mb="18px"
         >
           <Controller
-            rules={{ required: "Trường này bắt buộc nhập" }}
-            name="name"
+            name="productsId"
             control={methods.control}
             render={({ field, fieldState }) => (
               <UISelect
                 fieldState={fieldState}
                 label={`${messages["gifts.form.name"] as string}`}
                 placeholder={messages["gifts.form.name"] as string}
-                options={optionUnitConvert}
+                options={optionProduct}
                 {...field}
+                onChange={(e) => {
+                  field.onChange(e)
+                  renderCategory(e.target.value.toString())
+                }}
               />
             )}
           />
@@ -114,6 +112,7 @@ const GiftsCreate = ({ isEdit }: GiftsTypeCreateProps) => {
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
+                type="number"
                 field={field}
                 fieldState={fieldState}
                 label={`${messages["gifts.form.numberConvert"] as string}`}
@@ -122,12 +121,11 @@ const GiftsCreate = ({ isEdit }: GiftsTypeCreateProps) => {
             )}
           />
           <Controller
-            name="unitConvert"
+            name="unitId"
             control={methods.control}
             render={({ field, fieldState }) => (
               <UISelect
                 fieldState={fieldState}
-                name="method"
                 options={optionUnitConvert}
                 label={`${messages["gifts.form.unitConvert"] as string}`}
                 {...field}
@@ -140,6 +138,7 @@ const GiftsCreate = ({ isEdit }: GiftsTypeCreateProps) => {
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
+                type="number"
                 field={field}
                 fieldState={fieldState}
                 label={`${messages["gifts.form.point"] as string}`}
@@ -151,12 +150,12 @@ const GiftsCreate = ({ isEdit }: GiftsTypeCreateProps) => {
             name="industry"
             control={methods.control}
             render={({ field, fieldState }) => (
-              <UISelect
+              <UIInput
+                disabled
+                field={field}
                 fieldState={fieldState}
-                name="method"
-                options={optionIndustry}
                 label={`${messages["gifts.form.industry"] as string}`}
-                {...field}
+                placeholder={messages["gifts.form.industry"] as string}
               />
             )}
           />
@@ -164,12 +163,12 @@ const GiftsCreate = ({ isEdit }: GiftsTypeCreateProps) => {
             name="subIndustry"
             control={methods.control}
             render={({ field, fieldState }) => (
-              <UISelect
+              <UIInput
+                disabled
+                field={field}
                 fieldState={fieldState}
-                name="method"
-                options={optionSubIndustry}
                 label={`${messages["gifts.form.subIndustry"] as string}`}
-                {...field}
+                placeholder={messages["gifts.form.subIndustry"] as string}
               />
             )}
           />
@@ -179,7 +178,6 @@ const GiftsCreate = ({ isEdit }: GiftsTypeCreateProps) => {
             render={({ field, fieldState }) => (
               <UISelect
                 fieldState={fieldState}
-                name="method"
                 options={optionStatus}
                 label={`${messages["gifts.form.status"] as string}`}
                 {...field}
