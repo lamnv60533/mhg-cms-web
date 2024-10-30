@@ -25,7 +25,7 @@ const GiftSetting = () => {
     total,
     loading,
     handleRemove,
-    handleUpdateStatusNotId,
+    handleUpdateStatus,
   } = useCommonGetList<any, GiftTable>({
     url: "/gift-redemption",
     mapData: (item) => {
@@ -90,7 +90,7 @@ const GiftSetting = () => {
               handleRemove(item.id)
             }}
             handleStop={(item) => {
-              handleUpdateStatusNotId(item.id, mapStatus[item.status].oposite)
+              handleUpdateStatus(item.id, mapStatus[item.status].oposite)
             }}
             defaultValue={{
               name: "",

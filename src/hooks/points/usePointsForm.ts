@@ -35,20 +35,8 @@ export const usePointsForm = ({
     status: string
   }) => {
     try {
-      if (isEdit) {
-        await patchDataApi(`points-master/${defaultValues?.id}`, infoViewActionsContext, {
-          title: data.title,
-          accumulation_method: data.method,
-          start_date: data.dateFrom,
-          end_date: data.dateTo,
-          price: +data.money,
-          point_amount: +data.point,
-          status: data.status,
-          subCategoryId: data.subIndustry,
-          descriptions: data.present,
-        })
-      } else {
         await postDataApi("points-master", infoViewActionsContext, {
+          id: isEdit ? data?.id : undefined,
           title: data.title,
           accumulation_method: data.method,
           start_date: data.dateFrom,
@@ -59,7 +47,6 @@ export const usePointsForm = ({
           subCategoryId: data.subIndustry,
           descriptions: data.present,
         })
-      }
       navigate("/points")
     } catch (error) {
       console.error(error)

@@ -41,11 +41,6 @@ const useCommonGetList = <T, D = T>({
     getData();
   };
 
-  const handleUpdateStatusNotId = async (id: string, status: Status) => {
-    await postDataApi(`${url}`, infoViewActionsContext, { status, id })
-    getData()
-  }
-
   const [{ apiData, initialUrl, loading }, { setQueryParams }] = useGetDataApi<
     BaseListResponse<T>
   >(
@@ -92,7 +87,6 @@ const useCommonGetList = <T, D = T>({
     handleSearch,
     getData,
     handleUpdateStatus,
-    handleUpdateStatusNotId,
     handleRemove,
     setQueryParams,
   };
