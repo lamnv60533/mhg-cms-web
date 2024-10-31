@@ -12,9 +12,9 @@ import ButtonRound from "@csm/components/Button/ButtonRound";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
 import FormContainer from "@csm/form-components/FormContainer";
+import { Label } from "@csm/form-components/UI.styles";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
-import { Label } from "@csm/form-components/UI.styles";
 import JoditEditor from "jodit-react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
@@ -158,7 +158,6 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                 />
                 <Controller
                   name="object_train"
-                  rules={{ required: "Đối tượng đào tạo không được để trống" }}
                   control={control}
                   render={({ field, fieldState }) => (
                     <UIInput
@@ -215,6 +214,9 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                 />
                 <Controller
                   name="link_thumbnail"
+                  rules={{
+                    required: "Link thumbnail không được để trống",
+                  }}
                   control={control}
                   render={({ field, fieldState }) => (
                     <UIInput
