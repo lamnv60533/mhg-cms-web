@@ -210,7 +210,7 @@ export const CustomerCategoryAssignTab = ({
                 options={customers}
                 disableCloseOnSelect
                 value={
-                  selectedCustomers.value === undefined
+                  selectedCustomers?.value === undefined
                     ? null
                     : selectedCustomers
                 }

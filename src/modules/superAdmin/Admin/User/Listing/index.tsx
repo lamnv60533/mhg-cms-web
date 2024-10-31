@@ -87,8 +87,6 @@ const Users = () => {
                 <Box
                   sx={{
                     color: "primary.main",
-                    borderBottom: (theme) =>
-                      `1px solid ${theme.palette.primary.main}`,
                     display: "inline-block",
                   }}
                 >

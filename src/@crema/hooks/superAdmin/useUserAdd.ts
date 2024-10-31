@@ -24,6 +24,7 @@ import {
 } from "@csm/types/UserApp.ts";
 import dayjs from "dayjs";
 import { USER } from "@csm/constants/AppConstant.ts";
+import { useSignal } from "@preact/signals-react";
 
 interface formData {
   roles?: RoleAssign[];
@@ -73,11 +74,9 @@ export const useUserAdd = (isEdit: boolean) => {
       notify: [] as NotificationMasterItem[],
     },
   });
-  const [customers, setCustomers] = useState<Customer[]>([]);
-  const [notificationUserConfig, setNotificationUserConfig] = useState<
-    NotificationMasterItem[]
-  >([]);
-  const [imageFile, setImageFile] = useState<Blob>();
+  const customers = useSignal<Customer[]>([]);
+  const notificationUserConfig = useSignal<NotificationMasterItem[]>([]);
+  const imageFile = useSignal<Blob>();
   const CLIENT_ID = "f687765d470de53";
 
   const handleBack = () => {
@@ -86,12 +85,12 @@ export const useUserAdd = (isEdit: boolean) => {
 
   const onChanged = async (file: Blob) => {
     if (!file) return;
-    setImageFile(file);
+    imageFile.value = file;
   };
 
   const handleUpload = async () => {
     const formData = new FormData();
-    formData.append("image", imageFile);
+    formData.append("image", imageFile.value);
 
     try {
       // TBD Upload to mock sever waiting BE
@@ -132,7 +131,7 @@ export const useUserAdd = (isEdit: boolean) => {
       const role = data.roles.filter((item) => item.isAssigned);
       const customerId = data.customers?.value;
       const notificationServices = [];
-      if (imageFile) {
+      if (imageFile.value) {
         // TBD upload to imgur sever waiting BE
         const imageRes = (await handleUpload()) as BaseResponse<{
           link: string;
@@ -145,7 +144,7 @@ export const useUserAdd = (isEdit: boolean) => {
         );
       }
       data.notify?.forEach((item) => {
-        const notifyUserIndex = notificationUserConfig.findIndex(
+        const notifyUserIndex = notificationUserConfig.value.findIndex(
           (notifyItem) => notifyItem.notificationMasterId === item.value,
         );
         notificationServices.push(
@@ -215,7 +214,7 @@ export const useUserAdd = (isEdit: boolean) => {
           value: item.id,
           isActive:
             methods.getValues()?.notify[index]?.isActive ??
-            notificationUserConfig.find(
+            notificationUserConfig.value.find(
               (notifyUserConfig) =>
                 notifyUserConfig.notificationMasterId === item.id,
             )?.is_active ??
@@ -230,14 +229,12 @@ export const useUserAdd = (isEdit: boolean) => {
       "/customer",
       infoViewActionsContext,
     );
-    setCustomers(
-      customerRes.data.items.map((item) => {
-        return {
-          label: `${item.account_number} ${item.account_name}`,
-          value: item.id,
-        };
-      }),
-    );
+    customers.value = customerRes.data.items.map((item) => {
+      return {
+        label: `${item.account_number} ${item.account_name}`,
+        value: item.id,
+      };
+    });
   };
 
   const getUserById = async () => {
@@ -274,7 +271,7 @@ export const useUserAdd = (isEdit: boolean) => {
       label: `${userRes?.data?.customer?.account_number} ${userRes?.data?.customer?.account_name}`,
       value: userRes?.data?.customer?.id,
     });
-    setNotificationUserConfig(userRes?.data?.notification_user_config);
+    notificationUserConfig.value = userRes?.data?.notification_user_config;
   };
 
   useEffect(() => {

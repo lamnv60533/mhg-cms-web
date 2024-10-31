@@ -1,18 +1,22 @@
 import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
 import { getFormattedDate } from "@crema/helpers/DateHelper.ts";
 import { UserDataType, UserDataTypeInterface } from "@csm/types/UserApp.ts";
+import { useSignal } from "@preact/signals-react";
 
 export const useUserList = () => {
+  const email = useSignal<string>();
   const {
     loading,
     data: users,
     total: userCount,
     page,
-    email,
     handleRemove,
     handleUpdateStatus,
   } = useCommonGetList<UserDataType, UserDataTypeInterface>({
     url: "/users",
+    additionalParams: {
+      email: email.value,
+    },
     mapData: (item) => {
       return {
         id: item.id,
