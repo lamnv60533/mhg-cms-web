@@ -1,4 +1,5 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import { Status } from "@csm/constants/AppEnums";
 import {
   BaseListResponse,
   CampaignItemRequest,
@@ -35,8 +36,12 @@ const useAddEditCampaign = () => {
         trainingRes,
         surveyRes,
       ]);
-      training.value = trainingData.data.items;
-      survey.value = surveyData.data.items;
+      training.value = trainingData.data.items.filter(
+        (item) => item.status === Status.active
+      );
+      survey.value = surveyData.data.items.filter(
+        (item) => item.status === Status.active
+      );
       isLoading.value = false;
     } catch (error) {
       isLoading.value = false;

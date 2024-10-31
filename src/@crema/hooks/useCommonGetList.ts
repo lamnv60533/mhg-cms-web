@@ -5,14 +5,16 @@ import { BaseListResponse } from "@csm/constants/AppInterfaces";
 import { batch, useSignal } from "@preact/signals-react";
 import { debounce } from "lodash";
 import { useCallback, useEffect, useMemo } from "react";
-import { deleteDataApi, patchDataApi, postDataApi, useGetDataApi } from "./APIHooks";
+import { deleteDataApi, patchDataApi, useGetDataApi } from "./APIHooks";
 
 const useCommonGetList = <T, D = T>({
   url,
   mapData,
+  additionalParams = {},
 }: {
   url: string;
   mapData?: (item: T) => D;
+  additionalParams?: Record<string, any>;
 }) => {
   const page = useSignal(0);
   const name = useSignal<string>(undefined);
@@ -24,12 +26,23 @@ const useCommonGetList = <T, D = T>({
       perPage: PER_PAGE,
       name: name.value,
       category_id: category.value >= 0 ? category.value : undefined,
+      ...additionalParams,
     });
-  }, [page.value, category.value, name.value]);
+  }, [
+    page.value,
+    category.value,
+    name.value,
+    JSON.stringify(additionalParams),
+  ]);
 
   useEffect(() => {
     getData();
-  }, [page.value, category.value, name.value]);
+  }, [
+    page.value,
+    category.value,
+    name.value,
+    JSON.stringify(additionalParams),
+  ]);
 
   const handleRemove = async (id: string) => {
     await deleteDataApi(`${url}/${id}`, infoViewActionsContext);

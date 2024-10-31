@@ -7,7 +7,7 @@ const CategorySelect = ({
   handleButtonClick,
 }: {
   categoriesList?: { id: string | number; name: string }[];
-  selectedItem: number;
+  selectedItem: number | string;
   handleButtonClick: (id: string | number) => void;
 }) => {
   return (

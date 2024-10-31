@@ -1079,6 +1079,7 @@
   "campaign.filter.completed": "Đã kết thúc",
   "campaign.filter.inprocess": "Đang diễn ra",
   "campaign.filter.suspended": "Đã ngưng",
+  "campaign.filter.not_started": "Chưa diễn ra",
   "common.preview": "Xem trước",
   "common.close": "Đóng",
   "common.fetchDataFailed": "Lấy dữ liệu thất bại",
