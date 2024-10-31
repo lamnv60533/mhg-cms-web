@@ -214,9 +214,6 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                 />
                 <Controller
                   name="link_thumbnail"
-                  rules={{
-                    required: "Link thumbnail không được để trống",
-                  }}
                   control={control}
                   render={({ field, fieldState }) => (
                     <UIInput

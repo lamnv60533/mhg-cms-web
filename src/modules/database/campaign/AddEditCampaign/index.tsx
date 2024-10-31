@@ -55,12 +55,16 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
   const onSubmit = async (data) => {
     addEditCampaign({
       ...data,
-      trainingId: {
-        id: data.trainingId,
-      },
-      surveyId: {
-        id: data.surveyId,
-      },
+      trainingId: data.trainingId
+        ? {
+            id: data.trainingId,
+          }
+        : undefined,
+      surveyId: data.surveyId
+        ? {
+            id: data.surveyId,
+          }
+        : undefined,
       subCategoryId: data.sub_categories.map((item) => ({
         id: item,
       })),

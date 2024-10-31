@@ -644,6 +644,7 @@
   "message.labelUpdatedTo": "Label Updated successfully!",
   "common.searchHere": "Search here",
   "common.notifications": "Notifications",
+  "common.fail.notifications": "Fail Notifications",
   "scrumBoard.boardEdited": "Board Edited Successfully!",
   "scrumBoard.boardAdded": "Board Added Successfully!",
   "scrumBoard.listAdded": "List Added Successfully!",
@@ -1011,6 +1012,16 @@
   "superAdmin.user.addRole.receiveRankingNotify": "Receive ranking notify",
   "common.active": "Active",
   "common.inactive": "Inactive",
+  "login.title": "Login",
+  "login.welcome": "Welcome back!!!",
+  "login.button": "LOGIN",
+  "login.username.title": "Username",
+  "login.username.placeholder": "Enter your email",
+  "login.password.title": "Password",
+  "login.password.placeholder": "Enter your password",
+  "forgetPassword.title": "Forget password",
+  "forgetPassword.button": "Send email",
+  "forgetPassword.havePasswordQuestion": "Do you have password?",
   "common.male": "Male",
   "common.female": "Female",
   "campaign.add": "Add New Campaign",
@@ -1103,6 +1114,4 @@
   "notify.notifyReview": "Notify Review",
   "imageUpload.remove": "Remove Image",
   "export.name.list": "List"
-
-
 }

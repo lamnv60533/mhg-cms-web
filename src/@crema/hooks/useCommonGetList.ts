@@ -10,13 +10,14 @@ import { deleteDataApi, patchDataApi, useGetDataApi } from "./APIHooks";
 const useCommonGetList = <T, D = T>({
   url,
   mapData,
+  additionalParams = {},
 }: {
   url: string;
   mapData?: (item: T) => D;
+  additionalParams?: Record<string, any>;
 }) => {
   const page = useSignal(0);
   const name = useSignal<string>(undefined);
-  const email = useSignal<string>(undefined);
   const category = useSignal<number>(undefined);
   const infoViewActionsContext = useInfoViewActionsContext();
   const getData = useCallback(() => {
@@ -24,14 +25,24 @@ const useCommonGetList = <T, D = T>({
       page: page.value + 1,
       perPage: PER_PAGE,
       name: name.value,
-      email: email.value,
       category_id: category.value >= 0 ? category.value : undefined,
+      ...additionalParams,
     });
-  }, [page.value, category.value, name.value]);
+  }, [
+    page.value,
+    category.value,
+    name.value,
+    JSON.stringify(additionalParams),
+  ]);
 
   useEffect(() => {
     getData();
-  }, [page.value, category.value, name.value, email.value]);
+  }, [
+    page.value,
+    category.value,
+    name.value,
+    JSON.stringify(additionalParams),
+  ]);
 
   const handleRemove = async (id: string) => {
     await deleteDataApi(`${url}/${id}`, infoViewActionsContext);
@@ -54,7 +65,7 @@ const useCommonGetList = <T, D = T>({
       },
     },
     false,
-    false,
+    false
   );
 
   const handleSearch = useCallback(
@@ -66,9 +77,9 @@ const useCommonGetList = <T, D = T>({
         });
       },
       200,
-      { leading: true },
+      { leading: true }
     ),
-    [],
+    []
   );
 
   const data: D[] = useMemo(
@@ -76,7 +87,7 @@ const useCommonGetList = <T, D = T>({
       mapData
         ? apiData.data.items.map(mapData)
         : (apiData.data.items as unknown as D[]),
-    [apiData.data],
+    [apiData.data]
   );
 
   return {
@@ -86,7 +97,6 @@ const useCommonGetList = <T, D = T>({
     initialUrl,
     loading,
     category,
-    email,
     handleSearch,
     getData,
     handleUpdateStatus,

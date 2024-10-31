@@ -10,6 +10,7 @@ import {
 const AppInfoView = () => {
   // Only for Context APIs
   const { error, loading, message } = useInfoViewContext();
+
   const { clearInfoView } = useInfoViewActionsContext();
 
   // // Only for redux
@@ -23,7 +24,8 @@ const AppInfoView = () => {
     return (
       <AppMessageView
         variant="success"
-        message={message.toString()}
+        title={message.title.toString()}
+        message={message.message.toString()}
         clearInfoView={clearInfoView}
       />
     );
@@ -33,7 +35,8 @@ const AppInfoView = () => {
     return (
       <AppMessageView
         variant="error"
-        message={error.toString()}
+        title={error.title.toString()}
+        message={error.message.toString()}
         clearInfoView={clearInfoView}
       />
     );
@@ -41,7 +44,6 @@ const AppInfoView = () => {
   return (
     <>
       {loading && <AppLoader />}
-
       {message && showMessage()}
       {error && showError()}
     </>

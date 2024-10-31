@@ -9,7 +9,7 @@ import CategoryFilter from "@csm/components/CategoryFilter";
 import { CampaignProcessStatus } from "@csm/constants/AppEnums";
 import { CampaignItem } from "@csm/constants/AppInterfaces";
 import { Box, Typography } from "@mui/material";
-import { batch } from "@preact/signals-react";
+import { batch, useSignal } from "@preact/signals-react";
 import { useState } from "react";
 import { BsPlusLg } from "react-icons/bs";
 import { useIntl } from "react-intl";
@@ -19,21 +19,48 @@ import CampaignCell from "./CampaignCell";
 const Campaign = () => {
   const navigate = useNavigate();
   const { messages } = useIntl();
-  const [selectedItem, setSelectedItem] = useState(-1);
-  const {
-    loading,
-    data,
-    total,
-    page,
-    category,
-    handleRemove,
-    handleUpdateStatus,
-  } = useCommonGetList<CampaignItem>({
-    url: "/campaigns",
-  });
-  const handleButtonClick = (item: number) => {
+  const [selectedItem, setSelectedItem] = useState<string>(
+    CampaignProcessStatus.ALL
+  );
+  const startDate = useSignal<string>();
+  const endDate = useSignal<string>();
+  const { loading, data, total, page, handleRemove, handleUpdateStatus } =
+    useCommonGetList<CampaignItem>({
+      url: "/campaigns",
+      additionalParams: {
+        startDate: startDate.value,
+        endDate: endDate.value,
+      },
+    });
+
+  const handleButtonClick = (item: string) => {
     batch(() => {
-      category.value = item;
+      switch (item) {
+        case CampaignProcessStatus.ALL:
+          startDate.value = undefined;
+          endDate.value = undefined;
+          break;
+        default:
+          startDate.value = undefined;
+          endDate.value = undefined;
+          break;
+        // case CampaignProcessStatus.INPROCESS:
+        //   startDate.value = moment().format("YYYY-MM-DD");
+        //   endDate.value = undefined;
+        //   break;
+        // case CampaignProcessStatus.COMPLETED:
+        //   endDate.value = moment().format("YYYY-MM-DD");
+        //   startDate.value = undefined;
+        //   break;
+        // case CampaignProcessStatus.NOT_STARTED:
+        //   startDate.value = moment().add(1, "d").format("YYYY-MM-DD");
+        //   break;
+        // case CampaignProcessStatus.INCOMMING:
+        //   startDate.value = moment().add(2, "d").format("YYYY-MM-DD");
+        //   endDate.value = undefined;
+        //   break;
+      }
+
       page.value = 0;
     });
     setSelectedItem(item);

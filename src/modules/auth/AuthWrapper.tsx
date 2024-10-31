@@ -1,8 +1,7 @@
-import Card from "@mui/material/Card";
 import Box from "@mui/material/Box";
-import { Typography } from "@mui/material";
-import { Fonts } from "@crema/constants/AppEnums";
-import AppLogo from "@crema/components/AppLayout/components/AppLogo";
+import Card from "@mui/material/Card";
+import BackgroundImage from "/src/assets/login/login-background.jpg";
+import LogoImage from "/src/assets/login/Logo.jpg";
 
 type AuthWrapperProps = {
   children: any;
@@ -10,87 +9,62 @@ type AuthWrapperProps = {
 
 const AuthWrapper: React.FC<AuthWrapperProps> = ({ children }) => {
   return (
-    <Box
-      sx={{
-        flex: 1,
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <Card
+      <Box
+        position={"relative"}
         sx={{
-          maxWidth: 900,
-          minHeight: { xs: 320, sm: 450 },
           width: "100%",
-          overflow: "hidden",
-          position: "relative",
-          display: "flex",
+          height: "100vh",
         }}
       >
         <Box
+          component="img"
+          position={"absolute"}
           sx={{
-            width: { xs: "100%", sm: "50%", lg: "40%" },
-            padding: { xs: 5, lg: 10 },
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
+            left: 0, right: 0, top: 0, bottom: 0,
+            objectFit: "cover",
+            height: "100%",
+            width: "100%",
           }}
+          src={BackgroundImage} alt=""
         >
-          <Box sx={{ width: "100%" }}>
-            <Box sx={{ mb: { xs: 6, xl: 8 } }}>
-              <Box
-                sx={{
-                  mb: 5,
-                  display: "flex",
-                  alignItems: "center",
-                }}
-              >
-                <AppLogo />
-              </Box>
-            </Box>
-            {children}
-          </Box>
         </Box>
         <Box
           sx={{
-            width: { xs: "100%", sm: "50%", lg: "60%" },
-            position: "relative",
-            padding: { xs: 5, lg: 10 },
-            display: { xs: "none", sm: "flex" },
-            alignItems: { sm: "center" },
-            justifyContent: { sm: "center" },
-            flexDirection: { sm: "column" },
-            backgroundColor: (theme) => theme.palette.grey[900],
-            color: (theme) => theme.palette.common.white,
-            fontSize: 14,
+            height: "100%",
+            width: "100%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: { xs: "center", lg: "start" },
           }}
         >
-          <Box
+          <Card
             sx={{
-              maxWidth: 320,
+              maxWidth: "598px",
+              width: "70%",
+              maxHeight: "747px",
+              height: "90%",
+              minHeight: { xs: 320, sm: 450 },
+              overflow: "hidden",
+              position: "relative",
+              display: "flex",
+              left: { lg: "207px" },
+              flexDirection: "column",
+              borderRadius: "20px"
             }}
           >
-            <Typography
-              component="h2"
+            <Box
               sx={{
-                fontWeight: Fonts.BOLD,
-                fontSize: 30,
-                mb: 4,
+                padding: "60px 60px 0px",
               }}
             >
-              Welcome to Crema!
-            </Typography>
-            <Typography>
-              Crema is purely based on Material ui components and follows
-              Material ui guidelines.
-            </Typography>
-          </Box>
+              <img src={LogoImage} alt="" />
+              <Box>
+                {children}
+              </Box>
+            </Box>
+          </Card>
         </Box>
-      </Card>
-    </Box>
+      </Box >
   );
 };
 
