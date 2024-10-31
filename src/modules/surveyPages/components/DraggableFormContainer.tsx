@@ -1,10 +1,17 @@
 import { Box } from "@mui/material"
 import { useDrag, useDrop } from "react-dnd"
 import { FormContainerStyle } from "./Survey.styles"
+import React, { memo } from 'react';
 
 const ItemType = "FORM_CONTAINER"
 
-const DraggableFormContainer = ({ item, index, moveItem, children }) => {
+interface DraggableFormContainerProps {
+  index: number;
+  moveItem: (fromIndex: number, toIndex: number) => void;
+  children: (ref: any) => React.ReactNode;
+}
+
+const DraggableFormContainer = memo(({ index, moveItem, children }: DraggableFormContainerProps) => {
   const [{ isDragging }, ref, preview] = useDrag({
     type: ItemType,
     item: { index },
@@ -33,6 +40,6 @@ const DraggableFormContainer = ({ item, index, moveItem, children }) => {
       <FormContainerStyle>{children(ref)}</FormContainerStyle>
     </Box>
   )
-}
+})
 
 export default DraggableFormContainer

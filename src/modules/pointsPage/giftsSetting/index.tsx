@@ -30,17 +30,17 @@ const GiftSetting = () => {
     url: "/gift-redemption",
     mapData: (item) => {
       return {
-        id: item.id,
-        name: item.products.product_name,
-        productsId: item.products.id,
-        unitId: item.unit.id,
-        code: item.products.product_code,
-        numberConvert: item.redemption_quantity,
-        unitConvert: item.unit.name,
-        pointConvert: parseInt(item.redemption_points),
-        industry: item.products.category.name,
-        subIndustry: item.products.subCategory.name,
-        status: item.status,
+        id: item?.id,
+        name: item?.products.product_name || "",
+        productsId: item?.products.id || "",
+        unitId: item?.unit.id || "",
+        code: item?.products.product_code || "",
+        numberConvert: item?.redemption_quantity || 0,
+        unitConvert: item?.unit.name || "",
+        pointConvert: parseInt(item?.redemption_points || "0"),
+        industry: item?.products?.category?.name || "",
+        subIndustry: item?.products?.subCategory?.name || "",
+        status: item?.status || Status.active,
       }
     },
   })
@@ -148,7 +148,7 @@ const GiftSetting = () => {
           count={1}
           page={0}
           onPageChange={(event: any, value: number) => {
-            page.value = value;
+            page.value = value
           }}
         />
       </Hidden>

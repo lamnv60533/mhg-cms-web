@@ -44,7 +44,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
     id: question.id,
     question: question.name,
     type: question.type,
-    answers: question.answers,
+    answers: question.answers.includes("khác") ? question.answers.slice(0,-1) : question.answers,
     isRequired: question.is_required,
     isOther: question.answers.includes("khác"),
   }));

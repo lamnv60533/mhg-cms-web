@@ -102,6 +102,11 @@ const SurveyType = () => {
                   )
                 },
               },
+              created_at: {
+                cell: (info) => {
+                  return new Date(info.getValue().toString()).toLocaleDateString()
+                }
+              }
             }}
           />
         </AppTableContainer>

@@ -13,13 +13,14 @@ import { useLocation } from "react-router-dom"
 import useSurvey from "../../../hooks/survey/useSurvey"
 import { defaultSurveyInfo, optionStatus } from "../../../utils/constant"
 import FormContainer from "../components/FormContainer"
+import { Status } from "@csm/constants/AppEnums"
 
 interface SurveyFormProps {
   isEdit?: boolean
 }
 
 const SurveyForm = ({ isEdit }: SurveyFormProps) => {
-  const { data: surveyKind, ...props } = useCommonGetList<
+  const { data: surveyKind } = useCommonGetList<
     SurveyTable,
     SurveyTable
   >({
@@ -28,15 +29,19 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
       return {
         id: item.id,
         name: item.name,
+        status: item.status,
       }
     },
   })
+
   const optionSurveyKind = useMemo(() => {
-    return surveyKind.map((item) => ({
-      value: item.id,
-      label: item.name,
-    }))
-  }, [surveyKind])
+    return surveyKind
+      .filter((item) => item.status === Status.active)
+      .map((item) => ({
+        value: item.id,
+        label: item.name,
+      }));
+  }, [surveyKind]);
 
   const location = useLocation()
   const { surveyProp } = location.state || {}
