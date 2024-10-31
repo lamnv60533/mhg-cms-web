@@ -19,9 +19,9 @@ const Users = () => {
     users,
     userCount,
     page,
-    handleSearch,
     handleRemove,
     handleUpdateStatus,
+    handleSearch,
     onPageChange,
   } = useUserList();
 

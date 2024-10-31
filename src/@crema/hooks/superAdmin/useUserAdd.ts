@@ -11,7 +11,11 @@ import {
   NotificationMasterItem,
 } from "@csm/constants/AppInterfaces.ts";
 import { Status, UserTab, Gender } from "@csm/constants/AppEnums.ts";
-import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
+import {
+  getDataApi,
+  postDataApi,
+  uploadDataApi,
+} from "@crema/hooks/APIHooks.tsx";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
 import {
   RoleDataType,
@@ -90,10 +94,13 @@ export const useUserAdd = (isEdit: boolean) => {
     formData.append("image", imageFile);
 
     try {
-      return await postDataApi(
+      // TBD Upload to mock sever waiting BE
+      return await uploadDataApi(
         "https://api.imgur.com/3/image",
         infoViewActionsContext,
         formData,
+        true,
+        null,
         false,
         {
           Authorization: `Client-ID ${CLIENT_ID}`,

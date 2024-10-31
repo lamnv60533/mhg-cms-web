@@ -5,7 +5,7 @@ import { BaseListResponse } from "@csm/constants/AppInterfaces";
 import { batch, useSignal } from "@preact/signals-react";
 import { debounce } from "lodash";
 import { useCallback, useEffect, useMemo } from "react";
-import { deleteDataApi, patchDataApi, postDataApi, useGetDataApi } from "./APIHooks";
+import { deleteDataApi, patchDataApi, useGetDataApi } from "./APIHooks";
 
 const useCommonGetList = <T, D = T>({
   url,
@@ -16,6 +16,7 @@ const useCommonGetList = <T, D = T>({
 }) => {
   const page = useSignal(0);
   const name = useSignal<string>(undefined);
+  const email = useSignal<string>(undefined);
   const category = useSignal<number>(undefined);
   const infoViewActionsContext = useInfoViewActionsContext();
   const getData = useCallback(() => {
@@ -23,13 +24,14 @@ const useCommonGetList = <T, D = T>({
       page: page.value + 1,
       perPage: PER_PAGE,
       name: name.value,
+      email: email.value,
       category_id: category.value >= 0 ? category.value : undefined,
     });
   }, [page.value, category.value, name.value]);
 
   useEffect(() => {
     getData();
-  }, [page.value, category.value, name.value]);
+  }, [page.value, category.value, name.value, email.value]);
 
   const handleRemove = async (id: string) => {
     await deleteDataApi(`${url}/${id}`, infoViewActionsContext);
@@ -84,6 +86,7 @@ const useCommonGetList = <T, D = T>({
     initialUrl,
     loading,
     category,
+    email,
     handleSearch,
     getData,
     handleUpdateStatus,

@@ -8,8 +8,8 @@ export const useUserList = () => {
     data: users,
     total: userCount,
     page,
+    email,
     handleRemove,
-    handleSearch,
     handleUpdateStatus,
   } = useCommonGetList<UserDataType, UserDataTypeInterface>({
     url: "/users",
@@ -33,14 +33,18 @@ export const useUserList = () => {
     page.value = value;
   };
 
+  const handleSearch = (value: string) => {
+    email.value = value;
+  };
+
   return {
     loading,
     users,
     userCount,
     page,
-    handleSearch,
     handleRemove,
     handleUpdateStatus,
+    handleSearch,
     onPageChange,
   };
 };
