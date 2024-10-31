@@ -1,13 +1,11 @@
-import { RoutePermittedRole } from "@crema/constants/AppEnums"
-import HomeOutlined from "@mui/icons-material/HomeOutlined"
-import { AiOutlineUnorderedList } from "react-icons/ai"
-import { BsBook, BsBox2, BsDatabaseDash, BsLightning } from "react-icons/bs"
-import { GrUserAdmin } from "react-icons/gr"
-import { IoSettingsOutline } from "react-icons/io5"
-import { PiLeaf } from "react-icons/pi"
+import { RoutePermittedRole } from "@crema/constants/AppEnums";
+import HomeOutlined from "@mui/icons-material/HomeOutlined";
+import { AiOutlineUnorderedList } from "react-icons/ai";
+import { BsBook, BsBox2, BsDatabaseDash, BsLightning } from "react-icons/bs";
+import { GrUserAdmin } from "react-icons/gr";
+import { PiLeaf } from "react-icons/pi";
 // import PersonIcon from '@mui/icons-material/Person';
-import { RiHome2Line } from "react-icons/ri"
-import { IoIosNotificationsOutline } from "react-icons/io";
+import { RiHome2Line } from "react-icons/ri";
 
 const routesConfig = [
   {
@@ -61,32 +59,32 @@ const routesConfig = [
           },
         ],
       },
-      {
-        id: "settings",
-        title: "Settings",
-        messageId: "sidebar.setting",
-        icon: <IoSettingsOutline />,
-        type: "collapse",
-        url: "/bank-info",
-        children: [
-          {
-            id: "bank-info",
-            title: "Bank Info",
-            messageId: "sidebar.setting.bank",
-            type: "item",
-            permittedRole: [RoutePermittedRole.User],
-            url: "/bank-info/",
-          },
-          {
-            id: "widgets",
-            title: "Widgets",
-            messageId: "sidebar.setting.industry",
-            type: "item",
-            permittedRole: [RoutePermittedRole.User],
-            url: "/industry",
-          },
-        ],
-      },
+      // {
+      //   id: "settings",
+      //   title: "Settings",
+      //   messageId: "sidebar.setting",
+      //   icon: <IoSettingsOutline />,
+      //   type: "collapse",
+      //   url: "/bank-info",
+      //   children: [
+      //     {
+      //       id: "bank-info",
+      //       title: "Bank Info",
+      //       messageId: "sidebar.setting.bank",
+      //       type: "item",
+      //       permittedRole: [RoutePermittedRole.User],
+      //       url: "/bank-info/",
+      //     },
+      //     {
+      //       id: "widgets",
+      //       title: "Widgets",
+      //       messageId: "sidebar.setting.industry",
+      //       type: "item",
+      //       permittedRole: [RoutePermittedRole.User],
+      //       url: "/industry",
+      //     },
+      //   ],
+      // },
     ],
   },
 
@@ -208,32 +206,32 @@ const routesConfig = [
           },
         ],
       },
-        {
-            id: "notification",
-            title: "Notification",
-            messageId: "sidebar.notifySetting",
-            type: "collapse",
-            icon: <IoIosNotificationsOutline />,
-            children: [
-                {
-                    id: "notification-manual",
-                    title: "Notification Manual",
-                    messageId: "sidebar.notifyManual",
-                    type: "item",
-                    permittedRole: [RoutePermittedRole.User],
-                    url: "/notification-manual",
-                },
-                {
-                    id: "notification-history",
-                    title: "Notification History",
-                    messageId: "sidebar.notifyHistory",
-                    type: "item",
-                    permittedRole: [RoutePermittedRole.User],
-                    url: "/notification-history",
-                },
-            ],
-        },
+      // {
+      //   id: "notification",
+      //   title: "Notification",
+      //   messageId: "sidebar.notifySetting",
+      //   type: "collapse",
+      //   icon: <IoIosNotificationsOutline />,
+      //   children: [
+      //     {
+      //       id: "notification-manual",
+      //       title: "Notification Manual",
+      //       messageId: "sidebar.notifyManual",
+      //       type: "item",
+      //       permittedRole: [RoutePermittedRole.User],
+      //       url: "/notification-manual",
+      //     },
+      //     {
+      //       id: "notification-history",
+      //       title: "Notification History",
+      //       messageId: "sidebar.notifyHistory",
+      //       type: "item",
+      //       permittedRole: [RoutePermittedRole.User],
+      //       url: "/notification-history",
+      //     },
+      //   ],
+      // },
     ],
   },
-]
-export default routesConfig
+];
+export default routesConfig;
