@@ -167,8 +167,16 @@ export interface CampaignItem {
   point_amount: string | number;
   type: number;
   custom_fields: any;
-  surveyId: string;
-  trainingId: string;
+  surveyId:
+    | string
+    | {
+        id: string;
+      };
+  trainingId:
+    | string
+    | {
+        id: string;
+      };
   subCategoryId?: SubCategory[];
   survey?: SurveyInfoTable;
   training?: TrainingItem;

@@ -1,23 +1,23 @@
-import AppsContainer from "@crema/components/AppsContainer"
-import AppsContent from "@crema/components/AppsContainer/AppsContent"
-import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
-import AppsPagination from "@crema/components/AppsPagination"
-import AppTableContainer from "@crema/components/AppTableContainer"
-import BadgeCustom from "@csm/components/Badge/BadgeCustom"
-import ButtonRound from "@csm/components/Button/ButtonRound"
-import CardTableHeader from "@csm/components/CardHeaderWithSearch"
-import CoreTable from "@csm/components/Table/CoreTable"
-import { mapStatus, Status } from "@csm/constants/AppEnums"
-import { SurveyTable } from "@csm/types/survey/SurveyType"
-import { Hidden, Link, Typography } from "@mui/material"
-import { BsPlusLg } from "react-icons/bs"
-import { useIntl } from "react-intl"
-import { useNavigate } from "react-router-dom"
-import { useSurveyType } from "../../../hooks/survey/useSurveyType"
+import AppsContainer from "@crema/components/AppsContainer";
+import AppsContent from "@crema/components/AppsContainer/AppsContent";
+import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import AppsPagination from "@crema/components/AppsPagination";
+import AppTableContainer from "@crema/components/AppTableContainer";
+import BadgeCustom from "@csm/components/Badge/BadgeCustom";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import CardTableHeader from "@csm/components/CardHeaderWithSearch";
+import CoreTable from "@csm/components/Table/CoreTable";
+import { mapStatus, Status } from "@csm/constants/AppEnums";
+import { SurveyTable } from "@csm/types/survey/SurveyType";
+import { Hidden, Link, Typography } from "@mui/material";
+import { BsPlusLg } from "react-icons/bs";
+import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
+import { useSurveyType } from "../../../hooks/survey/useSurveyType";
 
 const SurveyType = () => {
-  const { messages } = useIntl()
-  const navigate = useNavigate()
+  const { messages } = useIntl();
+  const navigate = useNavigate();
   const {
     loading,
     page,
@@ -26,7 +26,7 @@ const SurveyType = () => {
     handleSearch,
     handleRemove,
     handleUpdateStatus,
-  } = useSurveyType()
+  } = useSurveyType();
 
   return (
     <AppsContainer title={messages["survey.type.title"] as string}>
@@ -34,7 +34,7 @@ const SurveyType = () => {
         <CardTableHeader
           onSearch={handleSearch}
           onPageChange={(_, value: number) => {
-            page.value = value
+            page.value = value;
           }}
           listLength={data?.length}
           totalProducts={total}
@@ -67,13 +67,13 @@ const SurveyType = () => {
             tableData={Array.isArray(data) ? data : []}
             isOrderAction
             handleEdit={(item: SurveyTable) => {
-              navigate(`/survey-type/edit/`, { state: { surveyProp: item } })
+              navigate(`/survey-type/edit/`, { state: { surveyProp: item } });
             }}
             handleRemove={(item: SurveyTable) => {
-              handleRemove(item.id)
+              handleRemove(item.id);
             }}
             handleStop={(item: SurveyTable) => {
-              handleUpdateStatus(item.id, mapStatus[item.status].oposite)
+              handleUpdateStatus(item, mapStatus[item.status].oposite);
             }}
             defaultValue={{
               name: "",
@@ -96,10 +96,10 @@ const SurveyType = () => {
               },
               status: {
                 cell: (info) => {
-                  const value = mapStatus[info.getValue() as Status]
+                  const value = mapStatus[info.getValue() as Status];
                   return (
                     <BadgeCustom color={value?.color} value={value?.text} />
-                  )
+                  );
                 },
               },
             }}
@@ -113,12 +113,12 @@ const SurveyType = () => {
           count={1}
           page={0}
           onPageChange={(event: any, value: number) => {
-            throw new Error("Function not implemented.")
+            throw new Error("Function not implemented.");
           }}
         />
       </Hidden>
     </AppsContainer>
-  )
-}
+  );
+};
 
-export default SurveyType
+export default SurveyType;

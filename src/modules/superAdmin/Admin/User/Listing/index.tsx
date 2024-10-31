@@ -19,6 +19,7 @@ const Users = () => {
     users,
     userCount,
     page,
+    rawUsers,
     loading,
     handleRemove,
     handleUpdateStatus,
@@ -69,9 +70,13 @@ const Users = () => {
           isOrderAction
           handleEdit={(item) => navigate(EDIT_USER, { state: { id: item.id } })}
           handleRemove={(item) => handleRemove(item.id)}
-          handleStop={(item) =>
-            handleUpdateStatus(item.id, mapStatus[item.status].oposite)
-          }
+          handleStop={(item, index) => {
+
+            return handleUpdateStatus(
+              rawUsers[index],
+              mapStatus[item.status].oposite
+            );
+          }}
           defaultValue={{
             fullName: "",
             userName: "",
