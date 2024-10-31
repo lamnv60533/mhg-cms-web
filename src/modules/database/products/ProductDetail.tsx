@@ -157,7 +157,7 @@ const ProductDetail = () => {
                 afterChange={(index) => (imageIndex.value = index)}
                 images={[
                   productProd?.img,
-                  ...tempImageList.value.map((item) => item.images),
+                  ...tempImageList.value.map((item) => item.images ?? item.url),
                 ]}
               />
               <Button

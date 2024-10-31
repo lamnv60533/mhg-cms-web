@@ -15,21 +15,27 @@ export const getThumbnailImg = (url: string) => {
     : undefined;
 };
 
+interface ImageData {
+  url?: string;
+  thumbUrl?: string;
+  title?: string;
+}
+
 export const handleUploadImage = async (
   imageFile: Blob,
-  viewContext: InfoViewActions,
+  viewContext: InfoViewActions
 ) => {
   const formData = new FormData();
   formData.append("image", imageFile);
 
   try {
     // TBD Upload to mock sever waiting BE
-    return await uploadDataApi(
-      `https://api.imgbb.com/1/upload?key=${clientId}`,
-      viewContext,
-      formData,
-    );
+    return await uploadDataApi<{
+      data: ImageData;
+    }>(`https://api.imgbb.com/1/upload?key=${clientId}`, viewContext, formData);
   } catch (error) {
-    return {};
+    return { data: {} } as {
+      data: ImageData;
+    };
   }
 };

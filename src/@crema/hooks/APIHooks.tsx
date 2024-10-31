@@ -8,7 +8,7 @@ import {
   APIErrorProps,
   APIErrorResProps,
 } from "@crema/types/models/APIDataProps";
-import { AxiosResponse } from "axios";
+import axios, { AxiosResponse } from "axios";
 import _ from "lodash";
 import { useEffect, useRef, useState } from "react";
 
@@ -275,19 +275,18 @@ export const uploadDataApi = <T,>(
     console.log("");
   },
   allowDownload = false,
-  headers = {},
+  headers = {}
 ): Promise<T> => {
   const { fetchStart, fetchSuccess } = infoViewContext;
   return new Promise((resolve, reject) => {
     if (!isHideLoader) fetchStart();
-    jwtAxios
+    axios
       .post(url, payload, {
         onUploadProgress,
         headers: {
           "content-type": "application/x-www-form-urlencoded",
           ...headers,
         },
-        responseType: allowDownload ? "arraybuffer" : "stream",
       })
       .then((data: AxiosResponse) => {
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
