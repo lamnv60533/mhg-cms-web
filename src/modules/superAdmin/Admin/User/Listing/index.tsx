@@ -5,12 +5,12 @@ import AdminHeader from "@csm/components/AdminHeader";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import Container from "@csm/components/Container";
 import CoreTable from "@csm/components/Table/CoreTable.tsx";
+import { EDIT_USER } from "@csm/constants/AppConstant.ts";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { Hidden } from "@mui/material";
 import Box from "@mui/material/Box";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
-import { EDIT_USER } from "@csm/constants/AppConstant.ts";
 
 const Users = () => {
   const { messages } = useIntl();
@@ -19,6 +19,7 @@ const Users = () => {
     users,
     userCount,
     page,
+    loading,
     handleRemove,
     handleUpdateStatus,
     handleSearch,
@@ -62,6 +63,7 @@ const Users = () => {
         }}
       >
         <CoreTable
+          loading={loading}
           tableName="userList"
           tableData={users}
           isOrderAction

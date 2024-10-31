@@ -152,7 +152,6 @@ const ProductDetail = () => {
               alignItems="center"
             >
               <ImageSlider
-                height={257}
                 index={imageIndex.value}
                 afterChange={(index) => (imageIndex.value = index)}
                 images={[
