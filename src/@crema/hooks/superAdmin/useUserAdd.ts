@@ -11,11 +11,7 @@ import {
   NotificationMasterItem,
 } from "@csm/constants/AppInterfaces.ts";
 import { Status, UserTab, Gender } from "@csm/constants/AppEnums.ts";
-import {
-  getDataApi,
-  postDataApi,
-  uploadDataApi,
-} from "@crema/hooks/APIHooks.tsx";
+import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
 import {
   RoleDataType,
@@ -25,6 +21,7 @@ import {
 import dayjs from "dayjs";
 import { USER } from "@csm/constants/AppConstant.ts";
 import { useSignal } from "@preact/signals-react";
+import { handleUploadImage } from "../../../utils/helper";
 
 interface formData {
   roles?: RoleAssign[];
@@ -77,7 +74,6 @@ export const useUserAdd = (isEdit: boolean) => {
   const customers = useSignal<Customer[]>([]);
   const notificationUserConfig = useSignal<NotificationMasterItem[]>([]);
   const imageFile = useSignal<Blob>();
-  const CLIENT_ID = "f687765d470de53";
 
   const handleBack = () => {
     navigate(-1);
@@ -87,25 +83,6 @@ export const useUserAdd = (isEdit: boolean) => {
     if (!file) return;
     imageFile.value = file;
   };
-
-  const handleUpload = async () => {
-    const formData = new FormData();
-    formData.append("image", imageFile.value);
-
-    try {
-      // TBD Upload to mock sever waiting BE
-      return await uploadDataApi(
-        "https://api.imgbb.com/1/upload?key=49886e336615a2afe200d76395d4e591",
-        infoViewActionsContext,
-        formData,
-        true,
-        null,
-      );
-    } catch (error) {
-      return {};
-    }
-  };
-
   const onSubmit = async (data: formData) => {
     if (
       Object.values(data.userInfo).some((item) => item === "") &&
@@ -129,7 +106,10 @@ export const useUserAdd = (isEdit: boolean) => {
       const notificationServices = [];
       if (imageFile.value) {
         // TBD upload to imgur sever waiting BE
-        const imageRes = (await handleUpload()) as BaseResponse<{
+        const imageRes = (await handleUploadImage(
+          imageFile.value,
+          infoViewActionsContext,
+        )) as BaseResponse<{
           url: string;
         }>;
         // TBD mock link image
