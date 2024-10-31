@@ -17,7 +17,7 @@ export const getThumbnailImg = (url: string) => {
 
 export const handleUploadImage = async (
   imageFile: Blob,
-  viewContext: InfoViewActions
+  viewContext: InfoViewActions,
 ) => {
   const formData = new FormData();
   formData.append("image", imageFile);
@@ -25,15 +25,9 @@ export const handleUploadImage = async (
   try {
     // TBD Upload to mock sever waiting BE
     return await uploadDataApi(
-      "https://api.imgur.com/3/image",
+      `https://api.imgbb.com/1/upload?key=${clientId}`,
       viewContext,
       formData,
-      true,
-      null,
-      false,
-      {
-        Authorization: `Client-ID ${clientId}`,
-      }
     );
   } catch (error) {
     return {};

@@ -68,9 +68,9 @@ const AddUser = ({ isEdit }: { isEdit: boolean }) => {
                 {value === UserTab.MoreInfo && <MoreInfoTab />}
                 {value === UserTab.RoleAssign && <RoleAssignTab />}
                 {value === UserTab.CustomerCategoryAssign &&
-                  customers.value?.length && (
-                    <CustomerCategoryAssignTab customers={customers.value} />
-                  )}
+                customers.value?.length ? (
+                  <CustomerCategoryAssignTab customers={customers.value} />
+                ) : null}
                 {value === UserTab.Notify && <NotifyTab />}
               </form>
             </FormProvider>
