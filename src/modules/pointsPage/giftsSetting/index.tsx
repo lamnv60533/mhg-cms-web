@@ -30,18 +30,19 @@ const GiftSetting = () => {
     url: "/gift-redemption",
     mapData: (item) => {
       return {
-        id: item.id,
-        name: item.products.product_name,
-        productsId: item.products.id,
-        unitId: item.unit.id,
-        code: item.products.product_code,
-        numberConvert: item.redemption_quantity,
-        unitConvert: item.unit.name,
-        pointConvert: parseInt(item.redemption_points),
-        industry: item.products.category.name,
-        subIndustry: item.products.subCategory.name,
-        status: item.status,
-      };
+        id: item?.id,
+        name: item?.products.product_name || "",
+        productsId: item?.products.id || "",
+        unitId: item?.unit.id || "",
+        code: item?.products.product_code || "",
+        numberConvert: item?.redemption_quantity || 0,
+        unitConvert: item?.unit.name || "",
+        pointConvert: parseInt(item?.redemption_points || "0"),
+        industry: item?.products?.category?.name || "",
+        subIndustry: item?.products?.subCategory?.name || "",
+        status: item?.status || Status.active,
+        img: item?.products?.image_url || "",
+      }
     },
   });
 
@@ -115,8 +116,8 @@ const GiftSetting = () => {
                     width={"fit-content"}
                   >
                     <Avatar
-                      src="https://example.com/non-existing-image.jpg"
-                      alt="Profile Image"
+                      src={info.row.original.img}
+                      alt={info.getValue()}
                       sx={{ width: 40, height: 40, objectFit: "cover", mr: 2 }}
                     />
                     <Link
@@ -148,7 +149,7 @@ const GiftSetting = () => {
           count={1}
           page={0}
           onPageChange={(event: any, value: number) => {
-            page.value = value;
+            page.value = value
           }}
         />
       </Hidden>

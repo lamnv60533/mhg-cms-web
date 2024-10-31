@@ -72,8 +72,8 @@ const SurveyTypeCreate = ({ isEdit }: SurveyTypeCreateProps) => {
               <UIInput
                 field={field}
                 fieldState={fieldState}
-                label={`${messages["survey.create.survey"] as string}`}
-                placeholder={messages["survey.create.survey"] as string}
+                label={`${messages["survey.create.surveyKind"] as string}`}
+                placeholder={messages["survey.create.surveyKind.placeholder"] as string}
               />
             )}
           />
