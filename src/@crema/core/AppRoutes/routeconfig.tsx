@@ -1,9 +1,16 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import HomeOutlined from "@mui/icons-material/HomeOutlined";
+import {
+  Cube,
+  HouseLine,
+  Leaf,
+  Lightning,
+  ListDashes,
+  Swatches,
+  User,
+} from "@phosphor-icons/react";
 import { BsDatabaseDash } from "react-icons/bs";
 import { GrUserAdmin } from "react-icons/gr";
-import Bell from "/src/assets/icon/bell.svg";
-import { HouseLine, User, GearSix, Cube, UsersThree, Swatches, Lightning, Leaf, ListDashes, Medal, Notebook } from "@phosphor-icons/react";
 
 const routesConfig = [
   {
@@ -58,32 +65,32 @@ const routesConfig = [
           },
         ],
       },
-      {
-        id: "settings",
-        title: "Settings",
-        messageId: "sidebar.setting",
-        icon: <GearSix />,
-        type: "collapse",
-        url: "/bank-info",
-        children: [
-          {
-            id: "bank-info",
-            title: "Bank Info",
-            messageId: "sidebar.setting.bank",
-            type: "item",
-            permittedRole: [RoutePermittedRole.User],
-            url: "/bank-info/",
-          },
-          {
-            id: "widgets",
-            title: "Widgets",
-            messageId: "sidebar.setting.industry",
-            type: "item",
-            permittedRole: [RoutePermittedRole.User],
-            url: "/industry",
-          },
-        ],
-      },
+      // {
+      //   id: "settings",
+      //   title: "Settings",
+      //   messageId: "sidebar.setting",
+      //   icon: <GearSix />,
+      //   type: "collapse",
+      //   url: "/bank-info",
+      //   children: [
+      //     {
+      //       id: "bank-info",
+      //       title: "Bank Info",
+      //       messageId: "sidebar.setting.bank",
+      //       type: "item",
+      //       permittedRole: [RoutePermittedRole.User],
+      //       url: "/bank-info/",
+      //     },
+      //     {
+      //       id: "widgets",
+      //       title: "Widgets",
+      //       messageId: "sidebar.setting.industry",
+      //       type: "item",
+      //       permittedRole: [RoutePermittedRole.User],
+      //       url: "/industry",
+      //     },
+      //   ],
+      // },
     ],
   },
 
@@ -127,14 +134,14 @@ const routesConfig = [
             permittedRole: [RoutePermittedRole.User],
             url: "/products/product-stock",
           },
-          {
-            id: "product-price",
-            title: "Thông tin giá",
-            messageId: "sidebar.data.productPriceInfo",
-            type: "item",
-            permittedRole: [RoutePermittedRole.User],
-            url: "/products/price",
-          },
+          // {
+          //   id: "product-price",
+          //   title: "Thông tin giá",
+          //   messageId: "sidebar.data.productPriceInfo",
+          //   type: "item",
+          //   permittedRole: [RoutePermittedRole.User],
+          //   url: "/products/price",
+          // },
         ],
       },
       // {
@@ -213,56 +220,56 @@ const routesConfig = [
           },
         ],
       },
-      {
-        id: "ranking",
-        title: "Ranking",
-        messageId: "Cài đặt Ranking",
-        type: "collapse",
-        icon: <Medal />,
-        children: [
-          {
-            id: "ranking-classify",
-            title: "Ranking Classify",
-            messageId: "Phân loại Ranking",
-            type: "item",
-            permittedRole: [RoutePermittedRole.User],
-            url: "/",
-          },
-          {
-            id: "charter-settings",
-            title: "Charter Settings",
-            messageId: "Cài đặt điều lệ",
-            type: "item",
-            permittedRole: [RoutePermittedRole.User],
-            url: "/",
-          },
-        ],
-      },
-      {
-        id: "notification",
-        title: "Notification",
-        messageId: "sidebar.notifySetting",
-        type: "collapse",
-        icon: <img src={Bell} alt="" />,
-        children: [
-          {
-            id: "notification-manual",
-            title: "Notification Manual",
-            messageId: "sidebar.notifyManual",
-            type: "item",
-            permittedRole: [RoutePermittedRole.User],
-            url: "/notification-manual",
-          },
-          {
-            id: "notification-history",
-            title: "Notification History",
-            messageId: "sidebar.notifyHistory",
-            type: "item",
-            permittedRole: [RoutePermittedRole.User],
-            url: "/notification-history",
-          },
-        ],
-      },
+      // {
+      //   id: "ranking",
+      //   title: "Ranking",
+      //   messageId: "Cài đặt Ranking",
+      //   type: "collapse",
+      //   icon: <Medal />,
+      //   children: [
+      //     {
+      //       id: "ranking-classify",
+      //       title: "Ranking Classify",
+      //       messageId: "Phân loại Ranking",
+      //       type: "item",
+      //       permittedRole: [RoutePermittedRole.User],
+      //       url: "/",
+      //     },
+      //     {
+      //       id: "charter-settings",
+      //       title: "Charter Settings",
+      //       messageId: "Cài đặt điều lệ",
+      //       type: "item",
+      //       permittedRole: [RoutePermittedRole.User],
+      //       url: "/",
+      //     },
+      //   ],
+      // },
+      // {
+      //   id: "notification",
+      //   title: "Notification",
+      //   messageId: "sidebar.notifySetting",
+      //   type: "collapse",
+      //   icon: <img src={Bell} alt="" />,
+      //   children: [
+      //     {
+      //       id: "notification-manual",
+      //       title: "Notification Manual",
+      //       messageId: "sidebar.notifyManual",
+      //       type: "item",
+      //       permittedRole: [RoutePermittedRole.User],
+      //       url: "/notification-manual",
+      //     },
+      //     {
+      //       id: "notification-history",
+      //       title: "Notification History",
+      //       messageId: "sidebar.notifyHistory",
+      //       type: "item",
+      //       permittedRole: [RoutePermittedRole.User],
+      //       url: "/notification-history",
+      //     },
+      //   ],
+      // },
     ],
   },
   // {

@@ -899,8 +899,9 @@
   "table.productList.unit": "Đơn Vị",
   "table.productList.source": "Nguồn Gốc",
   "table.productList.status": "Tình Trạng",
-  "table.productList.unitName": "Tên Đơn Vị Tính",
-  "table.productList.unitCode": "Mã Đơn Vị Tính",
+  "table.unitList.name": "Tên Đơn Vị Tính",
+  "table.unitList.code": "Mã Đơn Vị Tính",
+  "table.unitList.description": "Mô Tả",
   "table.productList.category": "Ngành Hàng",
   "table.productList.subCategory": "Ngành Hàng Con",
   "table.productList.note": "Ghi Chú",
@@ -1120,6 +1121,8 @@
   "product.expiryDate": "Hạn sử dụng",
   "product.warningInfo": "Thông tin cảnh báo",
   "product.shippingInfo": "Thông tin giao hàng",
+  "product.addUnit": "Tạo mới đơn vị tính",
+  "product.editUnit": "Chỉnh sửa đơn vị tính",
   "common.deleteImg": "Xóa ảnh",
   "sidebar.data.campaign": "Chiến dịch",
   "notify.notifySample": "Mẫu thông báo",
@@ -1139,5 +1142,8 @@
   "notify.timeSend": "Thời điểm gửi",
   "notify.notifyReview": "Xem trước thông báo",
   "imageUpload.remove": "Xóa hình ảnh",
-  "export.name.list": "Danh sách"
+  "export.name.list": "Danh sách",
+  "product.unitName": "Tên đơn vị tính",
+  "product.unitCode": "Mã đơn vị tính",
+  "common.search": "Tìm kiếm"
 }

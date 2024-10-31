@@ -1,29 +1,29 @@
-import IntlMessages from "@crema/helpers/IntlMessages"
-import useProducts from "@crema/hooks/products/useProducts"
-import useUnit from "@crema/hooks/products/useUnit"
-import ButtonRound from "@csm/components/Button/ButtonRound"
-import UIInput from "@csm/form-components/UIInput"
-import UISelect from "@csm/form-components/UISelect"
-import { Box } from "@mui/material"
-import { useCallback, useMemo } from "react"
-import { Controller, FormProvider } from "react-hook-form"
-import { useIntl } from "react-intl"
-import { useLocation } from "react-router-dom"
-import { useGiftsForm } from "../../../hooks/gifts/useGiftsForm"
-import { defaultGifts, optionStatus } from "../../../utils/constant"
+import IntlMessages from "@crema/helpers/IntlMessages";
+import useProducts from "@crema/hooks/products/useProducts";
+import useUnit from "@crema/hooks/products/useUnit";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
+import { Box } from "@mui/material";
+import { useCallback, useMemo } from "react";
+import { Controller, FormProvider } from "react-hook-form";
+import { useIntl } from "react-intl";
+import { useLocation } from "react-router-dom";
+import { useGiftsForm } from "../../../hooks/gifts/useGiftsForm";
+import { defaultGifts, optionStatus } from "../../../utils/constant";
 
 const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
-  const location = useLocation()
-  const { giftsProp } = location.state || {}
-  const defaultValues = isEdit ? giftsProp : defaultGifts
-  const { messages } = useIntl()
+  const location = useLocation();
+  const { giftsProp } = location.state || {};
+  const defaultValues = isEdit ? giftsProp : defaultGifts;
+  const { messages } = useIntl();
   const { methods, handleBack, onSubmit } = useGiftsForm({
     defaultValues,
     isEdit,
-  })
-  const { data: productsData } = useProducts()
-  const { data: unitData } = useUnit()
-  const { setValue } = methods
+  });
+  const { data: productsData } = useProducts();
+  const { data: unitData } = useUnit();
+  const { setValue } = methods;
 
   const optionProduct = useMemo(
     () =>
@@ -32,25 +32,25 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
         value: item.id,
       })),
     [productsData]
-  )
+  );
 
   const optionUnitConvert = useMemo(
     () =>
       unitData.map((item) => ({
-        label: item.unitName,
+        label: item.name,
         value: item.id,
       })),
     [unitData]
-  )
+  );
 
   const renderCategory = useCallback(
     (id: string) => {
-      const product = productsData.find((item) => item.id === id)
-      setValue("industry", product?.category || "")
-      setValue("subIndustry", product?.subCategory || "")
+      const product = productsData.find((item) => item.id === id);
+      setValue("industry", product?.category || "");
+      setValue("subIndustry", product?.subCategory || "");
     },
     [productsData, setValue]
-  )
+  );
 
   return (
     <Box>
@@ -100,8 +100,8 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
                 options={optionProduct}
                 {...field}
                 onChange={(e) => {
-                  field.onChange(e)
-                  renderCategory(e.target.value.toString())
+                  field.onChange(e);
+                  renderCategory(e.target.value.toString());
                 }}
               />
             )}
@@ -112,7 +112,7 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
-                type="number"
+                isNumber
                 field={field}
                 fieldState={fieldState}
                 label={`${messages["gifts.form.numberConvert"] as string}`}
@@ -138,7 +138,7 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
-                type="number"
+                isNumber
                 field={field}
                 fieldState={fieldState}
                 label={`${messages["gifts.form.point"] as string}`}
@@ -187,7 +187,7 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
         </Box>
       </FormProvider>
     </Box>
-  )
-}
+  );
+};
 
-export default GiftsCreate
+export default GiftsCreate;

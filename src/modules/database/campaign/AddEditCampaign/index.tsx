@@ -284,6 +284,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                       control={control}
                       render={({ field, fieldState }) => (
                         <UIInput
+                          isNumber
                           field={field}
                           fieldState={fieldState}
                           label={messages["campaign.point"] as string}

@@ -135,7 +135,7 @@ export interface ProductItem {
 }
 
 export interface UnitItem {
-  id: number;
+  id?: number;
   name?: string;
   code?: string;
   created_by?: string;
