@@ -6,46 +6,47 @@ import React, {
   useReducer,
 } from "react";
 import { contextReducer, InFoViewActions } from "./InfoViewReducer";
+import { useIntl } from "react-intl";
 
 export type InfoViewData = {
-  error: string;
-  message: string;
+  error: { title?: string; message: string };
+  message: { title?: string; message: string };
   loading: boolean;
 };
 
 export type InfoViewActions = {
   fetchStart: () => void;
   fetchSuccess: () => void;
-  fetchError: (error: string) => void;
-  showMessage: (message: string) => void;
+  fetchError: (error: { title?: string; message: string }) => void;
+  showMessage: (message: { title?: string; message: string }) => void; 
   clearInfoView: () => void;
 };
 
 export const ContextState: InfoViewData = {
   loading: false,
-  error: "",
-  message: "",
+  error: {title: "", message: ""},
+  message: {title: "", message: ""},
 };
 
 const InfoViewContext = createContext<InfoViewData>(ContextState);
+
 const InfoViewActionsContext = createContext<InfoViewActions>({
   fetchStart: () => {},
   fetchSuccess: () => {},
-  fetchError: (error: string) => {},
-  showMessage: (message: string) => {},
+  fetchError: (error: { title?: string; message: string }) => {}, 
+  showMessage: (message: { title?: string; message: string }) => {},
   clearInfoView: () => {},
 });
 
 export const useInfoViewContext = () => useContext(InfoViewContext);
-export const useInfoViewActionsContext = () =>
-  useContext(InfoViewActionsContext);
+export const useInfoViewActionsContext = () => useContext(InfoViewActionsContext);
 
 type InfoViewContextProviderProps = {
   children: ReactNode;
 };
-const InfoViewContextProvider: React.FC<InfoViewContextProviderProps> = (
-  props
-) => {
+
+const InfoViewContextProvider: React.FC<InfoViewContextProviderProps> = (props) => {
+  const { messages } = useIntl();
   const [state, dispatch] = useReducer(
     contextReducer,
     ContextState,
@@ -60,13 +61,16 @@ const InfoViewContextProvider: React.FC<InfoViewContextProviderProps> = (
     dispatch({ type: InFoViewActions.FETCH_SUCCESS });
   }, []);
 
-  const fetchError = useCallback((error: string) => {
-    dispatch({ type: InFoViewActions.SET_ERROR, payload: error });
+  const showMessage = useCallback((message: { title?: string; message: string }) => {
+    const title = message.title !== undefined ? message.title : messages["common.notifications"] as string;
+    dispatch({ type: InFoViewActions.SET_MESSAGE, payload: { title, message: message.message } });
   }, []);
-
-  const showMessage = (message: string) => {
-    dispatch({ type: InFoViewActions.SET_MESSAGE, payload: message });
-  };
+  
+  const fetchError = useCallback((error: { title?: string; message: string }) => {
+    const title = error.title !== undefined ? error.title : messages["common.fail.notifications"] as string;
+    dispatch({ type: InFoViewActions.SET_ERROR, payload: { title, message: error.message } });
+  }, []);
+  
 
   const clearInfoView = () => {
     dispatch({ type: InFoViewActions.CLEAR_INFOVIEW });
