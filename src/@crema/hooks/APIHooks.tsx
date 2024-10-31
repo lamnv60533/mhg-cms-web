@@ -151,9 +151,9 @@ const handleAPIError = (
   error: APIErrorProps,
   reject: (data: APIErrorResProps) => void
 ) => {
-  console.log(url, error.response.data.message);
+  console.log(url, error?.response?.data?.message);
   fetchSuccess();
-  if (error.response.data.message) {
+  if (error.response?.data?.message) {
     return reject(error.response.data);
   } else {
     return reject(error as APIErrorResProps);
@@ -274,7 +274,8 @@ export const uploadDataApi = <T,>(
   onUploadProgress = () => {
     console.log("");
   },
-  allowDownload = false
+  allowDownload = false,
+  headers = {},
 ): Promise<T> => {
   const { fetchStart, fetchSuccess } = infoViewContext;
   return new Promise((resolve, reject) => {
@@ -284,6 +285,7 @@ export const uploadDataApi = <T,>(
         onUploadProgress,
         headers: {
           "content-type": "application/x-www-form-urlencoded",
+          ...headers,
         },
         responseType: allowDownload ? "arraybuffer" : "stream",
       })

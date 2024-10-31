@@ -48,7 +48,7 @@ function createColumnsFromType<
   obj: T,
   customColumn?: {
     [key: string]: Partial<ColumnDef<T, string | number | boolean>>;
-  }
+  },
 ): ColumnDef<T, string | number | boolean>[] {
   const keys = Object.keys(obj);
   return keys.map((key) => ({
@@ -95,6 +95,7 @@ export default function CoreTable<
     customColumns,
     isOrderAction,
     loading,
+    isStop = true,
     handleEdit,
     handleRemove,
     handleStop,
@@ -135,7 +136,7 @@ export default function CoreTable<
                   <Box display="flex" justifyContent="space-between">
                     {flexRender(
                       header.column.columnDef.header,
-                      header.getContext()
+                      header.getContext(),
                     )}
                     <Box paddingRight="5px">
                       {(header.column.getCanSort() &&
@@ -162,6 +163,7 @@ export default function CoreTable<
                   {/* <Index isStop={isStop} /> */}
                   <MenuAction
                     style={undefined}
+                    isStop={isStop}
                     status={row.original.status as Status}
                     onEdit={() => handleEdit(row.original)}
                     onDelete={() => handleRemove(row.original)}
@@ -184,7 +186,7 @@ export default function CoreTable<
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </Box>
                   </StyledTableCell>

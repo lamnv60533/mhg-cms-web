@@ -1,29 +1,24 @@
 import { Box, Checkbox, ListSubheader, Stack } from "@mui/material";
 import React, { useState } from "react";
-import { CategoryAssign, Customer } from "@csm/constants/AppInterfaces.ts";
+import { Customer, CategoryAssign } from "@csm/constants/AppInterfaces.ts";
+import { useIntl } from "react-intl";
 import AppGridContainer from "@crema/components/AppGridContainer";
-import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import Grid from "@mui/material/Grid";
 import {
   CheckBox,
   CheckBoxOutlineBlank,
   ExpandLess,
   ExpandMore,
 } from "@mui/icons-material";
-import Autocomplete from "@mui/material/Autocomplete";
-import Grid from "@mui/material/Grid";
 import TextField from "@mui/material/TextField";
+import Autocomplete from "@mui/material/Autocomplete";
 import {
   Controller,
   ControllerRenderProps,
   FieldValues,
   useFormContext,
 } from "react-hook-form";
-import { useIntl } from "react-intl";
-
-const options = [
-  { label: "KH001 - Đơn vị nhường quyền 1", value: "1" },
-  { label: "KH001 - Đơn vị nhường quyền 2", value: "2" },
-];
+import IntlMessages from "@crema/helpers/IntlMessages";
 
 const options2 = [
   {
@@ -48,18 +43,21 @@ const options2 = [
   },
 ];
 
-export const CustomerCategoryAssignTab = () => {
+export const CustomerCategoryAssignTab = ({
+  customers,
+}: {
+  customers: Customer[];
+}) => {
   const { messages } = useIntl();
-  const { control } = useFormContext();
+  const { control, watch } = useFormContext();
   const icon = <CheckBoxOutlineBlank fontSize="small" />;
   const checkedIcon = <CheckBox fontSize="small" />;
   const [collapsedGroups, setCollapsedGroups] = useState({});
   const [categorySelectedItems, setCategorySelectedItems] = useState<
     CategoryAssign[]
   >([]);
-  const [customerSelectedItems, setCustomerSelectedItems] = useState<
-    Customer[]
-  >([]);
+  const selectedCustomers = watch("customers") as Customer;
+
   const handleToggleGroup = (group) => {
     setCollapsedGroups((prev) => ({
       ...prev,
@@ -69,7 +67,7 @@ export const CustomerCategoryAssignTab = () => {
 
   const isGroupSelected = (groupOptions: CategoryAssign[]) => {
     return groupOptions.every((option) =>
-      categorySelectedItems.includes(option)
+      categorySelectedItems.includes(option),
     );
   };
 
@@ -82,14 +80,14 @@ export const CustomerCategoryAssignTab = () => {
 
     if (allSelected) {
       newSelectedItems = categorySelectedItems.filter(
-        (item) => !groupOptions.some((option) => option.value === item.value)
+        (item) => !groupOptions.some((option) => option.value === item.value),
       );
     } else {
       newSelectedItems = [
         ...categorySelectedItems,
         ...groupOptions.filter(
           (option) =>
-            !categorySelectedItems.some((item) => item.value === option.value)
+            !categorySelectedItems.some((item) => item.value === option.value),
         ),
       ];
     }
@@ -180,7 +178,7 @@ export const CustomerCategoryAssignTab = () => {
                         checked={isGroupSelected(groupOptions)}
                         indeterminate={
                           groupOptions.some((option) =>
-                            categorySelectedItems.includes(option)
+                            categorySelectedItems.includes(option),
                           ) && !isGroupSelected(groupOptions)
                         }
                         onClick={(e) => {
@@ -209,29 +207,18 @@ export const CustomerCategoryAssignTab = () => {
             render={({ field }) => (
               <Autocomplete
                 {...field}
-                multiple
-                options={options}
+                options={customers}
                 disableCloseOnSelect
-                value={customerSelectedItems}
-                getOptionLabel={(option) => option.label}
+                value={
+                  selectedCustomers?.value === undefined
+                    ? null
+                    : selectedCustomers
+                }
+                isOptionEqualToValue={(option, value) =>
+                  option?.value === value?.value
+                }
                 onChange={(event, newValue) => {
                   field.onChange(newValue);
-                  setCustomerSelectedItems(newValue);
-                }}
-                renderOption={(props, option, { selected }) => {
-                  const { key, ...rest } = props;
-
-                  return (
-                    <li key={`label${option.value}`} {...rest}>
-                      <Checkbox
-                        icon={icon}
-                        checkedIcon={checkedIcon}
-                        style={{ marginRight: 8 }}
-                        checked={selected}
-                      />
-                      {option.label}
-                    </li>
-                  );
                 }}
                 renderInput={(params) => (
                   <TextField
