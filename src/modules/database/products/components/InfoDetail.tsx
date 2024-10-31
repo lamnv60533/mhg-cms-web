@@ -1,12 +1,21 @@
-import UIInput from "@csm/form-components/UIInput"
-import UISelect from "@csm/form-components/UISelect"
-import { Box, Typography } from "@mui/material"
-import { Controller } from "react-hook-form"
-import { useIntl } from "react-intl"
-import { optionStatus } from "../../../../utils/constant"
+import { ProductDataInterface } from "@crema/types/models/products/Products";
+import { UnitItem } from "@csm/constants/AppInterfaces";
+import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
+import { Box, Typography } from "@mui/material";
+import { Controller, UseFormReturn } from "react-hook-form";
+import { useIntl } from "react-intl";
+import { optionStatus } from "../../../../utils/constant";
 
-const InfoDetail = ({ methods }) => {
-  const { messages } = useIntl()
+const InfoDetail = ({
+  methods,
+  unitsOptions,
+}: {
+  methods: UseFormReturn<ProductDataInterface, any, undefined>;
+  unitsOptions: UnitItem[];
+}) => {
+  const { messages } = useIntl();
+
   return (
     <Box
       sx={{
@@ -19,7 +28,7 @@ const InfoDetail = ({ methods }) => {
       <Box display="grid" gridTemplateColumns="repeat(2, 1fr)" gap={5}>
         <Controller
           rules={{ required: "Trường này bắt buộc nhập" }}
-          name="code"
+          name="SKU"
           control={methods.control}
           render={({ field, fieldState }) => (
             <UIInput
@@ -45,7 +54,7 @@ const InfoDetail = ({ methods }) => {
           )}
         />
         <Controller
-          rules={{ required: "Trường này bắt buộc nhập" }}
+          // rules={{ required: "Trường này bắt buộc nhập" }}
           name="source"
           control={methods.control}
           render={({ field, fieldState }) => (
@@ -72,7 +81,7 @@ const InfoDetail = ({ methods }) => {
           )}
         />
         <Controller
-          rules={{ required: "Trường này bắt buộc nhập" }}
+          // rules={{ required: "Trường này bắt buộc nhập" }}
           name="category"
           control={methods.control}
           render={({ field, fieldState }) => (
@@ -86,7 +95,7 @@ const InfoDetail = ({ methods }) => {
           )}
         />
         <Controller
-          rules={{ required: "Trường này bắt buộc nhập" }}
+          // rules={{ required: "Trường này bắt buộc nhập" }}
           name="subCategory"
           control={methods.control}
           render={({ field, fieldState }) => (
@@ -106,7 +115,10 @@ const InfoDetail = ({ methods }) => {
           render={({ field, fieldState }) => (
             <UISelect
               fieldState={fieldState}
-              options={optionStatus}
+              options={unitsOptions.map((unit) => ({
+                value: unit.id,
+                label: unit.name,
+              }))}
               label={`${messages["product.unit"] as string}`}
               {...field}
             />
@@ -127,6 +139,6 @@ const InfoDetail = ({ methods }) => {
         />
       </Box>
     </Box>
-  )
-}
-export default InfoDetail
+  );
+};
+export default InfoDetail;

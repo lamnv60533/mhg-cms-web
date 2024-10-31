@@ -74,13 +74,13 @@ export default function UISelectSearch({
       {groupedOptions.length > 0 ? (
         <Listbox {...getListboxProps()}>
           {(groupedOptions as typeof options).map((option, index) => {
-            const { key, ...optionProps } = getOptionProps({
+            const { ...optionProps } = getOptionProps({
               option,
               index,
             })
             return (
               <li
-                key={key}
+                key={"option" + option.value}
                 {...optionProps}
                 onClick={() => {
                   field.onChange(option.value)

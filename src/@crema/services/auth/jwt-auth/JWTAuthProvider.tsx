@@ -39,9 +39,9 @@ const JWTAuthContext = createContext<JWTAuthContextProps>({
   isLoading: true,
 });
 const JWTAuthActionsContext = createContext<JWTAuthActionsProps>({
-  signUpUser: () => { },
-  signInUser: () => { },
-  logout: () => { },
+  signUpUser: () => {},
+  signInUser: () => {},
+  logout: () => {},
 });
 
 export const useJWTAuth = () => useContext(JWTAuthContext);
@@ -117,7 +117,9 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         isLoading: false,
         isAuthenticated: false,
       });
-      infoViewActionsContext.fetchError("Init data failed");
+      infoViewActionsContext.fetchError({
+        message: "Something went wrong",
+      });
     });
   }, []);
 
@@ -162,7 +164,9 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         isAuthenticated: true,
         isLoading: false,
       });
-      infoViewActionsContext.fetchError("Something went wrong");
+      infoViewActionsContext.fetchError({
+        message: "Something went wrong",
+      });
     }
   };
 
@@ -193,7 +197,9 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         isAuthenticated: false,
         isLoading: false,
       });
-      infoViewActionsContext.fetchError("Something went wrong");
+      infoViewActionsContext.fetchError({
+        message: "Something went wrong",
+      });
     }
   };
 

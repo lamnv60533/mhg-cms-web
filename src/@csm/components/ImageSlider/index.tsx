@@ -1,14 +1,25 @@
 import { Box, lighten } from "@mui/material";
 import Slider from "react-slick";
 
-const ImageSlider = ({ images }) => {
+const ImageSlider = ({
+  afterChange,
+  index,
+  images,
+  height,
+}: {
+  images: string[];
+  index?: number;
+  height?: number;
+  afterChange?: (currentSlide: number) => void;
+}) => {
   const settings = {
     dots: true,
     infinite: true,
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
-    autoplay: true,
+    autoplay: false,
+    afterChange: afterChange,
   };
 
   return (
@@ -20,13 +31,27 @@ const ImageSlider = ({ images }) => {
         overflow: "hidden",
       }}
     >
-      <Slider {...settings}>
+      <Slider
+        ref={(slider) => {
+          const innerSlider = slider && (slider.innerSlider as unknown as any);
+          if (
+            innerSlider &&
+            index &&
+            innerSlider.state.currentSlide !== index
+          ) {
+            innerSlider.slickGoTo(index);
+          }
+          // if(slider.state.currentSlide !== index)
+          // slider?.slickGoTo()
+        }}
+        {...settings}
+      >
         {images.map((image, index) => (
           <Box
             key={index}
             sx={{
               width: "100%",
-              height: "100%",
+              height: height ?? "100%",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",

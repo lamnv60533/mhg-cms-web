@@ -24,25 +24,17 @@ const Campaign = () => {
   );
   const startDate = useSignal<string>();
   const endDate = useSignal<string>();
-  const {
-    loading,
-    data,
-    total,
-    page,
-    category,
-    handleRemove,
-    handleUpdateStatus,
-  } = useCommonGetList<CampaignItem>({
-    url: "/campaigns",
-    additionalParams: {
-      startDate: startDate.value,
-      endDate: endDate.value,
-    },
-  });
+  const { loading, data, total, page, handleRemove, handleUpdateStatus } =
+    useCommonGetList<CampaignItem>({
+      url: "/campaigns",
+      additionalParams: {
+        startDate: startDate.value,
+        endDate: endDate.value,
+      },
+    });
 
   const handleButtonClick = (item: string) => {
     batch(() => {
-      // category.value = item;
       switch (item) {
         case CampaignProcessStatus.ALL:
           startDate.value = undefined;

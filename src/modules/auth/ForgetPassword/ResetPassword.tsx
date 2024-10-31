@@ -55,9 +55,9 @@ const ResetPassword = () => {
           validationSchema={validationSchema}
           onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
             if (pin.length !== 6) {
-              infoViewActionsContext.fetchError(
-                messages["validation.pinLength"] as string
-              );
+              infoViewActionsContext.fetchError({
+                message: messages["validation.pinLength"] as string,
+              });
             } else if (data.newPassword !== data.confirmPassword) {
               setErrors({
                 confirmPassword: String(

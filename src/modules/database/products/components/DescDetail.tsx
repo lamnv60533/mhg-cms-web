@@ -1,16 +1,16 @@
-import { joditConfig } from "@crema/constants/defaultConfig"
-import IntlMessages from "@crema/helpers/IntlMessages"
-import { Label } from "@csm/form-components/UI.styles"
-import UIInput from "@csm/form-components/UIInput"
-import { Box, Typography } from "@mui/material"
-import JoditEditor from "jodit-react"
-import { useRef } from "react"
-import { Controller } from "react-hook-form"
-import { useIntl } from "react-intl"
+import { joditConfig } from "@crema/constants/defaultConfig";
+import IntlMessages from "@crema/helpers/IntlMessages";
+import { Label } from "@csm/form-components/UI.styles";
+import UIInput from "@csm/form-components/UIInput";
+import { Box, Typography } from "@mui/material";
+import JoditEditor from "jodit-react";
+import { useRef } from "react";
+import { Controller } from "react-hook-form";
+import { useIntl } from "react-intl";
 
 const DescDetail = ({ methods }) => {
-  const { messages } = useIntl()
-  const editor = useRef(null)
+  const { messages } = useIntl();
+  const editor = useRef(null);
 
   return (
     <Box
@@ -39,7 +39,7 @@ const DescDetail = ({ methods }) => {
           )}
         />
         <Controller
-          rules={{ required: "Trường này bắt buộc nhập" }}
+          // rules={{ required: "Trường này bắt buộc nhập" }}
           name="ingredients"
           control={methods.control}
           render={({ field, fieldState }) => (
@@ -52,7 +52,7 @@ const DescDetail = ({ methods }) => {
           )}
         />
         <Controller
-          rules={{ required: "Trường này bắt buộc nhập" }}
+          // rules={{ required: "Trường này bắt buộc nhập" }}
           name="usageInstructions"
           control={methods.control}
           render={({ field, fieldState }) => (
@@ -65,7 +65,7 @@ const DescDetail = ({ methods }) => {
           )}
         />
         <Controller
-          rules={{ required: "Trường này bắt buộc nhập" }}
+          // rules={{ required: "Trường này bắt buộc nhập" }}
           name="storageInstructions"
           control={methods.control}
           render={({ field, fieldState }) => (
@@ -78,7 +78,7 @@ const DescDetail = ({ methods }) => {
           )}
         />
         <Controller
-          rules={{ required: "Trường này bắt buộc nhập" }}
+          // rules={{ required: "Trường này bắt buộc nhập" }}
           name="expiryDate"
           control={methods.control}
           render={({ field, fieldState }) => (
@@ -91,7 +91,7 @@ const DescDetail = ({ methods }) => {
           )}
         />
         <Controller
-          rules={{ required: "Trường này bắt buộc nhập" }}
+          // rules={{ required: "Trường này bắt buộc nhập" }}
           name="warningInfo"
           control={methods.control}
           render={({ field, fieldState }) => (
@@ -104,7 +104,7 @@ const DescDetail = ({ methods }) => {
           )}
         />
         <Controller
-          rules={{ required: "Trường này bắt buộc nhập" }}
+          // rules={{ required: "Trường này bắt buộc nhập" }}
           name="shippingInfo"
           control={methods.control}
           render={({ field, fieldState }) => (
@@ -118,7 +118,7 @@ const DescDetail = ({ methods }) => {
         />
       </Box>
     </Box>
-  )
-}
+  );
+};
 
-export default DescDetail
+export default DescDetail;

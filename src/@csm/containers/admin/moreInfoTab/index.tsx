@@ -8,6 +8,8 @@ import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import TextField from "@mui/material/TextField";
 import UIInput from "@csm/form-components/UIInput";
 import UIDatePicker from "../../../components/DatePicker";
+import UISelect from "@csm/form-components/UISelect";
+import { Gender, GenderStatus } from "@csm/constants/AppEnums.ts";
 
 export const MoreInfoTab = () => {
   const { control } = useFormContext();
@@ -34,23 +36,31 @@ export const MoreInfoTab = () => {
         </Grid>
         <Grid item xs={3}>
           <Controller
-            name="moreInfo.gender"
+            name="moreInfo.sex"
             control={control}
             render={({ field, fieldState }) => (
-              <UIInput
-                field={field}
+              <UISelect
+                {...field}
                 fieldState={fieldState}
-                label={`${messages["superAdmin.user.moreInfo.gender"] as string} `}
-                placeholder={
-                  messages["superAdmin.user.moreInfo.gender"] as string
-                }
+                options={[
+                  {
+                    value: Gender.male,
+                    label: messages["common.male"].toString(),
+                  },
+                  {
+                    value: Gender.female,
+                    label: messages["common.female"].toString(),
+                  },
+                ]}
+                label={`${messages["superAdmin.user.moreInfo.gender"].toString()}`}
+                renderValue={(value) => GenderStatus[value as Gender]}
               />
             )}
           />
         </Grid>
         <Grid item xs={3}>
           <Controller
-            name="moreInfo.birthday"
+            name="moreInfo.date_of_birth"
             control={control}
             render={({ field }) => (
               <Stack>

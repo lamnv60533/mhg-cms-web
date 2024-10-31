@@ -35,11 +35,7 @@ export const RoleAssignTab = () => {
                             display: "block",
                           }}
                         >
-                          {
-                            messages[
-                              `superAdmin.user.addRole.${role["role"]}`
-                            ] as string
-                          }
+                          {role["role"]}
                         </span>
                         {messages[role["description"]] as string}
                       </p>

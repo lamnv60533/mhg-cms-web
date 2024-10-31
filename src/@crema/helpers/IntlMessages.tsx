@@ -1,6 +1,6 @@
-import { FormattedMessage } from "react-intl";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { Box } from "@mui/material";
+import { FormattedMessage } from "react-intl";
 
 interface InjectMassageProps {
   onBack?: () => void;

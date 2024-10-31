@@ -1,3 +1,5 @@
+import { NotificationMasterItem } from "@csm/constants/AppInterfaces.ts";
+
 export type BrandDataType = {
   id: number;
   name: string;
@@ -105,8 +107,8 @@ export type FilterDataType = {
   rating: number[];
 };
 
-export type UserDataType = {
-  id?: number;
+export type UserDataTypeInterface = {
+  id?: string;
   fullName: string;
   userName: string;
   email: string;
@@ -118,12 +120,48 @@ export type UserDataType = {
   creationDate: string;
 };
 
-export type RoleDataType = {
-  id?: number;
+export type UserDataType = {
+  id?: string;
+  avatar?: string;
+  email: string;
+  password: string;
+  device_arn: [string];
+  role: RoleDataType[];
+  ranking: string;
+  created_by: string;
+  created_at: string;
+  surname: string;
+  name: string;
+  user_name: string;
+  telephone_number: string;
+  status: string;
+  sex: string;
+  date_of_birth: string;
+  note: string;
+  website: string;
+  is_force_password_change: boolean;
+  notification_user_config: NotificationMasterItem[];
+  customer: {
+    id: string;
+    account_number?: string;
+    account_name?: string;
+  };
+};
+
+export type RoleDataTypeInterface = {
+  id?: string;
   roleName: string;
   roleDescription: string;
   creator: string;
   creationDate: string;
+};
+
+export type RoleDataType = {
+  id?: string;
+  name: string;
+  description?: string;
+  created_by?: string;
+  created_at?: string;
 };
 
 export type AddFunctionDataType = {
@@ -145,13 +183,6 @@ export type ProductInfoType = {
   desc: string;
 };
 
-export type FilterType = {
-  title: string;
-  inStock: boolean[];
-  mrp: { start: number; end: number };
-  createdAt?: { start?: string; end?: string };
-};
-
 export type TagType = {
   id: number;
   name: string;
@@ -162,4 +193,23 @@ export type FileType = Partial<File> & {
   path?: string;
   src?: string;
   id?: number;
+};
+
+export type RoleType = {
+  name: string;
+  description: string;
+  view: boolean;
+  edit: boolean;
+  export: boolean;
+};
+
+export type UserInfoType = {
+  surname: string;
+  name: string;
+  user_name: string;
+  telephone_number: string;
+  password: string;
+  passwordConfirm: string;
+  status: string;
+  is_force_password_change?: boolean;
 };

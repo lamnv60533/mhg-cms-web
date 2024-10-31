@@ -46,9 +46,9 @@ const useAddEditCampaign = () => {
     } catch (error) {
       isLoading.value = false;
       setTimeout(() => {
-        infoViewActionsContext.fetchError(
-          messages["common.fetchDataFailed"] as string
-        );
+        infoViewActionsContext.fetchError({
+          message: messages["common.fetchDataFailed"] as string,
+        });
       }, 500);
     }
   };

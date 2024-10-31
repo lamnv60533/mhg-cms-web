@@ -2,12 +2,14 @@ import { QuestionEnum, Status } from "@csm/constants/AppEnums";
 
 export type SurveyTable = {
   id?: string;
-  name: string;
+  name?: string;
   describe?: string;
   status?: Status;
   note?: string;
   created_at?: string;
   descriptions?: string;
+  question_ids?: string[] | { id: string }[];
+  typeSurvey?: string;
 };
 
 export type Question = {
