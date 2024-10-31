@@ -84,9 +84,13 @@ export const useGetDataApi = <T,>(
           if (error.response.data.message) {
             console.log(initialUrl, error.response.data.message);
             if (callbackFun) callbackFun(error.response.data as T);
-            fetchError(error.response.data.message);
+            fetchError({
+              message: error.response.data.message,
+            });
           } else {
-            fetchError(error.message!);
+            fetchError({
+              message: error.message!,
+            });
             if (callbackFun) callbackFun(error as T);
           }
           setLoading(false);
