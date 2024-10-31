@@ -42,6 +42,6 @@ export const CampaignProcessStatus = {
   ALL: "ALL",
   INPROCESS: "INPROCESS",
   INCOMMING: "INCOMMING",
+  NOT_STARTED: "NOT_STARTED",
   COMPLETED: "COMPLETED",
-  SUSPENDED: "SUSPENDED",
 };
