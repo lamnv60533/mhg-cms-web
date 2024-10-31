@@ -1,41 +1,134 @@
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { ProductDataInterface } from "@crema/types/models/products/Products";
 import { Status } from "@csm/constants/AppEnums";
-import { BaseResponse, ProductItem } from "@csm/constants/AppInterfaces";
-import { useMemo } from "react";
+import {
+  BaseListResponse,
+  BaseResponse,
+  ProductItem,
+  UnitItem,
+} from "@csm/constants/AppInterfaces";
+import { useSignal } from "@preact/signals-react";
+import { useCallback, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { useGetDataApi } from "../APIHooks";
+import { getDataApi, postDataApi } from "../APIHooks";
 
 const useProductDetail = () => {
   const { id } = useParams();
-  const [{ apiData, loading }] = useGetDataApi<BaseResponse<ProductItem>>(
-    `/products/${id}`,
-    {
-      data: null,
-      statusCode: 0,
-    },
-    false
-  );
-
-  const data: ProductDataInterface = useMemo(() => {
-    if (!apiData.data) return null;
-    const item = apiData.data;
+  const loading = useSignal(true);
+  const infoContextView = useInfoViewActionsContext();
+  const data = useSignal<{
+    raw?: ProductItem;
+    processedData: ProductDataInterface;
+  }>({
+    processedData: {},
+  });
+  const tempImageList = useSignal<{ images: string; blobs: Blob }[]>([]);
+  const unit = useSignal<UnitItem[]>();
+  const mapData = useCallback((item: ProductItem) => {
     return {
       id: item.id,
       name: item.product_name,
       SKU: item.product_code,
-      source: item.description,
-      subCategory: item.subCategory.name,
-      category: item.category.name,
-      status: item.inactive ? Status.inactive : Status.inactive,
+      source: item.product_properties,
+      subCategory: item.subCategory?.name,
+      category: item.category?.name,
       img: item.image_url,
       note: item.product_properties,
       price: item.unit_price.toLocaleString(),
-      unit: item.usage_unit_id_text,
+      unitName: item.unit?.name,
+      unitCode: item.unit?.code,
+      unit: item.unit?.id,
       stockNumber: item.quantity_instock.toLocaleString(),
+      imagesList: item.image,
+      type: item.label,
+      description: item.description,
+      warningInfo: item.warning_info,
+      ingredients: item.ingredient,
+      usageInstructions: item.product_usage,
+      storageInstructions: item.preservation_info,
+      packaging: item.packing_info,
+      expiryDate: item.expired_date,
+      shippingInfo: item.shipping_info,
+      status: item.status ? Status.active : Status.inactive,
     };
-  }, [apiData.data]);
+  }, []);
+  const init = useCallback(async () => {
+    const resDetail = getDataApi<BaseResponse<ProductItem>>(
+      `/products/${id}`,
+      infoContextView
+    );
+    const resUnit = getDataApi<BaseListResponse<UnitItem>>(
+      `/unit`,
+      infoContextView
+    );
+    await Promise.all([resDetail, resUnit])
+      .then((res) => {
+        const item = res[0].data;
+        data.value = { raw: item, processedData: mapData(item) };
+        unit.value = res[1].data.items;
+      })
+      .finally(() => {
+        loading.value = false;
+      });
+  }, []);
 
-  return { loading, data: data ?? {} };
+  const updateProduct = useCallback(
+    async (updateData: ProductDataInterface) => {
+      loading.value = true;
+
+      // const images = (
+      //   await Promise.all(
+      //     tempImageList.value.map((item) => {
+      //       handleUploadImage(item.blobs, infoContextView);
+      //     })
+      //   )
+      // ).map((item) => item);
+      // console.log(images);
+      const requestData: ProductItem = {
+        ...data.value.raw,
+        product_name: updateData.name,
+        product_properties: updateData.source,
+        packing_info: updateData.packaging,
+        description: updateData.description,
+        ingredient: updateData.ingredients,
+        product_usage: updateData.usageInstructions,
+        preservation_info: updateData.storageInstructions,
+        warning_info: updateData.warningInfo,
+        shipping_info: updateData.shippingInfo,
+        expired_date: updateData.expiryDate,
+        unit: {
+          id: Number(updateData.unit),
+        },
+        status: updateData.status === Status.active ? true : false,
+        images: [],
+      };
+
+      postDataApi<BaseResponse<ProductItem>>(
+        "/products",
+        infoContextView,
+        requestData
+      )
+        .then((res) => {
+          data.value = { raw: res.data, processedData: mapData(res.data) };
+        })
+        .finally(() => {
+          loading.value = false;
+        });
+    },
+    []
+  );
+
+  useEffect(() => {
+    init();
+  }, [id]);
+
+  return {
+    loading,
+    data: data.value.processedData ?? {},
+    units: unit.value ?? [],
+    updateProduct,
+    tempImageList,
+  };
 };
 
 export default useProductDetail;

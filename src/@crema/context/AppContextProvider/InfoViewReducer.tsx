@@ -14,16 +14,28 @@ export function contextReducer(state: InfoViewData, action: any) {
       return {
         ...state,
         loading: true,
-        message: '',
-        error: '',
+        message: {
+          title:"",
+          message: ""
+        },
+        error: {
+          title:"",
+          message:""
+        },
       };
     }
     case InFoViewActions.FETCH_SUCCESS: {
       return {
         ...state,
         loading: false,
-        message: '',
-        error: '',
+        message: {
+          title:"",
+          message: ""
+        },
+        error: {
+          title:"",
+          message:""
+        },
       };
     }
     case InFoViewActions.SET_MESSAGE: {
@@ -31,14 +43,20 @@ export function contextReducer(state: InfoViewData, action: any) {
         ...state,
         loading: false,
         message: action.payload,
-        error: '',
+        error: {
+          title:"",
+          message:""
+        },
       };
     }
     case InFoViewActions.SET_ERROR: {
       return {
         ...state,
         loading: false,
-        message: '',
+        message: {
+          title:"",
+          message: ""
+        },
         error: action.payload,
       };
     }
@@ -46,8 +64,14 @@ export function contextReducer(state: InfoViewData, action: any) {
       return {
         ...state,
         loading: false,
-        message: '',
-        error: '',
+        message: {
+          title:"",
+          message: ""
+        },
+        error: {
+          title:"",
+          message:""
+        },
       };
     }
     default:

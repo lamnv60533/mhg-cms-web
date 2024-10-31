@@ -1,5 +1,9 @@
 export const ADD_ROLE = "/admin/role/add";
+export const EDIT_ROLE = "/admin/role/edit";
+export const ROLE = "/admin/role";
 export const ADD_USER = "/admin/user/add";
+export const USER = "/admin/user";
+export const EDIT_USER = "/admin/user/edit";
 export const ADD_NOTIFICATION_MANUAL = "/notification-manual/add";
 
 export const PER_PAGE = 10;

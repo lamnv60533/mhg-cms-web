@@ -8,26 +8,37 @@ import { useIntl } from "react-intl";
 import { CSMSwitch } from "@csm/components/CSMSwitch";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
+import { Status, mapStatus } from "@csm/constants/AppEnums.ts";
 
-export const UserInfo = () => {
+export const UserInfo = ({
+  onChanged,
+}: {
+  onChanged?: (file: Blob) => void;
+}) => {
   const { messages } = useIntl();
-  const { control } = useFormContext();
+  const { control, watch } = useFormContext();
+  const password = watch("userInfo.password");
+  const avatar = watch("avatar");
 
   return (
     <Stack spacing="50px" direction="row" sx={{ p: "32px 20px" }}>
-      <ImageUpload />
+      <ImageUpload onChanged={onChanged} defaultSrc={avatar} />
       <Box flex={1}>
         <AppGridContainer>
           <Grid item xs={4}>
             <Controller
-              name="useInfo.lastName"
+              name="userInfo.surname"
               control={control}
+              rules={{
+                required: `${messages["superAdmin.user.add.lastName"] as string} ${messages["superAdmin.user.add.required"] as string}`,
+              }}
               render={({ field, fieldState }) => (
                 <UIInput
                   field={field}
                   fieldState={fieldState}
                   isAsterisk
-                  label={`${messages["settings.bank.accountNumber"] as string} `}
+                  label={`${messages["superAdmin.user.add.lastName"] as string} `}
                   placeholder={
                     messages["superAdmin.user.add.lastName"] as string
                   }
@@ -37,14 +48,17 @@ export const UserInfo = () => {
           </Grid>
           <Grid item xs={4}>
             <Controller
-              name="useInfo.firstName"
+              name="userInfo.name"
               control={control}
+              rules={{
+                required: `${messages["superAdmin.user.add.firstName"] as string} ${messages["superAdmin.user.add.required"] as string}`,
+              }}
               render={({ field, fieldState }) => (
                 <UIInput
                   field={field}
                   fieldState={fieldState}
                   isAsterisk
-                  label={`${messages["settings.bank.accountNumber"] as string} `}
+                  label={`${messages["superAdmin.user.add.firstName"] as string} `}
                   placeholder={
                     messages["superAdmin.user.add.firstName"] as string
                   }
@@ -54,14 +68,17 @@ export const UserInfo = () => {
           </Grid>
           <Grid item xs={4}>
             <Controller
-              name="useInfo.userName"
+              name="userInfo.user_name"
               control={control}
+              rules={{
+                required: `${messages["superAdmin.user.add.userName"] as string} ${messages["superAdmin.user.add.required"] as string}`,
+              }}
               render={({ field, fieldState }) => (
                 <UIInput
                   field={field}
                   fieldState={fieldState}
                   isAsterisk
-                  label={`${messages["settings.bank.accountNumber"] as string}`}
+                  label={`${messages["superAdmin.user.add.userName"] as string}`}
                   placeholder={
                     messages["superAdmin.user.add.userName"] as string
                   }
@@ -71,14 +88,17 @@ export const UserInfo = () => {
           </Grid>
           <Grid item xs={4}>
             <Controller
-              name="useInfo.phone"
+              name="userInfo.telephone_number"
               control={control}
+              rules={{
+                required: `${messages["superAdmin.user.add.phone"] as string} ${messages["superAdmin.user.add.required"] as string}`,
+              }}
               render={({ field, fieldState }) => (
                 <UIInput
-                  field={field}
+                  field={{ ...field, type: "number", inputMode: "numeric" }}
                   fieldState={fieldState}
                   isAsterisk
-                  label={`${messages["settings.bank.accountNumber"] as string}`}
+                  label={`${messages["superAdmin.user.add.phone"] as string}`}
                   placeholder={messages["superAdmin.user.add.phone"] as string}
                 />
               )}
@@ -86,14 +106,17 @@ export const UserInfo = () => {
           </Grid>
           <Grid item xs={4}>
             <Controller
-              name="useInfo.password"
+              name="userInfo.password"
               control={control}
+              rules={{
+                required: `${messages["superAdmin.user.add.password"] as string} ${messages["superAdmin.user.add.required"] as string}`,
+              }}
               render={({ field, fieldState }) => (
                 <UIInput
-                  field={field}
+                  field={{ ...field, type: "password" }}
                   fieldState={fieldState}
                   isAsterisk
-                  label={`${messages["settings.bank.accountNumber"] as string}`}
+                  label={`${messages["superAdmin.user.add.password"] as string}`}
                   placeholder={
                     messages["superAdmin.user.add.password"] as string
                   }
@@ -103,14 +126,20 @@ export const UserInfo = () => {
           </Grid>
           <Grid item xs={4}>
             <Controller
-              name="useInfo.passwordConfirm"
+              name="userInfo.passwordConfirm"
               control={control}
+              rules={{
+                required: `${messages["superAdmin.user.add.passwordConfirm"] as string} ${messages["superAdmin.user.add.required"] as string}`,
+                validate: (value) =>
+                  value === password ||
+                  `${messages["superAdmin.user.add.passwordConfirm"] as string} ${messages["superAdmin.user.add.isMatch"] as string} ${messages["superAdmin.user.add.password"] as string}`,
+              }}
               render={({ field, fieldState }) => (
                 <UIInput
-                  field={field}
+                  field={{ ...field, type: "password" }}
                   fieldState={fieldState}
                   isAsterisk
-                  label={`${messages["settings.bank.accountNumber"] as string}`}
+                  label={`${messages["superAdmin.user.add.passwordConfirm"] as string}`}
                   placeholder={
                     messages["superAdmin.user.add.passwordConfirm"] as string
                   }
@@ -120,22 +149,34 @@ export const UserInfo = () => {
           </Grid>
           <Grid item md={4}>
             <Controller
-              name="useInfo.status"
+              name="userInfo.status"
               control={control}
+              rules={{
+                required: `${messages["superAdmin.user.add.status"] as string} ${messages["superAdmin.user.add.required"] as string}`,
+              }}
               render={({ field, fieldState }) => (
-                <UIInput
-                  field={field}
+                <UISelect
+                  {...field}
                   fieldState={fieldState}
-                  isAsterisk
-                  label={`${messages["settings.bank.accountNumber"] as string}`}
-                  placeholder={messages["superAdmin.user.add.status"] as string}
+                  options={[
+                    {
+                      value: Status.active,
+                      label: messages["common.active"].toString(),
+                    },
+                    {
+                      value: Status.inactive,
+                      label: messages["common.inactive"].toString(),
+                    },
+                  ]}
+                  label={`${messages["settings.bank.status"].toString()}`}
+                  renderValue={(value) => mapStatus[value as Status].text}
                 />
               )}
             />
           </Grid>
           <Grid item md={8} sx={{ display: "flex", alignItems: "center" }}>
             <Controller
-              name="useInfo.forceChangePassword"
+              name="userInfo.is_force_password_change"
               control={control}
               render={({ field }) => {
                 const { ref, ...controlField } = field;

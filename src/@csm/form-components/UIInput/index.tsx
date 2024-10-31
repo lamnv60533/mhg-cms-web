@@ -1,18 +1,18 @@
-import defaultConfig from "@crema/constants/defaultConfig"
-import { Box, InputProps, styled } from "@mui/material"
-import { FieldError } from "react-hook-form"
-import { Label } from "../UI.styles"
+import defaultConfig from "@crema/constants/defaultConfig";
+import { Box, InputProps, styled } from "@mui/material";
+import { FieldError } from "react-hook-form";
+import { Label } from "../UI.styles";
 
 interface UIInputProps {
-  label: string
-  placeholder: string
-  isAsterisk?: boolean
-  disabled?: boolean
-  fieldState: { error?: FieldError }
+  label: string;
+  placeholder: string;
+  isAsterisk?: boolean;
+  disabled?: boolean;
+  fieldState: { error?: FieldError };
   field: Omit<InputProps, "ref" | "size" | "defaultValue"> & {
-    value?: string | number
-  }
-  type?: string
+    value?: string | number;
+  };
+  type?: string;
 }
 
 const Input = styled("input")(() => ({
@@ -60,8 +60,9 @@ const UIInput = ({
         placeholder={placeholder}
         onChange={field.onChange}
         onBlur={field.onBlur}
+        pattern={type === "number" ? "[0-9]*" : undefined}
         {...field}
-        value={field.value || ""}
+        value={field.value ?? ""}
         style={{
           borderColor: fieldState.error ? "red" : "rgba(0, 0, 0, 0.12)",
         }}
@@ -72,7 +73,7 @@ const UIInput = ({
         </span>
       )}
     </Box>
-  )
-}
+  );
+};
 
-export default UIInput
+export default UIInput;

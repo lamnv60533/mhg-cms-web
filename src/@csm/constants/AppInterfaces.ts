@@ -40,6 +40,7 @@ export interface Customer {
 }
 
 export interface RoleAssign {
+  id?: string;
   role?: string;
   description?: string;
   isAssigned: boolean;
@@ -108,6 +109,7 @@ export interface ProductItem {
   quantity_ordered: number;
   tax_id_text: string;
   taxable: boolean;
+  unit: UnitItem;
   unit_cost: number;
   unit_price: number;
   unit_price1: number;
@@ -121,19 +123,28 @@ export interface ProductItem {
   subCategoryId: number;
   category: Category;
   subCategory: SubCategory;
+  image: any[];
+  warning_info?: string;
+  preservation_info?: string;
+  packing_info?: string;
+  expired_date?: string;
+  shipping_info?: string;
+  product_usage?: string;
+  ingredient?: string;
+  images: any[];
 }
 
 export interface UnitItem {
   id: number;
-  name: string;
-  code: string;
-  created_by: string;
-  created_at: string;
-  description: string;
+  name?: string;
+  code?: string;
+  created_by?: string;
+  created_at?: string;
+  description?: string;
 }
 
 export interface BaseListResponse<T> {
-  data?: { items: T[]; total: number };
+  data?: { items: T[]; total: number; item?: T[] };
   statusCode?: number;
 }
 export interface BaseResponse<T> {
@@ -191,4 +202,53 @@ export interface CampaignItemRequest {
   time?: string;
   status?: Status;
   sub_categories?: SubCategory[];
+}
+
+export interface CustomerItem {
+  id: string;
+  IsDeleted: boolean;
+  account_name: string;
+  account_number: string;
+  account_type_name: string;
+  async_id: string;
+  billing_address: string;
+  billing_country: string;
+  billing_district: string;
+  billing_province: string;
+  billing_street: string;
+  billing_ward: string;
+  created_by: string;
+  created_date: string;
+  form_layout_id: number;
+  form_layout_name: string;
+  is_personal: boolean;
+  is_public: boolean;
+  modified_by: string;
+  modified_date: string;
+  office_tel: string;
+  organization_unit_id: number;
+  organization_unit_name: string;
+  owner_id: number;
+  owner_name: string;
+  shipping_address: string;
+  shipping_country: string;
+  shipping_district: string;
+  shipping_province: string;
+  shipping_street: string;
+  shipping_ward: string;
+  zalo_id: string;
+  description: string;
+  pointsId: string;
+  sale_ordersId: string;
+  sale_orders: string;
+  points: string;
+}
+
+export interface NotificationMasterItem {
+  id?: string;
+  notificationMasterId?: string;
+  name?: string;
+  value?: string;
+  is_active?: boolean;
+  isActive?: boolean;
 }

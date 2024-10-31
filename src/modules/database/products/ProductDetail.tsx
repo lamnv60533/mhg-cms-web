@@ -3,86 +3,81 @@ import AppsContainer from "@crema/components/AppsContainer";
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import { Fonts } from "@crema/constants/AppEnums";
-import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import useProductDetail from "@crema/hooks/products/useProductDetail";
-import { ProductDetailInterface } from "@crema/types/models/products/Products";
+import { ProductDataInterface } from "@crema/types/models/products/Products";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import ImageSlider from "@csm/components/ImageSlider";
 import { Status } from "@csm/constants/AppEnums";
 import { Box, Button, Divider, Typography } from "@mui/material";
-import { useState } from "react";
+import { useSignal } from "@preact/signals-react";
+import { cloneDeep } from "lodash";
+import { useEffect } from "react";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import "slick-carousel/slick/slick-theme.css";
 import "slick-carousel/slick/slick.css";
 import DescDetail from "./components/DescDetail";
 import InfoDetail from "./components/InfoDetail";
-import defaultIcon from "/assets/images/Profile.svg";
 import uploadIcon from "/assets/images/UploadSimple.svg";
 
-const fakeProduct: ProductDetailInterface = {
-  code: "SP001",
-  name: "Sản phẩm 1",
-  source: "Nguồn gốc",
-  type: "Loại 1",
-  category: "Đồ ăn nhanh",
-  subCategory: "Gà",
-  unit: "Cái",
-  status: Status.active,
-  packaging: "Đóng gói 500gr/gói.",
-  ingredients:
-    "Cá biển (cá mối) 98%, dầu thực vật, hành tím, muối, đường, tỏi, tiêu, chất điều vị (INS 621).",
-  usageInstructions: "Chiên hoặc hấp chín trước khi sử dụng.",
-  storageInstructions:
-    "Bảo quản ở nhiệt độ -5 C – 0 C, tránh ánh nắng trực tiếp.",
-  expiryDate: "30 ngày kể từ ngày sản xuất.",
-  warningInfo: "Không sử dụng sản phẩm quá hạn sử dụng.",
-  shippingInfo: "Thứ 2 - Thứ 6, Chỉ giao nội thành HCM trong giờ hành chính ",
-};
-
 const ProductDetail = () => {
-  const location = useLocation();
-  const infoViewActionsContext = useInfoViewActionsContext();
   const { messages } = useIntl();
   const navigator = useNavigate();
-  const { productProd }: { productProd: ProductDetailInterface } =
-    location.state || { productProd: fakeProduct };
-  const { data: orderData } = useProductDetail();
-  const [selectedImage, setSelectedImage] = useState(defaultIcon);
-
+  const {
+    data: productProd,
+    units,
+    updateProduct,
+    tempImageList,
+  } = useProductDetail();
+  const imageIndex = useSignal<number>(0);
   // Handle file upload
   const handleImageChange = (event) => {
     const file = event.target.files[0];
     if (file) {
-      setSelectedImage(URL.createObjectURL(file));
+      tempImageList.value = [
+        ...tempImageList.value,
+        {
+          images: URL.createObjectURL(file),
+          blobs: file,
+        },
+      ];
+      imageIndex.value = tempImageList.value.length;
     }
   };
 
-  const methods = useForm({
+  const methods = useForm<ProductDataInterface>({
     defaultValues: {
-      code: productProd?.code,
+      SKU: productProd.SKU,
       name: productProd?.name,
       source: productProd?.source,
       type: productProd?.type,
       category: productProd?.category,
       subCategory: productProd?.subCategory,
-      unit: productProd?.unit,
+      unit: productProd?.unit ?? "",
       status: productProd?.status ?? Status.active,
-      packaging: productProd?.packaging,
+      description: productProd?.description,
       ingredients: productProd?.ingredients,
       usageInstructions: productProd?.usageInstructions,
       storageInstructions: productProd?.storageInstructions,
+      packaging: productProd?.packaging,
       expiryDate: productProd?.expiryDate,
       warningInfo: productProd?.warningInfo,
       shippingInfo: productProd?.shippingInfo,
     },
   });
 
-  const onSubmit: SubmitHandler<any> = async (data) => {
-    console.log({ data });
-    // postDataApi("/product-detail", infoViewActionsContext, data)
+  useEffect(() => {
+    if (productProd)
+      methods.reset({
+        ...productProd,
+        unit: productProd.unit ? productProd.unit : undefined,
+      });
+  }, [productProd]);
+
+  const onSubmit: SubmitHandler<ProductDataInterface> = async (data) => {
+    updateProduct(data);
   };
 
   return (
@@ -122,12 +117,17 @@ const ProductDetail = () => {
         }}
       ></Box>
       <AppsContainer
-        sxStyle={{ margin: -7 }}
+        fullView
+        sxStyle={{
+          margin: {
+            xl: -7,
+          },
+        }}
         title={messages["sidebar.data.ProductDetailInfo"] as string}
       >
         <AppsHeader>
           <Typography fontSize={20} fontWeight={Fonts.SEMI_BOLD}>
-            {orderData.name}
+            {productProd?.name}
           </Typography>
         </AppsHeader>
         <AppsContent
@@ -145,11 +145,18 @@ const ProductDetail = () => {
             p="25px"
             height="100%"
           >
-            <Box width={342}>
+            <Box
+              width={342}
+              flexDirection="column"
+              display="flex"
+              alignItems="center"
+            >
               <ImageSlider
+                index={imageIndex.value}
+                afterChange={(index) => (imageIndex.value = index)}
                 images={[
-                  "https://d11xfkb8em09wa.cloudfront.net/h6.png",
-                  "https://d11xfkb8em09wa.cloudfront.net/h5.png",
+                  productProd?.img,
+                  ...tempImageList.value.map((item) => item.images),
                 ]}
               />
               <Button
@@ -164,6 +171,7 @@ const ProductDetail = () => {
                   color: "var(--bg-color4)",
                   borderRadius: "160px",
                 }}
+                disabled={tempImageList.value.length >= 4}
                 startIcon={<img src={uploadIcon} alt="upload icon" />}
               >
                 <IntlMessages id="superAdmin.user.add.imageUpload" />
@@ -188,20 +196,31 @@ const ProductDetail = () => {
                     color: "#E84646",
                   },
                 }}
+                disabled={imageIndex.value === 0}
+                onClick={() => {
+                  const newList = cloneDeep(tempImageList.value);
+                  newList.splice(imageIndex.value - 1, 1);
+                  tempImageList.value = cloneDeep(newList);
+                }}
               >
                 <IntlMessages id="common.deleteImg" />
               </Button>
-              <Box mt="24px" fontSize="14px" width="100%">
-                <b>
-                  <IntlMessages id="superAdmin.user.add.note" />
-                </b>
-                <IntlMessages id="superAdmin.user.add.imageNote" />
+              <Box
+                p="16px"
+                component={"span"}
+                mt="24px"
+                fontSize="14px"
+                width="100%"
+                textAlign="center"
+              >
+                <b>{messages["superAdmin.user.add.note"] as string}</b>
+                {messages["superAdmin.user.add.imageNote"] as string}
               </Box>
             </Box>
 
             <FormProvider {...methods}>
               <Box flex={1}>
-                <InfoDetail methods={methods} />
+                <InfoDetail methods={methods} unitsOptions={units} />
                 <Divider
                   orientation="horizontal"
                   sx={{

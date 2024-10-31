@@ -1,19 +1,19 @@
-import Button from "@mui/material/Button";
-import { Form, Formik } from "formik";
-import * as yup from "yup";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import { grey } from "@mui/material/colors";
-import { Fonts } from "@crema/constants/AppEnums";
-import IntlMessages from "@crema/helpers/IntlMessages";
-import AppInfoView from "@crema/components/AppInfoView";
 import AppAnimate from "@crema/components/AppAnimate";
 import AppTextField from "@crema/components/AppFormComponents/AppTextField";
+import AppInfoView from "@crema/components/AppInfoView";
+import { Fonts } from "@crema/constants/AppEnums";
+import IntlMessages from "@crema/helpers/IntlMessages";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import { grey } from "@mui/material/colors";
+import { Form, Formik } from "formik";
+import * as yup from "yup";
 
-import { styled } from "@mui/material/styles";
-import Logo from "../../../assets/icon/comingsoon.svg";
-import { useIntl } from "react-intl";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import { styled } from "@mui/material/styles";
+import { useIntl } from "react-intl";
+import Logo from "../../../assets/icon/comingsoon.svg";
 
 const FormWrapper = styled(Form)(() => {
   return {
@@ -112,9 +112,9 @@ const ComingSoon = () => {
             validationSchema={validationSchema}
             onSubmit={(data, { resetForm }) => {
               console.log(data);
-              infoViewActionsContext.showMessage(
-                messages["error.comingSoonNotification"] as string,
-              );
+              infoViewActionsContext.showMessage({
+                message: messages["error.comingSoonNotification"] as string,
+              });
               resetForm();
             }}
           >

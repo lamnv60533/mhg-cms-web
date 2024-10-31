@@ -205,8 +205,8 @@ const NotifyManualAdd = () => {
                       render={({ field }) => (
                         <ImageUpload
                           defaultSrc={uploadIcon}
-                          onChanged={(src) => {
-                            let _src = src;
+                          onChanged={(file) => {
+                            let _src = URL.createObjectURL(file);
                             if (_src === uploadIcon) {
                               _src = mahaiIcon;
                             }

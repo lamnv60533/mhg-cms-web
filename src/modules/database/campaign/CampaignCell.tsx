@@ -33,7 +33,7 @@ const CampaignCell = ({
         "0px 2px 4px rgba(0, 0, 0, 0.05), 0px 4px 8px rgba(0, 0, 0, 0.05)"
       }
     >
-      {item.training.link_URL && (
+      {item.training?.link_URL && (
         <MediaSliderContainer
           sx={{
             width: "100%",

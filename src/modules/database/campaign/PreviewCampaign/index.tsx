@@ -31,9 +31,9 @@ const PreviewCampaign = ({
       setOpen(true);
       return;
     }
-    infoViewActionsContext.fetchError(
-      "Phải chọn khóa đào tạo hoặc khảo sát trước"
-    );
+    infoViewActionsContext.fetchError({
+      message: "Phải chọn khóa đào tạo hoặc khảo sát trước",
+    });
   };
   const handleClose = () => setOpen(false);
   const trainingItem = useMemo(() => {

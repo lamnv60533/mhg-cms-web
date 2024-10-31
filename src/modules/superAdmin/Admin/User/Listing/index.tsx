@@ -5,15 +5,26 @@ import AdminHeader from "@csm/components/AdminHeader";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import Container from "@csm/components/Container";
 import CoreTable from "@csm/components/Table/CoreTable.tsx";
+import { EDIT_USER } from "@csm/constants/AppConstant.ts";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { Hidden } from "@mui/material";
 import Box from "@mui/material/Box";
 import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
 
 const Users = () => {
   const { messages } = useIntl();
-  const { users, userCount, page, onPageChange, onSearchCustomer } =
-    useUserList();
+  const navigate = useNavigate();
+  const {
+    users,
+    userCount,
+    page,
+    loading,
+    handleRemove,
+    handleUpdateStatus,
+    handleSearch,
+    onPageChange,
+  } = useUserList();
 
   return (
     <Container
@@ -23,10 +34,26 @@ const Users = () => {
       }}
     >
       <AdminHeader
-        page={page}
+        page={page.value}
         pageCount={userCount}
         handlePageChange={onPageChange}
-        handleSearch={onSearchCustomer}
+        handleSearch={(event) => handleSearch(event.target.value)}
+        exportData={{
+          name: `${messages["export.name.list"].toString()} ${messages["sidebar.admin.users"].toString()}`,
+          tableData: users.map((user) => ({
+            [messages["table.userList.fullName"].toString()]: user.fullName,
+            [messages["table.userList.userName"].toString()]: user.userName,
+            [messages["table.userList.email"].toString()]: user.email,
+            [messages["table.userList.phoneNumber"].toString()]:
+              user.phoneNumber,
+            [messages["table.userList.birthDay"].toString()]: user.birthDay,
+            [messages["table.userList.role"].toString()]: user.role,
+            [messages["table.userList.status"].toString()]: user.status,
+            [messages["table.userList.creator"].toString()]: user.creator,
+            [messages["table.userList.creationDate"].toString()]:
+              user.creationDate,
+          })),
+        }}
       />
 
       <AppsContent
@@ -36,9 +63,15 @@ const Users = () => {
         }}
       >
         <CoreTable
+          loading={loading}
           tableName="userList"
           tableData={users}
           isOrderAction
+          handleEdit={(item) => navigate(EDIT_USER, { state: { id: item.id } })}
+          handleRemove={(item) => handleRemove(item.id)}
+          handleStop={(item) =>
+            handleUpdateStatus(item.id, mapStatus[item.status].oposite)
+          }
           defaultValue={{
             fullName: "",
             userName: "",
@@ -56,8 +89,6 @@ const Users = () => {
                 <Box
                   sx={{
                     color: "primary.main",
-                    borderBottom: (theme) =>
-                      `1px solid ${theme.palette.primary.main}`,
                     display: "inline-block",
                   }}
                 >
@@ -80,7 +111,7 @@ const Users = () => {
         <AppsPagination
           rowsPerPage={10}
           count={userCount}
-          page={page}
+          page={page.value}
           onPageChange={onPageChange}
         />
       </Hidden>
