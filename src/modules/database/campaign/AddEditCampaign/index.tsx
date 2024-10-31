@@ -257,6 +257,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                     <Controller
                       name="surveyId"
                       control={control}
+                      rules={{ required: "Khảo sát không được để trống" }}
                       render={({ field, fieldState }) => (
                         <UISelect
                           displayEmpty

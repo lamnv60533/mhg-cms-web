@@ -1,5 +1,5 @@
-import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
 import { getFormattedDate } from "@crema/helpers/DateHelper.ts";
+import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
 import { UserDataType, UserDataTypeInterface } from "@csm/types/UserApp.ts";
 import { useSignal } from "@preact/signals-react";
 
@@ -7,6 +7,7 @@ export const useUserList = () => {
   const email = useSignal<string>();
   const {
     loading,
+    rawData: rawUsers,
     data: users,
     total: userCount,
     page,
@@ -46,6 +47,7 @@ export const useUserList = () => {
     users,
     userCount,
     page,
+    rawUsers,
     handleRemove,
     handleUpdateStatus,
     handleSearch,

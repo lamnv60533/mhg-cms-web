@@ -5,7 +5,7 @@ import { BaseListResponse } from "@csm/constants/AppInterfaces";
 import { batch, useSignal } from "@preact/signals-react";
 import { debounce } from "lodash";
 import { useCallback, useEffect, useMemo } from "react";
-import { deleteDataApi, patchDataApi, useGetDataApi } from "./APIHooks";
+import { deleteDataApi, postDataApi, useGetDataApi } from "./APIHooks";
 
 const useCommonGetList = <T, D = T>({
   url,
@@ -49,8 +49,8 @@ const useCommonGetList = <T, D = T>({
     getData();
   };
 
-  const handleUpdateStatus = async (id: string, status: Status) => {
-    await patchDataApi(`${url}/${id}`, infoViewActionsContext, { status });
+  const handleUpdateStatus = async (data: T, status: Status) => {
+    await postDataApi(initialUrl, infoViewActionsContext, { ...data, status });
     getData();
   };
 
@@ -91,6 +91,7 @@ const useCommonGetList = <T, D = T>({
   );
 
   return {
+    rawData: apiData.data?.items ?? [],
     data: data ?? [],
     total: apiData.data?.total ?? 0,
     page: page,

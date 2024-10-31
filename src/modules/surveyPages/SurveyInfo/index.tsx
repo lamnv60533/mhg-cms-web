@@ -1,23 +1,23 @@
-import AppsContainer from "@crema/components/AppsContainer"
-import AppsContent from "@crema/components/AppsContainer/AppsContent"
-import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
-import AppsPagination from "@crema/components/AppsPagination"
-import AppTableContainer from "@crema/components/AppTableContainer"
-import BadgeCustom from "@csm/components/Badge/BadgeCustom"
-import ButtonRound from "@csm/components/Button/ButtonRound"
-import CardTableHeader from "@csm/components/CardHeaderWithSearch"
-import CoreTable from "@csm/components/Table/CoreTable"
-import { mapStatus, Status } from "@csm/constants/AppEnums"
-import { SurveyTable } from "@csm/types/survey/SurveyType"
-import { Hidden, Link, Typography } from "@mui/material"
-import { BsPlusLg } from "react-icons/bs"
-import { useIntl } from "react-intl"
-import { useNavigate } from "react-router-dom"
-import { useSurveyInfo } from "../../../hooks/survey/useSurveyInfo"
+import AppsContainer from "@crema/components/AppsContainer";
+import AppsContent from "@crema/components/AppsContainer/AppsContent";
+import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import AppsPagination from "@crema/components/AppsPagination";
+import AppTableContainer from "@crema/components/AppTableContainer";
+import BadgeCustom from "@csm/components/Badge/BadgeCustom";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import CardTableHeader from "@csm/components/CardHeaderWithSearch";
+import CoreTable from "@csm/components/Table/CoreTable";
+import { mapStatus, Status } from "@csm/constants/AppEnums";
+import { SurveyTable } from "@csm/types/survey/SurveyType";
+import { Hidden, Link, Typography } from "@mui/material";
+import { BsPlusLg } from "react-icons/bs";
+import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
+import { useSurveyInfo } from "../../../hooks/survey/useSurveyInfo";
 
 const SurveyInfo = () => {
-  const { messages } = useIntl()
-  const navigate = useNavigate()
+  const { messages } = useIntl();
+  const navigate = useNavigate();
 
   const {
     loading,
@@ -27,7 +27,7 @@ const SurveyInfo = () => {
     handleSearch,
     handleRemove,
     handleUpdateStatus,
-  } = useSurveyInfo()
+  } = useSurveyInfo();
 
   return (
     <AppsContainer title={messages["survey.info.title"] as string}>
@@ -35,7 +35,7 @@ const SurveyInfo = () => {
         <CardTableHeader
           onSearch={handleSearch}
           onPageChange={(_, value: number) => {
-            page.value = value
+            page.value = value;
           }}
           listLength={data.length}
           totalProducts={total}
@@ -75,13 +75,22 @@ const SurveyInfo = () => {
               created_at: "",
             }}
             handleEdit={(item) => {
-              navigate(`/survey-info/edit/`, { state: { surveyProp: item } })
+              navigate(`/survey-info/edit/`, { state: { surveyProp: item } });
             }}
             handleRemove={(item: SurveyTable) => {
-              handleRemove(item.id)
+              handleRemove(item.id);
             }}
             handleStop={(item: SurveyTable) => {
-              handleUpdateStatus(item.id, mapStatus[item.status].oposite)
+              handleUpdateStatus(
+                {
+                  ...item,
+                  questionIds: item.question_ids,
+                  question_ids: undefined,
+                  kind_survey: { id: item.typeSurvey },
+                  typeSurvey: undefined,
+                },
+                mapStatus[item.status].oposite
+              );
             }}
             customColumns={{
               name: {
@@ -97,10 +106,10 @@ const SurveyInfo = () => {
               },
               status: {
                 cell: (info) => {
-                  const value = mapStatus[info.getValue() as Status]
+                  const value = mapStatus[info.getValue() as Status];
                   return (
                     <BadgeCustom color={value?.color} value={value?.text} />
-                  )
+                  );
                 },
               },
             }}
@@ -114,12 +123,12 @@ const SurveyInfo = () => {
           count={1}
           page={0}
           onPageChange={(event: any, value: number) => {
-            throw new Error("Function not implemented.")
+            throw new Error("Function not implemented.");
           }}
         />
       </Hidden>
     </AppsContainer>
-  )
-}
+  );
+};
 
-export default SurveyInfo
+export default SurveyInfo;

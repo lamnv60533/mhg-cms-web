@@ -20,7 +20,7 @@ const CampaignCell = ({
 }: {
   item: CampaignItem;
   onDelete: (id: string) => void;
-  onActive: (id: string, value: Status) => void;
+  onActive: (data: CampaignItem, value: Status) => void;
 }) => {
   const navigate = useNavigate();
   return (
@@ -119,7 +119,26 @@ const CampaignCell = ({
               }}
               status={item.status}
               onDelete={() => onDelete(item.id)}
-              onStop={(value) => onActive(item.id, value)}
+              onStop={(value) =>
+                onActive(
+                  {
+                    ...item,
+                    trainingId:
+                      typeof item.trainingId === "string" && item.trainingId
+                        ? {
+                            id: item.trainingId,
+                          }
+                        : undefined,
+                    surveyId:
+                      typeof item.surveyId === "string" && item.surveyId
+                        ? {
+                            id: item.surveyId,
+                          }
+                        : undefined,
+                  },
+                  value
+                )
+              }
               options={[
                 <MenuItem
                   sx={{

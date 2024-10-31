@@ -1,23 +1,23 @@
-import AppsContainer from "@crema/components/AppsContainer"
-import AppsContent from "@crema/components/AppsContainer/AppsContent"
-import AppsHeader from "@crema/components/AppsContainer/AppsHeader"
-import AppsPagination from "@crema/components/AppsPagination"
-import AppTableContainer from "@crema/components/AppTableContainer"
-import useCommonGetList from "@crema/hooks/useCommonGetList"
-import BadgeCustom from "@csm/components/Badge/BadgeCustom"
-import ButtonRound from "@csm/components/Button/ButtonRound"
-import CardTableHeader from "@csm/components/CardHeaderWithSearch"
-import CoreTable from "@csm/components/Table/CoreTable"
-import { mapStatus, Status } from "@csm/constants/AppEnums"
-import { GiftTable } from "@csm/types/points/PointGift"
-import { Avatar, Box, Hidden, Link, Typography } from "@mui/material"
-import { BsPlusLg } from "react-icons/bs"
-import { useIntl } from "react-intl"
-import { useNavigate } from "react-router-dom"
+import AppsContainer from "@crema/components/AppsContainer";
+import AppsContent from "@crema/components/AppsContainer/AppsContent";
+import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import AppsPagination from "@crema/components/AppsPagination";
+import AppTableContainer from "@crema/components/AppTableContainer";
+import useCommonGetList from "@crema/hooks/useCommonGetList";
+import BadgeCustom from "@csm/components/Badge/BadgeCustom";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import CardTableHeader from "@csm/components/CardHeaderWithSearch";
+import CoreTable from "@csm/components/Table/CoreTable";
+import { mapStatus, Status } from "@csm/constants/AppEnums";
+import { GiftTable } from "@csm/types/points/PointGift";
+import { Avatar, Box, Hidden, Link, Typography } from "@mui/material";
+import { BsPlusLg } from "react-icons/bs";
+import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
 
 const GiftSetting = () => {
-  const { messages } = useIntl()
-  const navigate = useNavigate()
+  const { messages } = useIntl();
+  const navigate = useNavigate();
   const {
     data: giftsData,
     handleSearch,
@@ -43,7 +43,7 @@ const GiftSetting = () => {
         status: item?.status || Status.active,
       }
     },
-  })
+  });
 
   return (
     <AppsContainer title={messages["gifts.title"] as string}>
@@ -51,7 +51,7 @@ const GiftSetting = () => {
         <CardTableHeader
           onSearch={handleSearch}
           onPageChange={(_, value: number) => {
-            page.value = value
+            page.value = value;
           }}
           listLength={giftsData?.length}
           totalProducts={total}
@@ -84,13 +84,13 @@ const GiftSetting = () => {
             tableData={Array.isArray(giftsData) ? giftsData : []}
             isOrderAction
             handleEdit={(item) => {
-              navigate(`/gifts/edit/`, { state: { giftsProp: item } })
+              navigate(`/gifts/edit/`, { state: { giftsProp: item } });
             }}
             handleRemove={(item) => {
-              handleRemove(item.id)
+              handleRemove(item.id);
             }}
             handleStop={(item) => {
-              handleUpdateStatus(item.id, mapStatus[item.status].oposite)
+              handleUpdateStatus(item, mapStatus[item.status].oposite);
             }}
             defaultValue={{
               name: "",
@@ -131,10 +131,10 @@ const GiftSetting = () => {
               },
               status: {
                 cell: (info) => {
-                  const value = mapStatus[info.getValue() as Status]
+                  const value = mapStatus[info.getValue() as Status];
                   return (
                     <BadgeCustom color={value?.color} value={value?.text} />
-                  )
+                  );
                 },
               },
             }}
@@ -153,7 +153,7 @@ const GiftSetting = () => {
         />
       </Hidden>
     </AppsContainer>
-  )
-}
+  );
+};
 
-export default GiftSetting
+export default GiftSetting;

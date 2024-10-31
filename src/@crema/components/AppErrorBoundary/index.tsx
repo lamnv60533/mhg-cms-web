@@ -1,6 +1,6 @@
-import React, { ReactNode } from "react";
-import Box from "@mui/material/Box";
 import { Typography } from "@mui/material";
+import Box from "@mui/material/Box";
+import React, { ReactNode } from "react";
 import ErrorIcon from "./ErrorIcon";
 
 class AppErrorBoundary extends React.Component<
@@ -16,6 +16,13 @@ class AppErrorBoundary extends React.Component<
     console.log("error: ", error);
     // Update state so the next render will show the fallback UI.
     return { hasError: true };
+  }
+
+  //Change the error state to false when the path changes
+  componentDidUpdate(prevProps: any) {
+    if (this.props.children !== prevProps.children) {
+      this.setState({ hasError: false });
+    }
   }
 
   render() {

@@ -19,7 +19,7 @@ const TrainingCellItem = ({
 }: {
   item: TrainingItem;
   onDelete: (id: string) => void;
-  onActive: (id: string, value: Status) => void;
+  onActive: (data: TrainingItem, value: Status) => void;
 }) => {
   const navigate = useNavigate();
 
@@ -103,7 +103,7 @@ const TrainingCellItem = ({
             }}
             status={item.status}
             onDelete={() => onDelete(item.id)}
-            onStop={(value) => onActive(item.id, value)}
+            onStop={(value) => onActive(item, value)}
           />
         </Box>
       </Box>

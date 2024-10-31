@@ -6,9 +6,6 @@ const ProductCellColumn = ({ data }: { data: ProductDataInterface }) => {
     <Box
       display="flex"
       alignItems="center"
-      sx={{
-        cursor: "pointer",
-      }}
       maxHeight={"100%"}
       width={"fit-content"}
     >

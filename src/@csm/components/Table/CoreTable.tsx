@@ -41,15 +41,13 @@ const StyledTableCell = styled(TableCell)(() => ({
 }));
 
 // Function to dynamically generate columns based on interface keys
-function createColumnsFromType<
-  T extends { [key: string]: string | number | boolean | string[] },
->(
+function createColumnsFromType<T extends { [key: string]: any }>(
   tableName: string,
   obj: T,
   customColumn?: {
-    [key: string]: Partial<ColumnDef<T, string | number | boolean | string[]>>;
+    [key: string]: Partial<ColumnDef<T, any>>;
   }
-): ColumnDef<T, string | number | boolean | string[]>[] {
+): ColumnDef<T, any>[] {
   const keys = Object.keys(obj);
   return keys.map((key) => ({
     header: () => (
@@ -69,17 +67,13 @@ function createColumnsFromType<
     ...customColumn?.[key],
   }));
 }
-export default function CoreTable<
-  T extends { [key: string]: string | number | boolean | string[] },
->(props: {
+export default function CoreTable<T extends { [key: string]: any }>(props: {
   //Set table name for translate header column
   tableName: string;
   tableData: T[];
   defaultValue: T;
   customColumns?: {
-    [key: string]: Partial<
-      ColumnDef<T, string | number | boolean | string[]> & { width?: string }
-    >;
+    [key: string]: Partial<ColumnDef<T, any> & { width?: string }>;
   };
   isOrderAction?: boolean;
   isStop?: boolean;
@@ -87,7 +81,7 @@ export default function CoreTable<
   loading?: boolean;
   handleEdit?: (item: T) => void;
   handleRemove?: (item: T) => void;
-  handleStop?: (item: T) => void;
+  handleStop?: (item: T, index?: number) => void;
 }) {
   const {
     tableName,
@@ -104,10 +98,9 @@ export default function CoreTable<
   } = props;
   const [sorting, setSorting] = React.useState<SortingState>([]);
 
-  const columns: ColumnDef<T, string | number | boolean | string[]>[] =
-    useMemo(() => {
-      return createColumnsFromType(tableName, defaultValue, customColumns);
-    }, [customColumns, defaultValue]);
+  const columns: ColumnDef<T, any>[] = useMemo(() => {
+    return createColumnsFromType(tableName, defaultValue, customColumns);
+  }, [customColumns, defaultValue]);
   const table = useReactTable<T>({
     defaultColumn: defaultValue,
     data: tableData,
@@ -158,7 +151,7 @@ export default function CoreTable<
         ))}
       </TableHead>
       <TableBody>
-        {table.getRowModel().rows.map((row) => {
+        {table.getRowModel().rows.map((row, index) => {
           return (
             <TableRow key={row.id}>
               {isOrderAction && (
@@ -170,7 +163,7 @@ export default function CoreTable<
                     status={row.original.status as Status}
                     onEdit={() => handleEdit(row.original)}
                     onDelete={() => handleRemove(row.original)}
-                    onStop={() => handleStop(row.original)}
+                    onStop={() => handleStop(row.original, index)}
                   ></MenuAction>
                 </StyledTableCell>
               )}
