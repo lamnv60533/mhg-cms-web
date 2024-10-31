@@ -41,6 +41,7 @@ const GiftSetting = () => {
         industry: item?.products?.category?.name || "",
         subIndustry: item?.products?.subCategory?.name || "",
         status: item?.status || Status.active,
+        img: item?.products?.image_url || "",
       }
     },
   });
@@ -115,8 +116,8 @@ const GiftSetting = () => {
                     width={"fit-content"}
                   >
                     <Avatar
-                      src="https://example.com/non-existing-image.jpg"
-                      alt="Profile Image"
+                      src={info.row.original.img}
+                      alt={info.getValue()}
                       sx={{ width: 40, height: 40, objectFit: "cover", mr: 2 }}
                     />
                     <Link
