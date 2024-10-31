@@ -23,7 +23,7 @@ const useProducts = () => {
         category: item.category?.name,
         status: item.inactive ? Status.inactive : Status.inactive,
         img: item.image_url,
-        note: item.product_properties,
+        note: "",
         price: item.unit_price.toLocaleString(),
         unit: item.usage_unit_id_text,
         stockNumber: item.quantity_instock.toLocaleString(),

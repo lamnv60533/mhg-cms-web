@@ -109,6 +109,7 @@ export interface ProductItem {
   quantity_ordered: number;
   tax_id_text: string;
   taxable: boolean;
+  unit: UnitItem;
   unit_cost: number;
   unit_price: number;
   unit_price1: number;
@@ -122,15 +123,24 @@ export interface ProductItem {
   subCategoryId: number;
   category: Category;
   subCategory: SubCategory;
+  image: any[];
+  warning_info?: string;
+  preservation_info?: string;
+  packing_info?: string;
+  expired_date?: string;
+  shipping_info?: string;
+  product_usage?: string;
+  ingredient?: string;
+  images: any[];
 }
 
 export interface UnitItem {
   id: number;
-  name: string;
-  code: string;
-  created_by: string;
-  created_at: string;
-  description: string;
+  name?: string;
+  code?: string;
+  created_by?: string;
+  created_at?: string;
+  description?: string;
 }
 
 export interface BaseListResponse<T> {

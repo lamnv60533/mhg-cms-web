@@ -20,6 +20,7 @@ interface MenuActionProps {
   status?: Status;
   options?: React.ReactNode[];
   isStop?: boolean;
+  showRemove?: boolean;
 }
 
 const StyledMenu = styled((props: MenuProps) => (
@@ -53,7 +54,7 @@ const StyledMenu = styled((props: MenuProps) => (
       "&:active": {
         backgroundColor: alpha(
           theme.palette.primary.main,
-          theme.palette.action.selectedOpacity,
+          theme.palette.action.selectedOpacity
         ),
       },
     },
@@ -65,6 +66,7 @@ const StyledMenu = styled((props: MenuProps) => (
 
 const MenuAction = ({
   status = Status.active,
+  showRemove = true,
   style,
   onEdit,
   onDelete,
@@ -126,18 +128,20 @@ const MenuAction = ({
           <img src={EditIcon} alt="" />
           Chỉnh sửa
         </MenuItem>
-        <MenuItem
-          sx={{
-            color: "#E84646",
-          }}
-          onClick={() => {
-            handleAction(onDelete);
-          }}
-          disableRipple
-        >
-          <img src={TrashIcon} alt="" />
-          Xóa
-        </MenuItem>
+        {showRemove && (
+          <MenuItem
+            sx={{
+              color: "#E84646",
+            }}
+            onClick={() => {
+              handleAction(onDelete);
+            }}
+            disableRipple
+          >
+            <img src={TrashIcon} alt="" />
+            Xóa
+          </MenuItem>
+        )}
         {isStop && (
           <MenuItem
             sx={{

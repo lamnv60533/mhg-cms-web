@@ -10,11 +10,13 @@ import CoreTable from "@csm/components/Table/CoreTable";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { Hidden } from "@mui/material";
 import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
 import ProductCellColumn from "./ProductCellColumn";
 
 const ProductList = () => {
   const { messages } = useIntl();
   const { data: orderData, handleSearch, total, page, loading } = useProducts();
+  const navigate = useNavigate();
 
   return (
     <AppsContainer title={messages["sidebar.ecommerce.products"] as string}>
@@ -39,7 +41,12 @@ const ProductList = () => {
           <CoreTable
             loading={loading}
             tableName="productList"
+            isOrderAction
+            showRemove={false}
             tableData={orderData}
+            handleEdit={(item) => {
+              navigate(`/products/product-info/${item.id}`);
+            }}
             defaultValue={{
               name: "",
               SKU: "",

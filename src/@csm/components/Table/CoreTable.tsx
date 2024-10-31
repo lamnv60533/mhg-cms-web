@@ -14,6 +14,7 @@ import {
 import ListEmptyResult from "@crema/components/AppList/ListEmptyResult";
 import TableHeader from "@crema/components/AppTable/TableHeader";
 import IntlMessages from "@crema/helpers/IntlMessages";
+import { Status } from "@csm/constants/AppEnums";
 import {
   Box,
   styled,
@@ -27,7 +28,6 @@ import {
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { TbCaretUpDownFilled } from "react-icons/tb";
 import MenuAction from "../MenuAction";
-import { Status } from "@csm/constants/AppEnums";
 
 const StyledTableCell = styled(TableCell)(() => ({
   fontSize: 14,
@@ -42,14 +42,14 @@ const StyledTableCell = styled(TableCell)(() => ({
 
 // Function to dynamically generate columns based on interface keys
 function createColumnsFromType<
-  T extends { [key: string]: string | number | boolean },
+  T extends { [key: string]: string | number | boolean | string[] },
 >(
   tableName: string,
   obj: T,
   customColumn?: {
-    [key: string]: Partial<ColumnDef<T, string | number | boolean>>;
-  },
-): ColumnDef<T, string | number | boolean>[] {
+    [key: string]: Partial<ColumnDef<T, string | number | boolean | string[]>>;
+  }
+): ColumnDef<T, string | number | boolean | string[]>[] {
   const keys = Object.keys(obj);
   return keys.map((key) => ({
     header: () => (
@@ -70,7 +70,7 @@ function createColumnsFromType<
   }));
 }
 export default function CoreTable<
-  T extends { [key: string]: string | number | boolean },
+  T extends { [key: string]: string | number | boolean | string[] },
 >(props: {
   //Set table name for translate header column
   tableName: string;
@@ -78,11 +78,12 @@ export default function CoreTable<
   defaultValue: T;
   customColumns?: {
     [key: string]: Partial<
-      ColumnDef<T, string | number | boolean> & { width?: string }
+      ColumnDef<T, string | number | boolean | string[]> & { width?: string }
     >;
   };
   isOrderAction?: boolean;
   isStop?: boolean;
+  showRemove?: boolean;
   loading?: boolean;
   handleEdit?: (item: T) => void;
   handleRemove?: (item: T) => void;
@@ -96,15 +97,17 @@ export default function CoreTable<
     isOrderAction,
     loading,
     isStop = true,
+    showRemove,
     handleEdit,
     handleRemove,
     handleStop,
   } = props;
   const [sorting, setSorting] = React.useState<SortingState>([]);
 
-  const columns: ColumnDef<T, string | number | boolean>[] = useMemo(() => {
-    return createColumnsFromType(tableName, defaultValue, customColumns);
-  }, [customColumns, defaultValue]);
+  const columns: ColumnDef<T, string | number | boolean | string[]>[] =
+    useMemo(() => {
+      return createColumnsFromType(tableName, defaultValue, customColumns);
+    }, [customColumns, defaultValue]);
   const table = useReactTable<T>({
     defaultColumn: defaultValue,
     data: tableData,
@@ -136,7 +139,7 @@ export default function CoreTable<
                   <Box display="flex" justifyContent="space-between">
                     {flexRender(
                       header.column.columnDef.header,
-                      header.getContext(),
+                      header.getContext()
                     )}
                     <Box paddingRight="5px">
                       {(header.column.getCanSort() &&
@@ -160,10 +163,10 @@ export default function CoreTable<
             <TableRow key={row.id}>
               {isOrderAction && (
                 <StyledTableCell align="right" width="40px">
-                  {/* <Index isStop={isStop} /> */}
                   <MenuAction
                     style={undefined}
                     isStop={isStop}
+                    showRemove={showRemove}
                     status={row.original.status as Status}
                     onEdit={() => handleEdit(row.original)}
                     onDelete={() => handleRemove(row.original)}
@@ -186,7 +189,7 @@ export default function CoreTable<
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext(),
+                        cell.getContext()
                       )}
                     </Box>
                   </StyledTableCell>
