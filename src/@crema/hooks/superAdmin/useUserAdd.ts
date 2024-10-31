@@ -95,15 +95,11 @@ export const useUserAdd = (isEdit: boolean) => {
     try {
       // TBD Upload to mock sever waiting BE
       return await uploadDataApi(
-        "https://api.imgur.com/3/image",
+        "https://api.imgbb.com/1/upload?key=49886e336615a2afe200d76395d4e591",
         infoViewActionsContext,
         formData,
         true,
         null,
-        false,
-        {
-          Authorization: `Client-ID ${CLIENT_ID}`,
-        },
       );
     } catch (error) {
       return {};
@@ -134,12 +130,12 @@ export const useUserAdd = (isEdit: boolean) => {
       if (imageFile.value) {
         // TBD upload to imgur sever waiting BE
         const imageRes = (await handleUpload()) as BaseResponse<{
-          link: string;
+          url: string;
         }>;
         // TBD mock link image
         methods.setValue(
           "avatar",
-          imageRes?.data?.link ??
+          imageRes?.data?.url ??
             "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s",
         );
       }
