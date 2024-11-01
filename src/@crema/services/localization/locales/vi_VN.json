@@ -1097,5 +1097,7 @@
   "common.search": "Tìm kiếm",
   "common.logout": "Đăng xuất",
   "common.deteteConfirmTitle": "Bạn có chắc không?",
-  "common.deleteConfirm": "Bạn có thực sự muốn xoá dữ liệu này không?\nQuá trình này sẽ không thể hoàn tác."
+  "common.deleteConfirm": "Bạn có thực sự muốn xoá dữ liệu này không?\nQuá trình này sẽ không thể hoàn tác.",
+  "common.success": "Thành công",
+  "common.updateSuccess": "Cập nhật thành công"
 }

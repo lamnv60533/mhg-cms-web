@@ -52,7 +52,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
   }));
 
   const [surveyData, setSurveyData] = useState<Survey[]>(
-    isEdit ? questionDefault : [{ ...surveyTemplate, id: uuidv4() }],
+    isEdit ? questionDefault : [{ ...surveyTemplate, id: uuidv4() }]
   );
 
   const handleBack = () => {
@@ -61,7 +61,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
 
   const updateSurvey = (id: string, updateFn: (survey: Survey) => Survey) => {
     setSurveyData((prev) =>
-      prev.map((survey) => (survey.id === id ? updateFn(survey) : survey)),
+      prev.map((survey) => (survey.id === id ? updateFn(survey) : survey))
     );
   };
 
@@ -90,7 +90,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
 
   const handleChangeQuestion = (
     event: React.ChangeEvent<HTMLInputElement>,
-    id: string,
+    id: string
   ) => {
     updateSurvey(id, (survey) => ({
       ...survey,
@@ -138,13 +138,13 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
   const handleChangeAnswer = (
     event: React.ChangeEvent<HTMLInputElement>,
     id: string,
-    answerId: number,
+    answerId: number
   ) => {
     const { value } = event.target;
     updateSurvey(id, (survey) => ({
       ...survey,
       answers: survey.answers.map((answer, index) =>
-        index === answerId ? value : answer,
+        index === answerId ? value : answer
       ),
     }));
   };
@@ -183,17 +183,8 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       questionIds: surveyData.map(formatSurvey),
     };
 
-    try {
-      await postDataApi("surveys", infoViewActionsContext, totalData);
-      infoViewActionsContext.showMessage({
-        message: isEdit ? "Cập nhật thành công" : "Thêm mới thành công",
-      });
-      navigate("/survey-info");
-    } catch (error) {
-      infoViewActionsContext.showMessage({
-        message: "Có lỗi xảy ra",
-      });
-    }
+    await postDataApi("surveys", infoViewActionsContext, totalData);
+    navigate("/survey-info");
   };
 
   return {

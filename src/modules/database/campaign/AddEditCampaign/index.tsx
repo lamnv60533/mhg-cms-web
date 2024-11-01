@@ -16,6 +16,7 @@ import UISelect from "@csm/form-components/UISelect";
 import moment from "moment";
 import { Controller, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
+import { stringToNumber } from "../../../../utils/helper";
 import PreviewCampaign from "../PreviewCampaign";
 
 export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
@@ -25,7 +26,6 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
     location.state || {}; // Access passed data
   const navigate = useNavigate();
   const { loading, survey, training, addEditCampaign } = useAddEditCampaign();
-
   const { control, getValues, handleSubmit } = useForm<CampaignItem>({
     defaultValues: {
       time: moment().format("07:00"),
@@ -68,7 +68,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
       subCategoryId: data.sub_categories.map((item) => ({
         id: item,
       })),
-      pointAmount: data.point_amount,
+      pointAmount: stringToNumber(data.point_amount),
       startDate: moment(`${data.start_date} ${data.time}`).toDate(),
       endDate: moment(data.end_date).toDate(),
       scheduledAt: moment(data.scheduled_at).toDate(),
