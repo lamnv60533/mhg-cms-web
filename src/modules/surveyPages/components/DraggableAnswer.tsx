@@ -31,6 +31,7 @@ const DraggableAnswer = ({ answer, index, moveAnswer, renderQuestion }) => {
       ref={(node: HTMLElement) => preview(drop(node))}
       sx={{
         position: 'relative',
+        opacity: isDragging ? 0.5 : 1,
         '& img': {
           display: 'none',
           position: 'absolute',

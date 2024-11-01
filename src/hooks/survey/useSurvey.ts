@@ -44,13 +44,15 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
     id: question.id,
     question: question.name,
     type: question.type,
-    answers: question.answers.includes("khác") ? question.answers.slice(0,-1) : question.answers,
+    answers: question.answers.includes("khác")
+      ? question.answers.slice(0, -1)
+      : question.answers,
     isRequired: question.is_required,
     isOther: question.answers.includes("khác"),
   }));
 
   const [surveyData, setSurveyData] = useState<Survey[]>(
-    isEdit ? questionDefault : [{ ...surveyTemplate, id: uuidv4() }]
+    isEdit ? questionDefault : [{ ...surveyTemplate, id: uuidv4() }],
   );
 
   const handleBack = () => {
@@ -59,7 +61,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
 
   const updateSurvey = (id: string, updateFn: (survey: Survey) => Survey) => {
     setSurveyData((prev) =>
-      prev.map((survey) => (survey.id === id ? updateFn(survey) : survey))
+      prev.map((survey) => (survey.id === id ? updateFn(survey) : survey)),
     );
   };
 
@@ -88,7 +90,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
 
   const handleChangeQuestion = (
     event: React.ChangeEvent<HTMLInputElement>,
-    id: string
+    id: string,
   ) => {
     updateSurvey(id, (survey) => ({
       ...survey,
@@ -136,13 +138,13 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
   const handleChangeAnswer = (
     event: React.ChangeEvent<HTMLInputElement>,
     id: string,
-    answerId: number
+    answerId: number,
   ) => {
     const { value } = event.target;
     updateSurvey(id, (survey) => ({
       ...survey,
       answers: survey.answers.map((answer, index) =>
-        index === answerId ? value : answer
+        index === answerId ? value : answer,
       ),
     }));
   };
