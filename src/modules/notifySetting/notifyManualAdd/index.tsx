@@ -1,0 +1,426 @@
+import React from "react";
+import { Box, Stack } from "@mui/material";
+import { Fonts } from "@crema/constants/AppEnums.ts";
+import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
+import { FormProvider, Controller, useFieldArray } from "react-hook-form";
+import { useNotifyManualAdd } from "@crema/hooks/notifySetting/useNotifyManualAdd.ts";
+import UIInput from "@csm/form-components/UIInput";
+import { useIntl } from "react-intl";
+import UISelect from "@csm/form-components/UISelect";
+import TextField from "@mui/material/TextField";
+import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
+import uploadIcon from "/assets/images/Image.svg";
+import { Status } from "@csm/constants/AppEnums.ts";
+import UIDatePicker from "@csm/components/DatePicker";
+import { TimePicker } from "@mui/x-date-pickers";
+import IconButton from "@mui/material/IconButton";
+import { FaPlus } from "react-icons/fa6";
+import mahaiIcon from "/assets/images/mahaiIcon.svg";
+import AppGridContainer from "@crema/components/AppGridContainer";
+import Grid from "@mui/material/Grid";
+
+const NotifyManualAdd = () => {
+  const { methods, handleBack, onSubmit } = useNotifyManualAdd();
+  const { fields, append } = useFieldArray({
+    control: methods.control,
+    name: "scheduleSendNotify",
+  });
+  const { messages } = useIntl();
+  const title = methods.watch("title");
+  const summaryContent = methods.watch("summaryContent");
+  const imageIcon = methods.watch("imageIcon");
+
+  return (
+    <Box>
+      <Box display={"flex"} justifyContent={"space-between"} mb={9}>
+        <Box
+          component="h2"
+          sx={{
+            color: "var(--text-color5)",
+            mb: { xs: 4, sm: 4, xl: 6 },
+            fontSize: 20,
+            fontWeight: Fonts.BOLD,
+          }}
+        >
+          <IntlMessages id="notify.manual.addNew" onBack={handleBack} />
+        </Box>
+        <Box display={"flex"} gap={2}>
+          <ButtonRound onClick={handleBack} customVariant="secondary">
+            <IntlMessages id="common.cancel" />
+          </ButtonRound>
+          <ButtonRound
+            onClick={methods.handleSubmit(onSubmit)}
+            customVariant="primary"
+          >
+            <IntlMessages id="common.save" />
+          </ButtonRound>
+        </Box>
+      </Box>
+      <AppGridContainer
+        flexDirection="row"
+        marginTop="36px"
+        marginLeft="0"
+        width="100%"
+        justifyContent="space-between"
+      >
+        <Grid
+          item
+          xs={12}
+          md={5.8}
+          bgcolor="var(--bg-color5)"
+          borderRadius="16px"
+        >
+          <FormProvider {...methods}>
+            <form onSubmit={methods.handleSubmit(onSubmit)}>
+              <Stack
+                flexDirection="row"
+                gap={5}
+                sx={{ p: "32px 20px", flexFlow: "wrap" }}
+              >
+                <Stack spacing="20px" flex={1}>
+                  <Controller
+                    name="title"
+                    control={methods.control}
+                    render={({ field, fieldState }) => (
+                      <UIInput
+                        field={field}
+                        fieldState={fieldState}
+                        label={`${messages["notify.title"] as string} `}
+                        placeholder={messages["notify.title"] as string}
+                      />
+                    )}
+                  />
+                  <Controller
+                    name="areaApply"
+                    control={methods.control}
+                    render={({ field }) => (
+                      <UISelect
+                        multiple
+                        {...field}
+                        name="sendStatus"
+                        value={[]}
+                        options={[
+                          {
+                            value: "1",
+                            label: messages["training.online"] as string,
+                          },
+                          {
+                            value: "2",
+                            label: messages["training.online"] as string,
+                          },
+                          {
+                            value: "3",
+                            label: messages["training.online"] as string,
+                          },
+                        ]}
+                        label={messages["notify.areaApply"] as string}
+                      />
+                    )}
+                  />
+                  <Controller
+                    name="categoryChild"
+                    control={methods.control}
+                    render={({ field }) => (
+                      <UISelect
+                        multiple
+                        {...field}
+                        name="sendStatus"
+                        value={[]}
+                        options={[
+                          {
+                            value: "1",
+                            label: messages["training.online"] as string,
+                          },
+                          {
+                            value: "2",
+                            label: messages["training.online"] as string,
+                          },
+                          {
+                            value: "3",
+                            label: messages["training.online"] as string,
+                          },
+                        ]}
+                        label={
+                          messages["table.productList.subCategory"] as string
+                        }
+                      />
+                    )}
+                  />
+                  <Controller
+                    name="summaryContent"
+                    control={methods.control}
+                    render={({ field }) => (
+                      <Stack>
+                        <IntlMessages id="notify.summaryContent" />
+                        <TextField
+                          type="text"
+                          multiline
+                          {...field}
+                          inputProps={{
+                            "aria-label": "description",
+                            style: { minHeight: "50px" },
+                          }}
+                          placeholder={
+                            messages["notify.summaryContent"] as string
+                          }
+                          sx={{
+                            pt: "6px",
+                            width: "100%",
+                          }}
+                        />
+                      </Stack>
+                    )}
+                  />
+                  <Controller
+                    name="notifyContent"
+                    control={methods.control}
+                    render={({ field }) => (
+                      <Stack>
+                        <IntlMessages id="notify.notifyContent" />
+                        <TextField
+                          type="text"
+                          multiline
+                          {...field}
+                          inputProps={{
+                            "aria-label": "description",
+                            style: { minHeight: "50px" },
+                          }}
+                          placeholder={
+                            messages["notify.notifyContent"] as string
+                          }
+                          sx={{
+                            pt: "6px",
+                            width: "100%",
+                          }}
+                        />
+                      </Stack>
+                    )}
+                  />
+                  <Box>
+                    <IntlMessages id="notify.image" />
+                    <Controller
+                      name="imageIcon"
+                      control={methods.control}
+                      render={({ field }) => (
+                        <ImageUpload
+                          defaultSrc={uploadIcon}
+                          onChanged={(file) => {
+                            let _src = URL.createObjectURL(file);
+                            if (_src === uploadIcon) {
+                              _src = mahaiIcon;
+                            }
+                            field.onChange(_src);
+                          }}
+                          note={
+                            <Box mt="24px" fontSize="14px" width="100%">
+                              <b>
+                                {messages["superAdmin.user.add.note"] as string}
+                              </b>
+                              {
+                                messages[
+                                  "superAdmin.user.add.imageNote"
+                                ] as string
+                              }
+                            </Box>
+                          }
+                        />
+                      )}
+                    />
+                  </Box>
+                  <Controller
+                    name="status"
+                    control={methods.control}
+                    render={({ field }) => (
+                      <UISelect
+                        {...field}
+                        name="status"
+                        value={[]}
+                        options={[
+                          {
+                            value: Status.active,
+                            label: messages["common.active"] as string,
+                          },
+                          {
+                            value: Status.inactive,
+                            label: messages["common.inactive"] as string,
+                          },
+                        ]}
+                        label={messages["common.status"] as string}
+                      />
+                    )}
+                  />
+                </Stack>
+                <Box flex={1}>
+                  <Box
+                    borderRadius="10px"
+                    border="1px solid var(--border-color2)"
+                  >
+                    <Box
+                      py="9px"
+                      px="20px"
+                      fontSize="15px"
+                      fontWeight="600"
+                      borderBottom="1px solid var(--border-color1)"
+                    >
+                      <IntlMessages id={"notify.scheduleSend"} />
+                    </Box>
+                    <Stack flexDirection="row" gap="10px" px="20px" py="20px">
+                      <Stack spacing={5}>
+                        {fields.map((field, i) => (
+                          <Stack
+                            key={field.id}
+                            gap="20px"
+                            flexDirection="row"
+                            sx={{ flexWrap: "wrap" }}
+                          >
+                            <Controller
+                              name={`scheduleSendNotify.${i}.dateSend`}
+                              control={methods.control}
+                              render={({ field }) => (
+                                <Stack flex={1} minWidth="75px">
+                                  <IntlMessages id={"notify.dateSend"} />
+
+                                  <UIDatePicker
+                                    field={field}
+                                    value={field.value}
+                                  />
+                                </Stack>
+                              )}
+                            />
+                            <Controller
+                              name={`scheduleSendNotify.${i}.timeSend`}
+                              control={methods.control}
+                              render={({ field }) => (
+                                <Stack flex={1} minWidth="75px">
+                                  <IntlMessages id={"notify.timeSend"} />
+
+                                  <TimePicker
+                                    {...field}
+                                    sx={{
+                                      pt: "6px",
+                                      "& div": {
+                                        height: "40px",
+                                      },
+                                    }}
+                                    views={["hours", "minutes"]}
+                                  />
+                                </Stack>
+                              )}
+                            />
+                          </Stack>
+                        ))}
+                      </Stack>
+
+                      <IconButton
+                        sx={{
+                          p: 0,
+                          ":hover": {
+                            backgroundColor: "initial",
+                          },
+                          alignSelf: "start",
+                          marginTop: "32px",
+                          color: "var(--bg-color4)",
+                        }}
+                        onClick={() =>
+                          append({ dateSend: null, timeSend: null })
+                        }
+                      >
+                        <FaPlus />
+                      </IconButton>
+                    </Stack>
+                  </Box>
+                </Box>
+              </Stack>
+            </form>
+          </FormProvider>
+        </Grid>
+        <Grid
+          item
+          xs={12}
+          md={5.8}
+          height="fit-content"
+          pb="20px"
+          pr="32px"
+          bgcolor="var(--bg-color5)"
+          borderRadius="16px"
+        >
+          <Box
+            borderBottom="1px solid var(--border-color1)"
+            p="20px"
+            fontSize="15px"
+            fontWeight="600"
+          >
+            <IntlMessages id="notify.notifyReview" />
+          </Box>
+          <Stack
+            sx={{
+              backgroundImage: "url(/assets/images/notifyBg.svg)",
+            }}
+            mt="20px"
+            height="289px"
+            alignItems="center"
+            justifyContent="center"
+          >
+            <Stack
+              bgcolor="var(--bg-color5)"
+              maxWidth="468px"
+              height="191px"
+              borderRadius="10px"
+              py="10px"
+              px="21px"
+              alignItems="start"
+              spacing="20px"
+              sx={{
+                opacity: 0.8,
+              }}
+            >
+              <Stack
+                flexDirection="row"
+                justifyContent="space-between"
+                width="100%"
+              >
+                <Stack
+                  flexDirection="row"
+                  gap="7px"
+                  alignItems="center"
+                  justifyContent="space-between"
+                >
+                  <Box
+                    width="20px"
+                    height="20px"
+                    borderRadius="4px"
+                    bgcolor="var(--bg-color7)"
+                  ></Box>
+                  <span>MHAPP</span>
+                </Stack>
+                <span>Now</span>
+              </Stack>
+              <p
+                style={{
+                  fontSize: "15px",
+                  fontWeight: "500",
+                }}
+              >
+                {title}
+              </p>
+              <Stack flexDirection="row" justifyContent="space-between">
+                <p>{summaryContent}</p>
+                <img
+                  src={imageIcon}
+                  alt="icon"
+                  style={{
+                    width: "40px",
+                    height: "27px",
+                  }}
+                />
+              </Stack>
+            </Stack>
+          </Stack>
+        </Grid>
+      </AppGridContainer>
+    </Box>
+  );
+};
+
+export default NotifyManualAdd;

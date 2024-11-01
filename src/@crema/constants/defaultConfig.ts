@@ -269,8 +269,10 @@ export const joditConfig = {
   readonly: false, // all options from https://xdsoft.net/jodit/doc/
   toolbar: true,
   minHeight: 300,
+  id: "myjoditEditor",
   maxHeight: 500,
   hidePoweredByJodit: true,
+  allowResizeY: false,
   buttons: [
     "source",
     "|",
@@ -290,8 +292,6 @@ export const joditConfig = {
     "brush",
     "paragraph",
     "|",
-    "image",
-    "video",
     "table",
     "link",
     "|",
@@ -307,7 +307,7 @@ export const joditConfig = {
     "hr",
   ],
   uploader: {
-    insertImageAsBase64URI: true,
+    insertImageAsBase64URI: false,
     url: "/api/upload",
     format: "json",
     imagesExtensions: ["jpg", "png", "jpeg", "gif"],
@@ -321,12 +321,26 @@ export const joditConfig = {
       };
     },
   },
+  cleanHTML: {
+    removeEmptyTags: true, // Prevent the editor from cleaning empty tags
+  },
   style: {
+    margin: true, // Allow inline margins
+    padding: true, // Allow inline padding
     "& .jodit .jodit-status-bar": {
       background: "#29572E",
       color: "rgba(255,255,255,0.5)",
     },
   },
+};
+
+export const mediaSliderConfig = {
+  dots: true,
+  infinite: true,
+  speed: 500,
+  slidesToShow: 1,
+  slidesToScroll: 1,
+  autoplay: false,
 };
 
 export default defaultConfig;

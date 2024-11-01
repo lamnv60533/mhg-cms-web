@@ -13,11 +13,14 @@ import StopIcon from "/src/assets/icon/page_stop.svg";
 import TrashIcon from "/src/assets/icon/trash.svg";
 
 interface MenuActionProps {
-  style: CSSProperties;
+  style?: CSSProperties;
   onEdit: () => void;
   onDelete: () => void;
   onStop?: (value: Status) => void;
   status?: Status;
+  options?: React.ReactNode[];
+  isStop?: boolean;
+  showRemove?: boolean;
 }
 
 const StyledMenu = styled((props: MenuProps) => (
@@ -63,10 +66,13 @@ const StyledMenu = styled((props: MenuProps) => (
 
 const MenuAction = ({
   status = Status.active,
+  showRemove = true,
   style,
   onEdit,
   onDelete,
   onStop,
+  options,
+  isStop = true,
 }: MenuActionProps) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -109,6 +115,7 @@ const MenuAction = ({
         open={open}
         onClose={handleClose}
       >
+        {...options ?? []}
         <MenuItem
           sx={{
             color: "#328EB2",
@@ -121,34 +128,38 @@ const MenuAction = ({
           <img src={EditIcon} alt="" />
           Chỉnh sửa
         </MenuItem>
-        <MenuItem
-          sx={{
-            color: "#E84646",
-          }}
-          onClick={() => {
-            handleAction(onDelete);
-          }}
-          disableRipple
-        >
-          <img src={TrashIcon} alt="" />
-          Xóa
-        </MenuItem>
-        <MenuItem
-          sx={{
-            color: "#777D7F",
-          }}
-          onClick={() => {
-            handleAction(() => onStop(mapStatus[status]?.oposite));
-          }}
-          disableRipple
-        >
-          {status == Status.active ? (
-            <img src={StopIcon} alt="" />
-          ) : (
-            <RestartAlt />
-          )}
-          {mapStatus[mapStatus[status]?.oposite]?.text}
-        </MenuItem>
+        {showRemove && (
+          <MenuItem
+            sx={{
+              color: "#E84646",
+            }}
+            onClick={() => {
+              handleAction(onDelete);
+            }}
+            disableRipple
+          >
+            <img src={TrashIcon} alt="" />
+            Xóa
+          </MenuItem>
+        )}
+        {isStop && (
+          <MenuItem
+            sx={{
+              color: "#777D7F",
+            }}
+            onClick={() => {
+              handleAction(() => onStop(mapStatus[status]?.oposite));
+            }}
+            disableRipple
+          >
+            {status == Status.active ? (
+              <img src={StopIcon} alt="" />
+            ) : (
+              <RestartAlt />
+            )}
+            {mapStatus[mapStatus[status]?.oposite]?.text}
+          </MenuItem>
+        )}
       </StyledMenu>
     </Box>
   );

@@ -1,48 +1,39 @@
-import { useGetDataApi } from "@crema/hooks/APIHooks.tsx";
-import { useEffect, useState } from "react";
-import { RoleDataType } from "@csm/types/admin/UserApp.ts";
+import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
+import { getFormattedDate } from "@crema/helpers/DateHelper.ts";
+import { RoleDataType, RoleDataTypeInterface } from "@csm/types/UserApp.ts";
 
-type RoleType = {
-  roleCount: number;
-  roles: RoleDataType[];
-};
 export const useRoleList = () => {
-  const [
-    {
-      apiData: { roles, roleCount },
+  const {
+    loading,
+    data: roles,
+    total: roleCount,
+    page,
+    handleRemove,
+    handleSearch,
+  } = useCommonGetList<RoleDataType, RoleDataTypeInterface>({
+    url: "/role",
+    mapData: (item) => {
+      return {
+        id: item.id,
+        roleName: item.name,
+        roleDescription: item.description,
+        creator: item.created_by,
+        creationDate: getFormattedDate(item.created_at, "DD/MM/YYYY"),
+      };
     },
-    { setQueryParams },
-  ] = useGetDataApi<RoleType>(
-    "/api/admin/roles",
-    {
-      roles: [],
-      roleCount: 0,
-    } as RoleType,
-    {},
-    false,
-  );
+  });
 
-  const [page, setPage] = useState(0);
-  const [search, setSearchQuery] = useState("");
   const onPageChange = (event: any, value: number) => {
-    setPage(value);
+    page.value = value;
   };
-
-  const onSearchCustomer = (e: any) => {
-    setSearchQuery(e.target.value);
-    console.log("onSearchCustomer: ", e.target.value);
-    setPage(0);
-  };
-
-  useEffect(() => {
-    setQueryParams({ search, page });
-  }, [search, page]);
 
   return {
     roles,
     roleCount,
     page,
+    loading,
+    handleRemove,
+    handleSearch,
     onPageChange,
-    onSearchCustomer,
   };
 };

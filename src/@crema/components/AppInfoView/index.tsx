@@ -1,5 +1,5 @@
-import AppMessageView from "../AppMessageView";
 import AppLoader from "../AppLoader";
+import AppMessageView from "../AppMessageView";
 // import { useDispatch, useSelector } from 'react-redux';
 // import { hideMessage } from "@crema/redux-toolkit/actions";
 import {
@@ -10,20 +10,16 @@ import {
 const AppInfoView = () => {
   // Only for Context APIs
   const { error, loading, message } = useInfoViewContext();
-  const { clearInfoView } = useInfoViewActionsContext();
 
-  // // Only for redux
-  // const { error, loading, message } = useSelector(({ common }) => common);
-  // const dispatch = useDispatch();
-  // const clearInfoView = () => {
-  //   dispatch(hideMessage());
-  // };
+
+  const { clearInfoView } = useInfoViewActionsContext();
 
   const showMessage = () => {
     return (
       <AppMessageView
         variant="success"
-        message={message.toString()}
+        title={message.title?.toString()}
+        message={message.message?.toString()}
         clearInfoView={clearInfoView}
       />
     );
@@ -33,7 +29,8 @@ const AppInfoView = () => {
     return (
       <AppMessageView
         variant="error"
-        message={error.toString()}
+        title={error.title.toString()}
+        message={error.message.toString()}
         clearInfoView={clearInfoView}
       />
     );
@@ -41,7 +38,6 @@ const AppInfoView = () => {
   return (
     <>
       {loading && <AppLoader />}
-
       {message && showMessage()}
       {error && showError()}
     </>

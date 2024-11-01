@@ -8,7 +8,7 @@ import {
   APIErrorProps,
   APIErrorResProps,
 } from "@crema/types/models/APIDataProps";
-import { AxiosResponse } from "axios";
+import axios, { AxiosResponse } from "axios";
 import _ from "lodash";
 import { useEffect, useRef, useState } from "react";
 
@@ -84,9 +84,13 @@ export const useGetDataApi = <T,>(
           if (error.response.data.message) {
             console.log(initialUrl, error.response.data.message);
             if (callbackFun) callbackFun(error.response.data as T);
-            fetchError(error.response.data.message);
+            fetchError({
+              message: error.response.data.message,
+            });
           } else {
-            fetchError(error.message!);
+            fetchError({
+              message: error.message!,
+            });
             if (callbackFun) callbackFun(error as T);
           }
           setLoading(false);
@@ -127,13 +131,15 @@ export const trimObjectValues = (obj: any) => {
 
 const handleApiResponse = <T,>(
   url: string,
-  fetchSuccess: () => void,
+  fetchSuccess: (props?: { title?: string; message?: string }) => void,
   data: AxiosResponse<T>,
   resolve: (data: T) => void,
-  reject: (data: APIErrorResProps) => void
+  reject: (data: APIErrorResProps) => void,
+  title?: string,
+  message?: string
 ) => {
   console.log(url, data.data);
-  fetchSuccess();
+  fetchSuccess({ title, message });
   if (isRequestSuccessful(data.status)) {
     return resolve(data.data);
   } else {
@@ -144,12 +150,13 @@ const handleApiResponse = <T,>(
 const handleAPIError = (
   url: string,
   fetchSuccess: () => void,
+  fetchError: (error: { title?: string; message: string }) => void,
   error: APIErrorProps,
   reject: (data: APIErrorResProps) => void
 ) => {
-  console.log(url, error.response.data.message);
   fetchSuccess();
-  if (error.response.data.message) {
+  fetchError({ message: error.response?.data?.message });
+  if (error.response?.data?.message) {
     return reject(error.response.data);
   } else {
     return reject(error as APIErrorResProps);
@@ -163,16 +170,24 @@ export const postDataApi = <T,>(
   isHideLoader?: boolean,
   headers = {}
 ): Promise<T> => {
-  const { fetchStart, fetchSuccess } = infoViewContext;
+  const { fetchStart, fetchSuccess, fetchError } = infoViewContext;
   return new Promise((resolve, reject) => {
     if (!isHideLoader) fetchStart();
     jwtAxios
       .post(url, sanitizeData(payload), headers ? { headers } : {})
       .then((data: AxiosResponse) => {
-        return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
+        return handleApiResponse<T>(
+          url,
+          fetchSuccess,
+          data,
+          resolve,
+          reject,
+          "Thành công",
+          "Cập nhật dự liệu thành công"
+        );
       })
       .catch((error: APIErrorProps) => {
-        return handleAPIError(url, fetchSuccess, error, reject);
+        return handleAPIError(url, fetchSuccess, fetchError, error, reject);
       });
     return Promise.resolve();
   });
@@ -184,7 +199,7 @@ export const putDataApi = <T,>(
   payload: object,
   isHideLoader = false
 ): Promise<T> => {
-  const { fetchStart, fetchSuccess } = infoViewContext;
+  const { fetchStart, fetchSuccess, fetchError } = infoViewContext;
   return new Promise((resolve, reject) => {
     if (!isHideLoader) fetchStart();
     jwtAxios
@@ -193,7 +208,7 @@ export const putDataApi = <T,>(
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
       })
       .catch((error: APIErrorProps) => {
-        return handleAPIError(url, fetchSuccess, error, reject);
+        return handleAPIError(url, fetchSuccess, fetchError, error, reject);
       });
     return Promise.resolve();
   });
@@ -204,7 +219,7 @@ export const patchDataApi = <T,>(
   payload: object,
   isHideLoader = false
 ): Promise<T> => {
-  const { fetchStart, fetchSuccess } = infoViewContext;
+  const { fetchStart, fetchSuccess, fetchError } = infoViewContext;
   return new Promise((resolve, reject) => {
     if (!isHideLoader) fetchStart();
     jwtAxios
@@ -213,7 +228,7 @@ export const patchDataApi = <T,>(
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
       })
       .catch((error: APIErrorProps) => {
-        return handleAPIError(url, fetchSuccess, error, reject);
+        return handleAPIError(url, fetchSuccess, fetchError, error, reject);
       });
     return Promise.resolve();
   });
@@ -226,7 +241,7 @@ export const getDataApi = <T,>(
   isHideLoader = false,
   headers = {}
 ): Promise<T> => {
-  const { fetchStart, fetchSuccess } = infoViewContext;
+  const { fetchStart, fetchSuccess, fetchError } = infoViewContext;
   return new Promise((resolve, reject) => {
     if (!isHideLoader) fetchStart();
     jwtAxios
@@ -235,7 +250,7 @@ export const getDataApi = <T,>(
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
       })
       .catch((error: APIErrorProps) => {
-        return handleAPIError(url, fetchSuccess, error, reject);
+        return handleAPIError(url, fetchSuccess, fetchError, error, reject);
       });
     return Promise.resolve();
   });
@@ -247,7 +262,7 @@ export const deleteDataApi = <T,>(
   params = {},
   isHideLoader = false
 ): Promise<T> => {
-  const { fetchStart, fetchSuccess } = infoViewContext;
+  const { fetchStart, fetchSuccess, fetchError } = infoViewContext;
   return new Promise((resolve, reject) => {
     if (!isHideLoader) fetchStart();
     jwtAxios
@@ -256,7 +271,7 @@ export const deleteDataApi = <T,>(
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
       })
       .catch((error: APIErrorProps) => {
-        return handleAPIError(url, fetchSuccess, error, reject);
+        return handleAPIError(url, fetchSuccess, fetchError, error, reject);
       });
     return Promise.resolve();
   });
@@ -270,24 +285,25 @@ export const uploadDataApi = <T,>(
   onUploadProgress = () => {
     console.log("");
   },
-  allowDownload = false
+  allowDownload = false,
+  headers = {}
 ): Promise<T> => {
-  const { fetchStart, fetchSuccess } = infoViewContext;
+  const { fetchStart, fetchSuccess, fetchError } = infoViewContext;
   return new Promise((resolve, reject) => {
     if (!isHideLoader) fetchStart();
-    jwtAxios
+    axios
       .post(url, payload, {
         onUploadProgress,
         headers: {
           "content-type": "application/x-www-form-urlencoded",
+          ...headers,
         },
-        responseType: allowDownload ? "arraybuffer" : "stream",
       })
       .then((data: AxiosResponse) => {
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
       })
       .catch((error: APIErrorProps) => {
-        return handleAPIError(url, fetchSuccess, error, reject);
+        return handleAPIError(url, fetchSuccess, fetchError, error, reject);
       });
     return Promise.resolve();
   });
@@ -299,7 +315,7 @@ export const uploadPutDataApi = <T,>(
   payload = {},
   isHideLoader = false
 ) => {
-  const { fetchStart, fetchSuccess } = infoViewContext;
+  const { fetchStart, fetchSuccess, fetchError } = infoViewContext;
   return new Promise((resolve, reject) => {
     if (!isHideLoader) fetchStart();
     jwtAxios
@@ -312,7 +328,7 @@ export const uploadPutDataApi = <T,>(
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
       })
       .catch((error: APIErrorProps) => {
-        return handleAPIError(url, fetchSuccess, error, reject);
+        return handleAPIError(url, fetchSuccess, fetchError, error, reject);
       });
     return Promise.resolve();
   });

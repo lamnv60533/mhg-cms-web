@@ -23,7 +23,12 @@ export const superAdminConfig = [
   {
     permittedRole: RoutePermittedRole.User,
     path: "/admin/user/add",
-    element: <AddUser />,
+    element: <AddUser isEdit={false} />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "/admin/user/edit",
+    element: <AddUser isEdit />,
   },
   {
     permittedRole: RoutePermittedRole.User,
@@ -33,6 +38,11 @@ export const superAdminConfig = [
   {
     permittedRole: RoutePermittedRole.User,
     path: "/admin/role/add",
-    element: <AddRole />,
+    element: <AddRole isEdit={false} />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "/admin/role/edit",
+    element: <AddRole isEdit />,
   },
 ];

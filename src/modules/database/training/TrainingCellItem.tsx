@@ -1,4 +1,6 @@
+import { mediaSliderConfig } from "@crema/constants/defaultConfig";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
+import MediaSliderContainer from "@csm/components/Container/MediaSliderContainer";
 import MenuAction from "@csm/components/MenuAction";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
@@ -10,62 +12,6 @@ import "slick-carousel/slick/slick-theme.css";
 import "slick-carousel/slick/slick.css";
 import { getThumbnailImg } from "../../../utils/helper";
 
-const MediaSlider = ({ children }: any) => {
-  return (
-    <Box
-      sx={{
-        width: "100%",
-        "& .slick-slider": {
-          pb: 5,
-        },
-        "& .slick-track": {
-          display: "flex",
-          "& .slick-slide": {
-            "& > div": {
-              height: "100%",
-            },
-          },
-        },
-        "& .slick-slide img": {
-          display: "inline-block",
-        },
-        "& .slick-dots": {
-          width: "100%",
-          bottom: 10,
-          "& li": {
-            flex: 1,
-            width: 100,
-            height: 5,
-            "& button": {
-              height: 5,
-              padding: 0,
-              width: 100,
-            },
-            "& button:before": {
-              fontSize: 0,
-              backgroundColor: (theme) => theme.palette.primary.light,
-              width: 100,
-
-              height: 5,
-            },
-          },
-        },
-      }}
-    >
-      {children}
-    </Box>
-  );
-};
-
-const settings = {
-  dots: true,
-  infinite: true,
-  speed: 500,
-  slidesToShow: 1,
-  slidesToScroll: 1,
-  autoplay: false,
-};
-
 const TrainingCellItem = ({
   item,
   onDelete,
@@ -73,7 +19,7 @@ const TrainingCellItem = ({
 }: {
   item: TrainingItem;
   onDelete: (id: string) => void;
-  onActive: (id: string, value: Status) => void;
+  onActive: (data: TrainingItem, value: Status) => void;
 }) => {
   const navigate = useNavigate();
 
@@ -88,14 +34,14 @@ const TrainingCellItem = ({
       }
     >
       {item.link_URL && (
-        <MediaSlider
+        <MediaSliderContainer
           sx={{
             width: "100%",
             mx: "auto", // Center horizontally
             overflow: "hidden",
           }}
         >
-          <Slider {...settings}>
+          <Slider {...mediaSliderConfig}>
             {[item?.link_URL].map((url, index) => (
               <ReactPlayer
                 key={"video" + index}
@@ -107,13 +53,37 @@ const TrainingCellItem = ({
               />
             ))}
           </Slider>
-        </MediaSlider>
+        </MediaSliderContainer>
       )}
       <Box display="flex" flexDirection="column" px={5}>
-        <Typography fontSize={20} fontWeight={600}>
+        <Typography
+          fontSize={20}
+          minHeight={60}
+          fontWeight={600}
+          overflow="hidden"
+          textOverflow="ellipsis"
+          sx={{
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+          }}
+        >
           {item.name}
         </Typography>
-        <Typography paddingY={3} fontSize={15}>
+        <Typography
+          marginY={3}
+          minHeight={69}
+          height={69}
+          fontSize={15}
+          overflow="hidden"
+          textOverflow="ellipsis"
+          sx={{
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            overflow: "hidden",
+            WebkitBoxOrient: "vertical",
+          }}
+        >
           {item.target}
         </Typography>
         <Box
@@ -135,7 +105,7 @@ const TrainingCellItem = ({
             }}
             status={item.status}
             onDelete={() => onDelete(item.id)}
-            onStop={(value) => onActive(item.id, value)}
+            onStop={(value) => onActive(item, value)}
           />
         </Box>
       </Box>

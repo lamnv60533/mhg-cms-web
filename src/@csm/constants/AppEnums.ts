@@ -1,11 +1,16 @@
-import messageVi from "@crema/services/localization/locales/vi_VN.json"
-import { createIntl, createIntlCache } from "react-intl"
+import messageVi from "@crema/services/localization/locales/vi_VN.json";
+import { createIntl, createIntlCache } from "react-intl";
 
-const cache = createIntlCache()
-const intl = createIntl({ locale: "vi-VN", messages: messageVi }, cache)
+const cache = createIntlCache();
+const intl = createIntl({ locale: "vi-VN", messages: messageVi }, cache);
 export enum Status {
   active = "ACTIVE",
   inactive = "INACTIVE",
+}
+
+export enum Gender {
+  male = "MALE",
+  female = "FEMALE",
 }
 
 export enum QuestionEnum {
@@ -36,4 +41,25 @@ export const mapStatus = {
     color: "#F35F4C",
     oposite: Status.active,
   },
+};
+
+export const CampaignProcessStatus = {
+  ALL: "ALL",
+  INPROCESS: "INPROCESS",
+  INCOMMING: "INCOMING",
+  NOT_STARTED: "NOT_STARTED",
+  COMPLETED: "COMPLETED",
+};
+
+export const GenderStatus = {
+  [Gender.male.toString()]: intl.formatMessage({ id: "common.male" }),
+  [Gender.female.toString()]: intl.formatMessage({ id: "common.female" }),
+};
+
+export enum UserTab {
+  User,
+  MoreInfo,
+  RoleAssign,
+  CustomerCategoryAssign,
+  Notify,
 }

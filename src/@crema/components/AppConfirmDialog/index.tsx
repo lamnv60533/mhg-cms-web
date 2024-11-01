@@ -1,95 +1,226 @@
-import React, { ReactNode } from 'react';
-import Button from '@mui/material/Button';
-import IntlMessages from '@crema/helpers/IntlMessages';
+import { Fonts } from "@crema/constants/AppEnums";
+import IntlMessages from "@crema/helpers/IntlMessages";
 import {
+  Box,
   Dialog,
   DialogActions,
   DialogContent,
-  DialogTitle,
   Slide,
   Typography,
-} from '@mui/material';
-import { Fonts } from '@crema/constants/AppEnums';
-import { TransitionProps } from '@mui/material/transitions';
+} from "@mui/material";
+import Button from "@mui/material/Button";
+import { TransitionProps } from "@mui/material/transitions";
+import React, { Component, createRef, forwardRef } from "react";
 
 const Transition = React.forwardRef(function Transition(
   props: TransitionProps & {
     children: React.ReactElement<any, any>;
   },
-   
-  ref: React.Ref<unknown>,
+
+  ref: React.Ref<unknown>
 ) {
-  return <Slide direction='up' ref={ref} {...props} />;
+  return <Slide direction="up" ref={ref} {...props} />;
+});
+interface PromiseInfo {
+  resolve?: (value: unknown) => void;
+}
+
+interface Props {}
+interface Params {
+  title?: string;
+  message?: string;
+  iconSrc?: string;
+  negative?: {
+    text?: string;
+    onClick?: () => Promise<void>;
+  };
+  positive?: {
+    text?: string;
+    onClick?: () => Promise<void>;
+  };
+}
+interface State {
+  show: boolean;
+  params: Params;
+  getTextSanitizeHtml: (htmlContent?: string | undefined) => string;
+}
+
+export const dialogRef = createRef<DialogComponent>();
+
+class DialogComponent extends Component<
+  Props & { ref: React.Ref<DialogComponent> },
+  State
+> {
+  state: State = {
+    show: false,
+    params: {},
+    getTextSanitizeHtml: () => "",
+  };
+  cancelRef = createRef<HTMLButtonElement>();
+  isInitSanitizeHtml = false;
+  promiseInfo: PromiseInfo = {};
+  currentTask = new Promise((resolve) => {
+    resolve("init");
+  });
+  show = (params: Params) => {
+    if (this.state.show) {
+      return this.currentTask;
+    }
+
+    return (this.currentTask = new Promise((resolve) => {
+      this.promiseInfo = {
+        resolve,
+      };
+
+      this.setState({
+        show: true,
+        params,
+      });
+    }));
+  };
+  unshow = () => {
+    this.setState({
+      show: false,
+      params: {},
+    });
+    this.promiseInfo.resolve?.(false);
+  };
+  handleNegative = async () => {
+    const { negative } = this.state.params;
+    if (negative?.onClick) {
+      await negative?.onClick();
+    }
+
+    this.setState({
+      show: false,
+      params: {},
+    });
+    this.promiseInfo.resolve?.(false);
+  };
+  handlePositive = async () => {
+    const { positive } = this.state.params;
+    if (positive?.onClick) {
+      await positive?.onClick();
+    }
+
+    this.setState({
+      show: false,
+      params: {},
+    });
+    this.promiseInfo.resolve?.(true);
+  };
+
+  render = () => {
+    return (
+      <Dialog
+        TransitionComponent={Transition}
+        open={this.state.show}
+        onClose={this.handleNegative}
+      >
+        <DialogContent
+          sx={{
+            color: "text.secondary",
+            fontSize: 14,
+            width: 450,
+            mx: "auto",
+            borderRadius: "10px",
+            py: "35px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+          id="alert-dialog-description"
+        >
+          {this.state.params.iconSrc && (
+            <Box
+              component="img"
+              mb="20px"
+              width={120}
+              height={120}
+              src={this.state.params.iconSrc}
+              alt=""
+            />
+          )}
+          <Typography
+            sx={{
+              fontWeight: Fonts.SEMI_BOLD,
+              fontSize: 30,
+              textAlign: "center",
+            }}
+            id="alert-dialog-title"
+          >
+            {this.state.params.title}
+          </Typography>
+          <Typography
+            sx={{
+              mt: "40px",
+              fontWeight: Fonts.SEMI_BOLD,
+              fontSize: 15,
+              whiteSpace: "pre-line",
+              textAlign: "center",
+            }}
+            id="alert-dialog-title"
+          >
+            {this.state.params.message}
+          </Typography>
+        </DialogContent>
+        <DialogActions
+          sx={{
+            display: "flex",
+            pb: 5,
+            px: 6,
+          }}
+        >
+          <Button
+            variant="outlined"
+            sx={{
+              flex: 1,
+              fontWeight: Fonts.MEDIUM,
+              color: "var(--bg-color4)",
+              borderRadius: "10px",
+              borderColor: "var(--bg-color4)",
+              "&:hover": {
+                borderColor: "var(--bg-color4)",
+                backgroundColor: "rgba(0, 0, 0, 0.04)",
+              },
+            }}
+            onClick={this.handleNegative}
+            color="secondary"
+          >
+            {this.state.params.negative?.text || (
+              <IntlMessages id="common.no" />
+            )}
+          </Button>
+          <Button
+            variant="contained"
+            sx={{
+              flex: 1,
+              borderRadius: "10px",
+              boxShadow: "none",
+              backgroundColor: "var(--bg-color4)",
+              fontWeight: Fonts.MEDIUM,
+              //hover
+              "&:hover": {
+                boxShadow: "none",
+              },
+            }}
+            onClick={this.handlePositive}
+            color="primary"
+            autoFocus
+          >
+            {this.state.params.positive?.text || (
+              <IntlMessages id="common.yes" />
+            )}
+          </Button>
+        </DialogActions>
+      </Dialog>
+    );
+  };
+}
+const DialogGlobal = forwardRef((_, ref: React.Ref<DialogComponent>) => {
+  return <DialogComponent ref={ref} />;
 });
 
-type AppConfirmDialogProps = {
-  dialogTitle: string | ReactNode;
-  open: boolean;
-  onDeny: (isOpen: boolean) => void;
-  title: string | ReactNode;
-  onConfirm: () => void;
-};
+DialogGlobal.displayName = "Dialog";
 
-const AppConfirmDialog: React.FC<AppConfirmDialogProps> = ({
-  open,
-  onDeny,
-  onConfirm,
-  title,
-  dialogTitle,
-}) => {
-  return (
-    <Dialog
-      TransitionComponent={Transition}
-      open={open}
-      onClose={() => onDeny(false)}
-    >
-      <DialogTitle>
-        <Typography
-          sx={{
-            mb: 3,
-            fontWeight: Fonts.SEMI_BOLD,
-          }}
-          id='alert-dialog-title'
-        >
-          {dialogTitle}
-        </Typography>
-      </DialogTitle>
-      <DialogContent
-        sx={{ color: 'text.secondary', fontSize: 14 }}
-        id='alert-dialog-description'
-      >
-        {title}
-      </DialogContent>
-      <DialogActions
-        sx={{
-          pb: 5,
-          px: 6,
-        }}
-      >
-        <Button
-          variant='outlined'
-          sx={{
-            fontWeight: Fonts.MEDIUM,
-          }}
-          onClick={onConfirm}
-          color='primary'
-          autoFocus
-        >
-          <IntlMessages id='common.yes' />
-        </Button>
-        <Button
-          variant='outlined'
-          sx={{
-            fontWeight: Fonts.MEDIUM,
-          }}
-          onClick={() => onDeny(false)}
-          color='secondary'
-        >
-          <IntlMessages id='common.no' />
-        </Button>
-      </DialogActions>
-    </Dialog>
-  );
-};
-
-export default AppConfirmDialog;
+export default DialogGlobal;

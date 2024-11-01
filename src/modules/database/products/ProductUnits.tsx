@@ -8,11 +8,12 @@ import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Hidden, Link } from "@mui/material";
 import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
 
 const ProductUnits = () => {
   const { messages } = useIntl();
-  const { data, handleSearch, page, total } = useUnit();
-
+  const { data, handleSearch, page, total, loading, handleRemove } = useUnit();
+  const navigate = useNavigate();
   return (
     <AppsContainer title={messages["sidebar.data.unitsInfo"] as string}>
       <AppsHeader>
@@ -34,13 +35,24 @@ const ProductUnits = () => {
       >
         <AppTableContainer>
           <CoreTable
-            tableName="productList"
+            loading={loading}
+            tableName="unitList"
             tableData={data}
             defaultValue={{
-              unitName: "",
-              unitCode: "",
+              name: "",
+              code: "",
               description: "",
             }}
+            isOrderAction
+            isStop={false}
+            handleEdit={(item) => {
+              navigate("/products/unit/edit", {
+                state: {
+                  selectedProd: item,
+                },
+              });
+            }}
+            handleRemove={(item) => handleRemove(item.id)}
             customColumns={{
               unitName: {
                 cell: (info) => (

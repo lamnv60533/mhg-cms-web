@@ -1,20 +1,29 @@
 import React from "react";
 import { useIntl } from "react-intl";
 import { Hidden } from "@mui/material";
-import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
 import Box from "@mui/material/Box";
 import Container from "@csm/components/Container";
 import AdminHeader from "@csm/components/AdminHeader";
-import CoreTable from "@csm/components/Table/CoreTable.tsx";
-import { ADD_ROLE } from "@csm/constants/AppConstant.ts";
+import CoreTable from "@csm/components/Table/CoreTable";
+import { ADD_ROLE, EDIT_ROLE } from "@csm/constants/AppConstant.ts";
 import { useRoleList } from "@crema/hooks/superAdmin/useRoleList.ts";
+import AppTableContainer from "@crema/components/AppTableContainer";
+import { useNavigate } from "react-router-dom";
 
 const Roles = () => {
   const { messages } = useIntl();
+  const navigate = useNavigate();
 
-  const { roles, roleCount, page, onPageChange, onSearchCustomer } =
-    useRoleList();
+  const {
+    page,
+    roles,
+    roleCount,
+    loading,
+    handleRemove,
+    handleSearch,
+    onPageChange,
+  } = useRoleList();
 
   return (
     <Container
@@ -24,24 +33,33 @@ const Roles = () => {
       }}
     >
       <AdminHeader
-        page={page}
+        page={page.value}
         pageCount={roleCount}
         handlePageChange={onPageChange}
-        handleSearch={onSearchCustomer}
+        handleSearch={(event) => handleSearch(event.target.value)}
         navigateUrl={ADD_ROLE}
+        exportData={{
+          name: `${messages["export.name.list"].toString()} ${messages["sidebar.admin.roles"].toString()}`,
+          tableData: roles.map((role) => ({
+            [messages["table.roleList.roleName"].toString()]: role.roleName,
+            [messages["table.roleList.roleDescription"].toString()]:
+              role.roleDescription,
+            [messages["table.roleList.creator"].toString()]: role.creator,
+            [messages["table.roleList.creationDate"].toString()]:
+              role.creationDate,
+          })),
+        }}
       />
 
-      <AppsContent
-        sx={{
-          paddingTop: 2.5,
-          paddingBottom: 2.5,
-        }}
-      >
+      <AppTableContainer>
         <CoreTable
+          loading={loading}
           tableName="roleList"
           tableData={roles}
           isStop={false}
           isOrderAction
+          handleRemove={(item) => handleRemove(item.id)}
+          handleEdit={(item) => navigate(EDIT_ROLE, { state: { item: item } })}
           defaultValue={{
             roleName: "",
             roleDescription: "",
@@ -54,8 +72,6 @@ const Roles = () => {
                 <Box
                   sx={{
                     color: "primary.main",
-                    borderBottom: (theme) =>
-                      `1px solid ${theme.palette.primary.main}`,
                     display: "inline-block",
                   }}
                 >
@@ -65,13 +81,13 @@ const Roles = () => {
             },
           }}
         />
-      </AppsContent>
+      </AppTableContainer>
 
       <Hidden smUp>
         <AppsPagination
           rowsPerPage={10}
           count={roleCount}
-          page={page}
+          page={page.value}
           onPageChange={onPageChange}
         />
       </Hidden>

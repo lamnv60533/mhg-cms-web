@@ -11,8 +11,6 @@ import Toolbar from "@mui/material/Toolbar";
 import React from "react";
 import { allowMultiLanguage } from "../../../../constants/AppConst";
 import AppLngSwitcher from "../../../AppLngSwitcher";
-import AppNotifications from "../../../AppNotifications";
-import AppSearchBar from "../../../AppSearchBar";
 import AppTooltip from "../../../AppTooltip";
 import AppLogo from "../../components/AppLogo";
 
@@ -84,19 +82,6 @@ const AppHeader = ({ toggleNavCollapsed }: Props) => {
             flexGrow: 1,
           }}
         />
-        <Box
-          sx={{
-            minHeight: 40,
-            position: "relative",
-            "& .searchRoot": {
-              position: { xs: "absolute", sm: "relative" },
-              right: { xs: 0, sm: "auto" },
-              top: { xs: 0, sm: "auto" },
-            },
-          }}
-        >
-          <AppSearchBar iconPosition="right" placeholder="Search…" />
-        </Box>
 
         <Box sx={{ ml: 4 }}>
           {allowMultiLanguage && (
@@ -105,26 +90,6 @@ const AppHeader = ({ toggleNavCollapsed }: Props) => {
         </Box>
 
         <Box sx={{ ml: 4 }}>
-          <Hidden smDown>
-            <Box
-              sx={{
-                position: "relative",
-                display: "flex",
-                alignItems: "center",
-                marginLeft: -2,
-                marginRight: -2,
-              }}
-            >
-              <Box
-                sx={{
-                  px: 1.85,
-                }}
-              >
-                <AppNotifications />
-              </Box>
-            </Box>
-          </Hidden>
-
           <Hidden smUp>
             <Box
               sx={{
@@ -175,9 +140,6 @@ const AppHeader = ({ toggleNavCollapsed }: Props) => {
             open={Boolean(anchorEl)}
             onClose={handleClose}
           >
-            <MenuItem>
-              <AppNotifications isMenu />
-            </MenuItem>
             <MenuItem>Setting</MenuItem>
           </Menu>
         </Box>

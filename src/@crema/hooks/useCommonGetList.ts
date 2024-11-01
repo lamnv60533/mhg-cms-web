@@ -1,3 +1,4 @@
+import { dialogRef } from "@crema/components/AppConfirmDialog";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { PER_PAGE } from "@csm/constants/AppConstant";
 import { Status } from "@csm/constants/AppEnums";
@@ -5,15 +6,19 @@ import { BaseListResponse } from "@csm/constants/AppInterfaces";
 import { batch, useSignal } from "@preact/signals-react";
 import { debounce } from "lodash";
 import { useCallback, useEffect, useMemo } from "react";
-import { deleteDataApi, patchDataApi, useGetDataApi } from "./APIHooks";
+import { useIntl } from "react-intl";
+import { deleteDataApi, postDataApi, useGetDataApi } from "./APIHooks";
 
 const useCommonGetList = <T, D = T>({
   url,
   mapData,
+  additionalParams = {},
 }: {
   url: string;
   mapData?: (item: T) => D;
+  additionalParams?: Record<string, any>;
 }) => {
+  const { messages } = useIntl();
   const page = useSignal(0);
   const name = useSignal<string>(undefined);
   const category = useSignal<number>(undefined);
@@ -24,20 +29,47 @@ const useCommonGetList = <T, D = T>({
       perPage: PER_PAGE,
       name: name.value,
       category_id: category.value >= 0 ? category.value : undefined,
+      ...additionalParams,
     });
-  }, [page.value, category.value, name.value]);
+  }, [
+    page.value,
+    category.value,
+    name.value,
+    JSON.stringify(additionalParams),
+  ]);
 
   useEffect(() => {
     getData();
-  }, [page.value, category.value, name.value]);
+  }, [
+    page.value,
+    category.value,
+    name.value,
+    JSON.stringify(additionalParams),
+  ]);
 
-  const handleRemove = async (id: string) => {
+  const handleRemove = async (id: string | number) => {
+    const resultConfirm = await dialogRef.current.show({
+      title: messages["common.deteteConfirmTitle"] as string,
+      iconSrc: "/src/assets/icon/question.png",
+      negative: {
+        text: messages["common.cancel"] as string,
+      },
+      positive: {
+        text: messages["common.delete"] as string,
+      },
+      message: messages["common.deleteConfirm"] as string,
+    });
+    if (!resultConfirm) return;
     await deleteDataApi(`${url}/${id}`, infoViewActionsContext);
     getData();
   };
 
-  const handleUpdateStatus = async (id: string, status: Status) => {
-    await patchDataApi(`${url}/${id}`, infoViewActionsContext, { status });
+  const handleUpdateStatus = async (data: T, status: Status) => {
+    await postDataApi(initialUrl, infoViewActionsContext, { ...data, status });
+    infoViewActionsContext?.showMessage({
+      message: messages["common.updateSuccess"] as string,
+      title: messages["common.success"] as string,
+    });
     getData();
   };
 
@@ -78,6 +110,7 @@ const useCommonGetList = <T, D = T>({
   );
 
   return {
+    rawData: apiData.data?.items ?? [],
     data: data ?? [],
     total: apiData.data?.total ?? 0,
     page: page,

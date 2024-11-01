@@ -8,13 +8,15 @@ import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
-import { Hidden } from "@mui/material";
+import { Hidden, Typography } from "@mui/material";
 import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
 import ProductCellColumn from "./ProductCellColumn";
 
 const ProductList = () => {
   const { messages } = useIntl();
   const { data: orderData, handleSearch, total, page, loading } = useProducts();
+  const navigate = useNavigate();
 
   return (
     <AppsContainer title={messages["sidebar.ecommerce.products"] as string}>
@@ -39,10 +41,16 @@ const ProductList = () => {
           <CoreTable
             loading={loading}
             tableName="productList"
+            isOrderAction
+            showRemove={false}
             tableData={orderData}
+            handleEdit={(item) => {
+              navigate(`/products/product-info/${item.id}`);
+            }}
             defaultValue={{
               name: "",
               SKU: "",
+              price: "",
               source: "",
               subCategory: "",
               category: "",
@@ -57,6 +65,15 @@ const ProductList = () => {
                 cell: (info) => {
                   const value = mapStatus[info.getValue() as Status];
                   return <BadgeCustom color={value.color} value={value.text} />;
+                },
+              },
+              price: {
+                cell: (info) => {
+                  return (
+                    <Typography pr={5} width="100%" textAlign="center">
+                      {info.row.original.price}
+                    </Typography>
+                  );
                 },
               },
             }}

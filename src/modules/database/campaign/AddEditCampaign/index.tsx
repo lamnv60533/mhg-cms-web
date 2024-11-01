@@ -1,0 +1,350 @@
+import { Fonts } from "@crema/constants/AppEnums";
+import { Box, Card, Slide } from "@mui/material";
+import { useLocation, useNavigate } from "react-router-dom";
+
+import AppInfoView from "@crema/components/AppInfoView";
+import AppLoader from "@crema/components/AppLoader";
+import IntlMessages from "@crema/helpers/IntlMessages";
+import useAddEditCampaign from "@crema/hooks/campaign/useAddEditCampaign";
+import { subCategories } from "@crema/hooks/useInit";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import { mapStatus, Status } from "@csm/constants/AppEnums";
+import { CampaignItem } from "@csm/constants/AppInterfaces";
+import FormContainer from "@csm/form-components/FormContainer";
+import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
+import moment from "moment";
+import { Controller, useForm } from "react-hook-form";
+import { useIntl } from "react-intl";
+import { stringToNumber } from "../../../../utils/helper";
+import PreviewCampaign from "../PreviewCampaign";
+
+export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
+  const location = useLocation();
+  const { messages } = useIntl();
+  const { selectedProd }: { selectedProd?: CampaignItem } =
+    location.state || {}; // Access passed data
+  const navigate = useNavigate();
+  const { loading, survey, training, addEditCampaign } = useAddEditCampaign();
+  const { control, getValues, handleSubmit } = useForm<CampaignItem>({
+    defaultValues: {
+      time: moment().format("07:00"),
+      name: selectedProd?.name,
+      status: Status.active,
+      start_date: (selectedProd?.start_date
+        ? moment(selectedProd?.start_date)
+        : moment()
+      ).format("YYYY-MM-DD"),
+      end_date: (selectedProd?.end_date
+        ? moment(selectedProd?.end_date)
+        : moment().add(1, "month")
+      ).format("YYYY-MM-DD"),
+      sub_categories: selectedProd?.subCategory.map((item) => item.id) ?? [],
+      descriptions: selectedProd?.descriptions,
+      id: selectedProd?.id,
+      trainingId: selectedProd?.trainingId,
+      surveyId: selectedProd?.surveyId,
+      point_amount: selectedProd?.point_amount ?? 0,
+      scheduled_at: (selectedProd?.scheduled_at
+        ? moment(selectedProd?.scheduled_at)
+        : moment()
+      ).format("YYYY-MM-DD HH:mm"),
+    },
+  });
+
+  const onSubmit = async (data) => {
+    addEditCampaign({
+      ...data,
+      trainingId: data.trainingId
+        ? {
+            id: data.trainingId,
+          }
+        : undefined,
+      surveyId: data.surveyId
+        ? {
+            id: data.surveyId,
+          }
+        : undefined,
+      subCategoryId: data.sub_categories.map((item) => ({
+        id: item,
+      })),
+      pointAmount: stringToNumber(data.point_amount),
+      startDate: moment(`${data.start_date} ${data.time}`).toDate(),
+      endDate: moment(data.end_date).toDate(),
+      scheduledAt: moment(data.scheduled_at).toDate(),
+    }).then(() => {
+      navigate("/campaign");
+    });
+  };
+
+  return (
+    <Box height="100%" display="flex" flexDirection="column">
+      {loading ? (
+        <AppLoader />
+      ) : (
+        <>
+          <Box
+            display="flex"
+            justifyContent="space-between"
+            component="h2"
+            sx={{
+              mb: 5,
+              fontSize: 20,
+              fontWeight: Fonts.BOLD,
+            }}
+          >
+            <IntlMessages
+              id={isAddNew ? "campaign.add" : "campaign.edit"}
+              onBack={() => navigate(-1)}
+            />
+            <Box display="flex" gap={5}>
+              <Box display={"flex"} gap={2}>
+                <PreviewCampaign
+                  training={training}
+                  survey={survey}
+                  getData={getValues}
+                />
+                <ButtonRound
+                  onClick={() => navigate(-1)}
+                  customVariant="secondary"
+                >
+                  <IntlMessages id="common.cancel" />
+                </ButtonRound>
+                <ButtonRound
+                  onClick={handleSubmit(onSubmit)}
+                  customVariant="primary"
+                >
+                  <IntlMessages id="common.save" />
+                </ButtonRound>
+              </Box>
+            </Box>
+          </Box>
+          <FormContainer onSubmit={handleSubmit(onSubmit)}>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+              }}
+            >
+              <Slide direction="left" in mountOnEnter unmountOnExit>
+                <Card
+                  style={{
+                    padding: 20,
+                    height: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    position: "relative",
+                  }}
+                >
+                  <Box
+                    sx={{
+                      display: "grid",
+                      gridTemplateColumns: "1fr 1fr 1fr",
+                      gap: 5,
+                    }}
+                  >
+                    <Controller
+                      name="name"
+                      rules={{ required: "Tiêu đề không được để trống" }}
+                      control={control}
+                      render={({ field, fieldState }) => (
+                        <UIInput
+                          field={field}
+                          fieldState={fieldState}
+                          label={messages["campaign.name"] as string}
+                          placeholder={messages["common.title"] as string}
+                        />
+                      )}
+                    />
+                    <Controller
+                      name="descriptions"
+                      rules={{
+                        required: "Mục tiêu chiến dịch không được để trống",
+                      }}
+                      control={control}
+                      render={({ field, fieldState }) => (
+                        <UIInput
+                          field={field}
+                          fieldState={fieldState}
+                          label={messages["campaign.target"] as string}
+                          placeholder={messages["campaign.target"] as string}
+                        />
+                      )}
+                    />
+                    <Controller
+                      name="time"
+                      rules={{
+                        required: "Thời gian bắt đầu không được để trống",
+                      }}
+                      control={control}
+                      render={({ field, fieldState }) => (
+                        <UIInput
+                          field={{ ...field, type: "time" }}
+                          fieldState={fieldState}
+                          label={messages["campaign.time"] as string}
+                          placeholder={messages["campaign.time"] as string}
+                        />
+                      )}
+                    />
+                    <Controller
+                      name="start_date"
+                      rules={{ required: "Ngày bắt đầu không được để trống" }}
+                      control={control}
+                      render={({ field, fieldState }) => (
+                        <UIInput
+                          field={{ ...field, type: "date" }}
+                          fieldState={fieldState}
+                          label={messages["campaign.start"] as string}
+                          placeholder={messages["campaign.start"] as string}
+                        />
+                      )}
+                    />
+                    <Controller
+                      name="end_date"
+                      rules={{ required: "Ngày kết thúc không được để trống" }}
+                      control={control}
+                      render={({ field, fieldState }) => (
+                        <UIInput
+                          field={{ ...field, type: "date" }}
+                          fieldState={fieldState}
+                          label={messages["campaign.end"] as string}
+                          placeholder={messages["campaign.end"] as string}
+                        />
+                      )}
+                    />
+                    <Controller
+                      name="sub_categories"
+                      rules={{ required: "Ngành hàng con không được để trống" }}
+                      control={control}
+                      render={({ field, fieldState }) => (
+                        <UISelect
+                          fieldState={fieldState}
+                          name="sub_categories"
+                          options={subCategories.value.map((item) => ({
+                            value: item.id,
+                            label: item.name,
+                          }))}
+                          label={messages["common.subCategory"] as string}
+                          multiple
+                          {...field}
+                        />
+                      )}
+                    />
+                    <Controller
+                      name="trainingId"
+                      control={control}
+                      render={({ field, fieldState }) => (
+                        <UISelect
+                          displayEmpty
+                          placeholder="Chọn khóa đào tạo"
+                          fieldState={fieldState}
+                          name="trainingId"
+                          options={training.map((item) => ({
+                            value: item.id,
+                            label: item.name,
+                          }))}
+                          label={messages["campaign.training"].toString()}
+                          renderValue={(value) => {
+                            const selected = training.find(
+                              (item) => item.id === value
+                            );
+                            return selected?.name ?? "Chọn khóa đào tạo";
+                          }}
+                          {...field}
+                        />
+                      )}
+                    />
+                    <Controller
+                      name="surveyId"
+                      control={control}
+                      rules={{ required: "Khảo sát không được để trống" }}
+                      render={({ field, fieldState }) => (
+                        <UISelect
+                          displayEmpty
+                          placeholder="Chọn khảo sát"
+                          name="surveyId"
+                          options={survey.map((item) => ({
+                            value: item.id,
+                            label: item.name,
+                          }))}
+                          label={messages["campaign.survey"].toString()}
+                          renderValue={(value) => {
+                            const selected = survey.find(
+                              (item) => item.id === value
+                            );
+                            return selected?.name ?? "Chọn khảo sát";
+                          }}
+                          fieldState={fieldState}
+                          {...field}
+                        />
+                      )}
+                    />
+                    <Controller
+                      name="point_amount"
+                      control={control}
+                      render={({ field, fieldState }) => (
+                        <UIInput
+                          isNumber
+                          field={field}
+                          fieldState={fieldState}
+                          label={messages["campaign.point"] as string}
+                          placeholder={messages["campaign.point"] as string}
+                        />
+                      )}
+                    />
+                    <Controller
+                      name="scheduled_at"
+                      rules={{ required: "" }}
+                      control={control}
+                      render={({ field, fieldState }) => (
+                        <UIInput
+                          field={{ ...field, type: "datetime-local" }}
+                          fieldState={fieldState}
+                          label={
+                            messages["campaign.notificationTime"] as string
+                          }
+                          placeholder={
+                            messages["campaign.notificationTime"] as string
+                          }
+                        />
+                      )}
+                    />
+                    <Controller
+                      name="status"
+                      rules={{ required: "Trạng thái không được để trống" }}
+                      control={control}
+                      render={({ field, fieldState }) => (
+                        <UISelect
+                          fieldState={fieldState}
+                          name="status"
+                          options={[
+                            {
+                              value: Status.active,
+                              label: mapStatus[Status.active].text,
+                            },
+                            {
+                              value: Status.inactive,
+                              label: mapStatus[Status.inactive].text,
+                            },
+                          ]}
+                          label={messages["common.status"].toString()}
+                          renderValue={(value) =>
+                            mapStatus[value as Status].text
+                          }
+                          {...field}
+                        />
+                      )}
+                    />
+                  </Box>
+                </Card>
+              </Slide>
+              <AppInfoView />
+            </Box>
+          </FormContainer>
+        </>
+      )}
+    </Box>
+  );
+};
+
+export default AddEditCampaign;

@@ -1,16 +1,16 @@
 // src/modules/settingPages/components/UISelect/index.tsx
-import { Box } from "@mui/material";
-import MenuItem from "@mui/material/MenuItem";
-import Select, { SelectProps } from "@mui/material/Select";
-import { forwardRef } from "react";
-import { FieldError } from "react-hook-form";
-import { Label } from "./UISelect.styles";
-
+import { textLight } from "@crema/constants/defaultConfig"
+import { Box } from "@mui/material"
+import MenuItem from "@mui/material/MenuItem"
+import Select, { SelectProps } from "@mui/material/Select"
+import { forwardRef } from "react"
+import { FieldError } from "react-hook-form"
+import { Label } from "../UI.styles"
 interface UISelectProps {
-  name: string;
-  label: string;
-  options: { value: string | number; label: string }[];
-  fieldState?: { error?: FieldError };
+  name: string
+  label: string
+  options: { value: string | number; label: string }[]
+  fieldState?: { error?: FieldError }
 }
 
 const UISelect = forwardRef(
@@ -44,14 +44,18 @@ const UISelect = forwardRef(
               borderColor: fieldState?.error ? "red" : "rgba(0, 0, 0, 0.12)",
             },
           }}
-          MenuProps={{
-            disablePortal: true, // Prevents menu from moving out of parent container
-            PaperProps: {
-              style: {
-                maxHeight: 200,
-              },
+          SelectDisplayProps={{
+            style: {
+              color: !field.value ? textLight.secondary : undefined,
             },
           }}
+          renderValue={
+            !field.value
+              ? (value) => {
+                  return !value ? field.placeholder : value.toString();
+                }
+              : undefined
+          }
           {...field}
         >
           {options.map((option) => (
@@ -66,8 +70,8 @@ const UISelect = forwardRef(
           </Box>
         )}
       </Box>
-    );
+    )
   }
-);
+)
 
-export default UISelect;
+export default UISelect

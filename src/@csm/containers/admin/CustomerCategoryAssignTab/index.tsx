@@ -1,10 +1,9 @@
 import { Box, Checkbox, ListSubheader, Stack } from "@mui/material";
 import React, { useState } from "react";
-import { Category, Customer } from "@csm/constants/AppInterfaces.ts";
+import { Customer, CategoryAssign } from "@csm/constants/AppInterfaces.ts";
 import { useIntl } from "react-intl";
 import AppGridContainer from "@crema/components/AppGridContainer";
 import Grid from "@mui/material/Grid";
-import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import {
   CheckBox,
   CheckBoxOutlineBlank,
@@ -19,11 +18,7 @@ import {
   FieldValues,
   useFormContext,
 } from "react-hook-form";
-
-const options = [
-  { label: "KH001 - Đơn vị nhường quyền 1", value: "1" },
-  { label: "KH001 - Đơn vị nhường quyền 2", value: "2" },
-];
+import IntlMessages from "@crema/helpers/IntlMessages";
 
 const options2 = [
   {
@@ -48,18 +43,21 @@ const options2 = [
   },
 ];
 
-export const CustomerCategoryAssignTab = () => {
+export const CustomerCategoryAssignTab = ({
+  customers,
+}: {
+  customers: Customer[];
+}) => {
   const { messages } = useIntl();
-  const { control } = useFormContext();
+  const { control, watch } = useFormContext();
   const icon = <CheckBoxOutlineBlank fontSize="small" />;
   const checkedIcon = <CheckBox fontSize="small" />;
   const [collapsedGroups, setCollapsedGroups] = useState({});
   const [categorySelectedItems, setCategorySelectedItems] = useState<
-    Category[]
+    CategoryAssign[]
   >([]);
-  const [customerSelectedItems, setCustomerSelectedItems] = useState<
-    Customer[]
-  >([]);
+  const selectedCustomers = watch("customers") as Customer;
+
   const handleToggleGroup = (group) => {
     setCollapsedGroups((prev) => ({
       ...prev,
@@ -67,17 +65,17 @@ export const CustomerCategoryAssignTab = () => {
     }));
   };
 
-  const isGroupSelected = (groupOptions: Category[]) => {
+  const isGroupSelected = (groupOptions: CategoryAssign[]) => {
     return groupOptions.every((option) =>
       categorySelectedItems.includes(option),
     );
   };
 
   const handleSelectAll = (
-    groupOptions: Category[],
+    groupOptions: CategoryAssign[],
     field: ControllerRenderProps<FieldValues, "categories">,
   ) => {
-    let newSelectedItems: Category[];
+    let newSelectedItems: CategoryAssign[];
     const allSelected = isGroupSelected(groupOptions);
 
     if (allSelected) {
@@ -156,7 +154,7 @@ export const CustomerCategoryAssignTab = () => {
                 renderGroup={(params) => {
                   const { group, children } = params;
                   const isCollapsed = collapsedGroups[group] || false;
-                  const groupOptions: Category[] = options2.filter(
+                  const groupOptions: CategoryAssign[] = options2.filter(
                     (option) => option.group === group,
                   );
 
@@ -209,29 +207,18 @@ export const CustomerCategoryAssignTab = () => {
             render={({ field }) => (
               <Autocomplete
                 {...field}
-                multiple
-                options={options}
+                options={customers}
                 disableCloseOnSelect
-                value={customerSelectedItems}
-                getOptionLabel={(option) => option.label}
+                value={
+                  selectedCustomers?.value === undefined
+                    ? null
+                    : selectedCustomers
+                }
+                isOptionEqualToValue={(option, value) =>
+                  option?.value === value?.value
+                }
                 onChange={(event, newValue) => {
                   field.onChange(newValue);
-                  setCustomerSelectedItems(newValue);
-                }}
-                renderOption={(props, option, { selected }) => {
-                  const { key, ...rest } = props;
-
-                  return (
-                    <li key={`label${option.value}`} {...rest}>
-                      <Checkbox
-                        icon={icon}
-                        checkedIcon={checkedIcon}
-                        style={{ marginRight: 8 }}
-                        checked={selected}
-                      />
-                      {option.label}
-                    </li>
-                  );
                 }}
                 renderInput={(params) => (
                   <TextField

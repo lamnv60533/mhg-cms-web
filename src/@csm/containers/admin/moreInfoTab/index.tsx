@@ -4,12 +4,12 @@ import Grid from "@mui/material/Grid";
 import { Controller, useFormContext } from "react-hook-form";
 import AppGridContainer from "@crema/components/AppGridContainer";
 import { useIntl } from "react-intl";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import TextField from "@mui/material/TextField";
 import UIInput from "@csm/form-components/UIInput";
+import UIDatePicker from "../../../components/DatePicker";
+import UISelect from "@csm/form-components/UISelect";
+import { Gender, GenderStatus } from "@csm/constants/AppEnums.ts";
 
 export const MoreInfoTab = () => {
   const { control } = useFormContext();
@@ -36,47 +36,36 @@ export const MoreInfoTab = () => {
         </Grid>
         <Grid item xs={3}>
           <Controller
-            name="moreInfo.gender"
+            name="moreInfo.sex"
             control={control}
             render={({ field, fieldState }) => (
-              <UIInput
-                field={field}
+              <UISelect
+                {...field}
                 fieldState={fieldState}
-                label={`${messages["superAdmin.user.moreInfo.gender"] as string} `}
-                placeholder={
-                  messages["superAdmin.user.moreInfo.gender"] as string
-                }
+                options={[
+                  {
+                    value: Gender.male,
+                    label: messages["common.male"].toString(),
+                  },
+                  {
+                    value: Gender.female,
+                    label: messages["common.female"].toString(),
+                  },
+                ]}
+                label={`${messages["superAdmin.user.moreInfo.gender"].toString()}`}
+                renderValue={(value) => GenderStatus[value as Gender]}
               />
             )}
           />
         </Grid>
         <Grid item xs={3}>
           <Controller
-            name="moreInfo.birthday"
+            name="moreInfo.date_of_birth"
             control={control}
             render={({ field }) => (
               <Stack>
                 <IntlMessages id="superAdmin.user.moreInfo.birthday" />
-
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                  <DatePicker
-                    {...field}
-                    sx={{
-                      pt: "6px",
-                      width: "100%",
-                      "& div": {
-                        height: "40px",
-                        "& fieldset": {
-                          borderColor: "rgb(229, 231, 232)",
-                          borderRadius: "4px",
-                        },
-                      },
-                    }}
-                    format="DD/MM/YYYY"
-                    value={field.value}
-                    label=""
-                  />
-                </LocalizationProvider>
+                <UIDatePicker field={field} value={field.value} />
               </Stack>
             )}
           />

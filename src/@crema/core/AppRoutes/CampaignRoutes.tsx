@@ -1,27 +1,27 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import React from "react";
 
-const Training = React.lazy(
-  () => import("../../../modules/database/training/Training")
+const Compaign = React.lazy(
+  () => import("../../../modules/database/campaign/Campaign")
 );
-const AddEditTraining = React.lazy(
-  () => import("../../../modules/database/training/AddEditTraining")
+const AddEditCampaign = React.lazy(
+  () => import("../../../modules/database/campaign/AddEditCampaign")
 );
 
 export const campaignConfig = [
   {
     permittedRole: RoutePermittedRole.User,
     path: "/campaign",
-    element: <Training />,
+    element: <Compaign />,
   },
-  // {
-  //   permittedRole: RoutePermittedRole.User,
-  //   path: "/campaign/add",
-  //   element: <AddEditTraining isAddNew />,
-  // },
-  // {
-  //   permittedRole: RoutePermittedRole.User,
-  //   path: "/campaign/edit",
-  //   element: <AddEditTraining isAddNew={false} />,
-  // },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "/campaign/add",
+    element: <AddEditCampaign isAddNew />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "/campaign/edit",
+    element: <AddEditCampaign isAddNew={false} />,
+  },
 ];

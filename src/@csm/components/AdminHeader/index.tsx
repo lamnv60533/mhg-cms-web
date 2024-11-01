@@ -1,20 +1,27 @@
 import React from "react";
 
 import { Box, BoxProps, Hidden, useMediaQuery, useTheme } from "@mui/material";
-import { ButtonAdmin } from "@csm/components/Button/ButtonAdmin.tsx";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import { ADD_USER } from "@csm/constants/AppConstant.ts";
 import AppsPagination from "@crema/components/AppsPagination";
 import { useNavigate } from "react-router-dom";
 import { useIntl } from "react-intl";
-import ExcelFileIcon from "/assets/images/ExcelFile_Icon.svg";
 import plusIcon from "/assets/images/Plus.svg";
 import SearchBar from "@csm/components/SearchBar";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import ExportTableToExcel from "@crema/components/ExportExcel";
 
 type AdminHeaderProps = {
   page: number;
   pageCount: number;
   navigateUrl?: string;
+  createTitle?: string;
+  isExport?: boolean;
+  exportData?: {
+    name: string;
+    tableData: { [x: string]: string }[];
+  };
+  isSearch?: boolean;
   handlePageChange: (
     event: React.MouseEvent<HTMLButtonElement> | null,
     page: number,
@@ -30,6 +37,10 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
   handlePageChange,
   handleSearch,
   navigateUrl = ADD_USER,
+  isExport = true,
+  isSearch = true,
+  exportData,
+  createTitle = "superAdmin.user.create",
   ...rest
 }) => {
   const { messages } = useIntl();
@@ -62,11 +73,13 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
           paddingLeft: matches ? "30px" : "0",
         }}
       >
-        <SearchBar
-          overlap={false}
-          onChange={handleSearch}
-          placeholder={messages["common.searchHere"] as string}
-        />
+        {isSearch && (
+          <SearchBar
+            overlap={false}
+            onChange={handleSearch}
+            placeholder={messages["common.searchHere"] as string}
+          />
+        )}
         <Box
           sx={{
             display: "flex",
@@ -75,24 +88,13 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
             ml: "auto",
           }}
         >
-          <ButtonAdmin
-            variant="contained"
-            sx={{
-              backgroundColor: "var(--text-color)",
-              "&:hover": {
-                backgroundColor: "var(--bg-color3)",
-                borderColor: "var(--bg-color3)",
-              },
-              ".MuiButton-icon": {
-                marginRight: matches ? "8px" : "0",
-                marginLeft: matches ? "-4px" : "0",
-              },
-            }}
-            startIcon={<img src={ExcelFileIcon} alt={"ExcelFile icon"} />}
-          >
-            {matches ? <IntlMessages id="superAdmin.user.exportExcel" /> : ""}
-          </ButtonAdmin>
-          <ButtonAdmin
+          {isExport && (
+            <ExportTableToExcel
+              name={exportData?.name}
+              tableData={exportData?.tableData}
+            />
+          )}
+          <ButtonRound
             variant="contained"
             onClick={() => navigate(navigateUrl)}
             sx={{
@@ -101,11 +103,15 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
                 marginRight: matches ? "8px" : "0",
                 marginLeft: matches ? "-4px" : "0",
               },
+              borderRadius: "30px",
+              ml: "10px",
             }}
-            startIcon={<img src={plusIcon} alt={"plus icon"} />}
+            startIcon={
+              createTitle ? null : <img src={plusIcon} alt={"plus icon"} />
+            }
           >
             {matches ? <IntlMessages id="superAdmin.user.create" /> : ""}
-          </ButtonAdmin>
+          </ButtonRound>
           <Hidden smDown>
             <AppsPagination
               rowsPerPage={10}

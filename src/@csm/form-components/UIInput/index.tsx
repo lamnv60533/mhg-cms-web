@@ -1,16 +1,19 @@
 import defaultConfig from "@crema/constants/defaultConfig";
 import { Box, InputProps, styled } from "@mui/material";
 import { FieldError } from "react-hook-form";
-import { Label } from "../UISelect/UISelect.styles";
+import { Label } from "../UI.styles";
 
 interface UIInputProps {
   label: string;
   placeholder: string;
   isAsterisk?: boolean;
+  disabled?: boolean;
   fieldState: { error?: FieldError };
   field: Omit<InputProps, "ref" | "size" | "defaultValue"> & {
     value?: string | number;
   };
+  type?: string;
+  isNumber?: boolean;
 }
 
 const Input = styled("input")(() => ({
@@ -23,6 +26,16 @@ const Input = styled("input")(() => ({
   "::placeholder": {
     color: "#959FA3",
   },
+  "-moz-appearance": "textfield",
+  "&:hover": {
+    "-moz-appearance": "textfield",
+  },
+  "&:focus": {
+    "-moz-appearance": "textfield",
+  },
+  "&::-webkit-outer-spin-button, &::-webkit-inner-spin-button": {
+    "-webkit-appearance": "none",
+  },
 }));
 
 const UIInput = ({
@@ -31,6 +44,9 @@ const UIInput = ({
   fieldState,
   field,
   isAsterisk,
+  disabled,
+  isNumber,
+  type = "text",
 }: UIInputProps) => {
   return (
     <Box>
@@ -41,11 +57,21 @@ const UIInput = ({
         )}
       </Label>
       <Input
+        type={type}
+        disabled={disabled}
         placeholder={placeholder}
-        onChange={field.onChange}
         onBlur={field.onBlur}
+        pattern={isNumber ? "[0-9]*" : undefined}
         {...field}
-        value={field.value || ""}
+        onChange={(e) => {
+          if (isNumber) {
+            e.target.value = Number(
+              e.target.value.replace(/\D/g, "")
+            ).toLocaleString();
+          }
+          field.onChange(e);
+        }}
+        value={field.value ?? ""}
         style={{
           borderColor: fieldState.error ? "red" : "rgba(0, 0, 0, 0.12)",
         }}

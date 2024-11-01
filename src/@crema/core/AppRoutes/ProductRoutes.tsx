@@ -1,5 +1,6 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import React from "react";
+import AddEditUnits from "../../../modules/database/products/AddEditUnits";
 import ProductDetail from "../../../modules/database/products/ProductDetail";
 
 const ProductList = React.lazy(
@@ -30,6 +31,16 @@ export const productsConfigs = [
     permittedRole: RoutePermittedRole.User,
     path: "/products/unit",
     element: <ProductUnits />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "/products/unit/add",
+    element: <AddEditUnits isEdit={false} />,
+  },
+  {
+    permittedRole: RoutePermittedRole.User,
+    path: "/products/unit/edit",
+    element: <AddEditUnits isEdit />,
   },
   {
     permittedRole: RoutePermittedRole.User,

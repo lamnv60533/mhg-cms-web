@@ -1,12 +1,1 @@
-import "./calender";
-import "./chat";
-import "./contact";
-import "./dashboard";
-import "./ecommerce";
-import "./extrapages";
-import "./invoice";
-import "./mail";
-import "./todo";
-import "./userList";
-import "./wall";
-import "./admin";
+import "./notify";

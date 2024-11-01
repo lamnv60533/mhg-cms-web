@@ -1,7 +1,17 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import { BaseListResponse } from "@csm/constants/AppInterfaces";
+import { UserDataType } from "@csm/types/UserApp";
 import { signal } from "@preact/signals-react";
 import { useCallback } from "react";
 import { getDataApi } from "./APIHooks";
+
+interface SubCategory {
+  id: number;
+  async_id: string;
+  name: string;
+  created_by: string;
+  created_date: string;
+}
 
 interface Category {
   id: number;
@@ -9,19 +19,47 @@ interface Category {
   name: string;
   created_by: string;
   created_date: string;
-  category: any[];
+  sub_category: SubCategory[];
 }
 
+export const subCategories = signal<SubCategory[]>([]);
 export const categories = signal<Category[]>([]);
+export const userInformation = signal<UserDataType>();
 const useInitMasterData = () => {
   const infoViewActionsContext = useInfoViewActionsContext();
-  const afterLoginProcess = useCallback(async () => {
-    const response = await getDataApi<{
-      data: Category[];
-    }>("/sub-category", infoViewActionsContext, {}, false);
-    const data = response.data;
+  const afterLoginProcess = useCallback(async (payload?: { email: string }) => {
+    const email = payload?.email ?? localStorage.getItem("email");
+    if (!email) return {};
+    const getSubCategory = getDataApi<BaseListResponse<SubCategory>>(
+      "/sub-category",
+      infoViewActionsContext,
+      {},
+      false
+    );
+    const getCategory = getDataApi<BaseListResponse<Category>>(
+      "/category",
+      infoViewActionsContext,
+      {},
+      false
+    );
+    const getUserInformation = getDataApi<BaseListResponse<UserDataType>>(
+      "/users",
+      infoViewActionsContext,
+      {
+        email: payload?.email,
+      },
+      false
+    );
+    const subCategoriesRes = await getSubCategory;
+    const categoriesRes = await getCategory;
+    const userInformationRes = await getUserInformation;
 
-    categories.value = data;
+    subCategories.value = subCategoriesRes.data.items;
+    categories.value = categoriesRes.data.items;
+    userInformation.value = userInformationRes.data?.items?.[0];
+    return {
+      userInfo: userInformation.value,
+    };
   }, []);
 
   return { afterLoginProcess };

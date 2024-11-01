@@ -7,14 +7,14 @@ import AppInfoView from "@crema/components/AppInfoView";
 import { joditConfig } from "@crema/constants/defaultConfig";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import useTrainingAddEdit from "@crema/hooks/training/useTrainingAddEdit";
-import { categories } from "@crema/hooks/useInit";
+import { subCategories } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
-import { Status } from "@csm/constants/AppEnums";
+import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
 import FormContainer from "@csm/form-components/FormContainer";
+import { Label } from "@csm/form-components/UI.styles";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
-import { Label } from "@csm/form-components/UISelect/UISelect.styles";
 import JoditEditor from "jodit-react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
@@ -43,12 +43,10 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
     },
   });
 
-  const onSubmit: SubmitHandler<any> = async (data: any) => {
-    console.log(data);
-    //TODO handle form data
+  const onSubmit: SubmitHandler<any> = async (data) => {
     addEditTraining({
       ...data,
-      link_thumbnail: data.link_thumbnail ?? getThumbnailImg(data.link_URL),
+      link_thumbnail: data.link_thumbnail || getThumbnailImg(data.link_URL),
       sub_categories: data.sub_categories.map((item) => ({
         id: item,
       })),
@@ -160,7 +158,6 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                 />
                 <Controller
                   name="object_train"
-                  rules={{ required: "Đối tượng đào tạo không được để trống" }}
                   control={control}
                   render={({ field, fieldState }) => (
                     <UIInput
@@ -181,7 +178,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                     <UISelect
                       fieldState={fieldState}
                       name="sub_categories"
-                      options={categories.value.map((item) => ({
+                      options={subCategories.value.map((item) => ({
                         value: item.id,
                         label: item.name,
                       }))}
@@ -210,6 +207,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                         },
                       ]}
                       label={messages["common.status"].toString()}
+                      renderValue={(value) => mapStatus[value as Status].text}
                       {...field}
                     />
                   )}
@@ -248,6 +246,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                 control={control}
                 render={({ field }) => (
                   <Box
+                    id="joditEditor"
                     sx={{
                       width: "100%",
                     }}

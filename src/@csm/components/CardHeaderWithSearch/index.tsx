@@ -2,6 +2,7 @@ import AppSearchBar from "@crema/components/AppSearchBar";
 import AppsPagination from "@crema/components/AppsPagination";
 import { PER_PAGE } from "@csm/constants/AppConstant";
 import { Box, Hidden } from "@mui/material";
+import { useIntl } from "react-intl";
 
 type CardTableHeaderProps = {
   onSearch: (e: string) => void;
@@ -20,6 +21,7 @@ const CardTableHeader: React.FC<CardTableHeaderProps> = ({
   onPageChange,
   trailingButton,
 }) => {
+  const { messages } = useIntl();
   return (
     <Box
       sx={{
@@ -30,7 +32,7 @@ const CardTableHeader: React.FC<CardTableHeaderProps> = ({
     >
       <Box sx={{ mr: 3 }}>
         <AppSearchBar
-          placeholder="Search here"
+          placeholder={messages["common.search"] as string}
           onChange={(
             e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
           ) => onSearch(e.target.value)}

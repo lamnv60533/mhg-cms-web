@@ -2,38 +2,49 @@ import AppAnimate from "@crema/components/AppAnimate";
 import AppLoader from "@crema/components/AppLoader";
 import AppsContainer from "@crema/components/AppsContainer";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import useCommonGetList from "@crema/hooks/useCommonGetList";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
+import CategoryFilter from "@csm/components/CategoryFilter";
+import { CampaignProcessStatus } from "@csm/constants/AppEnums";
+import { CampaignItem } from "@csm/constants/AppInterfaces";
 import { Box, Typography } from "@mui/material";
-import { batch } from "@preact/signals-react";
+import { batch, useSignal } from "@preact/signals-react";
 import { useState } from "react";
 import { BsPlusLg } from "react-icons/bs";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
-// import TrainingCellItem from "./TrainingCellItem";
-import useCommonGetList from "@crema/hooks/useCommonGetList";
-import CategoryFilter from "@csm/components/CategoryFilter";
-import { TrainingItem } from "@csm/constants/AppInterfaces";
+import CampaignCell from "./CampaignCell";
 
-const Training = () => {
+const Campaign = () => {
   const navigate = useNavigate();
   const { messages } = useIntl();
-  const [selectedItem, setSelectedItem] = useState(-1);
-  const { loading, data, total, page, category, handleRemove } =
-    useCommonGetList<TrainingItem>({
-      url: "/training",
+  const [selectedItem, setSelectedItem] = useState<string>(
+    CampaignProcessStatus.ALL
+  );
+  const campaignProcessStatus = useSignal<string>(CampaignProcessStatus.ALL);
+
+  const { loading, data, total, page, handleRemove, handleUpdateStatus } =
+    useCommonGetList<CampaignItem>({
+      url: "/campaigns",
+      additionalParams: {
+        type:
+          campaignProcessStatus.value === CampaignProcessStatus.ALL
+            ? undefined
+            : campaignProcessStatus.value,
+      },
     });
-  const handleButtonClick = (item: number) => {
+
+  const handleButtonClick = (item: string) => {
     batch(() => {
-      category.value = item;
+      campaignProcessStatus.value = item;
       page.value = 0;
     });
     setSelectedItem(item);
   };
-
   return (
     <AppAnimate animation="transition.slideUpIn" delay={200}>
-      <AppsContainer title={messages["sidebar.data.training"] as string}>
+      <AppsContainer title={messages["sidebar.data.campaign"] as string}>
         <AppsHeader>
           <Box width="100%" display="flex" flexDirection="column">
             <CardTableHeader
@@ -47,7 +58,7 @@ const Training = () => {
               totalProducts={total}
               page={page.value}
               trailingButton={
-                <ButtonRound onClick={() => navigate("/training/add")}>
+                <ButtonRound onClick={() => navigate("/campaign/add")}>
                   <BsPlusLg
                     style={{
                       marginRight: 5,
@@ -61,6 +72,14 @@ const Training = () => {
               }
             />
             <CategoryFilter
+              categoriesList={Object.values(CampaignProcessStatus).map(
+                (item) => ({
+                  id: item,
+                  name: messages[
+                    `campaign.filter.${item.toLocaleLowerCase()}`
+                  ] as string,
+                })
+              )}
               selectedItem={selectedItem}
               handleButtonClick={handleButtonClick}
             />
@@ -82,12 +101,12 @@ const Training = () => {
             }}
           >
             {data?.map((item) => (
-              <Box key={item.id} />
-              //   <TrainingCellItem
-              //     key={item.id}
-              //     item={item}
-              //     onDelete={handleRemove}
-              //   />
+              <CampaignCell
+                key={item.id}
+                item={item}
+                onDelete={handleRemove}
+                onActive={handleUpdateStatus}
+              />
             ))}
           </Box>
         )}
@@ -96,4 +115,4 @@ const Training = () => {
   );
 };
 
-export default Training;
+export default Campaign;

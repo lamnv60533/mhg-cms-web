@@ -9,7 +9,7 @@ export type ProductDataInterface = {
   SKU?: string;
   description?: string;
   price?: string;
-  unit?: string;
+  unit?: string | number;
   category?: string; // Category;
   subCategory?: string;
   note?: string;
@@ -17,4 +17,13 @@ export type ProductDataInterface = {
   unitName?: string;
   unitCode?: string;
   img?: string;
+  imagesList?: string[];
+  packaging?: string;
+  ingredients?: string;
+  usageInstructions?: string;
+  storageInstructions?: string;
+  expiryDate?: string;
+  warningInfo?: string;
+  shippingInfo?: string;
+  type?: string;
 };

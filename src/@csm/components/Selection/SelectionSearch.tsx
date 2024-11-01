@@ -1,26 +1,31 @@
-// src/modules/settingPages/components/UISelectSearch/index.tsx
 import { useAutocomplete } from "@mui/base/useAutocomplete";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { Box } from "@mui/material";
-import { Controller, useFormContext } from "react-hook-form";
-import { Label, Input, Listbox } from "./selection.styles";
+import { InputProps } from "@mui/material";
+import { Box } from "@mui/system";
+import { FieldError } from "react-hook-form";
+import { Input, Label, Listbox } from "./selection.styles";
 
-interface SelectionSearch {
-  name: string;
-  label: string;
-  placeholder: string;
-  options: { title: string; value: string }[];
-  rules?: any; // Add rules prop to the interface
-}
-
-export default function UISelectSearch({
-  name,
+export default function SelectionSearch({
   label,
   placeholder,
   options,
-  rules, // Destructure rules prop
-}: SelectionSearch) {
-  const { control } = useFormContext();
+  field,
+  fieldState,
+  isAsterisk,
+  onClick,
+}: {
+  label: string;
+  placeholder?: string;
+  options: {
+    title: string;
+    value: string | number;
+  }[];
+  field: Omit<InputProps, "ref" | "size" | "defaultValue"> & {
+    value?: string | number;
+  };
+  fieldState?: { error?: FieldError };
+  isAsterisk?: boolean;
+  onClick?: (value: { value: string | number; title: string }) => void;
+}) {
   const {
     getRootProps,
     getInputLabelProps,
@@ -29,73 +34,60 @@ export default function UISelectSearch({
     getOptionProps,
     groupedOptions,
   } = useAutocomplete({
-    id: "use-autocomplete-demo",
-    options: options,
-    getOptionLabel: (option) => option.title,
+    options: { ...options },
+    getOptionLabel: (option: { title: string }) => option.title,
   });
 
   return (
-    <Controller
-      name={name}
-      control={control}
-      rules={rules} // Pass rules to the Controller
-      render={({ field, fieldState }) => (
-        <Box position={"relative"}>
-          <Box {...getRootProps()}>
-            <Label {...getInputLabelProps()}>{label}</Label>
-            <Box position={"relative"}>
-              <Input
-                {...getInputProps()}
-                placeholder={placeholder}
-                value={
-                  options.find((option) => option.value === field.value)?.title || ""
-                }
-                onChange={(event) => {
-                  field.onChange(event);
-                  getInputProps().onChange(event);
-                }}
-              />
-              <Box
-                sx={{
-                  position: "absolute",
-                  right: "8px",
-                  top: "50%",
-                  transform: "translateY(-50%)",
-                  pointerEvents: "none",
-                }}
-              >
-                <KeyboardArrowDownIcon sx={{ color: "#959FA3" }} />
-              </Box>
-            </Box>
-          </Box>
-          {groupedOptions.length > 0 ? (
-            <Listbox {...getListboxProps()}>
-              {(groupedOptions as typeof options).map((option, index) => {
-                const { key, ...optionProps } = getOptionProps({
-                  option,
-                  index,
-                });
-                return (
-                  <li
-                    key={key}
-                    {...optionProps}
-                    onClick={() => {
-                      field.onChange(option.value);
-                    }}
-                  >
-                    {option.title}
-                  </li>
-                );
-              })}
-            </Listbox>
-          ) : null}
-          {fieldState.error && (
-            <Box component={"span"} style={{ color: "red", fontSize: "12px" }}>
-              {fieldState.error.message}
-            </Box>
+    <Box position="relative">
+      <Box {...getRootProps()}>
+        <Label {...getInputLabelProps()}>
+          {label}
+          {isAsterisk && (
+            <span style={{ color: "var(--text-color4)" }}> (*)</span>
           )}
+        </Label>
+        <Input
+          {...getInputProps()}
+          placeholder={placeholder}
+          value={options.find((option) => option.value === field.value)?.title}
+          onChange={(event) => {
+            field.onChange(event);
+            getInputProps().onChange(event);
+          }}
+        />
+      </Box>
+      {fieldState?.error && (
+        <Box component={"span"} style={{ color: "red", fontSize: "12px" }}>
+          {fieldState?.error.message}
         </Box>
       )}
-    />
+      {groupedOptions.length > 0 ? (
+        <Listbox {...getListboxProps()}>
+          {(groupedOptions as typeof options).map((option, index) => {
+            const { ...optionProps } = getOptionProps({ option, index });
+            return (
+              <li
+                key={option.value}
+                {...optionProps}
+                onClick={(e) => {
+                  onClick &&
+                    onClick({ value: option.value, title: option.title });
+                }}
+                onKeyDown={(e) => {
+                  console.log(e.key);
+                  if (e.key === "Enter") {
+                    onClick &&
+                      onClick({ value: option.value, title: option.title });
+                  }
+                }}
+              >
+                {option.title}
+              </li>
+            );
+          })}
+        </Listbox>
+      ) : null}
+    </Box>
   );
 }

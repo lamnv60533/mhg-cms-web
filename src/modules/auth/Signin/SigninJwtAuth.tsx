@@ -1,175 +1,146 @@
-import Button from "@mui/material/Button";
-import { Checkbox } from "@mui/material";
-import { Form, Formik } from "formik";
-import * as yup from "yup";
-
 import AppInfoView from "@crema/components/AppInfoView";
-import { Link, useNavigate } from "react-router-dom";
-import Box from "@mui/material/Box";
-import IntlMessages from "@crema/helpers/IntlMessages";
-import { useIntl } from "react-intl";
-import AppTextField from "@crema/components/AppFormComponents/AppTextField";
-import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 import { Fonts } from "@crema/constants/AppEnums";
+import IntlMessages from "@crema/helpers/IntlMessages";
+import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import UIInput from "@csm/form-components/UIInput";
+import { Typography } from "@mui/material";
+import Box from "@mui/material/Box";
+import { Controller, FormProvider, useForm } from "react-hook-form";
+import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
 import AuthWrapper from "../AuthWrapper";
+import ArrowRight from "/src/assets/login/Vector.svg";
 
 const SigninJwtAuth = () => {
   const navigate = useNavigate();
   const { signInUser } = useJWTAuthActions();
   const { messages } = useIntl();
 
+  const methods = useForm({
+    defaultValues: {
+      email: "crema.demo@gmail.com",
+      password: "Pass@1!@all",
+    },
+  });
+
   const onGoToForgetPassword = () => {
     navigate("/forget-password");
   };
 
-  const validationSchema = yup.object({
-    email: yup
-      .string()
-      .email(String(messages["validation.emailFormat"]))
-      .required(String(messages["validation.emailRequired"])),
-    password: yup
-      .string()
-      .required(String(messages["validation.passwordRequired"])),
-  });
+  const onSubmit = (data: any) => {
+    signInUser({
+      email: data.email,
+      password: data.password,
+    });
+  };
 
   return (
     <AuthWrapper>
-      <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-        <Box sx={{ flex: 1, display: "flex", flexDirection: "column", mb: 5 }}>
-          <Formik
-            validateOnChange={true}
-            initialValues={{
-              email: "crema.demo@gmail.com",
-              password: "Pass@1!@all",
-            }}
-            validationSchema={validationSchema}
-            onSubmit={(data, { setSubmitting }) => {
-              setSubmitting(true);
-              signInUser({
-                email: data.email,
-                password: data.password,
-              });
-              setSubmitting(false);
-            }}
-          >
-            {({ isSubmitting }) => (
-              <Form style={{ textAlign: "left" }} noValidate autoComplete="off">
-                <Box sx={{ mb: { xs: 5, xl: 8 } }}>
-                  <AppTextField
-                    placeholder={messages["common.email"] as string}
-                    name="email"
-                    label={<IntlMessages id="common.email" />}
-                    variant="outlined"
-                    sx={{
-                      width: "100%",
-                      "& .MuiInputBase-input": {
-                        fontSize: 14,
-                      },
-                    }}
-                  />
-                </Box>
-
-                <Box sx={{ mb: { xs: 3, xl: 4 } }}>
-                  <AppTextField
-                    type="password"
-                    placeholder={messages["common.password"] as string}
-                    label={<IntlMessages id="common.password" />}
-                    name="password"
-                    variant="outlined"
-                    sx={{
-                      width: "100%",
-                      "& .MuiInputBase-input": {
-                        fontSize: 14,
-                      },
-                    }}
-                  />
-                </Box>
-
-                <Box
-                  sx={{
-                    mb: { xs: 3, xl: 4 },
-                  }}
-                >
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                    }}
-                  >
-                    <Checkbox color="primary" sx={{ ml: -3 }} id="rememberMe" />
-                    <Box
-                      aria-labelledby="rememberMe"
-                      component="span"
-                      sx={{
-                        color: "grey.700",
-                      }}
-                    >
-                      <IntlMessages id="common.rememberMe" />
-                    </Box>
-                  </Box>
-                  <Box
-                    component="span"
-                    sx={{
-                      color: (theme) => theme.palette.primary.main,
-                      fontWeight: Fonts.SEMI_BOLD,
-                      cursor: "pointer",
-                      display: "block",
-                      textAlign: "right",
-                    }}
-                    onClick={onGoToForgetPassword}
-                  >
-                    <IntlMessages id="common.forgetPassword" />
-                  </Box>
-                </Box>
-
-                <div>
-                  <Button
-                    variant="contained"
-                    color="primary"
-                    type="submit"
-                    disabled={isSubmitting}
-                    sx={{
-                      minWidth: 160,
-                      fontWeight: Fonts.REGULAR,
-                      fontSize: 16,
-                      textTransform: "capitalize",
-                      padding: "4px 16px 8px",
-                    }}
-                  >
-                    <IntlMessages id="common.login" />
-                  </Button>
-                </div>
-              </Form>
-            )}
-          </Formik>
-        </Box>
-
-        <Box
+      <Box sx={{ mt: "48px" }}>
+        <Typography
           sx={{
-            color: "grey.700",
+            fontWeight: Fonts.REGULAR,
+            color: "rgba(0, 0, 0, 0.5)",
           }}
         >
-          <span style={{ marginRight: 4 }}>
-            <IntlMessages id="common.dontHaveAccount" />
-          </span>
-          <Box
-            component="span"
-            sx={{
-              fontWeight: Fonts.SEMI_BOLD,
-              "& a": {
-                color: (theme) => theme.palette.primary.main,
-                textDecoration: "none",
-              },
-            }}
-          >
-            <Link to="/signup">
-              <IntlMessages id="common.signup" />
-            </Link>
-          </Box>
-        </Box>
+          <IntlMessages id="login.welcome" />
+        </Typography>
+        <Typography sx={{ fontWeight: Fonts.SEMI_BOLD, fontSize: "50px" }}>
+          <IntlMessages id="login.title" />
+        </Typography>
 
-        <AppInfoView />
+        <Box sx={{ mb: { xs: 3, xl: 4 }, mt: "55px" }}>
+          <FormProvider {...methods}>
+            <Box
+              component="form"
+              onSubmit={methods.handleSubmit(onSubmit)}
+              bgcolor={"#fff"}
+            >
+              <Controller
+                name="email"
+                control={methods.control}
+                rules={{
+                  required: String(messages["validation.emailRequired"]),
+                  pattern: {
+                    value: /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/,
+                    message: String(messages["validation.emailFormat"]),
+                  },
+                }}
+                render={({ field, fieldState }) => (
+                  <Box sx={{ mb: "20px" }}>
+                    <UIInput
+                      label={`${messages["login.username.title"] as string}`}
+                      placeholder={`${messages["login.username.placeholder"]}`}
+                      fieldState={fieldState}
+                      field={field}
+                      disabled={false}
+                    />
+                  </Box>
+                )}
+              />
+              <Controller
+                name="password"
+                control={methods.control}
+                defaultValue=""
+                rules={{
+                  required: String(messages["validation.passwordRequired"]),
+                }}
+                render={({ field, fieldState }) => (
+                  <Box position={"relative"} sx={{ mb: "40px" }}>
+                    <Typography
+                      position={"absolute"}
+                      sx={{
+                        right: 0,
+                        opacity: 0.5,
+                        fontWeight: Fonts.LIGHT,
+                        fontSize: "14px",
+                        cursor: "pointer",
+                        zIndex: 1,
+                        "&:hover": {
+                          textDecoration: "underline",
+                        },
+                      }}
+                      onClick={onGoToForgetPassword}
+                    >
+                      <IntlMessages id="common.forgetPassword" />
+                    </Typography>
+                    <UIInput
+                      label={`${messages["login.password.title"] as string}`}
+                      placeholder={`${messages["login.password.placeholder"]}`}
+                      fieldState={fieldState}
+                      field={field}
+                      type="password"
+                      disabled={false}
+                    />
+                  </Box>
+                )}
+              />
+
+              <ButtonRound
+                onClick={methods.handleSubmit(onSubmit)}
+                customVariant="primary"
+                sx={{
+                  variant: "contained",
+                  backgroundColor: "rgba(244, 116, 88, 1)",
+                  color: "rgba(255, 255, 255, 1)",
+                  p: "14px 26px",
+                  mt: "40px",
+                  borderRadius: "23px",
+                  display: "flex",
+                  margin: "auto",
+                }}
+              >
+                <Typography sx={{ marginRight: "13px" }}>
+                  <IntlMessages id="login.button" />
+                </Typography>
+                <img src={ArrowRight} alt="" />
+              </ButtonRound>
+            </Box>
+          </FormProvider>
+        </Box>
       </Box>
+      <AppInfoView />
     </AuthWrapper>
   );
 };

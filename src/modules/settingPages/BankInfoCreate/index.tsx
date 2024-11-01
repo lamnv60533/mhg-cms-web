@@ -1,18 +1,18 @@
-import { Fonts } from "@crema/constants/AppEnums"
-import IntlMessages from "@crema/helpers/IntlMessages"
-import ButtonRound from "@csm/components/Button/ButtonRound"
-import SelectionSearch from "@csm/components/Selection/SelectionSearch"
-import { Box } from "@mui/material"
-import { Controller, FormProvider, useForm } from "react-hook-form"
-import { useIntl } from "react-intl"
-import { useNavigate } from "react-router-dom"
-import UIInput from "../../../@csm/form-components/UIInput"
-import UISelect from "../../../@csm/form-components/UISelect"
-import { bankList } from "../../../utils/constant"
+import { Fonts } from "@crema/constants/AppEnums";
+import IntlMessages from "@crema/helpers/IntlMessages";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import SelectionSearch from "@csm/components/Selection/SelectionSearch";
+import { Box } from "@mui/material";
+import { Controller, FormProvider, useForm } from "react-hook-form";
+import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
+import UIInput from "../../../@csm/form-components/UIInput";
+import UISelect from "../../../@csm/form-components/UISelect";
+import { bankList } from "../../../utils/constant";
 
 const BankInfoCreate = () => {
-  const { messages } = useIntl()
-  const navigate = useNavigate()
+  const { messages } = useIntl();
+  const navigate = useNavigate();
   const methods = useForm({
     defaultValues: {
       bank: "",
@@ -21,15 +21,15 @@ const BankInfoCreate = () => {
       status: "",
       note: "",
     },
-  })
+  });
 
   const handleBack = () => {
-    navigate(-1)
-  }
+    navigate(-1);
+  };
 
   const onSubmit = (data) => {
-    console.log(data)
-  }
+    console.log(data);
+  };
 
   return (
     <>
@@ -74,7 +74,9 @@ const BankInfoCreate = () => {
             control={methods.control}
             render={({ field, fieldState }) => (
               <SelectionSearch
-                name="bank"
+                isAsterisk={true}
+                field={field}
+                fieldState={fieldState}
                 label={`${messages["settings.bank.bank"]}`}
                 placeholder={messages["settings.bank.bank"] as string}
                 options={bankList}
@@ -145,7 +147,7 @@ const BankInfoCreate = () => {
         </Box>
       </FormProvider>
     </>
-  )
-}
+  );
+};
 
-export default BankInfoCreate
+export default BankInfoCreate;

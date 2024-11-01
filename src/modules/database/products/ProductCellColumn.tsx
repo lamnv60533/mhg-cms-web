@@ -1,22 +1,16 @@
 import { ProductDataInterface } from "@crema/types/models/products/Products";
 import { Avatar, Box, Link } from "@mui/material";
-import { useNavigate } from "react-router-dom";
 
 const ProductCellColumn = ({ data }: { data: ProductDataInterface }) => {
-  const navigate = useNavigate();
   return (
     <Box
       display="flex"
       alignItems="center"
-      sx={{
-        cursor: "pointer",
-      }}
       maxHeight={"100%"}
       width={"fit-content"}
-      onClick={() => navigate(`/products/product-info/${data.id}`)}
     >
       <Avatar
-        src="https://example.com/non-existing-image.jpg"
+        src={data.img}
         alt="Profile Image"
         sx={{ width: 50, height: 50, objectFit: "cover", mr: 2 }}
       >

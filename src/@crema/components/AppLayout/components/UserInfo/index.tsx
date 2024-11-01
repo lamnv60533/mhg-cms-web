@@ -1,5 +1,7 @@
 import { Fonts } from "@crema/constants/AppEnums";
+import IntlMessages from "@crema/helpers/IntlMessages";
 import { useAuthMethod, useAuthUser } from "@crema/hooks/AuthHooks";
+import { LogoutOutlined } from "@mui/icons-material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { Box } from "@mui/material";
 import Avatar from "@mui/material/Avatar";
@@ -17,6 +19,7 @@ const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
   const { logout } = useAuthMethod();
   const { user } = useAuthUser();
   const navigate = useNavigate();
+  console.log("user", user);
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 
@@ -121,7 +124,7 @@ const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
               color: "inherit",
             }}
           >
-            System Manager
+            {user?.userName}
           </Box>
         </Box>
       </Box>
@@ -141,14 +144,19 @@ const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
         }}
       >
         <MenuItem
-          onClick={() => {
-            handleClose();
-            navigate("/my-account");
+          sx={{
+            color: "text.active",
           }}
+          onClick={logout}
         >
-          My account
+          <LogoutOutlined
+            sx={{
+              mr: 2,
+              color: "text.active",
+            }}
+          />
+          <IntlMessages id="common.logout" />
         </MenuItem>
-        <MenuItem onClick={logout}>Logout</MenuItem>
       </Menu>
     </>
   );

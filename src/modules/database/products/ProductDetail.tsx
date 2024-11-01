@@ -4,51 +4,131 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import { Fonts } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
+import useProductDetail from "@crema/hooks/products/useProductDetail";
 import { ProductDataInterface } from "@crema/types/models/products/Products";
+import ButtonRound from "@csm/components/Button/ButtonRound";
 import ImageSlider from "@csm/components/ImageSlider";
-import InfoContainer from "@csm/components/InfoContainer";
-import { Box, Divider, Typography } from "@mui/material";
+import { Status } from "@csm/constants/AppEnums";
+import { Box, Button, Divider, Typography } from "@mui/material";
+import { useSignal } from "@preact/signals-react";
+import { cloneDeep } from "lodash";
+import { useEffect } from "react";
+import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import "slick-carousel/slick/slick-theme.css";
 import "slick-carousel/slick/slick.css";
+import DescDetail from "./components/DescDetail";
+import InfoDetail from "./components/InfoDetail";
+import uploadIcon from "/assets/images/UploadSimple.svg";
 
 const ProductDetail = () => {
   const { messages } = useIntl();
   const navigator = useNavigate();
-  const orderData: ProductDataInterface = {
-    id: 1,
-    name: "Sản phẩm 1",
-    stockNumber: "123456",
-    SKU: "SP-01",
-    description: "Apple iPhone 11 Pro Max",
-    price: (20000).toLocaleString(),
-    category: "Bánh mì",
-    subCategory: "Đồ ăn nhanh",
-    unit: "Gói",
+  const {
+    data: productProd,
+    units,
+    updateProduct,
+    tempImageList,
+  } = useProductDetail();
+  const imageIndex = useSignal<number>(0);
+  // Handle file upload
+  const handleImageChange = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      tempImageList.value = [
+        ...tempImageList.value,
+        {
+          images: URL.createObjectURL(file),
+          blobs: file,
+        },
+      ];
+      imageIndex.value = tempImageList.value.length;
+    }
+  };
+
+  const methods = useForm<ProductDataInterface>({
+    defaultValues: {
+      SKU: productProd.SKU,
+      name: productProd?.name,
+      source: productProd?.source,
+      type: productProd?.type,
+      category: productProd?.category,
+      subCategory: productProd?.subCategory,
+      unit: productProd?.unit ?? "",
+      status: productProd?.status ?? Status.active,
+      description: productProd?.description,
+      ingredients: productProd?.ingredients,
+      usageInstructions: productProd?.usageInstructions,
+      storageInstructions: productProd?.storageInstructions,
+      packaging: productProd?.packaging,
+      expiryDate: productProd?.expiryDate,
+      warningInfo: productProd?.warningInfo,
+      shippingInfo: productProd?.shippingInfo,
+      price: productProd?.price,
+    },
+  });
+
+  useEffect(() => {
+    if (productProd)
+      methods.reset({
+        ...productProd,
+        unit: productProd.unit ? productProd.unit : undefined,
+      });
+  }, [productProd]);
+
+  const onSubmit: SubmitHandler<ProductDataInterface> = async (data) => {
+    updateProduct(data);
   };
 
   return (
     <AppAnimate animation="transition.slideUpIn" delay={200}>
+      <Box display={"flex"} justifyContent={"space-between"}>
+        <Box
+          component="h2"
+          sx={{
+            color: "#191B1C",
+            mb: { xs: 4, sm: 4, xl: 6 },
+            fontSize: 20,
+            fontWeight: Fonts.BOLD,
+          }}
+        >
+          <IntlMessages
+            id="sidebar.ecommerce.productDetail"
+            onBack={() => navigator(-1)}
+          />
+        </Box>
+        <Box display={"flex"} gap={2}>
+          <ButtonRound onClick={() => navigator(-1)} customVariant="secondary">
+            {messages["common.cancel"] as string}
+          </ButtonRound>
+          <ButtonRound
+            onClick={methods.handleSubmit(onSubmit)}
+            customVariant="primary"
+          >
+            {messages["common.save"] as string}
+          </ButtonRound>
+        </Box>
+      </Box>
       <Box
         component="h2"
         sx={{
-          mb: 4,
           fontSize: 20,
           fontWeight: Fonts.BOLD,
         }}
-      >
-        <IntlMessages
-          id="sidebar.ecommerce.productDetail"
-          onBack={() => navigator(-1)}
-        />
-      </Box>
+      ></Box>
       <AppsContainer
+        fullView
+        sxStyle={{
+          margin: {
+            xl: -7,
+          },
+        }}
         title={messages["sidebar.data.ProductDetailInfo"] as string}
       >
         <AppsHeader>
           <Typography fontSize={20} fontWeight={Fonts.SEMI_BOLD}>
-            {orderData.name}
+            {productProd?.name}
           </Typography>
         </AppsHeader>
         <AppsContent
@@ -66,82 +146,93 @@ const ProductDetail = () => {
             p="25px"
             height="100%"
           >
-            <Box width={308}>
+            <Box
+              width={342}
+              flexDirection="column"
+              display="flex"
+              alignItems="center"
+            >
               <ImageSlider
+                index={imageIndex.value}
+                afterChange={(index) => (imageIndex.value = index)}
                 images={[
-                  "https://d11xfkb8em09wa.cloudfront.net/h6.png",
-                  "https://d11xfkb8em09wa.cloudfront.net/h5.png",
+                  productProd?.img,
+                  ...tempImageList.value.map((item) => item.images ?? item.url),
                 ]}
               />
-            </Box>
-            <Box flex={1} display="flex" flexDirection="column">
-              <InfoContainer
-                title="Thông tin chung"
-                items={[
-                  {
-                    name: "Nguồn gốc",
-                    value: "Vũng Tàu - Việt Nam",
-                  },
-                  {
-                    name: "Quy cách đóng gói",
-                    value:
-                      "Đóng gói 500gr/gói. Hút chân không.\r\nKhông chất bảo quản.\r\n1 kg chả đủ khẩu phần ăn cho 5 người lớn cho 1 bữa",
-                  },
-                  {
-                    name: "Loại sản phẩm",
-                    value: "Loại sản phẩm",
-                  },
-                  {
-                    name: "Ngành hàng",
-                    value: "Đồ ăn nhanh",
-                  },
-                  {
-                    name: "Ngành hàng con",
-                    value: "Bánh mì",
-                  },
-                ]}
-              />
-              <Divider
-                orientation="horizontal"
+              <Button
+                variant="outlined"
+                component="label"
                 sx={{
-                  marginY: "20px",
+                  mb: 2,
+                  mt: "16px",
+                  width: "292px",
+                  height: "46px",
+                  border: "1.5px solid var(--bg-color4)",
+                  color: "var(--bg-color4)",
+                  borderRadius: "160px",
                 }}
-                flexItem
-              />
-              <InfoContainer
-                paddingBottom="25px"
-                title="Mô tả sản phẩm"
-                items={[
-                  {
-                    name: "Thành phần",
-                    value:
-                      "Cá biển (cá mối) 98%, dầu thực vật, hành tím, muối, đường, tỏi, tiêu, chất điều vị (INS 621).",
+                disabled={tempImageList.value.length >= 4}
+                startIcon={<img src={uploadIcon} alt="upload icon" />}
+              >
+                <IntlMessages id="superAdmin.user.add.imageUpload" />
+                <input
+                  type="file"
+                  accept="image/*"
+                  hidden
+                  onChange={handleImageChange}
+                />
+              </Button>
+              <Button
+                sx={{
+                  mb: 2,
+                  mt: "16px",
+                  width: "292px",
+                  height: "46px",
+                  borderRadius: "160px",
+                  backgroundColor: "#FDEDED",
+                  color: "#E84646",
+                  "&:hover": {
+                    backgroundColor: "#FDEDED",
+                    color: "#E84646",
                   },
-                  {
-                    name: "Hướng dẫn sử dụng",
-                    value: "Chiên hoặc hấp chín trước khi sử dụng.",
-                  },
-                  {
-                    name: "Hướng dẫn bảo quản",
-                    value:
-                      "Bảo quản ở nhiệt độ -5 C – 0 C, tránh ánh nắng trực tiếp.",
-                  },
-                  {
-                    name: "Hạn sử dụng",
-                    value: "30 ngày kể từ ngày sản xuất.",
-                  },
-                  {
-                    name: "Thông tin cảnh báo",
-                    value: "Không sử dụng sản phẩm quá hạn sử dụng.",
-                  },
-                  {
-                    name: "Thông tin giao hàng",
-                    value:
-                      "Thứ 2 - Thứ 6, \r\nChỉ giao nội thành HCM trong giờ hành chính",
-                  },
-                ]}
-              />
+                }}
+                disabled={imageIndex.value === 0}
+                onClick={() => {
+                  const newList = cloneDeep(tempImageList.value);
+                  newList.splice(imageIndex.value - 1, 1);
+                  tempImageList.value = cloneDeep(newList);
+                }}
+              >
+                <IntlMessages id="common.deleteImg" />
+              </Button>
+              <Box
+                p="16px"
+                component={"span"}
+                mt="24px"
+                fontSize="14px"
+                width="100%"
+                textAlign="center"
+              >
+                <b>{messages["superAdmin.user.add.note"] as string}</b>
+                {messages["superAdmin.user.add.imageNote"] as string}
+              </Box>
             </Box>
+
+            <FormProvider {...methods}>
+              <Box flex={1}>
+                <InfoDetail methods={methods} unitsOptions={units} />
+                <Divider
+                  orientation="horizontal"
+                  sx={{
+                    marginY: "20px",
+                  }}
+                  flexItem
+                />
+
+                <DescDetail methods={methods} />
+              </Box>
+            </FormProvider>
           </Box>
         </AppsContent>
       </AppsContainer>
