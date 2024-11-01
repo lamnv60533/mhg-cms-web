@@ -188,7 +188,9 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       });
       navigate("/survey-info");
     } catch (error) {
-      console.error(error);
+      infoViewActionsContext.showMessage({
+        message: "Có lỗi xảy ra",
+      });
     }
   };
 
