@@ -1,4 +1,3 @@
-import AppConfirmDialog from "@crema/components/AppConfirmDialog";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import ButtonRound from "@csm/components/Button/ButtonRound";
@@ -23,7 +22,6 @@ const PreviewCampaign = ({
 }) => {
   const infoViewActionsContext = useInfoViewActionsContext();
   const [open, setOpen] = useState(false);
-  const [isDeleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const data = useSignal(getData());
   const handleOpen = () => {
     data.value = getData();
@@ -46,13 +44,6 @@ const PreviewCampaign = ({
 
   return (
     <Box>
-      <AppConfirmDialog
-        open={isDeleteDialogOpen}
-        onDeny={setDeleteDialogOpen}
-        onConfirm={() => setDeleteDialogOpen(false)}
-        title={<IntlMessages id="contactApp.deleteContact" />}
-        dialogTitle={<IntlMessages id="common.deleteItem" />}
-      />
       <ButtonRound onClick={handleOpen}>Xem trước</ButtonRound>
       <Modal
         open={open}
