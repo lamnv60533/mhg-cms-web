@@ -1,28 +1,31 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
-import IntlMessages from "@crema/helpers/IntlMessages";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import { CampaignItem, TrainingItem } from "@csm/constants/AppInterfaces";
 import { SurveyInfoTable } from "@csm/types/survey/SurveyType";
-import { Box, Divider, Modal, Typography } from "@mui/material";
+import { ButtonProps } from "@mui/material";
 import { useSignal } from "@preact/signals-react";
-import { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { UseFormGetValues } from "react-hook-form";
-import ReactPlayer from "react-player";
-import { getThumbnailImg } from "../../../../utils/helper";
-import QuestionSelectCell from "./QuestionSelectCell";
+import PreviewModal from "./PreviewModal";
 
 const PreviewCampaign = ({
   getData,
   training,
   survey,
+  ref,
+  defaultData,
+  buttonProps,
 }: {
   training: TrainingItem[];
   survey: SurveyInfoTable[];
-  getData: UseFormGetValues<CampaignItem>;
+  defaultData?: CampaignItem;
+  getData?: UseFormGetValues<CampaignItem>;
+  ref?: React.RefObject<HTMLButtonElement>;
+  buttonProps?: ButtonProps;
 }) => {
   const infoViewActionsContext = useInfoViewActionsContext();
   const [open, setOpen] = useState(false);
-  const data = useSignal(getData());
+  const data = useSignal(defaultData ?? getData());
   const handleOpen = () => {
     data.value = getData();
     if (data.value.trainingId || data.value.surveyId) {
@@ -43,124 +46,17 @@ const PreviewCampaign = ({
   }, [data.value.surveyId, survey]);
 
   return (
-    <Box>
-      <ButtonRound onClick={handleOpen}>Xem trước</ButtonRound>
-      <Modal
+    <>
+      <ButtonRound {...buttonProps} ref={ref} onClick={handleOpen}>
+        Xem trước
+      </ButtonRound>
+      <PreviewModal
         open={open}
-        onClose={handleClose}
-        aria-labelledby="modal-title"
-        aria-describedby="modal-description"
-      >
-        <Box
-          sx={{
-            position: "absolute",
-            top: "50%",
-            left: "50%",
-            transform: "translate(-50%, -50%)",
-            width: 493,
-            maxHeight: "80vh",
-            overflowY: "auto",
-            bgcolor: "background.paper",
-            boxShadow: 24,
-            borderRadius: "10px",
-          }}
-        >
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              borderBottom: "1px solid #ccc",
-              px: "24px",
-              py: "15px",
-            }}
-          >
-            <Typography id="modal-title" variant="h4">
-              Xem trước
-            </Typography>
-          </Box>
-          <Box
-            flexDirection="column"
-            display="flex"
-            alignItems={"center"}
-            justifyContent="center"
-            p={"24px"}
-          >
-            {trainingItem && (
-              <>
-                <ReactPlayer
-                  controls={false}
-                  width={445}
-                  height={241}
-                  light={
-                    trainingItem.link_thumbnail ??
-                    getThumbnailImg(trainingItem.link_URL)
-                  }
-                  url={trainingItem.link_URL}
-                />
-                <Box flexDirection="column" display="flex" width="100%">
-                  <Typography
-                    fontSize={19}
-                    fontWeight={600}
-                    alignSelf="center"
-                    sx={{ my: "16px" }}
-                  >
-                    {trainingItem.name}
-                  </Typography>
-                  <Box
-                    id="joditEditor"
-                    dangerouslySetInnerHTML={{ __html: trainingItem.content }} // Rendering HTML
-                  />
-                </Box>
-              </>
-            )}
-            {surveyItem && (
-              <Box
-                flexDirection="column"
-                alignSelf="flex-start"
-                display="flex"
-                width="100%"
-              >
-                <Typography
-                  color="rgba(218, 37, 29, 1)"
-                  fontSize={16}
-                  fontWeight={700}
-                  sx={{ my: "16px", whiteSpace: "pre-line" }}
-                >
-                  {"Thực hiện khảo sát nhận ngay quà tặng từ Bánh mì Má Hải"}
-                </Typography>
-                <Divider
-                  orientation="horizontal"
-                  sx={{
-                    marginY: "20px",
-                  }}
-                  flexItem
-                />
-                {surveyItem.question_ids.map((question, index) => (
-                  <QuestionSelectCell
-                    key={index}
-                    question={question}
-                    type={question.type}
-                  />
-                ))}
-              </Box>
-            )}
-
-            <ButtonRound
-              style={{
-                marginTop: "20px",
-                width: 207,
-                height: 60,
-              }}
-              onClick={handleClose}
-              customVariant="secondary"
-            >
-              <IntlMessages id="common.close" />
-            </ButtonRound>
-          </Box>
-        </Box>
-      </Modal>
-    </Box>
+        handleClose={handleClose}
+        trainingItem={trainingItem}
+        surveyItem={surveyItem}
+      />
+    </>
   );
 };
 

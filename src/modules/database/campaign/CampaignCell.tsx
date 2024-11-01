@@ -6,12 +6,14 @@ import { Status, mapStatus } from "@csm/constants/AppEnums";
 import { CampaignItem } from "@csm/constants/AppInterfaces";
 import { Box, MenuItem, Typography } from "@mui/material";
 import moment from "moment";
+import { useState } from "react";
 import { BsCalendar2Check, BsClock, BsDatabase, BsEye } from "react-icons/bs";
 import { FormattedMessage } from "react-intl";
 import ReactPlayer from "react-player";
 import { useNavigate } from "react-router-dom";
 import Slider from "react-slick";
 import { getThumbnailImg } from "../../../utils/helper";
+import PreviewModal from "./PreviewCampaign/PreviewModal";
 
 const CampaignCell = ({
   item,
@@ -23,147 +25,154 @@ const CampaignCell = ({
   onActive: (data: CampaignItem, value: Status) => void;
 }) => {
   const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
   return (
-    <Box
-      width={345}
-      height={"fit-content"}
-      borderRadius={"10px"}
-      overflow="hidden"
-      boxShadow={
-        "0px 2px 4px rgba(0, 0, 0, 0.05), 0px 4px 8px rgba(0, 0, 0, 0.05)"
-      }
-    >
-      {item.training?.link_URL && (
-        <MediaSliderContainer
-          sx={{
-            width: "100%",
-            mx: "auto",
-            overflow: "hidden",
-          }}
-        >
-          <Slider {...mediaSliderConfig}>
-            {[item?.training?.link_URL].map((url, index) => (
-              <ReactPlayer
-                key={"video" + index}
-                controls={false}
-                width={345}
-                height={246}
-                light={item?.training?.link_thumbnail ?? getThumbnailImg(url)}
-                url={url}
-              />
-            ))}
-          </Slider>
-        </MediaSliderContainer>
-      )}
-      <Box display="flex" flexDirection="column" px={5}>
-        <Typography fontSize={20} fontWeight={600}>
-          {item.name}
-        </Typography>
-        <Typography paddingY={2} fontSize={15}>
-          {item.descriptions}
-        </Typography>
-        <Box display="flex" alignItems="center" gap={2}>
-          <BsClock
-            size={12}
-            style={{
-              marginTop: 2,
+    <>
+      <Box
+        width={345}
+        height={"fit-content"}
+        borderRadius={"10px"}
+        overflow="hidden"
+        boxShadow={
+          "0px 2px 4px rgba(0, 0, 0, 0.05), 0px 4px 8px rgba(0, 0, 0, 0.05)"
+        }
+      >
+        {item.training?.link_URL && (
+          <MediaSliderContainer
+            sx={{
+              width: "100%",
+              mx: "auto",
+              overflow: "hidden",
             }}
-          />
-          <Typography fontSize={12}>
-            <FormattedMessage
-              id={"campaign.startAt"}
-              values={{
-                time: moment(item.start_date).format("HH:mm"),
+          >
+            <Slider {...mediaSliderConfig}>
+              {[item?.training?.link_URL].map((url, index) => (
+                <ReactPlayer
+                  key={"video" + index}
+                  controls={false}
+                  width={345}
+                  height={246}
+                  light={item?.training?.link_thumbnail ?? getThumbnailImg(url)}
+                  url={url}
+                />
+              ))}
+            </Slider>
+          </MediaSliderContainer>
+        )}
+        <Box display="flex" flexDirection="column" px={5}>
+          <Typography fontSize={20} fontWeight={600}>
+            {item.name}
+          </Typography>
+          <Typography paddingY={2} fontSize={15}>
+            {item.descriptions}
+          </Typography>
+          <Box display="flex" alignItems="center" gap={2}>
+            <BsClock
+              size={12}
+              style={{
+                marginTop: 2,
               }}
             />
-          </Typography>
-        </Box>
-        <Box display="flex" alignItems="center" paddingY={2} gap={2}>
-          <BsCalendar2Check
-            style={{
-              marginTop: 2,
-            }}
-            size={12}
-          />
-          <Typography fontSize={12}>
-            <i>{`${moment(item.start_date).format("YYYY/MM/DD")} - ${moment(item.end_date).format("YYYY/MM/DD")}`}</i>
-          </Typography>
-        </Box>
-        <Box
-          display="flex"
-          height="fit-content"
-          justifyContent="space-between"
-          alignItems="center"
-          pb={3}
-        >
-          <BadgeCustom
-            p={2.5}
-            width="fit-content"
-            color={mapStatus[item.status]?.color}
-            value={mapStatus[item.status].text}
-          />
-          <Box display="flex" alignItems="center" gap={2}>
+            <Typography fontSize={12}>
+              <FormattedMessage
+                id={"campaign.startAt"}
+                values={{
+                  time: moment(item.start_date).format("HH:mm"),
+                }}
+              />
+            </Typography>
+          </Box>
+          <Box display="flex" alignItems="center" paddingY={2} gap={2}>
+            <BsCalendar2Check
+              style={{
+                marginTop: 2,
+              }}
+              size={12}
+            />
+            <Typography fontSize={12}>
+              <i>{`${moment(item.start_date).format("YYYY/MM/DD")} - ${moment(item.end_date).format("YYYY/MM/DD")}`}</i>
+            </Typography>
+          </Box>
+          <Box
+            display="flex"
+            height="fit-content"
+            justifyContent="space-between"
+            alignItems="center"
+            pb={3}
+          >
             <BadgeCustom
               p={2.5}
               width="fit-content"
-              color={"#FFC542"}
-              value={
-                <Box fontSize={12}>
-                  <BsDatabase /> {`${item.point_amount ?? 0} điểm`}
-                </Box>
-              }
+              color={mapStatus[item.status]?.color}
+              value={mapStatus[item.status].text}
             />
-            <MenuAction
-              onEdit={function (): void {
-                navigate(`/campaign/edit`, { state: { selectedProd: item } });
-              }}
-              status={item.status}
-              onDelete={() => onDelete(item.id)}
-              onStop={(value) =>
-                onActive(
-                  {
-                    ...item,
-                    trainingId:
-                      typeof item.trainingId === "string" && item.trainingId
-                        ? {
-                            id: item.trainingId,
-                          }
-                        : undefined,
-                    surveyId:
-                      typeof item.surveyId === "string" && item.surveyId
-                        ? {
-                            id: item.surveyId,
-                          }
-                        : undefined,
-                  },
-                  value
-                )
-              }
-              options={[
-                <MenuItem
-                  sx={{
-                    color: "green",
-                  }}
-                  onClick={() => {
-                    //
-                  }}
-                  disableRipple
-                >
-                  <BsEye
-                    style={{
-                      marginTop: "2px",
-                      width: "20px",
-                      marginRight: "8px",
+            <Box display="flex" alignItems="center" gap={2}>
+              <BadgeCustom
+                p={2.5}
+                width="fit-content"
+                color={"#FFC542"}
+                value={
+                  <Box fontSize={12}>
+                    <BsDatabase /> {`${item.point_amount ?? 0} điểm`}
+                  </Box>
+                }
+              />
+              <MenuAction
+                onEdit={function (): void {
+                  navigate(`/campaign/edit`, { state: { selectedProd: item } });
+                }}
+                status={item.status}
+                onDelete={() => onDelete(item.id)}
+                onStop={(value) =>
+                  onActive(
+                    {
+                      ...item,
+                      trainingId:
+                        typeof item.trainingId === "string" && item.trainingId
+                          ? {
+                              id: item.trainingId,
+                            }
+                          : undefined,
+                      surveyId:
+                        typeof item.surveyId === "string" && item.surveyId
+                          ? {
+                              id: item.surveyId,
+                            }
+                          : undefined,
+                    },
+                    value
+                  )
+                }
+                options={[
+                  <MenuItem
+                    sx={{
+                      color: "green",
                     }}
-                  />
-                  <FormattedMessage id={"common.preview"} />
-                </MenuItem>,
-              ]}
-            />
+                    onClick={() => setOpen(true)}
+                    disableRipple
+                  >
+                    <BsEye
+                      style={{
+                        marginTop: "2px",
+                        width: "20px",
+                        marginRight: "8px",
+                      }}
+                    />
+                    <FormattedMessage id={"common.preview"} />
+                  </MenuItem>,
+                ]}
+              />
+            </Box>
           </Box>
         </Box>
       </Box>
-    </Box>
+      <PreviewModal
+        open={open}
+        handleClose={() => setOpen(false)}
+        trainingItem={item.training}
+        surveyItem={item.survey}
+      />
+    </>
   );
 };
 
