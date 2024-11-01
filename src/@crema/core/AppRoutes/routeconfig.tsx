@@ -1,11 +1,9 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import HomeOutlined from "@mui/icons-material/HomeOutlined";
-import { AiOutlineUnorderedList } from "react-icons/ai";
-import { BsBook, BsBox2, BsDatabaseDash, BsLightning } from "react-icons/bs";
+import { BsDatabaseDash } from "react-icons/bs";
 import { GrUserAdmin } from "react-icons/gr";
-import { PiLeaf } from "react-icons/pi";
-// import PersonIcon from '@mui/icons-material/Person';
-import { RiHome2Line } from "react-icons/ri";
+import Bell from "/src/assets/icon/bell.svg";
+import { HouseLine, User, GearSix, Cube, UsersThree, Swatches, Lightning, Leaf, ListDashes, Medal, Notebook } from "@phosphor-icons/react";
 
 const routesConfig = [
   {
@@ -22,11 +20,12 @@ const routesConfig = [
         messageId: "sidebar.app.dashboard.dashboard",
         type: "item",
         permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
-        icon: <RiHome2Line />,
+        icon: <HouseLine weight="duotone" />,
         url: "/dashboards/dashboard",
       },
     ],
   },
+
   {
     id: "senior-admin",
     title: "Senior Admin",
@@ -39,7 +38,7 @@ const routesConfig = [
         title: "Admin",
         messageId: "sidebar.admin",
         type: "collapse",
-        icon: <GrUserAdmin />,
+        icon: <User />,
         children: [
           {
             id: "user",
@@ -59,32 +58,32 @@ const routesConfig = [
           },
         ],
       },
-      // {
-      //   id: "settings",
-      //   title: "Settings",
-      //   messageId: "sidebar.setting",
-      //   icon: <IoSettingsOutline />,
-      //   type: "collapse",
-      //   url: "/bank-info",
-      //   children: [
-      //     {
-      //       id: "bank-info",
-      //       title: "Bank Info",
-      //       messageId: "sidebar.setting.bank",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/bank-info/",
-      //     },
-      //     {
-      //       id: "widgets",
-      //       title: "Widgets",
-      //       messageId: "sidebar.setting.industry",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/industry",
-      //     },
-      //   ],
-      // },
+      {
+        id: "settings",
+        title: "Settings",
+        messageId: "sidebar.setting",
+        icon: <GearSix />,
+        type: "collapse",
+        url: "/bank-info",
+        children: [
+          {
+            id: "bank-info",
+            title: "Bank Info",
+            messageId: "sidebar.setting.bank",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/bank-info/",
+          },
+          {
+            id: "widgets",
+            title: "Widgets",
+            messageId: "sidebar.setting.industry",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/industry",
+          },
+        ],
+      },
     ],
   },
 
@@ -100,7 +99,7 @@ const routesConfig = [
         id: "products",
         title: "Products",
         messageId: "sidebar.data.products",
-        icon: <BsBox2 />,
+        icon: <Cube />,
         type: "collapse",
         url: "/products",
         children: [
@@ -138,27 +137,27 @@ const routesConfig = [
           },
         ],
       },
+      // {
+      //   id: "",
+      //   title: "",
+      //   messageId: "dashboard.clients",
+      //   icon: <UsersThree />,
+      //   type: "item",
+      //   url: "/",
+      // },
       {
         id: "training",
         title: "Training",
         messageId: "sidebar.data.training",
-        icon: <BsBook />,
+        icon: <Swatches />,
         type: "item",
         url: "/training",
-      },
-      {
-        id: "campaign",
-        title: "Campaign",
-        messageId: "sidebar.data.campaign",
-        icon: <BsLightning />,
-        type: "item",
-        url: "/campaign",
       },
       {
         id: "survey",
         title: "Survey",
         messageId: "sidebar.survey",
-        icon: <AiOutlineUnorderedList />,
+        icon: <ListDashes />,
         type: "collapse",
         url: "",
         children: [
@@ -181,10 +180,18 @@ const routesConfig = [
         ],
       },
       {
+        id: "campaign",
+        title: "Campaign",
+        messageId: "sidebar.data.campaign",
+        icon: <Lightning />,
+        type: "item",
+        url: "/campaign",
+      },
+      {
         id: "points",
         title: "Points",
         messageId: "sidebar.points",
-        icon: <PiLeaf />,
+        icon: <Leaf />,
         type: "collapse",
         url: "",
         children: [
@@ -206,32 +213,99 @@ const routesConfig = [
           },
         ],
       },
-      // {
-      //   id: "notification",
-      //   title: "Notification",
-      //   messageId: "sidebar.notifySetting",
-      //   type: "collapse",
-      //   icon: <IoIosNotificationsOutline />,
-      //   children: [
-      //     {
-      //       id: "notification-manual",
-      //       title: "Notification Manual",
-      //       messageId: "sidebar.notifyManual",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/notification-manual",
-      //     },
-      //     {
-      //       id: "notification-history",
-      //       title: "Notification History",
-      //       messageId: "sidebar.notifyHistory",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/notification-history",
-      //     },
-      //   ],
-      // },
+      {
+        id: "ranking",
+        title: "Ranking",
+        messageId: "Cài đặt Ranking",
+        type: "collapse",
+        icon: <Medal />,
+        children: [
+          {
+            id: "ranking-classify",
+            title: "Ranking Classify",
+            messageId: "Phân loại Ranking",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/",
+          },
+          {
+            id: "charter-settings",
+            title: "Charter Settings",
+            messageId: "Cài đặt điều lệ",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/",
+          },
+        ],
+      },
+      {
+        id: "notification",
+        title: "Notification",
+        messageId: "sidebar.notifySetting",
+        type: "collapse",
+        icon: <img src={Bell} alt="" />,
+        children: [
+          {
+            id: "notification-manual",
+            title: "Notification Manual",
+            messageId: "sidebar.notifyManual",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/notification-manual",
+          },
+          {
+            id: "notification-history",
+            title: "Notification History",
+            messageId: "sidebar.notifyHistory",
+            type: "item",
+            permittedRole: [RoutePermittedRole.User],
+            url: "/notification-history",
+          },
+        ],
+      },
     ],
   },
+  // {
+  //   id: "",
+  //   title: "",
+  //   messageId: "Giao dịch",
+  //   icon: <HomeOutlined />,
+  //   type: "group",
+  //   url: "/",
+  //   children: [
+  //     {
+  //       id: "",
+  //       title: "",
+  //       messageId: "Lịch sử đơn hàng",
+  //       icon: <Notebook />,
+  //       type: "item",
+  //       url: "/",
+  //     },
+  //     {
+  //       id: "",
+  //       title: "",
+  //       messageId: "Lịch sử tích điểm",
+  //       icon: <Notebook />,
+  //       type: "item",
+  //       url: "/",
+  //     },
+  //     {
+  //       id: "",
+  //       title: "",
+  //       messageId: "Lịch sử đổi quà",
+  //       icon: <Notebook />,
+  //       type: "item",
+  //       url: "/",
+  //     },
+  //     {
+  //       id: "",
+  //       title: "",
+  //       messageId: "Thông tin Ranking",
+  //       icon: <Notebook />,
+  //       type: "item",
+  //       url: "/",
+  //     }
+  //   ],
+  // },
 ];
 export default routesConfig;
