@@ -17,7 +17,6 @@ const AppContentView: React.FC<AppContentViewProps> = ({ routes, sxStyle }) => {
           display: "flex",
           flex: 1,
           flexDirection: "column",
-          p: { xs: 5, md: 7.5, xl: 12.5 },
           ...sxStyle,
         }}
         className="app-content"
