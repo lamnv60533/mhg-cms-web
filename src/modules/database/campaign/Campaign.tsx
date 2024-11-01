@@ -31,8 +31,8 @@ const Campaign = () => {
         type:
           campaignProcessStatus.value === CampaignProcessStatus.ALL
             ? undefined
-            : campaignProcessStatus.value,
-      },
+            : campaignProcessStatus.value
+      }
     });
 
   const handleButtonClick = (item: string) => {
@@ -62,7 +62,7 @@ const Campaign = () => {
                   <BsPlusLg
                     style={{
                       marginRight: 5,
-                      marginTop: 3,
+                      marginTop: 3
                     }}
                   />
                   <Typography lineHeight={1}>
@@ -77,7 +77,7 @@ const Campaign = () => {
                   id: item,
                   name: messages[
                     `campaign.filter.${item.toLocaleLowerCase()}`
-                  ] as string,
+                  ] as string
                 })
               )}
               selectedItem={selectedItem}
@@ -97,7 +97,7 @@ const Campaign = () => {
               display: "flex",
               flexWrap: "wrap",
 
-              gap: 10,
+              gap: 10
             }}
           >
             {data?.map((item) => (
