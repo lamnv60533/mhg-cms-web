@@ -118,7 +118,7 @@ export interface ProductItem {
   usage_unit_id_text: string;
   vendor_name_id: number;
   version_support: string;
-  status: boolean;
+  status: Status;
   categoryId: number;
   subCategoryId: number;
   category: Category;
