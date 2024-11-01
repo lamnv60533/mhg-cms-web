@@ -1,6 +1,6 @@
 import { Fonts } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
-import { categories } from "@crema/hooks/useInit";
+import { subCategories } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import UIDatePicker from "@csm/form-components/UIDatePicker";
 import UIInput from "@csm/form-components/UIInput";
@@ -32,7 +32,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
     defaultValues,
     isEdit,
   });
-  const optionSubIndustry = categories.value.map((item) => ({
+  const optionSubIndustry = subCategories.value.map((item) => ({
     label: item.name,
     value: item.id,
   }));

@@ -26,7 +26,6 @@ const routesConfig = [
         title: "Dashboard",
         messageId: "sidebar.app.dashboard.dashboard",
         type: "item",
-        permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
         icon: <HouseLine weight="duotone" />,
         url: "/dashboards/dashboard",
       },
@@ -38,6 +37,7 @@ const routesConfig = [
     title: "Senior Admin",
     messageId: "sidebar.superAdmin",
     type: "group",
+    permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
     icon: <GrUserAdmin />,
     children: [
       {
@@ -45,6 +45,7 @@ const routesConfig = [
         title: "Admin",
         messageId: "sidebar.admin",
         type: "collapse",
+        permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
         icon: <User />,
         children: [
           {
@@ -52,7 +53,7 @@ const routesConfig = [
             title: "User",
             messageId: "sidebar.admin.user",
             type: "item",
-            permittedRole: [RoutePermittedRole.User],
+            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
             url: "/admin/user",
           },
           {
@@ -60,7 +61,7 @@ const routesConfig = [
             title: "Role",
             messageId: "sidebar.admin.role",
             type: "item",
-            permittedRole: [RoutePermittedRole.User],
+            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
             url: "/admin/role",
           },
         ],
@@ -99,6 +100,7 @@ const routesConfig = [
     title: "Dữ liệu nền",
     messageId: "sidebar.data",
     icon: <BsDatabaseDash />,
+    permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
     type: "group",
     url: "/data",
     children: [
@@ -108,6 +110,7 @@ const routesConfig = [
         messageId: "sidebar.data.products",
         icon: <Cube />,
         type: "collapse",
+        permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
         url: "/products",
         children: [
           {
@@ -115,7 +118,7 @@ const routesConfig = [
             title: "Thông tin sản phẩm",
             messageId: "sidebar.data.productInfo",
             type: "item",
-            permittedRole: [RoutePermittedRole.User],
+            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
             url: "/products/product-info",
           },
           {
@@ -123,7 +126,7 @@ const routesConfig = [
             title: "Đơn vị tính",
             messageId: "sidebar.data.unitsInfo",
             type: "item",
-            permittedRole: [RoutePermittedRole.User],
+            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
             url: "/products/unit",
           },
           {
@@ -131,7 +134,7 @@ const routesConfig = [
             title: "Thông tin tồn kho",
             messageId: "sidebar.data.productStock",
             type: "item",
-            permittedRole: [RoutePermittedRole.User],
+            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
             url: "/products/product-stock",
           },
           // {
@@ -157,6 +160,7 @@ const routesConfig = [
         title: "Training",
         messageId: "sidebar.data.training",
         icon: <Swatches />,
+        permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
         type: "item",
         url: "/training",
       },
@@ -166,6 +170,7 @@ const routesConfig = [
         messageId: "sidebar.survey",
         icon: <ListDashes />,
         type: "collapse",
+        permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
         url: "",
         children: [
           {
@@ -173,7 +178,7 @@ const routesConfig = [
             title: "Loại khảo sát",
             messageId: "sidebar.survey.type",
             type: "item",
-            permittedRole: [RoutePermittedRole.User],
+            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
             url: "/survey-type",
           },
           {
@@ -181,7 +186,7 @@ const routesConfig = [
             title: "Thông tin khảo sát",
             messageId: "sidebar.survey.info",
             type: "item",
-            permittedRole: [RoutePermittedRole.User],
+            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
             url: "/survey-info",
           },
         ],
@@ -191,6 +196,7 @@ const routesConfig = [
         title: "Campaign",
         messageId: "sidebar.data.campaign",
         icon: <Lightning />,
+        permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
         type: "item",
         url: "/campaign",
       },
@@ -199,6 +205,7 @@ const routesConfig = [
         title: "Points",
         messageId: "sidebar.points",
         icon: <Leaf />,
+        permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
         type: "collapse",
         url: "",
         children: [
@@ -207,7 +214,7 @@ const routesConfig = [
             title: "Cài đặt tích lũy điểm",
             messageId: "sidebar.setting.points",
             type: "item",
-            permittedRole: [RoutePermittedRole.User],
+            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
             url: "/points",
           },
           {
@@ -215,7 +222,7 @@ const routesConfig = [
             title: "Cài đặt quy đổi quà",
             messageId: "sidebar.setting.gifts",
             type: "item",
-            permittedRole: [RoutePermittedRole.User],
+            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
             url: "/gifts",
           },
         ],

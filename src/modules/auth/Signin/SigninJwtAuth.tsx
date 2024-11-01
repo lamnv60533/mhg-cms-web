@@ -1,19 +1,18 @@
-import { Typography } from "@mui/material";
 import AppInfoView from "@crema/components/AppInfoView";
-import { useNavigate } from "react-router-dom";
-import Box from "@mui/material/Box";
-import IntlMessages from "@crema/helpers/IntlMessages";
-import { useIntl } from "react-intl";
-import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 import { Fonts } from "@crema/constants/AppEnums";
-import AuthWrapper from "../AuthWrapper";
+import IntlMessages from "@crema/helpers/IntlMessages";
+import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import UIInput from "@csm/form-components/UIInput";
-import { FormProvider, Controller, useForm } from "react-hook-form";
+import { Typography } from "@mui/material";
+import Box from "@mui/material/Box";
+import { Controller, FormProvider, useForm } from "react-hook-form";
+import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
+import AuthWrapper from "../AuthWrapper";
 import ArrowRight from "/src/assets/login/Vector.svg";
 
 const SigninJwtAuth = () => {
-
   const navigate = useNavigate();
   const { signInUser } = useJWTAuthActions();
   const { messages } = useIntl();
@@ -22,7 +21,7 @@ const SigninJwtAuth = () => {
     defaultValues: {
       email: "crema.demo@gmail.com",
       password: "Pass@1!@all",
-    }
+    },
   });
 
   const onGoToForgetPassword = () => {
@@ -33,11 +32,10 @@ const SigninJwtAuth = () => {
     signInUser({
       email: data.email,
       password: data.password,
-    })
+    });
   };
 
   return (
-
     <AuthWrapper>
       <Box sx={{ mt: "48px" }}>
         <Typography
@@ -75,8 +73,9 @@ const SigninJwtAuth = () => {
                       label={`${messages["login.username.title"] as string}`}
                       placeholder={`${messages["login.username.placeholder"]}`}
                       fieldState={fieldState}
-                      field={field} disabled={false} />
-
+                      field={field}
+                      disabled={false}
+                    />
                   </Box>
                 )}
               />
@@ -85,7 +84,7 @@ const SigninJwtAuth = () => {
                 control={methods.control}
                 defaultValue=""
                 rules={{
-                  required: String(messages["validation.passwordRequired"])
+                  required: String(messages["validation.passwordRequired"]),
                 }}
                 render={({ field, fieldState }) => (
                   <Box position={"relative"} sx={{ mb: "40px" }}>
@@ -98,8 +97,8 @@ const SigninJwtAuth = () => {
                         fontSize: "14px",
                         cursor: "pointer",
                         zIndex: 1,
-                        '&:hover': {
-                          textDecoration: "underline"
+                        "&:hover": {
+                          textDecoration: "underline",
                         },
                       }}
                       onClick={onGoToForgetPassword}
@@ -111,7 +110,9 @@ const SigninJwtAuth = () => {
                       placeholder={`${messages["login.password.placeholder"]}`}
                       fieldState={fieldState}
                       field={field}
-                      type="password" disabled={false} />
+                      type="password"
+                      disabled={false}
+                    />
                   </Box>
                 )}
               />
