@@ -1096,7 +1096,7 @@
   "table.gifts.status": "Trạng thái",
   "campaign.startAt": "Diễn ra lúc : {time}",
   "campaign.filter.all": "Tất cả",
-  "campaign.filter.incomming": "Sắp diễn ra",
+  "campaign.filter.incoming": "Sắp diễn ra",
   "campaign.filter.completed": "Đã kết thúc",
   "campaign.filter.inprocess": "Đang diễn ra",
   "campaign.filter.suspended": "Đã ngưng",
