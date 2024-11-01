@@ -12,7 +12,8 @@ const AuthWrapper: React.FC<AuthWrapperProps> = ({ children }) => {
     <Box
       position={"relative"}
       sx={{
-        height: "100vh",
+        height: "100%",
+        borderRadius: "20px",
         backgroundImage: `url(${BackgroundImage})`,
         backgroundSize: "cover",
       }}
