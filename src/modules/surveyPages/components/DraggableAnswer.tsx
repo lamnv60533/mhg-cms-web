@@ -1,12 +1,11 @@
-import React, { useState } from 'react';
-import { useDrag, useDrop } from 'react-dnd';
-import DragIcon from '/src/assets/icon/drag.svg'; 
-import { Box,styled } from '@mui/material';
+import React, { useState } from "react";
+import { useDrag, useDrop } from "react-dnd";
+import DragIcon from "/src/assets/icon/drag.svg";
+import { Box, styled } from "@mui/material";
 
-const ItemType = 'ANSWER';
+const ItemType = "ANSWER";
 
 const DraggableAnswer = ({ answer, index, moveAnswer, renderQuestion }) => {
-  const ref = React.useRef(null);
   const [isHovered, setIsHovered] = useState(false);
 
   const [, drop] = useDrop({
@@ -19,7 +18,7 @@ const DraggableAnswer = ({ answer, index, moveAnswer, renderQuestion }) => {
     },
   });
 
-  const [{ isDragging }, drag] = useDrag({
+  const [{ isDragging }, ref, preview] = useDrag({
     type: ItemType,
     item: { index },
     collect: (monitor) => ({
@@ -27,19 +26,41 @@ const DraggableAnswer = ({ answer, index, moveAnswer, renderQuestion }) => {
     }),
   });
 
-  drag(drop(ref));
-
-
-
-
   return (
-    <div
-    ref={ref}
-      style={{ opacity: isDragging ? 0.5 : 1, position: 'relative' }}
+    <Box
+      ref={(node: HTMLElement) => preview(drop(node))}
+      sx={{
+        position: 'relative',
+        opacity: isDragging ? 0.5 : 1,
+        '& img': {
+          display: 'none',
+          position: 'absolute',
+          left: '-30px',
+          top: '50%',
+          transform: 'translateY(-100%) rotate(90deg)',
+          cursor: 'grab',
+        },
+        '&:hover img': {
+          display: 'inline-block',
+        },
+        '&::before': {
+          content: '""',
+          display: 'block',
+          width: '30px',
+          position: 'absolute',
+          left: '-30px',
+          top: '0',
+          bottom: '0',
+        },
+      }}
     >
-       
-      {renderQuestion(answer)}
-    </div>
+        <img
+          ref={ref}
+          src={DragIcon}
+          alt="Drag Icon"
+        />
+        {renderQuestion(answer)}
+    </Box>
   );
 };
 

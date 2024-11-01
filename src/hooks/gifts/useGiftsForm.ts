@@ -25,8 +25,8 @@ export const useGiftsForm = ({ defaultValues = defaultGifts, isEdit }) => {
     try {
       const transformedData = {
         id: isEdit ? data.id : undefined,
-        redemption_quantity: parseInt(data.numberConvert, 10),
-        redemption_points: parseInt(data.pointConvert, 10),
+        redemption_quantity: parseFloat(data.numberConvert.toString().replace(/,/g, '')),
+        redemption_points:  parseFloat(data.pointConvert.toString().replace(/,/g, '')),
         status: data.status,
         unit: { id: data.unitId },
         products: { id: data.productsId },

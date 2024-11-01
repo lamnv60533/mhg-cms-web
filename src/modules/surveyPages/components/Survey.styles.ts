@@ -70,3 +70,9 @@ export const DeleteAnswer = styled(Button)({
   display: "flex",
   padding: 0,
 })
+
+export const ItemDrag = styled(Box)({
+  display: "flex",
+  justifyContent: "center",
+  marginTop: "10px",
+})
