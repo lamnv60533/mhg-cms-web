@@ -11,6 +11,8 @@ import { useIntl } from "react-intl";
 import { useLocation } from "react-router-dom";
 import { useGiftsForm } from "../../../hooks/gifts/useGiftsForm";
 import { defaultGifts, optionStatus } from "../../../utils/constant";
+import SelectionSearch from "@csm/components/Selection/SelectionSearch"
+
 
 const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
   const location = useLocation();
@@ -28,10 +30,10 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
   const optionProduct = useMemo(
     () =>
       productsData.map((item) => ({
-        label: item.name,
+        title: item.name,
         value: item.id,
       })),
-    [productsData]
+    [productsData],
   );
 
   const optionUnitConvert = useMemo(
@@ -40,7 +42,7 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
         label: item.name,
         value: item.id,
       })),
-    [unitData]
+    [unitData],
   );
 
   const renderCategory = useCallback(
@@ -49,7 +51,7 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
       setValue("industry", product?.category || "");
       setValue("subIndustry", product?.subCategory || "");
     },
-    [productsData, setValue]
+    [productsData, setValue],
   );
 
   return (
@@ -91,17 +93,18 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
         >
           <Controller
             name="productsId"
+            rules={{ required: "Trường này bắt buộc nhập" }}
             control={methods.control}
             render={({ field, fieldState }) => (
-              <UISelect
+              <SelectionSearch
                 fieldState={fieldState}
-                label={`${messages["gifts.form.name"] as string}`}
+                label={`${messages["gifts.form.name"]}`}
                 placeholder={messages["gifts.form.name"] as string}
                 options={optionProduct}
-                {...field}
-                onChange={(e) => {
-                  field.onChange(e);
-                  renderCategory(e.target.value.toString());
+                field={field}
+                onClick={({value,title}) => {
+                  field.onChange(value);
+                  renderCategory(value.toString());
                 }}
               />
             )}

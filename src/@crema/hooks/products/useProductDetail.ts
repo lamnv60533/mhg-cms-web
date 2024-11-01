@@ -113,9 +113,11 @@ const useProductDetail = () => {
         unit: {
           id: Number(updateData.unit),
         },
+
         status: updateData.status === Status.active ? true : false,
         images: images,
         image: undefined,
+        unit_price: Number(updateData.price.replace(/,/g, "")),
       };
 
       postDataApi<BaseResponse<ProductItem>>(

@@ -42,7 +42,7 @@ const GiftSetting = () => {
         subIndustry: item?.products?.subCategory?.name || "",
         status: item?.status || Status.active,
         img: item?.products?.image_url || "",
-      }
+      };
     },
   });
 
@@ -91,7 +91,12 @@ const GiftSetting = () => {
               handleRemove(item.id);
             }}
             handleStop={(item) => {
-              handleUpdateStatus(item, mapStatus[item.status].oposite);
+              handleUpdateStatus(
+                {
+                  id: item.id,
+                },
+                mapStatus[item.status].oposite
+              );
             }}
             defaultValue={{
               name: "",
@@ -149,7 +154,7 @@ const GiftSetting = () => {
           count={1}
           page={0}
           onPageChange={(event: any, value: number) => {
-            page.value = value
+            page.value = value;
           }}
         />
       </Hidden>

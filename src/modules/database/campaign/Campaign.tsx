@@ -22,45 +22,19 @@ const Campaign = () => {
   const [selectedItem, setSelectedItem] = useState<string>(
     CampaignProcessStatus.ALL
   );
-  const startDate = useSignal<string>();
-  const endDate = useSignal<string>();
+  const campaignProcessStatus = useSignal<string>(CampaignProcessStatus.ALL);
+
   const { loading, data, total, page, handleRemove, handleUpdateStatus } =
     useCommonGetList<CampaignItem>({
       url: "/campaigns",
       additionalParams: {
-        startDate: startDate.value,
-        endDate: endDate.value,
+        type: campaignProcessStatus.value,
       },
     });
 
   const handleButtonClick = (item: string) => {
     batch(() => {
-      switch (item) {
-        case CampaignProcessStatus.ALL:
-          startDate.value = undefined;
-          endDate.value = undefined;
-          break;
-        default:
-          startDate.value = undefined;
-          endDate.value = undefined;
-          break;
-        // case CampaignProcessStatus.INPROCESS:
-        //   startDate.value = moment().format("YYYY-MM-DD");
-        //   endDate.value = undefined;
-        //   break;
-        // case CampaignProcessStatus.COMPLETED:
-        //   endDate.value = moment().format("YYYY-MM-DD");
-        //   startDate.value = undefined;
-        //   break;
-        // case CampaignProcessStatus.NOT_STARTED:
-        //   startDate.value = moment().add(1, "d").format("YYYY-MM-DD");
-        //   break;
-        // case CampaignProcessStatus.INCOMMING:
-        //   startDate.value = moment().add(2, "d").format("YYYY-MM-DD");
-        //   endDate.value = undefined;
-        //   break;
-      }
-
+      campaignProcessStatus.value = item;
       page.value = 0;
     });
     setSelectedItem(item);

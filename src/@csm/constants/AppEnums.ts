@@ -46,7 +46,7 @@ export const mapStatus = {
 export const CampaignProcessStatus = {
   ALL: "ALL",
   INPROCESS: "INPROCESS",
-  INCOMMING: "INCOMMING",
+  INCOMMING: "INCOMING",
   NOT_STARTED: "NOT_STARTED",
   COMPLETED: "COMPLETED",
 };
