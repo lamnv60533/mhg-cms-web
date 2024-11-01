@@ -1,14 +1,17 @@
+import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import useInitMasterData from "@crema/hooks/useInit";
+import apiConfig, { setAuthToken } from "@crema/services/axios/ApiConfig";
 import { AuthUserType } from "@crema/types/models/AuthUser";
+import { UserDataType } from "@csm/types/UserApp";
 import React, {
   createContext,
   ReactNode,
+  useCallback,
   useContext,
   useEffect,
   useState,
 } from "react";
-import jwtAxios, { setAuthToken } from "./index";
 
 interface JWTAuthContextProps {
   user: AuthUserType | null | undefined;
@@ -65,6 +68,37 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
 
   const infoViewActionsContext = useInfoViewActionsContext();
 
+  const setUserInfo = useCallback(
+    (userInfo: UserDataType, accessToken: string) => {
+      console.log(userInfo);
+      //TODO: update roles mapping
+
+      setJWTAuthData({
+        user: {
+          id: userInfo?.id,
+          displayName: userInfo ? `${userInfo.surname} ${userInfo?.name}` : "",
+          email: userInfo?.email,
+          photoURL: userInfo?.avatar,
+          token: accessToken,
+          roleData: userInfo?.role,
+          userName: userInfo?.user_name,
+          role: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+        },
+        isAuthenticated: true,
+        isLoading: false,
+      });
+    },
+    []
+  );
+
+  const setAuthError = useCallback(() => {
+    setJWTAuthData({
+      user: undefined,
+      isAuthenticated: false,
+      isLoading: false,
+    });
+  }, []);
+
   useEffect(() => {
     const getAuthUser = async () => {
       const token = localStorage.getItem("token");
@@ -78,47 +112,19 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         return;
       }
       setAuthToken(token);
-      await afterLoginProcess();
-      setJWTAuthData({
-        user: {
-          id: 1,
-          uid: "1",
-          displayName: "John Doe",
-          email: "crema@test.com",
-          photoURL: "https://via.placeholder.com/150",
-          token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9",
-          role: ["admin"],
-        },
-        isAuthenticated: true,
-        isLoading: false,
-      });
-      //TODO: API CALL HERE
-      // jwtAxios
-      //   .get("/auth")
-      //   .then(({ data }: { data: AuthUserType }) =>
-      //     setJWTAuthData({
-      //       user: data,
-      //       isLoading: false,
-      //       isAuthenticated: true,
-      //     })
-      //   )
-      //   .catch(() =>
-      //     setJWTAuthData({
-      //       user: undefined,
-      //       isLoading: false,
-      //       isAuthenticated: false,
-      //     })
-      //   );
+      const { userInfo } = await afterLoginProcess();
+      if (!userInfo) {
+        setAuthError();
+        return;
+      }
+      setUserInfo(userInfo, token);
     };
 
     getAuthUser().catch(() => {
-      setJWTAuthData({
-        user: undefined,
-        isLoading: false,
-        isAuthenticated: false,
-      });
+      setAuthError();
       infoViewActionsContext.fetchError({
-        message: "Something went wrong",
+        title: "Lỗi",
+        message: "Có lỗi xảy ra trong quá trình xác thực",
       });
     });
   }, []);
@@ -132,31 +138,17 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   }) => {
     infoViewActionsContext.fetchStart();
     try {
-      //TODO: API LOGIN HERER
-      // const { data } = await jwtAxios.post("auth", { email, password });
-      // localStorage.setItem("token", data.token);
-      // setAuthToken(data.token);
-      // const res = await jwtAxios.get("/auth");
-
-      // localStorage.setItem("token", data.user.token);
-      // setAuthToken(data.user.token);
-      console.log("data", data);
-      localStorage.setItem("token", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9");
-      setAuthToken("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9");
-      await afterLoginProcess();
-      setJWTAuthData({
-        user: {
-          id: 1,
-          uid: "1",
-          displayName: "John Doe",
-          email: email,
-          photoURL: "https://via.placeholder.com/150",
-          token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9",
-          role: ["admin"],
+      const {
+        data: {
+          data: { accessToken },
         },
-        isAuthenticated: true,
-        isLoading: false,
+      } = await apiConfig.post("/oauth/login", {
+        username: email,
+        password,
       });
+      setAuthToken(accessToken, email);
+      const { userInfo } = await afterLoginProcess({ email });
+      setUserInfo(userInfo, accessToken);
       infoViewActionsContext.fetchSuccess();
     } catch (error) {
       setJWTAuthData({
@@ -165,7 +157,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         isLoading: false,
       });
       infoViewActionsContext.fetchError({
-        message: "Something went wrong",
+        message: "Đăng nhập thất bại",
       });
     }
   };
@@ -181,10 +173,10 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   }) => {
     infoViewActionsContext.fetchStart();
     try {
-      const { data } = await jwtAxios.post("users", { name, email, password });
+      const { data } = await apiConfig.post("users", { name, email, password });
       localStorage.setItem("token", data.token);
       setAuthToken(data.token);
-      const res = await jwtAxios.get("/auth");
+      const res = await apiConfig.get("/auth");
       setJWTAuthData({
         user: res.data,
         isAuthenticated: true,
@@ -204,7 +196,6 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   };
 
   const logout = async () => {
-    localStorage.removeItem("token");
     setAuthToken();
     setJWTAuthData({
       user: null,

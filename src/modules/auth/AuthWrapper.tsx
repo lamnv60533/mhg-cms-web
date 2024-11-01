@@ -9,62 +9,50 @@ type AuthWrapperProps = {
 
 const AuthWrapper: React.FC<AuthWrapperProps> = ({ children }) => {
   return (
+    <Box
+      position={"relative"}
+      sx={{
+        height: "100%",
+        borderRadius: "20px",
+        backgroundImage: `url(${BackgroundImage})`,
+        backgroundSize: "cover",
+      }}
+    >
       <Box
-        position={"relative"}
         sx={{
+          height: "100%",
           width: "100%",
-          height: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: { xs: "center", lg: "start" },
         }}
       >
-        <Box
-          component="img"
-          position={"absolute"}
+        <Card
           sx={{
-            left: 0, right: 0, top: 0, bottom: 0,
-            objectFit: "cover",
-            height: "100%",
-            width: "100%",
-          }}
-          src={BackgroundImage} alt=""
-        >
-        </Box>
-        <Box
-          sx={{
-            height: "100%",
-            width: "100%",
+            maxWidth: "598px",
+            width: "70%",
+            maxHeight: "747px",
+            height: "90%",
+            minHeight: { xs: 320, sm: 450 },
+            overflow: "hidden",
+            position: "relative",
             display: "flex",
-            alignItems: "center",
-            justifyContent: { xs: "center", lg: "start" },
+            left: { lg: "207px" },
+            flexDirection: "column",
+            borderRadius: "20px",
           }}
         >
-          <Card
+          <Box
             sx={{
-              maxWidth: "598px",
-              width: "70%",
-              maxHeight: "747px",
-              height: "90%",
-              minHeight: { xs: 320, sm: 450 },
-              overflow: "hidden",
-              position: "relative",
-              display: "flex",
-              left: { lg: "207px" },
-              flexDirection: "column",
-              borderRadius: "20px"
+              padding: "60px 60px 0px",
             }}
           >
-            <Box
-              sx={{
-                padding: "60px 60px 0px",
-              }}
-            >
-              <img src={LogoImage} alt="" />
-              <Box>
-                {children}
-              </Box>
-            </Box>
-          </Card>
-        </Box>
-      </Box >
+            <img src={LogoImage} alt="" />
+            <Box>{children}</Box>
+          </Box>
+        </Card>
+      </Box>
+    </Box>
   );
 };
 

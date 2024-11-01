@@ -6,7 +6,7 @@ import AppInfoView from "@crema/components/AppInfoView";
 import AppLoader from "@crema/components/AppLoader";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import useAddEditCampaign from "@crema/hooks/campaign/useAddEditCampaign";
-import { categories } from "@crema/hooks/useInit";
+import { subCategories } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { CampaignItem } from "@csm/constants/AppInterfaces";
@@ -220,7 +220,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                         <UISelect
                           fieldState={fieldState}
                           name="sub_categories"
-                          options={categories.value.map((item) => ({
+                          options={subCategories.value.map((item) => ({
                             value: item.id,
                             label: item.name,
                           }))}

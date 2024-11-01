@@ -28,7 +28,10 @@ const Campaign = () => {
     useCommonGetList<CampaignItem>({
       url: "/campaigns",
       additionalParams: {
-        type: campaignProcessStatus.value,
+        type:
+          campaignProcessStatus.value === CampaignProcessStatus.ALL
+            ? undefined
+            : campaignProcessStatus.value,
       },
     });
 

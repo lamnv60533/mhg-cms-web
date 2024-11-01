@@ -7,7 +7,7 @@ import AppInfoView from "@crema/components/AppInfoView";
 import { joditConfig } from "@crema/constants/defaultConfig";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import useTrainingAddEdit from "@crema/hooks/training/useTrainingAddEdit";
-import { categories } from "@crema/hooks/useInit";
+import { subCategories } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
@@ -178,7 +178,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                     <UISelect
                       fieldState={fieldState}
                       name="sub_categories"
-                      options={categories.value.map((item) => ({
+                      options={subCategories.value.map((item) => ({
                         value: item.id,
                         label: item.name,
                       }))}

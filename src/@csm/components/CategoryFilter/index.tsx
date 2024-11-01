@@ -1,4 +1,4 @@
-import { categories } from "@crema/hooks/useInit";
+import { subCategories } from "@crema/hooks/useInit";
 import { Box, Button } from "@mui/material";
 
 const CategorySelect = ({
@@ -22,7 +22,10 @@ const CategorySelect = ({
       {(
         categoriesList ?? [
           { id: -1, name: "Tất cả khoá đào tạo" },
-          ...categories.value.map((item) => ({ id: item.id, name: item.name })),
+          ...subCategories.value.map((item) => ({
+            id: item.id,
+            name: item.name,
+          })),
         ]
       ).map((item) => (
         <Button

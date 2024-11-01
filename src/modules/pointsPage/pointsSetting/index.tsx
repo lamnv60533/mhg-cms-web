@@ -5,7 +5,7 @@ import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
 import { getFormattedDate } from "@crema/helpers/DateHelper";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
-import { categories } from "@crema/hooks/useInit";
+import { subCategories } from "@crema/hooks/useInit";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
@@ -138,8 +138,9 @@ const PointsSetting = () => {
               subIndustry: {
                 cell: (info) => {
                   return (
-                    categories.value.find((item) => item.id === info.getValue())
-                      ?.name || ""
+                    subCategories.value.find(
+                      (item) => item.id === info.getValue()
+                    )?.name || ""
                   );
                 },
               },

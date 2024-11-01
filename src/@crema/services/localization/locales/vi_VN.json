@@ -1145,5 +1145,6 @@
   "export.name.list": "Danh sách",
   "product.unitName": "Tên đơn vị tính",
   "product.unitCode": "Mã đơn vị tính",
-  "common.search": "Tìm kiếm"
+  "common.search": "Tìm kiếm",
+  "common.logout": "Đăng xuất"
 }
