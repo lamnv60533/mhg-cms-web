@@ -48,7 +48,7 @@ const useCommonGetList = <T, D = T>({
   ]);
 
   const handleRemove = async (id: string | number) => {
-    await dialogRef.current.show({
+    const resultConfirm = await dialogRef.current.show({
       title: messages["common.deteteConfirmTitle"] as string,
       iconSrc: "/src/assets/icon/question.png",
       negative: {
@@ -59,6 +59,7 @@ const useCommonGetList = <T, D = T>({
       },
       message: messages["common.deleteConfirm"] as string,
     });
+    if (!resultConfirm) return;
     await deleteDataApi(`${url}/${id}`, infoViewActionsContext);
     getData();
   };
