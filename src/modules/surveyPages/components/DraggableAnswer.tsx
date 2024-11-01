@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
-import { useDrag, useDrop } from 'react-dnd';
-import DragIcon from '/src/assets/icon/drag.svg'; 
-import { Box,styled } from '@mui/material';
+import React, { useState } from "react";
+import { useDrag, useDrop } from "react-dnd";
+import DragIcon from "/src/assets/icon/drag.svg";
+import { Box, styled } from "@mui/material";
 
-const ItemType = 'ANSWER';
+const ItemType = "ANSWER";
 
 const DraggableAnswer = ({ answer, index, moveAnswer, renderQuestion }) => {
   const ref = React.useRef(null);
@@ -29,15 +29,11 @@ const DraggableAnswer = ({ answer, index, moveAnswer, renderQuestion }) => {
 
   drag(drop(ref));
 
-
-
-
   return (
     <div
-    ref={ref}
-      style={{ opacity: isDragging ? 0.5 : 1, position: 'relative' }}
+      ref={ref}
+      style={{ opacity: isDragging ? 0.5 : 1, position: "relative" }}
     >
-       
       {renderQuestion(answer)}
     </div>
   );
