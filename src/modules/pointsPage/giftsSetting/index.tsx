@@ -94,14 +94,6 @@ const GiftSetting = () => {
               handleUpdateStatus(
                 {
                   id: item.id,
-                  redemption_quantity: item.numberConvert,
-                  redemption_points: item.pointConvert,
-                  unit: {
-                    id: item.unitId,
-                  },
-                  products: {
-                    id: item.productsId,
-                  },
                 },
                 mapStatus[item.status].oposite
               );
