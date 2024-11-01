@@ -131,13 +131,15 @@ export const trimObjectValues = (obj: any) => {
 
 const handleApiResponse = <T,>(
   url: string,
-  fetchSuccess: () => void,
+  fetchSuccess: (props?: { title?: string; message?: string }) => void,
   data: AxiosResponse<T>,
   resolve: (data: T) => void,
-  reject: (data: APIErrorResProps) => void
+  reject: (data: APIErrorResProps) => void,
+  title?: string,
+  message?: string
 ) => {
   console.log(url, data.data);
-  fetchSuccess();
+  fetchSuccess({ title, message });
   if (isRequestSuccessful(data.status)) {
     return resolve(data.data);
   } else {
@@ -174,7 +176,15 @@ export const postDataApi = <T,>(
     jwtAxios
       .post(url, sanitizeData(payload), headers ? { headers } : {})
       .then((data: AxiosResponse) => {
-        return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
+        return handleApiResponse<T>(
+          url,
+          fetchSuccess,
+          data,
+          resolve,
+          reject,
+          "Thành công",
+          "Cập nhật dự liệu thành công"
+        );
       })
       .catch((error: APIErrorProps) => {
         return handleAPIError(url, fetchSuccess, fetchError, error, reject);

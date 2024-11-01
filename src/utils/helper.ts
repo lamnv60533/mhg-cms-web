@@ -39,3 +39,7 @@ export const handleUploadImage = async (
     };
   }
 };
+
+export const stringToNumber = (value: string) => {
+  return parseFloat(value.replace(/,/g, ""));
+};

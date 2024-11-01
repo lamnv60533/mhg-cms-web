@@ -1,4 +1,3 @@
-import DialogGlobal, { dialogRef } from "../AppConfirmDialog";
 import AppLoader from "../AppLoader";
 import AppMessageView from "../AppMessageView";
 // import { useDispatch, useSelector } from 'react-redux';
@@ -12,14 +11,15 @@ const AppInfoView = () => {
   // Only for Context APIs
   const { error, loading, message } = useInfoViewContext();
 
+
   const { clearInfoView } = useInfoViewActionsContext();
 
   const showMessage = () => {
     return (
       <AppMessageView
         variant="success"
-        title={message.title.toString()}
-        message={message.message.toString()}
+        title={message.title?.toString()}
+        message={message.message?.toString()}
         clearInfoView={clearInfoView}
       />
     );

@@ -33,7 +33,7 @@ const InfoViewContext = createContext<InfoViewData>(ContextState);
 
 const InfoViewActionsContext = createContext<InfoViewActions>({
   fetchStart: () => {},
-  fetchSuccess: () => {},
+  fetchSuccess: (message?: { title?: string; message: string }) => {},
   fetchError: (error: { title?: string; message: string }) => {},
   showMessage: (message: { title?: string; message: string }) => {},
   clearInfoView: () => {},
@@ -63,9 +63,15 @@ const InfoViewContextProvider: React.FC<InfoViewContextProviderProps> = (
     dispatch({ type: InFoViewActions.FETCH_STARTS });
   }, []);
 
-  const fetchSuccess = useCallback(() => {
-    dispatch({ type: InFoViewActions.FETCH_SUCCESS });
-  }, []);
+  const fetchSuccess = useCallback(
+    (props?: { title?: string; message?: string }) => {
+      dispatch({
+        type: InFoViewActions.FETCH_SUCCESS,
+        payload: { title: props?.title, message: props?.message },
+      });
+    },
+    []
+  );
 
   const showMessage = useCallback(
     (message: { title?: string; message: string }) => {

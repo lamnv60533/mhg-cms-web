@@ -66,6 +66,10 @@ const useCommonGetList = <T, D = T>({
 
   const handleUpdateStatus = async (data: T, status: Status) => {
     await postDataApi(initialUrl, infoViewActionsContext, { ...data, status });
+    infoViewActionsContext?.showMessage({
+      message: messages["common.updateSuccess"] as string,
+      title: messages["common.success"] as string,
+    });
     getData();
   };
 
