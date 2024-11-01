@@ -1,33 +1,34 @@
-import { Status } from "@csm/constants/AppEnums"
+import { Status } from "@csm/constants/AppEnums";
 
 export type GiftTable = {
-  id?: string
-  name: string
-  code: string
-  numberConvert: number
-  unitConvert: string
-  pointConvert: number
-  industry: string
-  subIndustry: string
-  status: Status
-  productsId?: string
-  unitId?: string
-}
+  id?: string;
+  name: string;
+  code: string;
+  numberConvert: number;
+  unitConvert: string;
+  pointConvert: number;
+  industry: string;
+  subIndustry: string;
+  status: Status;
+  productsId?: string;
+  unitId?: string;
+  img?: string;
+};
 
 export type PointsTable = {
-  id?: string
-  title: string
-  present: string
-  dateFrom: string
-  dateTo: string
-  subIndustry: string | number
-  money: string
-  point: string
-  status: Status
-  method?: string
-}
+  id?: string;
+  title: string;
+  present: string;
+  dateFrom: string;
+  dateTo: string;
+  subIndustry: string | number;
+  money: string;
+  point: string;
+  status: Status;
+  method?: string;
+};
 export type PointsTableRequest = {
-  id: string
+  id: string;
   title: string;
   accumulation_method: string;
   start_date: string;
@@ -37,4 +38,4 @@ export type PointsTableRequest = {
   status: Status;
   subCategoryId: number;
   descriptions: string;
-}
+};

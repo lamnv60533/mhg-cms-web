@@ -1,19 +1,19 @@
-import { Fonts } from "@crema/constants/AppEnums"
-import IntlMessages from "@crema/helpers/IntlMessages"
-import { categories } from "@crema/hooks/useInit"
-import ButtonRound from "@csm/components/Button/ButtonRound"
-import UIDatePicker from "@csm/form-components/UIDatePicker"
-import UIInput from "@csm/form-components/UIInput"
-import UISelect from "@csm/form-components/UISelect"
-import { Box } from "@mui/material"
-import { Controller, FormProvider } from "react-hook-form"
-import { useIntl } from "react-intl"
-import { useLocation } from "react-router-dom"
-import { usePointsForm } from "../../../hooks/points/usePointsForm"
-import { defaultPoints, optionStatus } from "../../../utils/constant"
+import { Fonts } from "@crema/constants/AppEnums";
+import IntlMessages from "@crema/helpers/IntlMessages";
+import { categories } from "@crema/hooks/useInit";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import UIDatePicker from "@csm/form-components/UIDatePicker";
+import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
+import { Box } from "@mui/material";
+import { Controller, FormProvider } from "react-hook-form";
+import { useIntl } from "react-intl";
+import { useLocation } from "react-router-dom";
+import { usePointsForm } from "../../../hooks/points/usePointsForm";
+import { defaultPoints, optionStatus } from "../../../utils/constant";
 
 interface PointsTypeCreateProps {
-  isEdit: boolean
+  isEdit: boolean;
 }
 
 const optionMethod = [
@@ -21,18 +21,21 @@ const optionMethod = [
     label: "Chiết khấu trên tổng đơn hàng",
     value: "DISCOUNT_ON_TOTAL_ORDER",
   },
-]
+];
 
 const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
-  const location = useLocation()
-  const { pointsProp } = location.state || {}
-  const defaultValues = isEdit ? pointsProp : defaultPoints
-  const { messages } = useIntl()
-  const { methods, handleBack, onSubmit } = usePointsForm({ defaultValues ,isEdit})
+  const location = useLocation();
+  const { pointsProp } = location.state || {};
+  const defaultValues = isEdit ? pointsProp : defaultPoints;
+  const { messages } = useIntl();
+  const { methods, handleBack, onSubmit } = usePointsForm({
+    defaultValues,
+    isEdit,
+  });
   const optionSubIndustry = categories.value.map((item) => ({
     label: item.name,
     value: item.id,
-  }))
+  }));
 
   return (
     <Box>
@@ -153,7 +156,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
-                type="number"
+                isNumber
                 field={field}
                 fieldState={fieldState}
                 label={`${messages["points.form.money"] as string}`}
@@ -166,7 +169,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
-                type="number"
+                isNumber
                 field={field}
                 fieldState={fieldState}
                 label={`${messages["points.form.point"] as string}`}
@@ -190,7 +193,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
         </Box>
       </FormProvider>
     </Box>
-  )
-}
+  );
+};
 
-export default PointsCreate
+export default PointsCreate;

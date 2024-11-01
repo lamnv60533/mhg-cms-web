@@ -44,7 +44,7 @@ const useCommonGetList = <T, D = T>({
     JSON.stringify(additionalParams),
   ]);
 
-  const handleRemove = async (id: string) => {
+  const handleRemove = async (id: string | number) => {
     await deleteDataApi(`${url}/${id}`, infoViewActionsContext);
     getData();
   };
