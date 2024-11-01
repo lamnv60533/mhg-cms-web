@@ -20,7 +20,6 @@ import DraggableAnswer from "./DraggableAnswer";
 import AnswerIcon from "/src/assets/icon/answer_icon.svg";
 import CameraIcon from "/src/assets/icon/camera_icon.svg";
 import CheckBoxIcon from "/src/assets/icon/checkbox_icon.svg";
-import DragIcon from "/src/assets/icon/drag.svg";
 import RadioIcon from "/src/assets/icon/radio_icon.svg";
 import { useCallback, useMemo, useState } from "react";
 import { HiOutlineDotsHorizontal } from "react-icons/hi";
@@ -159,22 +158,6 @@ const FormContainer = (props) => {
         {(dragRef) => (
           <>
             <Box className="form-container">
-              <Box
-                component={"img"}
-                src={DragIcon}
-                alt={DragIcon}
-                ref={dragRef}
-                sx={{
-                  width: "20px",
-                  height: "20px",
-                  cursor: "grab",
-                  position: "absolute",
-                  top: "20px",
-                  left: "50%",
-                  transform: "translateX(-50%)",
-                }}
-              />
-
               <SurveyHead>
                 <SurveyTitle
                   value={survey?.question}
