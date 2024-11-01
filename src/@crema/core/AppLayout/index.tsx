@@ -1,3 +1,4 @@
+import DialogGlobal, { dialogRef } from "@crema/components/AppConfirmDialog";
 import AppContentView from "@crema/components/AppContentView";
 import { Layouts } from "@crema/components/AppLayout";
 import { initialUrl } from "@crema/constants/AppConst";
@@ -46,6 +47,7 @@ const AppLayout = () => {
       ) : (
         <AppContentView routes={routes} />
       )}
+      <DialogGlobal ref={dialogRef} />
     </>
   );
 };

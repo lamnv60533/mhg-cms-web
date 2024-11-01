@@ -1,5 +1,6 @@
-import AppMessageView from "../AppMessageView";
+import DialogGlobal, { dialogRef } from "../AppConfirmDialog";
 import AppLoader from "../AppLoader";
+import AppMessageView from "../AppMessageView";
 // import { useDispatch, useSelector } from 'react-redux';
 // import { hideMessage } from "@crema/redux-toolkit/actions";
 import {
@@ -12,13 +13,6 @@ const AppInfoView = () => {
   const { error, loading, message } = useInfoViewContext();
 
   const { clearInfoView } = useInfoViewActionsContext();
-
-  // // Only for redux
-  // const { error, loading, message } = useSelector(({ common }) => common);
-  // const dispatch = useDispatch();
-  // const clearInfoView = () => {
-  //   dispatch(hideMessage());
-  // };
 
   const showMessage = () => {
     return (
