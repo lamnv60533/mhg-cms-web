@@ -13,9 +13,8 @@ const AuthWrapper: React.FC<AuthWrapperProps> = ({ children }) => {
       position={"relative"}
       sx={{
         height: "100%",
-        borderRadius: "20px",
         backgroundImage: `url(${BackgroundImage})`,
-        backgroundSize: "cover",
+        backgroundSize: "cover"
       }}
     >
       <Box
@@ -24,7 +23,7 @@ const AuthWrapper: React.FC<AuthWrapperProps> = ({ children }) => {
           width: "100%",
           display: "flex",
           alignItems: "center",
-          justifyContent: { xs: "center", lg: "start" },
+          justifyContent: { xs: "center", lg: "start" }
         }}
       >
         <Card
@@ -39,12 +38,12 @@ const AuthWrapper: React.FC<AuthWrapperProps> = ({ children }) => {
             display: "flex",
             left: { lg: "207px" },
             flexDirection: "column",
-            borderRadius: "20px",
+            borderRadius: "20px"
           }}
         >
           <Box
             sx={{
-              padding: "60px 60px 0px",
+              padding: "60px 60px 0px"
             }}
           >
             <img src={LogoImage} alt="" />

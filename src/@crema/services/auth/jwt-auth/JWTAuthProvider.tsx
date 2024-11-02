@@ -154,7 +154,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     } catch (error) {
       setJWTAuthData({
         ...data,
-        isAuthenticated: true,
+        isAuthenticated: false,
         isLoading: false
       });
       infoViewActionsContext.fetchError({

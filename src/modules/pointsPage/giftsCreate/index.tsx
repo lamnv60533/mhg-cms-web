@@ -1,3 +1,4 @@
+import AppLoader from "@crema/components/AppLoader";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import useProducts from "@crema/hooks/products/useProducts";
 import useUnit from "@crema/hooks/products/useUnit";
@@ -12,7 +13,6 @@ import { useIntl } from "react-intl";
 import { useLocation } from "react-router-dom";
 import { useGiftsForm } from "../../../hooks/gifts/useGiftsForm";
 import { defaultGifts, optionStatus } from "../../../utils/constant";
-import AppLoader from "@crema/components/AppLoader";
 
 const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
   const location = useLocation();
@@ -127,6 +127,7 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
           />
           <Controller
             name="unitId"
+            rules={{ required: "Trường này bắt buộc chọn" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UISelect

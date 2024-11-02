@@ -69,7 +69,7 @@ const CampaignCell = ({
             src={logo}
             sx={{
               width: 345,
-              height: 246
+              height: 263
             }}
           ></Box>
         )}
