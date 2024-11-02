@@ -12,6 +12,7 @@ import { settingPagesConfigs } from "./SettingRoutes"
 import { surveyPagesConfigs } from "./SurveyRoutes"
 import { trainingConfigs } from "./TrainingRoutes"
 import { notifyConfigs } from "./NotificationRoutes.tsx";
+import { orderHistoryConfigs } from "./OrderHistoryRoutes.tsx"
 
 const authorizedStructure = (loginUrl: string) => {
   return {
@@ -27,6 +28,7 @@ const authorizedStructure = (loginUrl: string) => {
       ...campaignConfig,
       ...pointsPagesConfigs,
       ...notifyConfigs,
+      ...orderHistoryConfigs,
     ],
   }
 }

@@ -460,6 +460,7 @@
   "sidebar.notifySetting": "Notification Setting",
   "sidebar.notifyManual": "Notification Manual",
   "sidebar.notifyHistory": "Notification History",
+  "sidebar.orderHistory": "Orders History",
   "sidebar.superAdmin": "Super Admin",
   "sidebar.admin": "Admin",
   "sidebar.admin.user": "User",
