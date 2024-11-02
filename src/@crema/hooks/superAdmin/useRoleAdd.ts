@@ -16,7 +16,6 @@ export const useRoleAdd = (isEdit: boolean) => {
   const infoViewActionsContext = useInfoViewActionsContext();
   const location = useLocation();
   const { item }: { item: RoleDataTypeInterface } = location.state ?? {};
-  console.log("=>(useRoleAdd.ts:19) item", item);
   const loading = useSignal<boolean>(false);
 
   const methods = useForm({
@@ -36,8 +35,6 @@ export const useRoleAdd = (isEdit: boolean) => {
         : []
     }
   });
-
-  const onSearchCustomer = (e: any) => {};
 
   const handleBack = () => {
     navigate(-1);
@@ -83,7 +80,6 @@ export const useRoleAdd = (isEdit: boolean) => {
     methods,
     matches,
     loading,
-    onSearchCustomer,
     handleBack,
     onSubmit
   };

@@ -33,7 +33,7 @@ const label = { inputProps: { "aria-label": "Switch " } };
 
 const AddRole = ({ isEdit }: { isEdit: boolean }) => {
   const { messages } = useIntl();
-  const { matches, methods, loading, onSearchCustomer, handleBack, onSubmit } =
+  const { matches, methods, loading, handleBack, onSubmit } =
     useRoleAdd(isEdit);
 
   const { fields } = useFieldArray({
@@ -83,7 +83,6 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
           >
             <AppSearchBar
               overlap={false}
-              onChange={onSearchCustomer}
               placeholder={messages["common.searchHere"] as string}
             />
             <Box
