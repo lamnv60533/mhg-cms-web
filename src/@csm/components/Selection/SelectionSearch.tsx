@@ -1,7 +1,9 @@
-import * as React from "react";
 import { useAutocomplete } from "@mui/base/useAutocomplete";
-import { styled, Box } from "@mui/system";
+import { InputProps } from "@mui/material";
+import { Box } from "@mui/system";
+import { FieldError } from "react-hook-form";
 import { Input, Label, Listbox } from "./selection.styles";
+import { useState } from "react";
 
 export default function SelectionSearch({
   label,
@@ -10,19 +12,35 @@ export default function SelectionSearch({
   field,
   fieldState,
   isAsterisk,
-  onClick,
-  value,
+  onClick
+}: {
+  label: string;
+  placeholder?: string;
+  options: {
+    title: string;
+    value: string | number;
+  }[];
+  field: Omit<InputProps, "ref" | "size" | "defaultValue"> & {
+    value?: string | number;
+  };
+  fieldState?: { error?: FieldError };
+  isAsterisk?: boolean;
+  onClick?: (value: { value: string | number; title: string }) => void;
 }) {
+  const [open, setOpen] = useState(false);
+
   const {
     getRootProps,
     getInputLabelProps,
     getInputProps,
     getListboxProps,
     getOptionProps,
-    groupedOptions,
+    groupedOptions
   } = useAutocomplete({
     options: options,
-    getOptionLabel: (option) => option.title,
+    getOptionLabel: (option: { title: string }) => option.title,
+    onOpen: () => setOpen(true),
+    onClose: () => setOpen(false)
   });
 
   return (
@@ -37,9 +55,7 @@ export default function SelectionSearch({
         <Input
           {...getInputProps()}
           placeholder={placeholder}
-          value={
-            options.find((option) => option.value === field.value)?.title
-          }
+          value={options.find((option) => option.value === field.value)?.title}
           onChange={(event) => {
             field.onChange(event);
             getInputProps().onChange(event);
@@ -47,26 +63,22 @@ export default function SelectionSearch({
         />
       </Box>
       {fieldState?.error && (
-          <Box component={"span"} style={{ color: "red", fontSize: "12px" }}>
-            {fieldState?.error.message}
-          </Box>
-        )}
-      {groupedOptions.length > 0 ? (
+        <Box component={"span"} style={{ color: "red", fontSize: "12px" }}>
+          {fieldState?.error.message}
+        </Box>
+      )}
+      {open && groupedOptions.length > 0 ? (
         <Listbox {...getListboxProps()}>
           {(groupedOptions as typeof options).map((option, index) => {
-            const { key, ...optionProps } = getOptionProps({ option, index });
+            const { ...optionProps } = getOptionProps({ option, index });
             return (
               <li
-                key={key}
                 {...optionProps}
+                key={option.value}
                 onClick={(e) => {
-                  onClick && onClick({value: option.value, title: option.title});
-                }}
-                onKeyDown={(e) => {
-                  console.log(e.key);
-                  if (e.key === "Enter") {
-                    onClick && onClick({value: option.value, title: option.title});
-                  }
+                  onClick &&
+                    onClick({ value: option.value, title: option.title });
+                  setOpen(false); 
                 }}
               >
                 {option.title}

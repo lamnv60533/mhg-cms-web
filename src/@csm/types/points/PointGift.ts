@@ -4,9 +4,9 @@ export type GiftTable = {
   id?: string;
   name: string;
   code: string;
-  numberConvert: number;
+  numberConvert: number | string;
   unitConvert: string;
-  pointConvert: number;
+  pointConvert: number | string;
   industry: string;
   subIndustry: string;
   status: Status;

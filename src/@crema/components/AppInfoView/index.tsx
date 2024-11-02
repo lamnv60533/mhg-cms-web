@@ -4,13 +4,12 @@ import AppMessageView from "../AppMessageView";
 // import { hideMessage } from "@crema/redux-toolkit/actions";
 import {
   useInfoViewActionsContext,
-  useInfoViewContext,
+  useInfoViewContext
 } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 
 const AppInfoView = () => {
   // Only for Context APIs
   const { error, loading, message } = useInfoViewContext();
-
 
   const { clearInfoView } = useInfoViewActionsContext();
 
@@ -29,8 +28,8 @@ const AppInfoView = () => {
     return (
       <AppMessageView
         variant="error"
-        title={error.title.toString()}
-        message={error.message.toString()}
+        title={error.title?.toString()}
+        message={error.message?.toString()}
         clearInfoView={clearInfoView}
       />
     );

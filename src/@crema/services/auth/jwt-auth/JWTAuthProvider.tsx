@@ -10,7 +10,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
-  useState,
+  useState
 } from "react";
 
 interface JWTAuthContextProps {
@@ -39,12 +39,12 @@ interface JWTAuthActionsProps {
 const JWTAuthContext = createContext<JWTAuthContextProps>({
   user: null,
   isAuthenticated: false,
-  isLoading: true,
+  isLoading: true
 });
 const JWTAuthActionsContext = createContext<JWTAuthActionsProps>({
   signUpUser: () => {},
   signInUser: () => {},
-  logout: () => {},
+  logout: () => {}
 });
 
 export const useJWTAuth = () => useContext(JWTAuthContext);
@@ -56,12 +56,12 @@ interface JWTAuthAuthProviderProps {
 }
 
 const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
-  children,
+  children
 }) => {
   const [data, setJWTAuthData] = useState<JWTAuthContextProps>({
     user: null,
     isAuthenticated: false,
-    isLoading: true,
+    isLoading: true
   });
 
   const { afterLoginProcess } = useInitMasterData();
@@ -82,10 +82,10 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
           token: accessToken,
           roleData: userInfo?.role,
           userName: userInfo?.user_name,
-          role: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+          role: [RoutePermittedRole.User, RoutePermittedRole.Admin]
         },
         isAuthenticated: true,
-        isLoading: false,
+        isLoading: false
       });
     },
     []
@@ -95,24 +95,25 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     setJWTAuthData({
       user: undefined,
       isAuthenticated: false,
-      isLoading: false,
+      isLoading: false
     });
   }, []);
 
   useEffect(() => {
     const getAuthUser = async () => {
       const token = localStorage.getItem("token");
+      const email = localStorage.getItem("email");
 
       if (!token) {
         setJWTAuthData({
           user: undefined,
           isLoading: false,
-          isAuthenticated: false,
+          isAuthenticated: false
         });
         return;
       }
       setAuthToken(token);
-      const { userInfo } = await afterLoginProcess();
+      const { userInfo } = await afterLoginProcess({ email });
       if (!userInfo) {
         setAuthError();
         return;
@@ -124,14 +125,14 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       setAuthError();
       infoViewActionsContext.fetchError({
         title: "Lỗi",
-        message: "Có lỗi xảy ra trong quá trình xác thực",
+        message: "Có lỗi xảy ra trong quá trình xác thực"
       });
     });
   }, []);
 
   const signInUser = async ({
     email,
-    password,
+    password
   }: {
     email: string;
     password: string;
@@ -140,11 +141,11 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     try {
       const {
         data: {
-          data: { accessToken },
-        },
+          data: { accessToken }
+        }
       } = await apiConfig.post("/oauth/login", {
         username: email,
-        password,
+        password
       });
       setAuthToken(accessToken, email);
       const { userInfo } = await afterLoginProcess({ email });
@@ -154,10 +155,10 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       setJWTAuthData({
         ...data,
         isAuthenticated: true,
-        isLoading: false,
+        isLoading: false
       });
       infoViewActionsContext.fetchError({
-        message: "Đăng nhập thất bại",
+        message: "Đăng nhập thất bại"
       });
     }
   };
@@ -165,7 +166,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   const signUpUser = async ({
     name,
     email,
-    password,
+    password
   }: {
     name: string;
     email: string;
@@ -180,17 +181,17 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       setJWTAuthData({
         user: res.data,
         isAuthenticated: true,
-        isLoading: false,
+        isLoading: false
       });
       infoViewActionsContext.fetchSuccess();
     } catch (error) {
       setJWTAuthData({
         ...data,
         isAuthenticated: false,
-        isLoading: false,
+        isLoading: false
       });
       infoViewActionsContext.fetchError({
-        message: "Something went wrong",
+        message: "Something went wrong"
       });
     }
   };
@@ -200,21 +201,21 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     setJWTAuthData({
       user: null,
       isLoading: false,
-      isAuthenticated: false,
+      isAuthenticated: false
     });
   };
 
   return (
     <JWTAuthContext.Provider
       value={{
-        ...data,
+        ...data
       }}
     >
       <JWTAuthActionsContext.Provider
         value={{
           signUpUser,
           signInUser,
-          logout,
+          logout
         }}
       >
         {children}

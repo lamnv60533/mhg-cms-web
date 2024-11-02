@@ -1,61 +1,62 @@
-import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider"
-import { patchDataApi, postDataApi } from "@crema/hooks/APIHooks"
-import dayjs from "dayjs"
-import { useForm } from "react-hook-form"
-import { useNavigate } from "react-router-dom"
-import { defaultPoints } from "../../utils/constant"
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import { postDataApi } from "@crema/hooks/APIHooks";
+import dayjs from "dayjs";
+import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
+import { defaultPoints } from "../../utils/constant";
+import { stringToNumber } from "../../utils/helper";
 
 export const usePointsForm = ({
   defaultValues = defaultPoints,
-  isEdit = false,
+  isEdit = false
 }) => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const methods = useForm({
     defaultValues: {
       ...defaultValues,
       dateTo: dayjs(defaultValues.dateTo),
-      dateFrom: dayjs(defaultValues.dateFrom),
-    },
-  })
-  const infoViewActionsContext = useInfoViewActionsContext()
+      dateFrom: dayjs(defaultValues.dateFrom)
+    }
+  });
+  const infoViewActionsContext = useInfoViewActionsContext();
 
-  const handleBack = () => navigate("/points", { replace: true })
+  const handleBack = () => navigate("/points", { replace: true });
 
   const onSubmit = async (data: {
-    id?: string
-    title: string
-    present: string
-    method: string
-    dateFrom: string | dayjs.Dayjs
-    dateTo: string | dayjs.Dayjs
-    subIndustry: string
-    money: string
-    point: string
-    status: string
+    id?: string;
+    title: string;
+    present: string;
+    method: string;
+    dateFrom: string | dayjs.Dayjs;
+    dateTo: string | dayjs.Dayjs;
+    subIndustry: string;
+    money: string;
+    point: string;
+    status: string;
   }) => {
     try {
-        await postDataApi("points-master", infoViewActionsContext, {
-          id: isEdit ? data?.id : undefined,
-          title: data.title,
-          accumulation_method: data.method,
-          start_date: data.dateFrom,
-          end_date: data.dateTo,
-          price: +data.money,
-          point_amount: +data.point,
-          status: data.status,
-          subCategoryId: data.subIndustry,
-          descriptions: data.present,
-        })
-      navigate("/points")
+      await postDataApi("points-master", infoViewActionsContext, {
+        id: isEdit ? data?.id : undefined,
+        title: data.title,
+        accumulation_method: data.method,
+        start_date: data.dateFrom,
+        end_date: data.dateTo,
+        price: stringToNumber(data.money),
+        point_amount: stringToNumber(data.point),
+        status: data.status,
+        subCategoryId: data.subIndustry,
+        descriptions: data.present
+      });
+      navigate("/points");
     } catch (error) {
-      console.error(error)
+      console.error(error);
     }
-  }
+  };
 
   return {
     methods,
     handleBack,
-    onSubmit,
-  }
-}
+    onSubmit
+  };
+};

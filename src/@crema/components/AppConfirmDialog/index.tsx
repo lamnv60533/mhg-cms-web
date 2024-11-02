@@ -11,7 +11,7 @@ import {
 import Button from "@mui/material/Button";
 import { TransitionProps } from "@mui/material/transitions";
 import React, { Component, createRef, forwardRef } from "react";
-
+import questionIcon from "/src/assets/icon/question.png";
 const Transition = React.forwardRef(function Transition(
   props: TransitionProps & {
     children: React.ReactElement<any, any>;
@@ -131,16 +131,14 @@ class DialogComponent extends Component<
           }}
           id="alert-dialog-description"
         >
-          {this.state.params.iconSrc && (
-            <Box
-              component="img"
-              mb="20px"
-              width={120}
-              height={120}
-              src={this.state.params.iconSrc}
-              alt=""
-            />
-          )}
+          <Box
+            component="img"
+            mb="20px"
+            width={120}
+            height={120}
+            src={questionIcon}
+            alt=""
+          />
           <Typography
             sx={{
               fontWeight: Fonts.SEMI_BOLD,

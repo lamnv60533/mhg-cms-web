@@ -15,6 +15,7 @@ interface Survey {
   isRequired: boolean;
   isOther?: boolean;
   answers: string[];
+  isNew?: boolean;
 }
 
 const answerTemplate = "";
@@ -25,6 +26,7 @@ const surveyTemplate: Omit<Survey, "id"> = {
   isRequired: true,
   isOther: false,
   answers: [answerTemplate],
+  isNew: true,
 };
 
 const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
@@ -66,7 +68,6 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
   };
 
   const handleChangeType = (event: SelectChangeEvent<string>, id: string) => {
-    console.log(event.target.value, id);
     const { value } = event.target;
     const noChoice =
       value === QuestionEnum["SHORT_ANSWER"] ||
@@ -75,7 +76,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       ...survey,
       type: value as string,
       isOther: noChoice ? false : survey.isOther,
-      answers: noChoice ? [""] : [...survey.answers],
+      answers: noChoice ? [QuestionEnum["GET_PICTURE"] ? "1" : ""] : [...survey.answers],
     }));
   };
 
@@ -163,7 +164,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
         answers.push("khác");
       }
       return {
-        id: isEdit ? survey.id : undefined,
+        id: isEdit && !survey.isNew ? survey.id : undefined,
         name: survey.question,
         type: survey.type,
         answers: answers,

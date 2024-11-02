@@ -77,7 +77,7 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
             fontWeight: Fonts.BOLD,
           }}
         >
-          <IntlMessages id="survey.create.title" onBack={handleBack} />
+          <IntlMessages id={`${isEdit? "survey.editInfo.title" : "survey.createInfo.title"}`} onBack={handleBack} />
         </Box>
         <Box display={"flex"} gap={2}>
           <ButtonRound onClick={handleBack} customVariant="secondary">

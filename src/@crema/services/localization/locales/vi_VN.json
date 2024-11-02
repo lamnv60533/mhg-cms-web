@@ -597,6 +597,7 @@
   "message.contactUpdated": "Đã cập nhật liên hệ thành công!",
   "message.labelUpdatedTo": "Đã cập nhật nhãn thành công!",
   "common.searchHere": "Tìm kiếm ở đây",
+
   "common.notifications": "Thông báo",
   "common.fail.notifications": "Thông báo lỗi",
   "scrumBoard.boardEdited": "Đã chỉnh sửa bảng thành công!",
@@ -880,6 +881,8 @@
   "survey.info.title": "Thông tin khảo sát",
   "survey.create.title": "Tạo mới loại khảo sát",
   "survey.edit.title": "Chỉnh sửa loại khảo sát",
+  "survey.createInfo.title": "Tạo mới khảo sát",
+  "survey.editInfo.title": "Chỉnh sửa khảo sát",
   "survey.create.survey": "Tiêu đề khảo sát",
   "survey.create.survey.placeholder": "Tiêu đề khảo sát",
   "survey.create.surveyKind": "Tên loại khảo sát",
@@ -1100,5 +1103,6 @@
   "common.deteteConfirmTitle": "Bạn có chắc không?",
   "common.deleteConfirm": "Bạn có thực sự muốn xoá dữ liệu này không?\nQuá trình này sẽ không thể hoàn tác.",
   "common.success": "Thành công",
-  "common.updateSuccess": "Cập nhật thành công"
+  "common.updateSuccess": "Cập nhật thành công",
+  "common.insertData": "Nhập dữ liệu"
 }

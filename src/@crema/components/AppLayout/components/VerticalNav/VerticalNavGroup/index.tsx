@@ -1,13 +1,13 @@
-import React, { useMemo } from 'react';
-import clsx from 'clsx';
-import VerticalCollapse from '../VerticalCollapse';
-import VerticalItem from '../VerticalItem';
-import IntlMessages from '@crema/helpers/IntlMessages';
-import { checkPermission } from '@crema/helpers/RouteHelper';
-import { useAuthUser } from '@crema/hooks/AuthHooks';
-import { useSidebarContext } from '@crema/context/AppContextProvider/SidebarContextProvider';
-import VerticalNavGroupItem from './VerticalNavGroupItem';
-import { RouterConfigData } from '@crema/types/models/Apps';
+import { useSidebarContext } from "@crema/context/AppContextProvider/SidebarContextProvider";
+import IntlMessages from "@crema/helpers/IntlMessages";
+import { checkPermission } from "@crema/helpers/RouteHelper";
+import { useAuthUser } from "@crema/hooks/AuthHooks";
+import { RouterConfigData } from "@crema/types/models/Apps";
+import clsx from "clsx";
+import React, { useMemo } from "react";
+import VerticalCollapse from "../VerticalCollapse";
+import VerticalItem from "../VerticalItem";
+import VerticalNavGroupItem from "./VerticalNavGroupItem";
 
 type VerticalNavGroupProps = {
   item?: RouterConfigData;
@@ -18,8 +18,8 @@ const VerticalNavGroup: React.FC<VerticalNavGroupProps> = ({ item, level }) => {
   const { sidebarTextColor } = useSidebarContext();
   const { user } = useAuthUser();
   const hasPermission = useMemo(
-    () => checkPermission(item!.permittedRole, user.role),
-    [item, user.role],
+    () => checkPermission(item!.permittedRole, user?.role),
+    [item, user?.role]
   );
 
   if (!hasPermission) {
@@ -30,8 +30,8 @@ const VerticalNavGroup: React.FC<VerticalNavGroupProps> = ({ item, level }) => {
       <VerticalNavGroupItem
         level={level}
         sidebarTextColor={sidebarTextColor}
-        component='div'
-        className={clsx('nav-item nav-item-header')}
+        component="div"
+        className={clsx("nav-item nav-item-header")}
       >
         {<IntlMessages id={item!.messageId} />}
       </VerticalNavGroupItem>
@@ -40,15 +40,15 @@ const VerticalNavGroup: React.FC<VerticalNavGroupProps> = ({ item, level }) => {
         <>
           {item!.children.map((item) => (
             <React.Fragment key={item.id}>
-              {item.type === 'group' && (
+              {item.type === "group" && (
                 <NavVerticalGroup item={item} level={level} />
               )}
 
-              {item.type === 'collapse' && (
+              {item.type === "collapse" && (
                 <VerticalCollapse item={item} level={level} />
               )}
 
-              {item.type === 'item' && (
+              {item.type === "item" && (
                 <VerticalItem item={item} level={level} />
               )}
             </React.Fragment>

@@ -28,7 +28,7 @@ const PointsSetting = () => {
     loading,
     rawData,
     handleRemove,
-    handleUpdateStatus,
+    handleUpdateStatus
   } = useCommonGetList<PointsTableRequest, PointsTable>({
     url: "/points-master",
     mapData: (item) => {
@@ -39,12 +39,12 @@ const PointsSetting = () => {
         dateFrom: item?.start_date || "",
         dateTo: item?.end_date || "",
         subIndustry: item?.subCategoryId || "",
-        money: item?.price || "",
-        point: item?.point_amount || "",
+        money: parseFloat(item?.price).toLocaleString() || "",
+        point: parseFloat(item?.point_amount).toLocaleString() || "",
         status: item?.status || Status.active,
-        method: item?.accumulation_method || "",
+        method: item?.accumulation_method || ""
       };
-    },
+    }
   });
 
   return (
@@ -63,7 +63,7 @@ const PointsSetting = () => {
               <BsPlusLg
                 style={{
                   marginRight: 5,
-                  marginTop: 3,
+                  marginTop: 3
                 }}
               />
               <Typography lineHeight={1}>
@@ -76,7 +76,7 @@ const PointsSetting = () => {
       <AppsContent
         sx={{
           paddingTop: 2.5,
-          paddingBottom: 2.5,
+          paddingBottom: 2.5
         }}
       >
         <AppTableContainer>
@@ -105,19 +105,19 @@ const PointsSetting = () => {
               subIndustry: "",
               money: "",
               point: "",
-              status: Status.active,
+              status: Status.active
             }}
             customColumns={{
               name: {
                 cell: (info) => (
                   <Link
                     sx={{
-                      textDecoration: "none",
+                      textDecoration: "none"
                     }}
                   >
                     {info.getValue()}
                   </Link>
-                ),
+                )
               },
               status: {
                 cell: (info) => {
@@ -125,15 +125,15 @@ const PointsSetting = () => {
                   return (
                     <BadgeCustom color={value?.color} value={value?.text} />
                   );
-                },
+                }
               },
               dateFrom: {
                 cell: (info) =>
-                  getFormattedDate(String(info.getValue()), "DD/MM/YYYY"),
+                  getFormattedDate(String(info.getValue()), "DD/MM/YYYY")
               },
               dateTo: {
                 cell: (info) =>
-                  getFormattedDate(String(info.getValue()), "DD/MM/YYYY"),
+                  getFormattedDate(String(info.getValue()), "DD/MM/YYYY")
               },
               subIndustry: {
                 cell: (info) => {
@@ -142,8 +142,8 @@ const PointsSetting = () => {
                       (item) => item.id === info.getValue()
                     )?.name || ""
                   );
-                },
-              },
+                }
+              }
             }}
           />
         </AppTableContainer>
