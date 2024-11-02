@@ -12,6 +12,7 @@ import { useIntl } from "react-intl";
 import { useLocation } from "react-router-dom";
 import { useGiftsForm } from "../../../hooks/gifts/useGiftsForm";
 import { defaultGifts, optionStatus } from "../../../utils/constant";
+import AppLoader from "@crema/components/AppLoader";
 
 const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
   const location = useLocation();
@@ -20,17 +21,17 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
   const { messages } = useIntl();
   const { methods, handleBack, onSubmit } = useGiftsForm({
     defaultValues,
-    isEdit,
+    isEdit
   });
-  const { data: productsData } = useProducts();
+  const { data: productsData, loading: loadingProduct } = useProducts();
   const { data: unitData } = useUnit();
   const { setValue } = methods;
 
   const optionProduct = useMemo(
     () =>
       productsData.map((item) => ({
-        title: item?.name||"",
-        value: item?.id||"",
+        title: item?.name || "",
+        value: item?.id || ""
       })),
     [productsData]
   );
@@ -39,7 +40,7 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
     () =>
       unitData.map((item) => ({
         label: item.name,
-        value: item.id,
+        value: item.id
       })),
     [unitData]
   );
@@ -53,7 +54,9 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
     [productsData, setValue]
   );
 
-  return (
+  return loadingProduct ? (
+    <AppLoader />
+  ) : (
     <Box>
       <Box display={"flex"} justifyContent={"space-between"} mb={9}>
         <Box
@@ -61,7 +64,7 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
             color: "#191B1C",
             mb: { xs: 4, sm: 4, xl: 6 },
             fontSize: 20,
-            fontWeight: "bold",
+            fontWeight: "bold"
           }}
         >
           <IntlMessages
