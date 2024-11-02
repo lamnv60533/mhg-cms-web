@@ -3,15 +3,14 @@ import { Box, MenuItem, SelectChangeEvent, Button } from "@mui/material";
 import {
   DragDropContext,
   Droppable,
-  Draggable,
+  Draggable
 } from "react-beautiful-dnd-next";
 import {
   SurveyHead,
   SurveyList,
   SurveySelect,
   SurveyTitle,
-  ItemDrag,
-  FormContainerStyle,
+  FormContainerStyle
 } from "./Survey.styles";
 import SurveyAnswer from "./SurveyAnswer";
 import SurveyCheckbox from "./SurveyCheckbox";
@@ -34,19 +33,19 @@ const optionSelect = [
   {
     value: QuestionEnum["MULTIPLE_CHOICE"],
     label: "Nhiều lựa chọn",
-    icon: CheckBoxIcon,
+    icon: CheckBoxIcon
   },
   {
     value: QuestionEnum["SINGLE_CHOICE"],
     label: "Một lựa chọn",
-    icon: RadioIcon,
+    icon: RadioIcon
   },
   {
     value: QuestionEnum["SHORT_ANSWER"],
     label: "Trả lời ngắn",
-    icon: AnswerIcon,
+    icon: AnswerIcon
   },
-  { value: QuestionEnum["GET_PICTURE"], label: "Chụp hình", icon: CameraIcon },
+  { value: QuestionEnum["GET_PICTURE"], label: "Chụp hình", icon: CameraIcon }
 ];
 
 const FormContainer = (props) => {
@@ -62,10 +61,8 @@ const FormContainer = (props) => {
     handleDeleteAnswer,
     handleRequired,
     handleDeleteQuestion,
-    handleCopyQuestion,
+    handleCopyQuestion
   } = props;
-
-  const [hasDrag, setHasDrag] = useState(false);
 
   const moveItem = useCallback(
     (fromIndex, toIndex) => {
@@ -78,7 +75,7 @@ const FormContainer = (props) => {
         return updatedItems;
       });
     },
-    [setSurveyData],
+    [setSurveyData]
   );
 
   const moveAnswer = useCallback(
@@ -86,7 +83,7 @@ const FormContainer = (props) => {
       setSurveyData((prevSurveyData) => {
         const updatedSurveyData = [...prevSurveyData];
         const surveyIndex = updatedSurveyData.findIndex(
-          (survey) => survey.id === surveyId,
+          (survey) => survey.id === surveyId
         );
         if (surveyIndex === -1) return prevSurveyData;
 
@@ -98,7 +95,7 @@ const FormContainer = (props) => {
         return updatedSurveyData;
       });
     },
-    [setSurveyData],
+    [setSurveyData]
   );
 
   const renderQuestion = ({ type, id, answerId, valueAnswer, isOther }) => {
@@ -143,7 +140,7 @@ const FormContainer = (props) => {
               handleChangeAnswer(
                 e as React.ChangeEvent<HTMLInputElement>,
                 id,
-                answerId,
+                answerId
               )
             }
           />
@@ -155,14 +152,7 @@ const FormContainer = (props) => {
 
   const handleOnDragEnd = (result) => {
     if (!result.destination) return;
-
-    // Kiểm tra xem có phải là kéo câu trả lời không
-    const [surveyId, answerIndex] = result.draggableId.split("-").slice(0, 2);
-    if (surveyId && answerIndex) {
-      moveAnswer(surveyId, result.source.index, result.destination.index);
-    } else {
-      moveItem(result.source.index, result.destination.index);
-    }
+    moveItem(result.source.index, result.destination.index);
   };
 
   const renderedItems = useMemo(() => {
@@ -183,7 +173,7 @@ const FormContainer = (props) => {
                   position: "absolute",
                   top: "20px",
                   left: "50%",
-                  transform: "translateX(-50%)",
+                  transform: "translateX(-50%)"
                 }}
               />
               <Box className="form-container">
@@ -207,7 +197,7 @@ const FormContainer = (props) => {
                         key={option.value}
                         sx={{
                           display: "flex",
-                          alignItems: "center",
+                          alignItems: "center"
                         }}
                         value={option.value}
                       >
@@ -217,7 +207,7 @@ const FormContainer = (props) => {
                           sx={{
                             width: "16px",
                             marginRight: "16px",
-                            marginTop: "2px",
+                            marginTop: "2px"
                           }}
                           alt=""
                         />
@@ -226,46 +216,64 @@ const FormContainer = (props) => {
                     ))}
                   </SurveySelect>
                 </SurveyHead>
-                <SurveyList
-                >
-                  {survey.answers.map((answer, index) => (
-                    <DraggableAnswer
-                      key={index}
-                      index={index}
-                      answer={{
-                        type: survey.type,
-                        id: survey.id,
-                        answerId: index,
-                        valueAnswer: answer,
-                        isOther: answer?.isOther,
+                {!snapshot.isDraggingOver ? (
+                  <SurveyList>
+                    {survey.answers.map((answer, index) => (
+                      <DraggableAnswer
+                        key={index}
+                        index={index}
+                        answer={{
+                          type: survey.type,
+                          id: survey.id,
+                          answerId: index,
+                          valueAnswer: answer,
+                          isOther: answer?.isOther
+                        }}
+                        moveAnswer={(fromIndex, toIndex) =>
+                          moveAnswer(survey.id, fromIndex, toIndex)
+                        }
+                        renderQuestion={renderQuestion}
+                      />
+                    ))}
+                    {survey?.isOther && (
+                      <Box>
+                        {renderQuestion({
+                          type: survey.type,
+                          id: survey.id,
+                          answerId: survey.answers.length,
+                          valueAnswer: "",
+                          isOther: survey?.isOther
+                        })}
+                      </Box>
+                    )}
+                    {(survey.type === QuestionEnum["MULTIPLE_CHOICE"] ||
+                      survey.type === QuestionEnum["SINGLE_CHOICE"]) && (
+                      <SurveyOther
+                        type={survey.type}
+                        isOther={survey?.isOther}
+                        onClick={() => handleAddAnswer(survey.id)}
+                        onOther={() => handleUpdateOtherAnswer(survey.id)}
+                      />
+                    )}
+                  </SurveyList>
+                ) : (
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      height: "100px"
+                    }}
+                  >
+                    <HiOutlineDotsHorizontal
+                      style={{
+                        fontSize: "24px",
+                        color: "#BDBDBD",
+                        marginTop: "16px"
                       }}
-                      moveAnswer={(fromIndex, toIndex) =>
-                        moveAnswer(survey.id, fromIndex, toIndex)
-                      }
-                      renderQuestion={renderQuestion}
                     />
-                  ))}
-                  {survey?.isOther && (
-                    <Box>
-                      {renderQuestion({
-                        type: survey.type,
-                        id: survey.id,
-                        answerId: survey.answers.length,
-                        valueAnswer: "",
-                        isOther: survey?.isOther,
-                      })}
-                    </Box>
-                  )}
-                  {(survey.type === QuestionEnum["MULTIPLE_CHOICE"] ||
-                    survey.type === QuestionEnum["SINGLE_CHOICE"]) && (
-                    <SurveyOther
-                      type={survey.type}
-                      isOther={survey?.isOther}
-                      onClick={() => handleAddAnswer(survey.id)}
-                      onOther={() => handleUpdateOtherAnswer(survey.id)}
-                    />
-                  )}
-                </SurveyList>
+                  </Box>
+                )}
               </Box>
               <SurveyFooter
                 onAddQuestion={() => handleAddQuestion(index)}
@@ -280,7 +288,7 @@ const FormContainer = (props) => {
         )}
       </Draggable>
     ));
-  }, [surveyData, moveItem, hasDrag]);
+  }, [surveyData, moveItem]);
 
   return (
     <DndProvider backend={HTML5Backend}>
@@ -289,6 +297,7 @@ const FormContainer = (props) => {
           {(provided) => (
             <Box ref={provided.innerRef} {...provided.droppableProps}>
               <Box>{renderedItems}</Box>
+              {provided.placeholder}
             </Box>
           )}
         </Droppable>
