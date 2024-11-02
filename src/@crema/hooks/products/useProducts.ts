@@ -18,7 +18,7 @@ const useProducts = () => {
         id: item.id,
         name: item.product_name,
         SKU: item.product_code,
-        source: item.description,
+        source: item.product_properties,
         subCategory: item.subCategory?.name,
         category: item.category?.name,
         status: item.inactive ? Status.inactive : Status.inactive,
@@ -26,14 +26,14 @@ const useProducts = () => {
         note: "",
         price: item.unit_price.toLocaleString(),
         unit: item.usage_unit_id_text,
-        stockNumber: item.quantity_instock.toLocaleString(),
+        stockNumber: item.quantity_instock.toLocaleString()
       };
-    },
+    }
   });
 
   return {
     data: orderData,
-    ...props,
+    ...props
   };
 };
 
