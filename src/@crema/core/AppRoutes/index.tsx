@@ -1,17 +1,17 @@
-import { Navigate } from "react-router-dom"
+import { Navigate } from "react-router-dom";
 
-import { superAdminConfig } from "@csm/core/AppRoutes/SuperAdminRoutes.tsx"
-import Error403 from "../../../modules/errorPages/Error403"
-import { authRouteConfig } from "./AuthRoutes"
-import { campaignConfig } from "./CampaignRoutes"
-import { dashBoardConfigs } from "./DashboardsRoutes"
-import { errorPagesConfigs } from "./ErrorPagesRoutes"
-import { pointsPagesConfigs } from "./PointsRoutes"
-import { productsConfigs } from "./ProductRoutes"
-import { settingPagesConfigs } from "./SettingRoutes"
-import { surveyPagesConfigs } from "./SurveyRoutes"
-import { trainingConfigs } from "./TrainingRoutes"
+import { superAdminConfig } from "@crema/core/AppRoutes/SuperAdminRoutes.tsx";
+import Error403 from "../../../modules/errorPages/Error403";
+import { authRouteConfig } from "./AuthRoutes";
+import { campaignConfig } from "./CampaignRoutes";
+import { dashBoardConfigs } from "./DashboardsRoutes";
+import { errorPagesConfigs } from "./ErrorPagesRoutes";
 import { notifyConfigs } from "./NotificationRoutes.tsx";
+import { pointsPagesConfigs } from "./PointsRoutes";
+import { productsConfigs } from "./ProductRoutes";
+import { settingPagesConfigs } from "./SettingRoutes";
+import { surveyPagesConfigs } from "./SurveyRoutes";
+import { trainingConfigs } from "./TrainingRoutes";
 
 const authorizedStructure = (loginUrl: string) => {
   return {
@@ -26,30 +26,30 @@ const authorizedStructure = (loginUrl: string) => {
       ...surveyPagesConfigs,
       ...campaignConfig,
       ...pointsPagesConfigs,
-      ...notifyConfigs,
-    ],
-  }
-}
+      ...notifyConfigs
+    ]
+  };
+};
 
 const publicStructure = (initialUrl: string) => {
   return {
     fallbackPath: initialUrl,
-    routes: authRouteConfig,
-  }
-}
+    routes: authRouteConfig
+  };
+};
 const anonymousStructure = (initialUrl: string) => {
   return {
     routes: errorPagesConfigs.concat([
       {
         path: "/",
-        element: <Navigate to={initialUrl} />,
+        element: <Navigate to={initialUrl} />
       },
       {
         path: "*",
-        element: <Navigate to="/error-pages/error-404" />,
-      },
-    ]),
-  }
-}
+        element: <Navigate to="/error-pages/error-404" />
+      }
+    ])
+  };
+};
 
-export { anonymousStructure, authorizedStructure, publicStructure }
+export { anonymousStructure, authorizedStructure, publicStructure };
