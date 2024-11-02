@@ -14,6 +14,7 @@ import useSurvey from "../../../hooks/survey/useSurvey"
 import { defaultSurveyInfo, optionStatus } from "../../../utils/constant"
 import FormContainer from "../components/FormContainer"
 import { Status } from "@csm/constants/AppEnums"
+import SelectStatus from "../components/SelectStatus"
 
 interface SurveyFormProps {
   isEdit?: boolean
@@ -33,15 +34,6 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
       }
     },
   })
-
-  const optionSurveyKind = useMemo(() => {
-    return surveyKind
-      .filter((item) => item.status === Status.active)
-      .map((item) => ({
-        value: item.id,
-        label: item.name,
-      }));
-  }, [surveyKind]);
 
   const location = useLocation()
   const { surveyProp } = location.state || {}
@@ -64,6 +56,14 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
     handleDeleteQuestion,
     handleCopyQuestion,
   } = useSurvey({ valueSurveys: defaultValues, isEdit })
+
+  const optionSurveyKind = useMemo(() => {
+    return surveyKind.map((item) => ({
+      value: item.id,
+      label: item.name,
+      status: item.status,
+    }));
+  }, [surveyKind]);
 
   return (
     <Box>
@@ -134,7 +134,7 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
             rules={{ required: "Trường này bắt buộc chọn" }}
             control={methods.control}
             render={({ field, fieldState }) => (
-              <UISelect
+              <SelectStatus
                 fieldState={fieldState}
                 options={optionSurveyKind}
                 label={`${messages["survey.create.type"] as string}`}

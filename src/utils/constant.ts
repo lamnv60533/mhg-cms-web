@@ -63,13 +63,17 @@ export const defaultSurveyInfo = {
   question_ids: [],
 };
 
+
+const today = new Date();
+const lastDayOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 1); 
+
 export const defaultPoints = {
   id: "",
   title: "",
   present: "",
   method: "Chiết khấu trên tổng đơn hàng",
-  dateFrom: "",
-  dateTo: "",
+  dateFrom: today.toISOString().split('T')[0], // Định dạng thành YYYY-MM-DD
+  dateTo: lastDayOfMonth.toISOString().split('T')[0],
   subIndustry: "",
   money: "",
   point: "",
