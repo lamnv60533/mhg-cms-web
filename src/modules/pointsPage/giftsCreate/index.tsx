@@ -29,8 +29,8 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
   const optionProduct = useMemo(
     () =>
       productsData.map((item) => ({
-        title: item.name,
-        value: item.id,
+        title: item?.name||"",
+        value: item?.id||"",
       })),
     [productsData]
   );

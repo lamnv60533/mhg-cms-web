@@ -879,6 +879,8 @@
   "survey.info.title": "Thông tin khảo sát",
   "survey.create.title": "Tạo mới loại khảo sát",
   "survey.edit.title": "Chỉnh sửa loại khảo sát",
+  "survey.createInfo.title": "Tạo mới khảo sát",
+  "survey.editInfo.title": "Chỉnh sửa khảo sát",
   "survey.create.survey": "Tiêu đề khảo sát",
   "survey.create.survey.placeholder": "Tiêu đề khảo sát",
   "survey.create.surveyKind": "Tên loại khảo sát",

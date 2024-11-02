@@ -15,7 +15,7 @@ export const useGiftsForm = ({ defaultValues = defaultGifts, isEdit }) => {
 
   const onSubmit = async (data: {
     id?: string;
-    productsId: string;
+    productsId: string | number;
     numberConvert: string;
     unitId: string;
     pointConvert: string;

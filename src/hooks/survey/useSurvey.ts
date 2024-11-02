@@ -68,7 +68,6 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
   };
 
   const handleChangeType = (event: SelectChangeEvent<string>, id: string) => {
-    console.log(event.target.value, id);
     const { value } = event.target;
     const noChoice =
       value === QuestionEnum["SHORT_ANSWER"] ||
@@ -77,7 +76,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       ...survey,
       type: value as string,
       isOther: noChoice ? false : survey.isOther,
-      answers: noChoice ? [""] : [...survey.answers],
+      answers: noChoice ? [QuestionEnum["GET_PICTURE"] ? "1" : ""] : [...survey.answers],
     }));
   };
 

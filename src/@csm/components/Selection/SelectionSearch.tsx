@@ -3,6 +3,7 @@ import { InputProps } from "@mui/material";
 import { Box } from "@mui/system";
 import { FieldError } from "react-hook-form";
 import { Input, Label, Listbox } from "./selection.styles";
+import { useState } from "react";
 
 export default function SelectionSearch({
   label,
@@ -11,7 +12,7 @@ export default function SelectionSearch({
   field,
   fieldState,
   isAsterisk,
-  onClick,
+  onClick
 }: {
   label: string;
   placeholder?: string;
@@ -26,16 +27,20 @@ export default function SelectionSearch({
   isAsterisk?: boolean;
   onClick?: (value: { value: string | number; title: string }) => void;
 }) {
+  const [open, setOpen] = useState(false);
+
   const {
     getRootProps,
     getInputLabelProps,
     getInputProps,
     getListboxProps,
     getOptionProps,
-    groupedOptions,
+    groupedOptions
   } = useAutocomplete({
-    options: { ...options },
+    options: options,
     getOptionLabel: (option: { title: string }) => option.title,
+    onOpen: () => setOpen(true),
+    onClose: () => setOpen(false)
   });
 
   return (
@@ -62,24 +67,18 @@ export default function SelectionSearch({
           {fieldState?.error.message}
         </Box>
       )}
-      {groupedOptions.length > 0 ? (
+      {open && groupedOptions.length > 0 ? (
         <Listbox {...getListboxProps()}>
           {(groupedOptions as typeof options).map((option, index) => {
             const { ...optionProps } = getOptionProps({ option, index });
             return (
               <li
-                key={option.value}
                 {...optionProps}
+                key={option.value}
                 onClick={(e) => {
                   onClick &&
                     onClick({ value: option.value, title: option.title });
-                }}
-                onKeyDown={(e) => {
-                  console.log(e.key);
-                  if (e.key === "Enter") {
-                    onClick &&
-                      onClick({ value: option.value, title: option.title });
-                  }
+                  setOpen(false); 
                 }}
               >
                 {option.title}

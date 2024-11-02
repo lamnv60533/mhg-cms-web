@@ -73,7 +73,7 @@ export const defaultPoints = {
   subIndustry: "",
   money: "",
   point: "",
-  status: "active",
+  status: Status.active,
 };
 
 export const defaultGifts = {
@@ -83,5 +83,5 @@ export const defaultGifts = {
   pointConvert: "",
   industry: "",
   subIndustry: "",
-  status: "active"
+  status: Status.active
 };
