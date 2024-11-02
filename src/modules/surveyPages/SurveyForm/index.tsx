@@ -1,44 +1,49 @@
-import { Fonts } from "@crema/constants/AppEnums"
-import IntlMessages from "@crema/helpers/IntlMessages"
-import useCommonGetList from "@crema/hooks/useCommonGetList"
-import ButtonRound from "@csm/components/Button/ButtonRound"
-import UIInput from "@csm/form-components/UIInput"
-import UISelect from "@csm/form-components/UISelect"
-import { SurveyTable } from "@csm/types/survey/SurveyType"
-import { Box } from "@mui/material"
-import { useMemo } from "react"
-import { Controller, FormProvider } from "react-hook-form"
-import { useIntl } from "react-intl"
-import { useLocation } from "react-router-dom"
-import useSurvey from "../../../hooks/survey/useSurvey"
-import { defaultSurveyInfo, optionStatus } from "../../../utils/constant"
-import FormContainer from "../components/FormContainer"
-import { Status } from "@csm/constants/AppEnums"
-import SelectStatus from "../components/SelectStatus"
+import { Fonts } from "@crema/constants/AppEnums";
+import IntlMessages from "@crema/helpers/IntlMessages";
+import useCommonGetList from "@crema/hooks/useCommonGetList";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import { Status } from "@csm/constants/AppEnums";
+import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
+import { SurveyTable } from "@csm/types/survey/SurveyType";
+import { Box } from "@mui/material";
+import { useMemo } from "react";
+import { Controller, FormProvider } from "react-hook-form";
+import { useIntl } from "react-intl";
+import { useLocation } from "react-router-dom";
+import useSurvey from "../../../hooks/survey/useSurvey";
+import { defaultSurveyInfo, optionStatus } from "../../../utils/constant";
+import FormContainer from "../components/FormContainer";
 
 interface SurveyFormProps {
-  isEdit?: boolean
+  isEdit?: boolean;
 }
 
 const SurveyForm = ({ isEdit }: SurveyFormProps) => {
-  const { data: surveyKind } = useCommonGetList<
-    SurveyTable,
-    SurveyTable
-  >({
+  const { data: surveyKind } = useCommonGetList<SurveyTable, SurveyTable>({
     url: "/kind-survey",
     mapData: (item) => {
       return {
         id: item.id,
         name: item.name,
-        status: item.status,
-      }
-    },
-  })
+        status: item.status
+      };
+    }
+  });
 
-  const location = useLocation()
-  const { surveyProp } = location.state || {}
-  const defaultValues = isEdit ? surveyProp : defaultSurveyInfo
-  const { messages } = useIntl()
+  const optionSurveyKind = useMemo(() => {
+    return surveyKind
+      .filter((item) => item.status === Status.active)
+      .map((item) => ({
+        value: item.id,
+        label: item.name
+      }));
+  }, [surveyKind]);
+
+  const location = useLocation();
+  const { surveyProp } = location.state || {};
+  const defaultValues = isEdit ? surveyProp : defaultSurveyInfo;
+  const { messages } = useIntl();
   const {
     methods,
     handleBack,
@@ -54,16 +59,8 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
     handleDeleteAnswer,
     handleRequired,
     handleDeleteQuestion,
-    handleCopyQuestion,
-  } = useSurvey({ valueSurveys: defaultValues, isEdit })
-
-  const optionSurveyKind = useMemo(() => {
-    return surveyKind.map((item) => ({
-      value: item.id,
-      label: item.name,
-      status: item.status,
-    }));
-  }, [surveyKind]);
+    handleCopyQuestion
+  } = useSurvey({ valueSurveys: defaultValues, isEdit });
 
   return (
     <Box>
@@ -74,10 +71,13 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
             color: "#191B1C",
             mb: { xs: 4, sm: 4, xl: 6 },
             fontSize: 20,
-            fontWeight: Fonts.BOLD,
+            fontWeight: Fonts.BOLD
           }}
         >
-          <IntlMessages id={`${isEdit? "survey.editInfo.title" : "survey.createInfo.title"}`} onBack={handleBack} />
+          <IntlMessages
+            id={`${isEdit ? "survey.editInfo.title" : "survey.createInfo.title"}`}
+            onBack={handleBack}
+          />
         </Box>
         <Box display={"flex"} gap={2}>
           <ButtonRound onClick={handleBack} customVariant="secondary">
@@ -134,9 +134,10 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
             rules={{ required: "Trường này bắt buộc chọn" }}
             control={methods.control}
             render={({ field, fieldState }) => (
-              <SelectStatus
+              <UISelect
                 fieldState={fieldState}
                 options={optionSurveyKind}
+                defaultValueName={surveyProp?.kind_survey?.name}
                 label={`${messages["survey.create.type"] as string}`}
                 {...field}
               />
@@ -183,7 +184,7 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
         handleCopyQuestion={handleCopyQuestion}
       />
     </Box>
-  )
-}
+  );
+};
 
-export default SurveyForm
+export default SurveyForm;

@@ -1,4 +1,7 @@
-import { NotificationMasterItem } from "@csm/constants/AppInterfaces.ts";
+import {
+  NotificationMasterItem,
+  subCategories
+} from "@csm/constants/AppInterfaces.ts";
 
 export type BrandDataType = {
   id: number;
@@ -146,19 +149,28 @@ export type UserDataType = {
     account_number?: string;
     account_name?: string;
   };
+  subCategories: subCategories[];
 };
 
 export type RoleDataTypeInterface = {
   id?: string;
   roleName: string;
+  name?: string;
   roleDescription: string;
+  role_list?: {
+    permission: {
+      read: boolean;
+      write: boolean;
+      export: boolean;
+    };
+  };
   creator: string;
   creationDate: string;
 };
 
 export type RoleDataType = {
   id?: string;
-  name: string;
+  name?: string;
   description?: string;
   created_by?: string;
   created_at?: string;
@@ -174,7 +186,7 @@ export type AddFunctionDataType = {
 
 export enum VIEW_TYPE {
   LIST = 1,
-  GRID = 2,
+  GRID = 2
 }
 
 export type ProductInfoType = {
@@ -201,6 +213,17 @@ export type RoleType = {
   view: boolean;
   edit: boolean;
   export: boolean;
+};
+
+export type RoleList = {
+  version?: string;
+  name: string;
+  path: string;
+  permission: {
+    read: boolean;
+    write: boolean;
+    export: boolean;
+  };
 };
 
 export type UserInfoType = {

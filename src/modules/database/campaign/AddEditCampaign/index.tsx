@@ -70,7 +70,9 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
       subCategoryId: data.sub_categories.map((item) => ({
         id: item
       })),
-      pointAmount: stringToNumber(data.point_amount),
+      pointAmount: data.point_amount
+        ? stringToNumber(data.point_amount)
+        : undefined,
       startDate: moment(`${data.start_date} ${data.time}`).toDate(),
       endDate: moment(data.end_date).toDate(),
       scheduledAt: moment(data.scheduled_at).toDate()
@@ -250,7 +252,11 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                             const selected = training.find(
                               (item) => item.id === value
                             );
-                            return selected?.name ?? "Chọn khóa đào tạo";
+                            return (
+                              selected?.name ??
+                              selectedProd?.training?.name ??
+                              "Chọn khóa đào tạo"
+                            );
                           }}
                           {...field}
                         />
@@ -274,7 +280,11 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                             const selected = survey.find(
                               (item) => item.id === value
                             );
-                            return selected?.name ?? "Chọn khảo sát";
+                            return (
+                              selected?.name ??
+                              selectedProd?.survey?.name ??
+                              "Chọn khảo sát"
+                            );
                           }}
                           fieldState={fieldState}
                           {...field}

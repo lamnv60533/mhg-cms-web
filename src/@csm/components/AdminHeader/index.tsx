@@ -6,10 +6,10 @@ import { ADD_USER } from "@csm/constants/AppConstant.ts";
 import AppsPagination from "@crema/components/AppsPagination";
 import { useNavigate } from "react-router-dom";
 import { useIntl } from "react-intl";
-import plusIcon from "/assets/images/Plus.svg";
 import SearchBar from "@csm/components/SearchBar";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import ExportTableToExcel from "@crema/components/ExportExcel";
+import { BsPlusLg } from "react-icons/bs";
 
 type AdminHeaderProps = {
   page: number;
@@ -24,10 +24,10 @@ type AdminHeaderProps = {
   isSearch?: boolean;
   handlePageChange: (
     event: React.MouseEvent<HTMLButtonElement> | null,
-    page: number,
+    page: number
   ) => void;
   handleSearch?: (
-    event: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>,
+    event: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
   ) => void;
 };
 
@@ -58,9 +58,9 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
         borderBottom: (theme) => `1px solid ${theme.palette.divider}`,
         padding: {
           xs: "4px 10px",
-          xl: "12px 10px",
+          xl: "12px 10px"
         },
-        ...rest,
+        ...rest
       }}
       className="apps-header"
     >
@@ -70,7 +70,7 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
           flexDirection: "row",
           alignItems: "center",
           width: 1,
-          paddingLeft: matches ? "30px" : "0",
+          paddingLeft: matches ? "30px" : "0"
         }}
       >
         {isSearch && (
@@ -85,7 +85,7 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
             display: "flex",
             flexDirection: "row",
             alignItems: "center",
-            ml: "auto",
+            ml: "auto"
           }}
         >
           {isExport && (
@@ -97,17 +97,18 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
           <ButtonRound
             variant="contained"
             onClick={() => navigate(navigateUrl)}
-            sx={{
-              backgroundColor: "var(--bg-color4)",
-              ".MuiButton-icon": {
-                marginRight: matches ? "8px" : "0",
-                marginLeft: matches ? "-4px" : "0",
-              },
-              borderRadius: "30px",
-              ml: "10px",
+            style={{
+              marginLeft: "10px"
             }}
             startIcon={
-              createTitle ? null : <img src={plusIcon} alt={"plus icon"} />
+              createTitle ? null : (
+                <BsPlusLg
+                  style={{
+                    marginRight: 5,
+                    marginTop: 3
+                  }}
+                />
+              )
             }
           >
             {matches ? <IntlMessages id="superAdmin.user.create" /> : ""}
