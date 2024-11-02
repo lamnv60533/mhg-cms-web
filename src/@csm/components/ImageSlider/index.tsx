@@ -1,11 +1,12 @@
-import { Box, lighten } from "@mui/material";
+import { ImageSharp } from "@mui/icons-material";
+import { Avatar, Box, lighten } from "@mui/material";
 import Slider from "react-slick";
 
 const ImageSlider = ({
   afterChange,
   index,
   images,
-  height,
+  height
 }: {
   images: string[];
   index?: number;
@@ -19,7 +20,7 @@ const ImageSlider = ({
     slidesToShow: 1,
     slidesToScroll: 1,
     autoplay: false,
-    afterChange: afterChange,
+    afterChange: afterChange
   };
 
   return (
@@ -28,7 +29,7 @@ const ImageSlider = ({
         width: "100%",
         maxWidth: 600, // Adjust max-width as needed
         mx: "auto", // Center horizontally
-        overflow: "hidden",
+        overflow: "hidden"
       }}
     >
       <Slider
@@ -41,8 +42,6 @@ const ImageSlider = ({
           ) {
             innerSlider.slickGoTo(index);
           }
-          // if(slider.state.currentSlide !== index)
-          // slider?.slickGoTo()
         }}
         {...settings}
       >
@@ -55,19 +54,26 @@ const ImageSlider = ({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              overflow: "hidden",
+              overflow: "hidden"
             }}
           >
-            <Box
-              component="img"
+            <Avatar
+              variant="square"
               src={image}
-              alt={`Slide ${index}`}
               sx={{
                 width: "100%",
                 height: "100%",
-                objectFit: "cover",
+                objectFit: "cover"
               }}
-            />
+            >
+              <ImageSharp
+                sx={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover"
+                }}
+              />
+            </Avatar>
           </Box>
         ))}
       </Slider>
@@ -81,18 +87,18 @@ const MediaSlider = ({ children }: any) => {
       sx={{
         width: "100%",
         "& .slick-slider": {
-          pb: 5,
+          pb: 5
         },
         "& .slick-track": {
           display: "flex",
           "& .slick-slide": {
             "& > div": {
-              height: "100%",
-            },
-          },
+              height: "100%"
+            }
+          }
         },
         "& .slick-slide img": {
-          display: "inline-block",
+          display: "inline-block"
         },
         "& .slick-dots": {
           bottom: 0,
@@ -102,7 +108,7 @@ const MediaSlider = ({ children }: any) => {
             "& button": {
               width: 10,
               height: 10,
-              padding: 0,
+              padding: 0
             },
             "& button:before": {
               fontSize: 0,
@@ -110,10 +116,10 @@ const MediaSlider = ({ children }: any) => {
                 lighten(theme.palette.common.black, 0.5),
               width: 10,
               height: 10,
-              borderRadius: "50%",
-            },
-          },
-        },
+              borderRadius: "50%"
+            }
+          }
+        }
       }}
     >
       {children}
