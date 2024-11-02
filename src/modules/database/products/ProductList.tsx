@@ -3,12 +3,15 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import useProducts from "@crema/hooks/products/useProducts";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
+import ButtonRound from "@csm/components/Button/ButtonRound";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { Hidden, Typography } from "@mui/material";
+import { UploadSimple } from "@phosphor-icons/react/dist/ssr";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import ProductCellColumn from "./ProductCellColumn";
@@ -18,6 +21,7 @@ const ProductList = () => {
   const { data: orderData, handleSearch, total, page, loading } = useProducts();
   const navigate = useNavigate();
 
+  const infoViewContext = useInfoViewActionsContext();
   return (
     <AppsContainer title={messages["sidebar.ecommerce.products"] as string}>
       <AppsHeader>
@@ -29,12 +33,27 @@ const ProductList = () => {
           listLength={orderData.length}
           totalProducts={total}
           page={page.value}
+          trailingButton={
+            <ButtonRound
+              onClick={() => {
+                infoViewContext.fetchError({
+                  message: "Tính năng đang được phát triển"
+                });
+                //
+              }}
+            >
+              <UploadSimple width={20} height={20} />
+              <Typography ml={"8px"} mt="-2px">
+                {messages["common.insertData"] as string}
+              </Typography>
+            </ButtonRound>
+          }
         />
       </AppsHeader>
       <AppsContent
         sx={{
           paddingTop: 2.5,
-          paddingBottom: 2.5,
+          paddingBottom: 2.5
         }}
       >
         <AppTableContainer>
@@ -55,17 +74,17 @@ const ProductList = () => {
               subCategory: "",
               category: "",
               status: Status.active,
-              note: "",
+              note: ""
             }}
             customColumns={{
               name: {
-                cell: (info) => <ProductCellColumn data={info.row.original} />,
+                cell: (info) => <ProductCellColumn data={info.row.original} />
               },
               status: {
                 cell: (info) => {
                   const value = mapStatus[info.getValue() as Status];
                   return <BadgeCustom color={value.color} value={value.text} />;
-                },
+                }
               },
               price: {
                 cell: (info) => {
@@ -74,8 +93,8 @@ const ProductList = () => {
                       {info.row.original.price}
                     </Typography>
                   );
-                },
-              },
+                }
+              }
             }}
           />
         </AppTableContainer>
