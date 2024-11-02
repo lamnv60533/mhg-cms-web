@@ -105,6 +105,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
           />
           <Controller
             name="method"
+            rules={{ required: "Trường này bắt buộc chọn" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UISelect
@@ -118,6 +119,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
           />
           <Controller
             name="subIndustry"
+            rules={{ required: "Trường này bắt buộc chọn" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UISelect
@@ -130,6 +132,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
           />
           <Controller
             name="dateFrom"
+            rules={{ required: "Trường này bắt buộc chọn" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIDatePicker
@@ -142,6 +145,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
           />
           <Controller
             name="dateTo"
+            rules={{ required: "Trường này bắt buộc chọn" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIDatePicker
@@ -153,6 +157,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
           />
           <Controller
             name="money"
+            rules={{ required: "Trường này bắt buộc nhập" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
@@ -166,6 +171,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
           />
           <Controller
             name="point"
+            rules={{ required: "Trường này bắt buộc chọn" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
@@ -179,6 +185,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
           />
           <Controller
             name="status"
+            rules={{ required: "Trường này bắt buộc chọn" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UISelect
