@@ -13,16 +13,18 @@ import { UserInfo } from "@csm/containers/admin/userInfoTab";
 import { useUserAdd } from "@crema/hooks/superAdmin/useUserAdd.ts";
 import { UserTab } from "@csm/constants/AppEnums.ts";
 import { isEmpty } from "lodash";
+import AppLoader from "@crema/components/AppLoader";
 
 const AddUser = ({ isEdit }: { isEdit: boolean }) => {
   const {
     value,
     methods,
     customers,
+    loading,
     onChanged,
     setValue,
     handleBack,
-    onSubmit,
+    onSubmit
   } = useUserAdd(isEdit);
 
   return (
@@ -34,7 +36,7 @@ const AddUser = ({ isEdit }: { isEdit: boolean }) => {
             color: "var(--text-color5)",
             mb: { xs: 4, sm: 4, xl: 6 },
             fontSize: 20,
-            fontWeight: Fonts.BOLD,
+            fontWeight: Fonts.BOLD
           }}
         >
           <IntlMessages
@@ -62,18 +64,38 @@ const AddUser = ({ isEdit }: { isEdit: boolean }) => {
             borderTop="1px solid var(--border-color)"
             bgcolor="var(--bg-color5)"
           >
-            <FormProvider {...methods}>
-              <form onSubmit={methods.handleSubmit(onSubmit)}>
-                {value === UserTab.User && <UserInfo onChanged={onChanged} />}
-                {value === UserTab.MoreInfo && <MoreInfoTab />}
-                {value === UserTab.RoleAssign && <RoleAssignTab />}
-                {value === UserTab.CustomerCategoryAssign &&
-                customers.value?.length ? (
-                  <CustomerCategoryAssignTab customers={customers.value} />
-                ) : null}
-                {value === UserTab.Notify && <NotifyTab />}
-              </form>
-            </FormProvider>
+            {loading.value ? (
+              <Box
+                sx={{
+                  flexDirection: "row",
+                  minHeight: "450px",
+                  height: "100%",
+                  flex: 1,
+                  display: "flex",
+                  p: 5,
+                  justifyContent: "center",
+                  alignItems: "center",
+                  borderColor: "transparent",
+                  borderRadius: "4px",
+                  textAlign: "center"
+                }}
+              >
+                <AppLoader />
+              </Box>
+            ) : (
+              <FormProvider {...methods}>
+                <form onSubmit={methods.handleSubmit(onSubmit)}>
+                  {value === UserTab.User && <UserInfo onChanged={onChanged} />}
+                  {value === UserTab.MoreInfo && <MoreInfoTab />}
+                  {value === UserTab.RoleAssign && <RoleAssignTab />}
+                  {value === UserTab.CustomerCategoryAssign &&
+                  customers.value?.length ? (
+                    <CustomerCategoryAssignTab customers={customers.value} />
+                  ) : null}
+                  {value === UserTab.Notify && <NotifyTab />}
+                </form>
+              </FormProvider>
+            )}
           </Box>
         )}
       </Box>
