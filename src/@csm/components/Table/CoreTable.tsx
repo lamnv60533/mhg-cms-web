@@ -7,7 +7,7 @@ import {
   getCoreRowModel,
   getSortedRowModel,
   SortingState,
-  useReactTable,
+  useReactTable
 } from "@tanstack/react-table";
 
 // Custom components
@@ -23,21 +23,23 @@ import {
   TableCell,
   TableHead,
   TableRow,
-  Typography,
+  Typography
 } from "@mui/material";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { TbCaretUpDownFilled } from "react-icons/tb";
 import MenuAction from "../MenuAction";
-
+type CustomColumn<T> = Partial<
+  ColumnDef<T, any> & { width?: string; isNumber?: boolean }
+>;
 const StyledTableCell = styled(TableCell)(() => ({
   fontSize: 14,
   padding: 8,
   "&:first-of-type": {
-    paddingLeft: 20,
+    paddingLeft: 20
   },
   "&:last-of-type": {
-    paddingRight: 20,
-  },
+    paddingRight: 20
+  }
 }));
 
 // Function to dynamically generate columns based on interface keys
@@ -45,7 +47,7 @@ function createColumnsFromType<T extends { [key: string]: any }>(
   tableName: string,
   obj: T,
   customColumn?: {
-    [key: string]: Partial<ColumnDef<T, any>>;
+    [key: string]: CustomColumn<T>;
   }
 ): ColumnDef<T, any>[] {
   const keys = Object.keys(obj);
@@ -60,11 +62,17 @@ function createColumnsFromType<T extends { [key: string]: any }>(
         <IntlMessages id={`table.${tableName}.${key}`} />
       </Typography>
     ),
-    cell: (info) => <Typography>{info.getValue()}</Typography>, // Capitalize first letter of the column name
+    cell: (info) => (
+      <Typography>
+        {customColumn?.[key]?.isNumber
+          ? parseFloat(info.getValue()).toLocaleString()
+          : info.getValue()}
+      </Typography>
+    ), // Capitalize first letter of the column name
     accessorKey: key as keyof T, // Use the key as accessor
     enableSorting: false,
     id: key,
-    ...customColumn?.[key],
+    ...customColumn?.[key]
   }));
 }
 export default function CoreTable<T extends { [key: string]: any }>(props: {
@@ -73,7 +81,7 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
   tableData: T[];
   defaultValue: T;
   customColumns?: {
-    [key: string]: Partial<ColumnDef<T, any> & { width?: string }>;
+    [key: string]: CustomColumn<T>;
   };
   isOrderAction?: boolean;
   isStop?: boolean;
@@ -94,7 +102,7 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
     showRemove,
     handleEdit,
     handleRemove,
-    handleStop,
+    handleStop
   } = props;
   const [sorting, setSorting] = React.useState<SortingState>([]);
 
@@ -106,11 +114,11 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
     data: tableData,
     columns,
     state: {
-      sorting,
+      sorting
     },
     onSortingChange: setSorting,
     getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
+    getSortedRowModel: getSortedRowModel()
   });
   return tableData.length ? (
     <Table sx={{ width: "100%" }} stickyHeader className="table">
@@ -125,7 +133,7 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
                   sx={{
                     cursor: "pointer",
                     padding: "16px",
-                    width: customColumns?.[header.id]?.width,
+                    width: customColumns?.[header.id]?.width
                   }}
                   onClick={header.column.getToggleSortingHandler()}
                 >
@@ -138,7 +146,7 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
                       {(header.column.getCanSort() &&
                         {
                           asc: <FaChevronUp />,
-                          desc: <FaChevronDown />,
+                          desc: <FaChevronDown />
                         }[header.column.getIsSorted() as string]) ?? (
                         <TbCaretUpDownFilled />
                       )}
@@ -171,7 +179,7 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
                 return (
                   <StyledTableCell
                     sx={{
-                      padding: "8px",
+                      padding: "8px"
                     }}
                     key={cell.id}
                   >
