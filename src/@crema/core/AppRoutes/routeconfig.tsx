@@ -1,36 +1,34 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
-import HomeOutlined from "@mui/icons-material/HomeOutlined";
 import {
   Cube,
-  HouseLine,
   Leaf,
   Lightning,
   ListDashes,
   Swatches,
-  User,
+  User
 } from "@phosphor-icons/react";
 import { BsDatabaseDash } from "react-icons/bs";
 import { GrUserAdmin } from "react-icons/gr";
 
 const routesConfig = [
-  {
-    id: "app",
-    title: "Dashboard",
-    messageId: "sidebar.application",
-    icon: <HomeOutlined />,
-    type: "group",
-    url: "/dashboards",
-    children: [
-      {
-        id: "dashboard",
-        title: "Dashboard",
-        messageId: "sidebar.app.dashboard.dashboard",
-        type: "item",
-        icon: <HouseLine weight="duotone" />,
-        url: "/dashboards/dashboard",
-      },
-    ],
-  },
+  // {
+  //   id: "app",
+  //   title: "Dashboard",
+  //   messageId: "sidebar.application",
+  //   icon: <HomeOutlined />,
+  //   type: "group",
+  //   url: "/dashboards",
+  //   children: [
+  //     {
+  //       id: "dashboard",
+  //       title: "Dashboard",
+  //       messageId: "sidebar.app.dashboard.dashboard",
+  //       type: "item",
+  //       icon: <HouseLine weight="duotone" />,
+  //       url: "/dashboards/dashboard",
+  //     },
+  //   ],
+  // },
 
   {
     id: "senior-admin",
@@ -54,7 +52,7 @@ const routesConfig = [
             messageId: "sidebar.admin.user",
             type: "item",
             permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
-            url: "/admin/user",
+            url: "/admin/user"
           },
           {
             id: "role",
@@ -62,10 +60,10 @@ const routesConfig = [
             messageId: "sidebar.admin.role",
             type: "item",
             permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
-            url: "/admin/role",
-          },
-        ],
-      },
+            url: "/admin/role"
+          }
+        ]
+      }
       // {
       //   id: "settings",
       //   title: "Settings",
@@ -92,7 +90,7 @@ const routesConfig = [
       //     },
       //   ],
       // },
-    ],
+    ]
   },
 
   {
@@ -119,7 +117,7 @@ const routesConfig = [
             messageId: "sidebar.data.productInfo",
             type: "item",
             permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
-            url: "/products/product-info",
+            url: "/products/product-info"
           },
           {
             id: "product-unit",
@@ -127,7 +125,7 @@ const routesConfig = [
             messageId: "sidebar.data.unitsInfo",
             type: "item",
             permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
-            url: "/products/unit",
+            url: "/products/unit"
           },
           {
             id: "product-stock",
@@ -135,8 +133,8 @@ const routesConfig = [
             messageId: "sidebar.data.productStock",
             type: "item",
             permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
-            url: "/products/product-stock",
-          },
+            url: "/products/product-stock"
+          }
           // {
           //   id: "product-price",
           //   title: "Thông tin giá",
@@ -145,7 +143,7 @@ const routesConfig = [
           //   permittedRole: [RoutePermittedRole.User],
           //   url: "/products/price",
           // },
-        ],
+        ]
       },
       // {
       //   id: "",
@@ -162,7 +160,7 @@ const routesConfig = [
         icon: <Swatches />,
         permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
         type: "item",
-        url: "/training",
+        url: "/training"
       },
       {
         id: "survey",
@@ -179,7 +177,7 @@ const routesConfig = [
             messageId: "sidebar.survey.type",
             type: "item",
             permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
-            url: "/survey-type",
+            url: "/survey-type"
           },
           {
             id: "survey-info",
@@ -187,9 +185,9 @@ const routesConfig = [
             messageId: "sidebar.survey.info",
             type: "item",
             permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
-            url: "/survey-info",
-          },
-        ],
+            url: "/survey-info"
+          }
+        ]
       },
       {
         id: "campaign",
@@ -198,7 +196,7 @@ const routesConfig = [
         icon: <Lightning />,
         permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
         type: "item",
-        url: "/campaign",
+        url: "/campaign"
       },
       {
         id: "points",
@@ -215,7 +213,7 @@ const routesConfig = [
             messageId: "sidebar.setting.points",
             type: "item",
             permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
-            url: "/points",
+            url: "/points"
           },
           {
             id: "setting-gifts",
@@ -223,10 +221,10 @@ const routesConfig = [
             messageId: "sidebar.setting.gifts",
             type: "item",
             permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
-            url: "/gifts",
-          },
-        ],
-      },
+            url: "/gifts"
+          }
+        ]
+      }
       // {
       //   id: "ranking",
       //   title: "Ranking",
@@ -277,8 +275,8 @@ const routesConfig = [
       //     },
       //   ],
       // },
-    ],
-  },
+    ]
+  }
   // {
   //   id: "",
   //   title: "",
