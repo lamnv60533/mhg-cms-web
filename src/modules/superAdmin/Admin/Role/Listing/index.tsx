@@ -37,6 +37,7 @@ const Roles = () => {
         page={page.value}
         pageCount={roleCount}
         handlePageChange={onPageChange}
+        createTitle={null}
         handleSearch={(event) => handleSearch(event.target.value)}
         navigateUrl={ADD_ROLE}
         exportData={{

@@ -28,6 +28,7 @@ import {
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { TbCaretUpDownFilled } from "react-icons/tb";
 import MenuAction from "../MenuAction";
+
 type CustomColumn<T> = Partial<
   ColumnDef<T, any> & { width?: string; isNumber?: boolean }
 >;
@@ -87,7 +88,7 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
   isStop?: boolean;
   showRemove?: boolean;
   loading?: boolean;
-  handleEdit?: (item: T) => void;
+  handleEdit?: (item: T, index?: number) => void;
   handleRemove?: (item: T) => void;
   handleStop?: (item: T, index?: number) => void;
 }) {
@@ -169,7 +170,7 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
                     isStop={isStop}
                     showRemove={showRemove}
                     status={row.original.status as Status}
-                    onEdit={() => handleEdit(row.original)}
+                    onEdit={() => handleEdit(row.original, index)}
                     onDelete={() => handleRemove(row.original)}
                     onStop={() => handleStop(row.original, index)}
                   ></MenuAction>

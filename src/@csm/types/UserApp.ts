@@ -1,4 +1,7 @@
-import { NotificationMasterItem } from "@csm/constants/AppInterfaces.ts";
+import {
+  NotificationMasterItem,
+  subCategories
+} from "@csm/constants/AppInterfaces.ts";
 
 export type BrandDataType = {
   id: number;
@@ -146,6 +149,7 @@ export type UserDataType = {
     account_number?: string;
     account_name?: string;
   };
+  subCategories: subCategories[];
 };
 
 export type RoleDataTypeInterface = {

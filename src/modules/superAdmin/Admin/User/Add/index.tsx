@@ -20,6 +20,7 @@ const AddUser = ({ isEdit }: { isEdit: boolean }) => {
     value,
     methods,
     customers,
+    subCategories,
     loading,
     onChanged,
     setValue,
@@ -89,8 +90,12 @@ const AddUser = ({ isEdit }: { isEdit: boolean }) => {
                   {value === UserTab.MoreInfo && <MoreInfoTab />}
                   {value === UserTab.RoleAssign && <RoleAssignTab />}
                   {value === UserTab.CustomerCategoryAssign &&
-                  customers.value?.length ? (
-                    <CustomerCategoryAssignTab customers={customers.value} />
+                  customers.value &&
+                  subCategories.value ? (
+                    <CustomerCategoryAssignTab
+                      customers={customers.value}
+                      subCategories={subCategories.value}
+                    />
                   ) : null}
                   {value === UserTab.Notify && <NotifyTab />}
                 </form>
