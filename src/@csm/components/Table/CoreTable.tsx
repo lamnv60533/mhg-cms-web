@@ -120,7 +120,7 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel()
   });
-  return tableData.length ? (
+  return tableData.length && !loading ? (
     <Table sx={{ width: "100%" }} stickyHeader className="table">
       <TableHead>
         {table.getHeaderGroups().map((headerGroup) => (
