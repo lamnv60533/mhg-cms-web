@@ -90,7 +90,7 @@ const CampaignCell = ({
               size={12}
             />
             <Typography fontSize={12}>
-              <i>{`${moment(item.start_date).format("YYYY/MM/DD")} - ${moment(item.end_date).format("YYYY/MM/DD")}`}</i>
+              <i>{`${moment(item.start_date).format("DD/MM/YYYY")} - ${moment(item.end_date).format("DD/MM/YYYY")}`}</i>
             </Typography>
           </Box>
           <Box

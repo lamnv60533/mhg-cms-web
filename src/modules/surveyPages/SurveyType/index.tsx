@@ -10,6 +10,7 @@ import CoreTable from "@csm/components/Table/CoreTable";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { SurveyTable } from "@csm/types/survey/SurveyType";
 import { Hidden, Link, Typography } from "@mui/material";
+import dayjs from "dayjs";
 import { BsPlusLg } from "react-icons/bs";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
@@ -25,7 +26,7 @@ const SurveyType = () => {
     total,
     handleSearch,
     handleRemove,
-    handleUpdateStatus,
+    handleUpdateStatus
   } = useSurveyType();
 
   return (
@@ -44,7 +45,7 @@ const SurveyType = () => {
               <BsPlusLg
                 style={{
                   marginRight: 5,
-                  marginTop: 3,
+                  marginTop: 3
                 }}
               />
               <Typography lineHeight={1}>
@@ -57,7 +58,7 @@ const SurveyType = () => {
       <AppsContent
         sx={{
           paddingTop: 2.5,
-          paddingBottom: 2.5,
+          paddingBottom: 2.5
         }}
       >
         <AppTableContainer>
@@ -80,19 +81,19 @@ const SurveyType = () => {
               describe: "",
               status: Status.active,
               note: "",
-              created_at: "",
+              created_at: ""
             }}
             customColumns={{
               name: {
                 cell: (info) => (
                   <Link
                     sx={{
-                      textDecoration: "none",
+                      textDecoration: "none"
                     }}
                   >
                     {info.getValue()}
                   </Link>
-                ),
+                )
               },
               status: {
                 cell: (info) => {
@@ -100,11 +101,11 @@ const SurveyType = () => {
                   return (
                     <BadgeCustom color={value?.color} value={value?.text} />
                   );
-                },
+                }
               },
               created_at: {
                 cell: (info) => {
-                  return new Date(info.getValue().toString()).toLocaleDateString()
+                  return dayjs(info.getValue()).format("DD/MM/YYYY");
                 }
               }
             }}
