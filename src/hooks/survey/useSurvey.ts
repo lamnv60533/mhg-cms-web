@@ -15,6 +15,7 @@ interface Survey {
   isRequired: boolean;
   isOther?: boolean;
   answers: string[];
+  isNew?: boolean;
 }
 
 const answerTemplate = "";
@@ -25,6 +26,7 @@ const surveyTemplate: Omit<Survey, "id"> = {
   isRequired: true,
   isOther: false,
   answers: [answerTemplate],
+  isNew: true,
 };
 
 const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
@@ -163,7 +165,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
         answers.push("khác");
       }
       return {
-        id: isEdit ? survey.id : undefined,
+        id: isEdit && !survey.isNew ? survey.id : undefined,
         name: survey.question,
         type: survey.type,
         answers: answers,

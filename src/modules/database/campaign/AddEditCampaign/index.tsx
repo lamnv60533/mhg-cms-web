@@ -28,9 +28,11 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
   const { loading, survey, training, addEditCampaign } = useAddEditCampaign();
   const { control, getValues, handleSubmit } = useForm<CampaignItem>({
     defaultValues: {
-      time: moment().format("07:00"),
+      time: selectedProd?.start_date
+        ? moment(selectedProd?.start_date).format("hh:mm")
+        : "07:00",
       name: selectedProd?.name,
-      status: Status.active,
+      status: selectedProd?.status ?? Status.active,
       start_date: (selectedProd?.start_date
         ? moment(selectedProd?.start_date)
         : moment()
@@ -48,8 +50,8 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
       scheduled_at: (selectedProd?.scheduled_at
         ? moment(selectedProd?.scheduled_at)
         : moment()
-      ).format("YYYY-MM-DD HH:mm"),
-    },
+      ).format("YYYY-MM-DD HH:mm")
+    }
   });
 
   const onSubmit = async (data) => {
@@ -57,21 +59,21 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
       ...data,
       trainingId: data.trainingId
         ? {
-            id: data.trainingId,
+            id: data.trainingId
           }
         : undefined,
       surveyId: data.surveyId
         ? {
-            id: data.surveyId,
+            id: data.surveyId
           }
         : undefined,
       subCategoryId: data.sub_categories.map((item) => ({
-        id: item,
+        id: item
       })),
       pointAmount: stringToNumber(data.point_amount),
       startDate: moment(`${data.start_date} ${data.time}`).toDate(),
       endDate: moment(data.end_date).toDate(),
-      scheduledAt: moment(data.scheduled_at).toDate(),
+      scheduledAt: moment(data.scheduled_at).toDate()
     }).then(() => {
       navigate("/campaign");
     });
@@ -90,7 +92,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
             sx={{
               mb: 5,
               fontSize: 20,
-              fontWeight: Fonts.BOLD,
+              fontWeight: Fonts.BOLD
             }}
           >
             <IntlMessages
@@ -123,7 +125,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
             <Box
               sx={{
                 display: "flex",
-                flexDirection: "column",
+                flexDirection: "column"
               }}
             >
               <Slide direction="left" in mountOnEnter unmountOnExit>
@@ -133,14 +135,14 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                     height: "100%",
                     display: "flex",
                     flexDirection: "column",
-                    position: "relative",
+                    position: "relative"
                   }}
                 >
                   <Box
                     sx={{
                       display: "grid",
                       gridTemplateColumns: "1fr 1fr 1fr",
-                      gap: 5,
+                      gap: 5
                     }}
                   >
                     <Controller
@@ -159,7 +161,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                     <Controller
                       name="descriptions"
                       rules={{
-                        required: "Mục tiêu chiến dịch không được để trống",
+                        required: "Mục tiêu chiến dịch không được để trống"
                       }}
                       control={control}
                       render={({ field, fieldState }) => (
@@ -174,7 +176,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                     <Controller
                       name="time"
                       rules={{
-                        required: "Thời gian bắt đầu không được để trống",
+                        required: "Thời gian bắt đầu không được để trống"
                       }}
                       control={control}
                       render={({ field, fieldState }) => (
@@ -222,7 +224,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                           name="sub_categories"
                           options={subCategories.value.map((item) => ({
                             value: item.id,
-                            label: item.name,
+                            label: item.name
                           }))}
                           label={messages["common.subCategory"] as string}
                           multiple
@@ -241,7 +243,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                           name="trainingId"
                           options={training.map((item) => ({
                             value: item.id,
-                            label: item.name,
+                            label: item.name
                           }))}
                           label={messages["campaign.training"].toString()}
                           renderValue={(value) => {
@@ -265,7 +267,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                           name="surveyId"
                           options={survey.map((item) => ({
                             value: item.id,
-                            label: item.name,
+                            label: item.name
                           }))}
                           label={messages["campaign.survey"].toString()}
                           renderValue={(value) => {
@@ -320,12 +322,12 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                           options={[
                             {
                               value: Status.active,
-                              label: mapStatus[Status.active].text,
+                              label: mapStatus[Status.active].text
                             },
                             {
                               value: Status.inactive,
-                              label: mapStatus[Status.inactive].text,
-                            },
+                              label: mapStatus[Status.inactive].text
+                            }
                           ]}
                           label={messages["common.status"].toString()}
                           renderValue={(value) =>

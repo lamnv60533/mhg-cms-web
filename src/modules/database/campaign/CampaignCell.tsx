@@ -18,7 +18,7 @@ import PreviewModal from "./PreviewCampaign/PreviewModal";
 const CampaignCell = ({
   item,
   onDelete,
-  onActive,
+  onActive
 }: {
   item: CampaignItem;
   onDelete: (id: string) => void;
@@ -42,7 +42,7 @@ const CampaignCell = ({
             sx={{
               width: "100%",
               mx: "auto",
-              overflow: "hidden",
+              overflow: "hidden"
             }}
           >
             <Slider {...mediaSliderConfig}>
@@ -70,14 +70,14 @@ const CampaignCell = ({
             <BsClock
               size={12}
               style={{
-                marginTop: 2,
+                marginTop: 2
               }}
             />
             <Typography fontSize={12}>
               <FormattedMessage
                 id={"campaign.startAt"}
                 values={{
-                  time: moment(item.start_date).format("HH:mm"),
+                  time: moment(item.start_date).format("HH:mm")
                 }}
               />
             </Typography>
@@ -85,12 +85,12 @@ const CampaignCell = ({
           <Box display="flex" alignItems="center" paddingY={2} gap={2}>
             <BsCalendar2Check
               style={{
-                marginTop: 2,
+                marginTop: 2
               }}
               size={12}
             />
             <Typography fontSize={12}>
-              <i>{`${moment(item.start_date).format("YYYY/MM/DD")} - ${moment(item.end_date).format("YYYY/MM/DD")}`}</i>
+              <i>{`${moment(item.start_date).format("DD/MM/YYYY")} - ${moment(item.end_date).format("DD/MM/YYYY")}`}</i>
             </Typography>
           </Box>
           <Box
@@ -130,15 +130,15 @@ const CampaignCell = ({
                       trainingId:
                         typeof item.trainingId === "string" && item.trainingId
                           ? {
-                              id: item.trainingId,
+                              id: item.trainingId
                             }
                           : undefined,
                       surveyId:
                         typeof item.surveyId === "string" && item.surveyId
                           ? {
-                              id: item.surveyId,
+                              id: item.surveyId
                             }
-                          : undefined,
+                          : undefined
                     },
                     value
                   )
@@ -146,7 +146,7 @@ const CampaignCell = ({
                 options={[
                   <MenuItem
                     sx={{
-                      color: "green",
+                      color: "green"
                     }}
                     onClick={() => setOpen(true)}
                     disableRipple
@@ -155,11 +155,11 @@ const CampaignCell = ({
                       style={{
                         marginTop: "2px",
                         width: "20px",
-                        marginRight: "8px",
+                        marginRight: "8px"
                       }}
                     />
                     <FormattedMessage id={"common.preview"} />
-                  </MenuItem>,
+                  </MenuItem>
                 ]}
               />
             </Box>
