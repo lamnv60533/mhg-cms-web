@@ -9,14 +9,14 @@ import {
   RouteTransition,
   ThemeMode,
   ThemeStyle,
-  ThemeStyleRadius,
+  ThemeStyleRadius
 } from "./AppEnums";
 
 export const textLight = {
   primary: "rgb(17, 24, 39)",
   secondary: "rgb(107, 114, 128)",
   disabled: "rgb(149, 156, 169)",
-  active: "#005CE8",
+  active: "#005CE8"
 };
 
 export const variantButton = {
@@ -24,32 +24,32 @@ export const variantButton = {
     color: "#fff",
     backgroundColor: "#005CE8",
     "&:hover": {
-      backgroundColor: "#004BB5",
-    },
+      backgroundColor: "#004BB5"
+    }
   },
   secondary: {
     color: "#005CE8",
     borderColor: "#005CE8",
     "&:hover": {
-      backgroundColor: "#E0E0E0",
-    },
-  },
+      backgroundColor: "#E0E0E0"
+    }
+  }
 };
 
 export const textDark = {
   primary: "rgb(255,255,255)",
   secondary: "rgb(229, 231, 235)",
-  disabled: "rgb(156, 163, 175)",
+  disabled: "rgb(156, 163, 175)"
 };
 
 export const backgroundDark = {
   paper: "#2B3137",
-  default: "#1F2527",
+  default: "#1F2527"
 };
 
 export const backgroundLight = {
   paper: "#FFFFFF",
-  default: "#F4F7FE",
+  default: "#F4F7FE"
 };
 
 const cardRadius = ThemeStyleRadius.STANDARD;
@@ -62,22 +62,22 @@ export const defaultTheme: any = {
       mode: ThemeMode.LIGHT,
       background: {
         paper: "#FFFFFF",
-        default: "#F4F7FE",
+        default: "#F4F7FE"
       },
       primary: {
         main: "#0A8FDC",
-        contrastText: "#fff",
+        contrastText: "#fff"
       },
       secondary: {
-        main: "#F04F47",
+        main: "#F04F47"
       },
       success: {
         main: "#11C15B",
-        light: "#D9F5E5",
+        light: "#D9F5E5"
       },
       warning: {
         main: "#FF5252",
-        light: "#FFECDC",
+        light: "#FFECDC"
       },
       text: textLight,
       gray: {
@@ -94,11 +94,11 @@ export const defaultTheme: any = {
         A100: "#d5d5d5",
         A200: "#aaaaaa",
         A400: "#303030",
-        A700: "#616161",
-      },
+        A700: "#616161"
+      }
     },
     status: {
-      danger: "orange",
+      danger: "orange"
     },
     divider: "rgba(224, 224, 224, 1)",
     typography: {
@@ -107,48 +107,48 @@ export const defaultTheme: any = {
       fontWeight: 400,
       h1: {
         fontSize: 22,
-        fontWeight: 600,
+        fontWeight: 600
       },
       h2: {
         fontSize: 20,
-        fontWeight: 500,
+        fontWeight: 500
       },
       h3: {
         fontSize: 18,
-        fontWeight: 500,
+        fontWeight: 500
       },
       h4: {
         fontSize: 16,
-        fontWeight: 500,
+        fontWeight: 500
       },
       h5: {
         fontSize: 14,
-        fontWeight: 500,
+        fontWeight: 500
       },
       h6: {
         fontSize: 12,
-        fontWeight: 500,
+        fontWeight: 500
       },
       subtitle1: {
-        fontSize: 14,
+        fontSize: 14
       },
       subtitle2: {
-        fontSize: 16,
+        fontSize: 16
       },
       body1: {
-        fontSize: 14,
+        fontSize: 14
       },
       body2: {
-        fontSize: 12,
-      },
+        fontSize: 12
+      }
     },
     components: {
       MuiToggleButton: {
         styleOverrides: {
           root: {
-            borderRadius: cardRadius,
-          },
-        },
+            borderRadius: cardRadius
+          }
+        }
       },
       MuiCardLg: {
         styleOverrides: {
@@ -157,9 +157,9 @@ export const defaultTheme: any = {
             borderRadius:
               cardRadius === ThemeStyleRadius.STANDARD
                 ? ThemeStyleRadius.STANDARD
-                : ThemeStyleRadius.MODERN + 20,
-          },
-        },
+                : ThemeStyleRadius.MODERN + 20
+          }
+        }
       },
       MuiCard: {
         styleOverrides: {
@@ -167,50 +167,53 @@ export const defaultTheme: any = {
             borderRadius: cardRadius,
             boxShadow: "0px 10px 10px 4px rgba(0, 0, 0, 0.04)",
             "& .MuiCardContent-root:last-of-type": {
-              paddingBottom: 16,
-            },
-          },
-        },
+              paddingBottom: 16
+            }
+          }
+        }
       },
       MuiButton: {
         styleOverrides: {
           root: {
             borderRadius: cardRadius / 2,
-            // boxShadow: '0px 5px 6px rgba(0, 0, 0, 0.04)',
+            boxShadow: "none",
             textTransform: "capitalize",
-          },
-        },
+            "&:hover": {
+              boxShadow: "none"
+            }
+          }
+        }
       },
       MuiOutlinedInput: {
         styleOverrides: {
           root: {
-            borderRadius: cardRadius / 2,
-          },
-        },
+            borderRadius: cardRadius / 2
+          }
+        }
       },
       MuiSelect: {
         styleOverrides: {
           root: {
-            borderRadius: cardRadius / 2,
-          },
-        },
+            borderRadius: cardRadius / 2
+          }
+        }
       },
       MuiIconButton: {
         styleOverrides: {
           root: {
-            padding: 9,
-          },
-        },
+            padding: 9
+          }
+        }
       },
       MuiLink: {
         styleOverrides: {
           root: {
-            fontWeight: Fonts.REGULAR,
-          },
-        },
-      },
-    },
-  },
+            fontWeight: Fonts.REGULAR
+          }
+        }
+      }
+    }
+  }
 };
 
 export interface SidebarData {
@@ -228,7 +231,7 @@ export const DarkSidebar: SidebarData = {
   sidebarHeaderColor: "#313541",
   sidebarMenuSelectedBgColor: "#F4F7FE",
   sidebarMenuSelectedTextColor: "rgba(0, 0, 0, 0.87)",
-  mode: ThemeMode.DARK,
+  mode: ThemeMode.DARK
 };
 export const LightSidebar: SidebarData = {
   sidebarBgColor: "#fff",
@@ -236,7 +239,7 @@ export const LightSidebar: SidebarData = {
   sidebarHeaderColor: "#fff",
   sidebarMenuSelectedBgColor: "#F4F7FE",
   sidebarMenuSelectedTextColor: "rgba(0, 0, 0, 0.87)",
-  mode: ThemeMode.LIGHT,
+  mode: ThemeMode.LIGHT
 };
 const defaultConfig = {
   borderColor: "rgba(0, 0, 0, 0.12)",
@@ -246,7 +249,7 @@ const defaultConfig = {
     menuStyle: MenuStyle.DEFAULT,
     isSidebarBgImage: false,
     sidebarBgImage: 1,
-    colorSet: LightSidebar,
+    colorSet: LightSidebar
   },
   themeStyle: ThemeStyle.STANDARD,
   themeMode: ThemeMode.LIGHT,
@@ -260,9 +263,9 @@ const defaultConfig = {
     languageId: "vietnamese",
     locale: "vi",
     name: "Việt Nam",
-    icon: "vi",
+    icon: "vi"
   },
-  rtlLocale: ["ar"],
+  rtlLocale: ["ar"]
 };
 
 export const joditConfig = {
@@ -304,7 +307,7 @@ export const joditConfig = {
     "paste",
     "copyformat",
     "|",
-    "hr",
+    "hr"
   ],
   uploader: {
     insertImageAsBase64URI: false,
@@ -313,25 +316,25 @@ export const joditConfig = {
     imagesExtensions: ["jpg", "png", "jpeg", "gif"],
     headers: {
       "X-CSRF-TOKEN": "CSFR-Token",
-      Authorization: "Bearer <JSON Web Token>",
+      Authorization: "Bearer <JSON Web Token>"
     },
     process: function (resp: any) {
       return {
-        files: resp.data,
+        files: resp.data
       };
-    },
+    }
   },
   cleanHTML: {
-    removeEmptyTags: true, // Prevent the editor from cleaning empty tags
+    removeEmptyTags: true // Prevent the editor from cleaning empty tags
   },
   style: {
     margin: true, // Allow inline margins
     padding: true, // Allow inline padding
     "& .jodit .jodit-status-bar": {
       background: "#29572E",
-      color: "rgba(255,255,255,0.5)",
-    },
-  },
+      color: "rgba(255,255,255,0.5)"
+    }
+  }
 };
 
 export const mediaSliderConfig = {
@@ -340,7 +343,7 @@ export const mediaSliderConfig = {
   speed: 500,
   slidesToShow: 1,
   slidesToScroll: 1,
-  autoplay: false,
+  autoplay: false
 };
 
 export default defaultConfig;
