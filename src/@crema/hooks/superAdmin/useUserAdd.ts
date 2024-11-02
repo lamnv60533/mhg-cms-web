@@ -8,7 +8,7 @@ import {
   CategoryAssign,
   RoleAssign,
   BaseResponse,
-  NotificationMasterItem,
+  NotificationMasterItem
 } from "@csm/constants/AppInterfaces.ts";
 import { Status, UserTab, Gender } from "@csm/constants/AppEnums.ts";
 import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
@@ -16,7 +16,7 @@ import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/Inf
 import {
   RoleDataType,
   UserDataType,
-  UserInfoType,
+  UserInfoType
 } from "@csm/types/UserApp.ts";
 import dayjs from "dayjs";
 import { USER } from "@csm/constants/AppConstant.ts";
@@ -59,21 +59,22 @@ export const useUserAdd = (isEdit: boolean) => {
         password: "",
         passwordConfirm: "",
         status: Status.active,
-        is_force_password_change: true,
+        is_force_password_change: true
       } as UserInfoType,
       moreInfo: {
         email: "",
         sex: "" as Gender,
         date_of_birth: null,
         website: "",
-        note: "",
+        note: ""
       },
-      notify: [] as NotificationMasterItem[],
-    },
+      notify: [] as NotificationMasterItem[]
+    }
   });
   const customers = useSignal<Customer[]>([]);
   const notificationUserConfig = useSignal<NotificationMasterItem[]>([]);
   const imageFile = useSignal<Blob>();
+  const loading = useSignal<boolean>(false);
 
   const handleBack = () => {
     navigate(-1);
@@ -108,7 +109,7 @@ export const useUserAdd = (isEdit: boolean) => {
         // TBD upload to imgur sever waiting BE
         const imageRes = (await handleUploadImage(
           imageFile.value,
-          infoViewActionsContext,
+          infoViewActionsContext
         )) as BaseResponse<{
           url: string;
         }>;
@@ -116,12 +117,12 @@ export const useUserAdd = (isEdit: boolean) => {
         methods.setValue(
           "avatar",
           imageRes?.data?.url ??
-            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s"
         );
       }
       data.notify?.forEach((item) => {
         const notifyUserIndex = notificationUserConfig.value.findIndex(
-          (notifyItem) => notifyItem.notificationMasterId === item.value,
+          (notifyItem) => notifyItem.notificationMasterId === item.value
         );
         notificationServices.push(
           postDataApi("/notification-user-config", infoViewActionsContext, {
@@ -133,14 +134,14 @@ export const useUserAdd = (isEdit: boolean) => {
             is_active: item.isActive,
             user: isEdit
               ? {
-                  id: state.id,
+                  id: state.id
                 }
-              : undefined,
-          }),
+              : undefined
+          })
         );
       });
       const notifyRes = (await Promise.allSettled(
-        notificationServices,
+        notificationServices
       )) as PromiseFulfilledResult<BaseResponse<NotificationMasterItem>>[];
       await postDataApi("/users", infoViewActionsContext, {
         id: isEdit ? state.id : null,
@@ -150,7 +151,7 @@ export const useUserAdd = (isEdit: boolean) => {
         created_at: new Date().toJSON(),
         avatar: methods.getValues().avatar,
         customer: customerId ? { id: customerId } : null,
-        ...(role.length ? { role } : undefined),
+        ...(role.length ? { role } : undefined)
       });
       navigate(USER);
     } catch (error) {
@@ -159,64 +160,82 @@ export const useUserAdd = (isEdit: boolean) => {
   };
 
   const getRoleData = async () => {
-    const roleRes = await getDataApi<BaseListResponse<RoleDataType>>(
-      "/role",
-      infoViewActionsContext,
-    );
-    methods.setValue(
-      "roles",
-      roleRes.data?.items?.map((item) => {
-        return {
-          id: item.id,
-          role: item.name,
-          description: item.description,
-          isAssigned:
-            methods.getValues().roles.find((role) => role?.role === item.name)
-              ?.isAssigned ?? false,
-        };
-      }),
-    );
+    loading.value = true;
+    try {
+      const roleRes = await getDataApi<BaseListResponse<RoleDataType>>(
+        "/role",
+        infoViewActionsContext
+      );
+      loading.value = false;
+      methods.setValue(
+        "roles",
+        roleRes.data?.items?.map((item) => {
+          return {
+            id: item.id,
+            role: item.name,
+            description: item.description,
+            isAssigned:
+              methods.getValues().roles.find((role) => role?.role === item.name)
+                ?.isAssigned ?? false
+          };
+        })
+      );
+    } catch (error) {
+      loading.value = false;
+    }
   };
 
   const getNotificationMaster = async () => {
-    const notificationMasterRes = await getDataApi<
-      BaseListResponse<NotificationMasterItem>
-    >("/notification-master", infoViewActionsContext);
-    methods.setValue(
-      "notify",
-      notificationMasterRes.data.item.map((item, index) => {
-        return {
-          label: item.name,
-          value: item.id,
-          isActive:
-            methods.getValues()?.notify[index]?.isActive ??
-            notificationUserConfig.value.find(
-              (notifyUserConfig) =>
-                notifyUserConfig.notificationMasterId === item.id,
-            )?.is_active ??
-            item.is_active,
-        };
-      }),
-    );
+    loading.value = true;
+    try {
+      const notificationMasterRes = await getDataApi<
+        BaseListResponse<NotificationMasterItem>
+      >("/notification-master", infoViewActionsContext);
+      loading.value = false;
+      methods.setValue(
+        "notify",
+        notificationMasterRes.data.item.map((item, index) => {
+          return {
+            label: item.name,
+            value: item.id,
+            isActive:
+              methods.getValues()?.notify[index]?.isActive ??
+              notificationUserConfig.value.find(
+                (notifyUserConfig) =>
+                  notifyUserConfig.notificationMasterId === item.id
+              )?.is_active ??
+              item.is_active
+          };
+        })
+      );
+    } catch (error) {
+      loading.value = false;
+    }
   };
 
   const getCustomers = async () => {
-    const customerRes = await getDataApi<BaseListResponse<CustomerItem>>(
-      "/customer",
-      infoViewActionsContext,
-    );
-    customers.value = customerRes.data.items.map((item) => {
-      return {
-        label: `${item.account_number} ${item.account_name}`,
-        value: item.id,
-      };
-    });
+    loading.value = true;
+    try {
+      const customerRes = await getDataApi<BaseListResponse<CustomerItem>>(
+        "/customer",
+        infoViewActionsContext
+      );
+      loading.value = false;
+      customers.value = customerRes.data.items.map((item) => {
+        return {
+          label: `${item.account_number} ${item.account_name}`,
+          value: item.id
+        };
+      });
+    } catch (error) {
+      loading.value = false;
+    }
   };
 
   const getUserById = async () => {
     const userRes = await getDataApi<BaseResponse<UserDataType>>(
       `/users/${state.id}`,
-      infoViewActionsContext,
+      infoViewActionsContext
     );
     methods.setValue("userInfo", {
       surname: userRes?.data?.surname ?? "",
@@ -226,26 +245,26 @@ export const useUserAdd = (isEdit: boolean) => {
       password: userRes?.data?.password ?? "",
       passwordConfirm: userRes?.data?.password ?? "",
       status: (userRes?.data?.status as Status) ?? Status.active,
-      is_force_password_change: userRes?.data?.is_force_password_change ?? true,
+      is_force_password_change: userRes?.data?.is_force_password_change ?? true
     });
     methods.setValue("moreInfo", {
       email: userRes?.data?.email ?? "",
       sex: (userRes?.data?.sex ?? "") as Gender,
       date_of_birth: dayjs(userRes?.data?.date_of_birth) ?? null,
       website: userRes?.data?.website ?? "",
-      note: userRes?.data?.note ?? "",
+      note: userRes?.data?.note ?? ""
     });
     const roleAssign = userRes?.data?.role.map((item) => ({
       id: item.id,
       role: item.name,
       description: item.description,
-      isAssigned: true,
+      isAssigned: true
     }));
     methods.setValue("roles", roleAssign);
     methods.setValue("avatar", userRes?.data?.avatar);
     methods.setValue("customers", {
       label: `${userRes?.data?.customer?.account_number} ${userRes?.data?.customer?.account_name}`,
-      value: userRes?.data?.customer?.id,
+      value: userRes?.data?.customer?.id
     });
     notificationUserConfig.value = userRes?.data?.notification_user_config;
   };
@@ -266,9 +285,10 @@ export const useUserAdd = (isEdit: boolean) => {
     value,
     methods,
     customers,
+    loading,
     onChanged,
     setValue,
     handleBack,
-    onSubmit,
+    onSubmit
   };
 };

@@ -1,135 +1,90 @@
-import { useState } from "react";
+import { useEffect } from "react";
 import { useMediaQuery, useTheme } from "@mui/material";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useForm } from "react-hook-form";
-import { postDataApi } from "@crema/hooks/APIHooks.tsx";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
+import { RoleDataTypeInterface, RoleList } from "@csm/types/UserApp.ts";
+import { postDataApi, getDataApi } from "@crema/hooks/APIHooks.tsx";
 import { ROLE } from "@csm/constants/AppConstant.ts";
-import { RoleType, RoleDataTypeInterface } from "@csm/types/UserApp.ts";
+import { BaseResponse } from "@csm/constants/AppInterfaces.ts";
+import { useSignal } from "@preact/signals-react";
 
 export const useRoleAdd = (isEdit: boolean) => {
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.up("sm"));
   const navigate = useNavigate();
-  const [_, setSearchQuery] = useState("");
   const infoViewActionsContext = useInfoViewActionsContext();
   const location = useLocation();
   const { item }: { item: RoleDataTypeInterface } = location.state ?? {};
+  console.log("=>(useRoleAdd.ts:19) item", item);
+  const loading = useSignal<boolean>(false);
 
   const methods = useForm({
     defaultValues: {
       dashboard: isEdit
         ? [
             {
-              name: item.roleName,
-              description: item.roleDescription,
-              view: false,
-              edit: false,
-              export: false,
-            },
+              path: item.name,
+              name: "",
+              permission: {
+                read: item.role_list?.permission?.read,
+                write: item.role_list?.permission?.write,
+                export: item.role_list?.permission?.export
+              }
+            }
           ]
-        : [
-            {
-              name: "Dashboard",
-              description: "Manage Dashboard",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "User",
-              description: "Manage User",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "Role",
-              description: "Manage Role",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "Campaign",
-              description: "Manage Campaign",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "Products",
-              description: "Manage Products",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "Training",
-              description: "Manage Training",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "Survey",
-              description: "Manage Survey",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "Points",
-              description: "Manage Points",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "Setting",
-              description: "Manage Setting",
-              view: false,
-              edit: false,
-              export: false,
-            },
-          ],
-    },
+        : []
+    }
   });
 
-  const onSearchCustomer = (e: any) => {
-    setSearchQuery(e.target.value);
-  };
+  const onSearchCustomer = (e: any) => {};
 
   const handleBack = () => {
     navigate(-1);
   };
 
-  const onSubmit = ({ dashboard }: { dashboard: RoleType[] }) => {
+  const onSubmit = async ({ dashboard }: { dashboard: RoleList[] }) => {
     const promises = [];
-    dashboard.forEach(async (item) => {
+
+    dashboard.forEach((dashboardItem) => {
       const _item = {
-        name: item.name,
-        description: item.description,
-        roleGroup: [
-          {
-            id: 1,
-          },
-        ],
-        created_at: new Date().toJSON(),
+        id: isEdit ? item.id : null,
+        name: dashboardItem?.path,
+        role_list: methods
+          .getValues()
+          .dashboard.find((dashboardItem) => dashboardItem.path === item.name),
+        created_at: new Date().toJSON()
       };
       promises.push(postDataApi("role", infoViewActionsContext, _item));
     });
-
-    Promise.allSettled(promises).then(() => {
-      navigate(ROLE);
-    });
+    await Promise.allSettled(promises);
+    navigate(ROLE);
   };
+
+  useEffect(() => {
+    if (isEdit) return;
+    // Call API get Role list
+    loading.value = true;
+    getDataApi<BaseResponse<RoleList[]>>(
+      "role/config",
+      infoViewActionsContext,
+      {}
+    )
+      .then((res) => {
+        methods.setValue("dashboard", res.data);
+        loading.value = false;
+      })
+      .catch(() => {
+        loading.value = false;
+      });
+  }, []);
 
   return {
     methods,
     matches,
+    loading,
     onSearchCustomer,
     handleBack,
-    onSubmit,
+    onSubmit
   };
 };
