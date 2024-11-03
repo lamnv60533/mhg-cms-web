@@ -57,13 +57,13 @@ const ForgetPasswordJwtAuth = () => {
                       label={`${messages["common.emailAddress"] as string}`}
                       placeholder={`${messages["login.username.placeholder"]}`}
                       fieldState={fieldState}
-                      field={field} disabled={false}                    />
+                      field={field} disabled={false} />
                   </Box>
                 )}
               />
-
               <ButtonRound
                 customVariant="primary"
+                type="submit"
                 sx={{
                   variant: "contained",
                   backgroundColor: "rgba(244, 116, 88, 1)",
@@ -72,22 +72,33 @@ const ForgetPasswordJwtAuth = () => {
                   borderRadius: "23px",
                   display: "flex",
                   margin: "auto",
+                  "&:hover": {
+                    backgroundColor: "#f48d76",
+                    "& img": {
+                      transform: "translateY(-1px)",
+                    },
+                  },
                 }}
               >
                 <Typography
-                  sx={{ marginRight: "13px", textTransform: "uppercase" }}
+                  sx={{
+                    marginRight: "13px",
+                    textTransform: "uppercase",
+                  }}
                 >
                   <IntlMessages id="forgetPassword.button" />
                 </Typography>
-                <img src={ArrowRight} alt="" />
+                <img src={ArrowRight} alt="" style={{ transition: "transform 0.2s ease" }} />
               </ButtonRound>
             </Box>
           </FormProvider>
-          <Box sx={{ display: "flex", justifyContent: "center", marginTop: "120px" }}>
-            <Typography display="inline"><IntlMessages id="forgetPassword.havePasswordQuestion" /></Typography>
+          <Box sx={{ display: "flex", justifyContent: "center", marginTop: "100px" }}>
+            <Typography display="inline" sx={{ marginRight: "3px" }}>
+              <IntlMessages id="forgetPassword.havePasswordQuestion" />
+            </Typography>
             <Typography
               display="inline"
-              sx={{ color: "orange", cursor: "pointer" }}
+              sx={{ color: "rgba(244, 116, 88, 1)", cursor: "pointer" }}
               onClick={onGoToSignin}
             >
               <IntlMessages id="common.signIn" />
