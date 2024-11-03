@@ -1,4 +1,5 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
+import { Box } from "@mui/material";
 import React from "react";
 
 const Dashboard = React.lazy(
@@ -9,6 +10,6 @@ export const dashBoardConfigs = [
   {
     permittedRole: RoutePermittedRole.User,
     path: "/dashboards/dashboard",
-    element: <Dashboard />,
-  },
+    element: <Box></Box> //<Dashboard />,
+  }
 ];

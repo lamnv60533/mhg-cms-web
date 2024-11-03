@@ -1,6 +1,5 @@
 import IntlMessages from "@crema/helpers/IntlMessages";
 import ButtonRound from "@csm/components/Button/ButtonRound";
-import { Status } from "@csm/constants/AppEnums";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
 import { SurveyInfoTable } from "@csm/types/survey/SurveyType";
 import { Box, Divider, Modal, Typography } from "@mui/material";
@@ -19,9 +18,6 @@ const PreviewModal = ({
   trainingItem?: TrainingItem;
   surveyItem?: SurveyInfoTable;
 }) => {
-  const isTraining = trainingItem && trainingItem.status === Status.active;
-  const isSurvey = surveyItem && surveyItem.status === Status.active;
-
   return (
     <Modal
       open={open}
@@ -57,100 +53,85 @@ const PreviewModal = ({
             Xem trước
           </Typography>
         </Box>
-        {isSurvey || isTraining ? (
-          <Box
-            flexDirection="column"
-            display="flex"
-            alignItems={"center"}
-            justifyContent="center"
-            p={"24px"}
-          >
-            {trainingItem && trainingItem.status === Status.active && (
-              <>
-                <ReactPlayer
-                  controls={false}
-                  width={445}
-                  height={241}
-                  light={
-                    trainingItem.link_thumbnail ??
-                    getThumbnailImg(trainingItem.link_URL)
-                  }
-                  url={trainingItem.link_URL}
-                />
-                <Box flexDirection="column" display="flex" width="100%">
-                  <Typography
-                    fontSize={19}
-                    fontWeight={600}
-                    alignSelf="center"
-                    sx={{ my: "16px" }}
-                  >
-                    {trainingItem.name}
-                  </Typography>
-                  <Box
-                    id="joditEditor"
-                    dangerouslySetInnerHTML={{ __html: trainingItem.content }} // Rendering HTML
-                  />
-                </Box>
-              </>
-            )}
-            {surveyItem && surveyItem.status === Status.active && (
-              <Box
-                flexDirection="column"
-                alignSelf="flex-start"
-                display="flex"
-                width="100%"
-              >
+        <Box
+          flexDirection="column"
+          display="flex"
+          alignItems={"center"}
+          justifyContent="center"
+          p={"24px"}
+        >
+          {trainingItem && (
+            <>
+              <ReactPlayer
+                controls={false}
+                width={445}
+                height={241}
+                light={
+                  trainingItem.link_thumbnail ??
+                  getThumbnailImg(trainingItem.link_URL)
+                }
+                url={trainingItem.link_URL}
+              />
+              <Box flexDirection="column" display="flex" width="100%">
                 <Typography
-                  color="rgba(218, 37, 29, 1)"
-                  fontSize={16}
-                  fontWeight={700}
-                  sx={{ my: "16px", whiteSpace: "pre-line" }}
+                  fontSize={19}
+                  fontWeight={600}
+                  alignSelf="center"
+                  sx={{ my: "16px" }}
                 >
-                  {"Thực hiện khảo sát nhận ngay quà tặng từ Bánh mì Má Hải"}
+                  {trainingItem.name}
                 </Typography>
-                <Divider
-                  orientation="horizontal"
-                  sx={{
-                    marginY: "20px"
-                  }}
-                  flexItem
+                <Box
+                  id="joditEditor"
+                  dangerouslySetInnerHTML={{ __html: trainingItem.content }} // Rendering HTML
                 />
-                {surveyItem.question_ids.map((question, index) => (
-                  <QuestionSelectCell
-                    key={index}
-                    question={question}
-                    type={question.type}
-                  />
-                ))}
               </Box>
-            )}
-
-            <ButtonRound
-              style={{
-                marginTop: "20px",
-                width: 207,
-                height: 60
-              }}
-              onClick={handleClose}
-              customVariant="secondary"
+            </>
+          )}
+          {surveyItem && (
+            <Box
+              flexDirection="column"
+              alignSelf="flex-start"
+              display="flex"
+              width="100%"
             >
-              <IntlMessages id="common.close" />
-            </ButtonRound>
-          </Box>
-        ) : (
-          <Box
-            width="300px"
-            height="300px"
-            display="flex"
-            m="auto"
-            justifyContent="center"
-            alignItems="center"
+              <Typography
+                color="rgba(218, 37, 29, 1)"
+                fontSize={16}
+                fontWeight={700}
+                sx={{ my: "16px", whiteSpace: "pre-line" }}
+              >
+                {"Thực hiện khảo sát nhận ngay quà tặng từ Bánh mì Má Hải"}
+              </Typography>
+              <Divider
+                orientation="horizontal"
+                sx={{
+                  marginY: "20px"
+                }}
+                flexItem
+              />
+              {surveyItem.question_ids.map((question, index) => (
+                <QuestionSelectCell
+                  key={index}
+                  question={question}
+                  type={question.type}
+                />
+              ))}
+            </Box>
+          )}
+
+          <ButtonRound
+            style={{
+              marginTop: "20px",
+              width: 207,
+              height: 60
+            }}
+            onClick={handleClose}
+            customVariant="secondary"
           >
-            <Typography>
-              <IntlMessages id="common.noValidRecords" />
-            </Typography>
-          </Box>
-        )}
+            <IntlMessages id="common.close" />
+          </ButtonRound>
+        </Box>
       </Box>
     </Modal>
   );
