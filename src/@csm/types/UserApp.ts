@@ -177,6 +177,7 @@ export type RoleDataType = {
   description?: string;
   created_by?: string;
   created_at?: string;
+  role_list?: RoleList[];
 };
 
 export type AddFunctionDataType = {

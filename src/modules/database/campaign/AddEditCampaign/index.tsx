@@ -25,7 +25,14 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
   const { selectedProd }: { selectedProd?: CampaignItem } =
     location.state || {}; // Access passed data
   const navigate = useNavigate();
-  const { loading, survey, training, addEditCampaign } = useAddEditCampaign();
+  const {
+    loading,
+    survey,
+    training,
+    trainingFull,
+    surveyFull,
+    addEditCampaign
+  } = useAddEditCampaign();
   const { control, getValues, handleSubmit } = useForm<CampaignItem>({
     defaultValues: {
       time: selectedProd?.start_date
@@ -104,8 +111,8 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
             <Box display="flex" gap={5}>
               <Box display={"flex"} gap={2}>
                 <PreviewCampaign
-                  training={training}
-                  survey={survey}
+                  training={trainingFull}
+                  survey={surveyFull}
                   getData={getValues}
                 />
                 <ButtonRound
@@ -294,14 +301,6 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                     <Controller
                       name="point_amount"
                       control={control}
-                      rules={{
-                        validate: (value) => {
-                          if (stringToNumber(String(value)) <= 0) {
-                            return messages["campaign.pointRule"] as string;
-                          }
-                          return true;
-                        }
-                      }}
                       render={({ field, fieldState }) => (
                         <UIInput
                           isNumber

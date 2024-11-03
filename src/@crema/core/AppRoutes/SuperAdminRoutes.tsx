@@ -16,32 +16,32 @@ const AddUser = React.lazy(
 
 export const superAdminConfig = [
   {
-    // permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Admin,
     path: "/admin/user",
     element: <User />
   },
   {
-    // permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Admin,
     path: "/admin/user/add",
     element: <AddUser isEdit={false} />
   },
   {
-    // permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Admin,
     path: "/admin/user/edit",
     element: <AddUser isEdit />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Admin,
     path: "/admin/role",
     element: <Role />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Admin,
     path: "/admin/role/add",
     element: <AddRole isEdit={false} />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Admin,
     path: "/admin/role/edit",
     element: <AddRole isEdit />
   }

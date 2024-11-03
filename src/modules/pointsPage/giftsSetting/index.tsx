@@ -36,10 +36,10 @@ const GiftSetting = () => {
         unitId: item?.unit?.id || "",
         code: item?.products?.product_code || "",
         numberConvert:
-          parseFloat(item?.redemption_quantity).toLocaleString() || "0",
+          parseFloat(item?.redemption_quantity).formatWithCommas() || "0",
         unitConvert: item?.unit?.name || "",
         pointConvert:
-          parseFloat(item?.redemption_points).toLocaleString() || "0",
+          parseFloat(item?.redemption_points).formatWithCommas() || "0",
         industry: item?.products?.category?.name || "",
         subIndustry: item?.products?.subCategory?.name || "",
         status: item?.status || Status.active,

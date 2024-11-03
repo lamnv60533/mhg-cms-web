@@ -35,7 +35,7 @@ const routesConfig = [
     title: "Senior Admin",
     messageId: "sidebar.superAdmin",
     type: "group",
-    permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+    permittedRole: [RoutePermittedRole.Admin],
     icon: <GrUserAdmin />,
     children: [
       {
@@ -43,7 +43,7 @@ const routesConfig = [
         title: "Admin",
         messageId: "sidebar.admin",
         type: "collapse",
-        permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+        permittedRole: [RoutePermittedRole.Admin],
         icon: <User />,
         children: [
           {
@@ -51,7 +51,7 @@ const routesConfig = [
             title: "User",
             messageId: "sidebar.admin.user",
             type: "item",
-            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+            permittedRole: [RoutePermittedRole.Admin],
             url: "/admin/user"
           },
           {
@@ -59,7 +59,7 @@ const routesConfig = [
             title: "Role",
             messageId: "sidebar.admin.role",
             type: "item",
-            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+            permittedRole: [RoutePermittedRole.Admin],
             url: "/admin/role"
           }
         ]
@@ -98,7 +98,7 @@ const routesConfig = [
     title: "Dữ liệu nền",
     messageId: "sidebar.data",
     icon: <BsDatabaseDash />,
-    permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+    permittedRole: [RoutePermittedRole.Products],
     type: "group",
     url: "/data",
     children: [
@@ -108,7 +108,7 @@ const routesConfig = [
         messageId: "sidebar.data.products",
         icon: <Cube />,
         type: "collapse",
-        permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+        permittedRole: [RoutePermittedRole.Products],
         url: "/products",
         children: [
           {
@@ -116,7 +116,7 @@ const routesConfig = [
             title: "Thông tin sản phẩm",
             messageId: "sidebar.data.productInfo",
             type: "item",
-            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+            permittedRole: [RoutePermittedRole.Products],
             url: "/products/product-info"
           },
           {
@@ -124,17 +124,17 @@ const routesConfig = [
             title: "Đơn vị tính",
             messageId: "sidebar.data.unitsInfo",
             type: "item",
-            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+            permittedRole: [RoutePermittedRole.Products],
             url: "/products/unit"
-          },
-          {
-            id: "product-stock",
-            title: "Thông tin tồn kho",
-            messageId: "sidebar.data.productStock",
-            type: "item",
-            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
-            url: "/products/product-stock"
           }
+          // {
+          //   id: "product-stock",
+          //   title: "Thông tin tồn kho",
+          //   messageId: "sidebar.data.productStock",
+          //   type: "item",
+          //   permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+          //   url: "/products/product-stock"
+          // }
           // {
           //   id: "product-price",
           //   title: "Thông tin giá",
@@ -158,7 +158,7 @@ const routesConfig = [
         title: "Training",
         messageId: "sidebar.data.training",
         icon: <Swatches />,
-        permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+        permittedRole: [RoutePermittedRole.Training],
         type: "item",
         url: "/training"
       },
@@ -168,7 +168,7 @@ const routesConfig = [
         messageId: "sidebar.survey",
         icon: <ListDashes />,
         type: "collapse",
-        permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+        permittedRole: [RoutePermittedRole.Surveys],
         url: "",
         children: [
           {
@@ -176,7 +176,7 @@ const routesConfig = [
             title: "Loại khảo sát",
             messageId: "sidebar.survey.type",
             type: "item",
-            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+            permittedRole: [RoutePermittedRole.Surveys],
             url: "/survey-type"
           },
           {
@@ -184,7 +184,7 @@ const routesConfig = [
             title: "Thông tin khảo sát",
             messageId: "sidebar.survey.info",
             type: "item",
-            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+            permittedRole: [RoutePermittedRole.Surveys],
             url: "/survey-info"
           }
         ]
@@ -194,7 +194,7 @@ const routesConfig = [
         title: "Campaign",
         messageId: "sidebar.data.campaign",
         icon: <Lightning />,
-        permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+        permittedRole: [RoutePermittedRole.Campaign],
         type: "item",
         url: "/campaign"
       },
@@ -203,7 +203,10 @@ const routesConfig = [
         title: "Points",
         messageId: "sidebar.points",
         icon: <Leaf />,
-        permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+        permittedRole: [
+          RoutePermittedRole.PointsMaster,
+          RoutePermittedRole.GiftRedemption
+        ],
         type: "collapse",
         url: "",
         children: [
@@ -212,7 +215,7 @@ const routesConfig = [
             title: "Cài đặt tích lũy điểm",
             messageId: "sidebar.setting.points",
             type: "item",
-            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+            permittedRole: [RoutePermittedRole.PointsMaster],
             url: "/points"
           },
           {
@@ -220,7 +223,7 @@ const routesConfig = [
             title: "Cài đặt quy đổi quà",
             messageId: "sidebar.setting.gifts",
             type: "item",
-            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+            permittedRole: [RoutePermittedRole.GiftRedemption],
             url: "/gifts"
           }
         ]

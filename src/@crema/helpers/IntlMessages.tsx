@@ -16,7 +16,7 @@ const InjectMassage = (props: InjectMassageProps) => {
       alignItems="center"
       onClick={onBack}
       sx={{
-        cursor: "pointer",
+        cursor: "pointer"
       }}
     >
       {onBack && <ArrowBackIcon style={{ marginRight: "8px" }} />}

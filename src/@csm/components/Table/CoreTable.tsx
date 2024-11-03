@@ -55,6 +55,7 @@ function createColumnsFromType<T extends { [key: string]: any }>(
   return keys.map((key) => ({
     header: () => (
       <Typography
+        component="div"
         justifyContent="space-between"
         align="center"
         fontSize="14"
@@ -66,7 +67,7 @@ function createColumnsFromType<T extends { [key: string]: any }>(
     cell: (info) => (
       <Typography>
         {customColumn?.[key]?.isNumber
-          ? parseFloat(info.getValue()).toLocaleString()
+          ? parseFloat(info.getValue()).formatWithCommas()
           : info.getValue()}
       </Typography>
     ), // Capitalize first letter of the column name

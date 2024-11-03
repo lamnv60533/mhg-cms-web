@@ -11,7 +11,7 @@ const PreviewModal = ({
   open,
   handleClose,
   trainingItem,
-  surveyItem,
+  surveyItem
 }: {
   open: boolean;
   handleClose: () => void;
@@ -36,7 +36,7 @@ const PreviewModal = ({
           overflowY: "auto",
           bgcolor: "background.paper",
           boxShadow: 24,
-          borderRadius: "10px",
+          borderRadius: "10px"
         }}
       >
         <Box
@@ -46,7 +46,7 @@ const PreviewModal = ({
             alignItems: "center",
             borderBottom: "1px solid #ccc",
             px: "24px",
-            py: "15px",
+            py: "15px"
           }}
         >
           <Typography id="modal-title" variant="h4">
@@ -106,7 +106,7 @@ const PreviewModal = ({
               <Divider
                 orientation="horizontal"
                 sx={{
-                  marginY: "20px",
+                  marginY: "20px"
                 }}
                 flexItem
               />
@@ -124,7 +124,7 @@ const PreviewModal = ({
             style={{
               marginTop: "20px",
               width: 207,
-              height: 60,
+              height: 60
             }}
             onClick={handleClose}
             customVariant="secondary"

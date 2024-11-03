@@ -1,25 +1,24 @@
 import { ProductDataInterface } from "@crema/types/models/products/Products";
+import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { UnitItem } from "@csm/constants/AppInterfaces";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
 import { Box, Typography } from "@mui/material";
 import { Controller, UseFormReturn } from "react-hook-form";
 import { useIntl } from "react-intl";
-import { optionStatus } from "../../../../utils/constant";
 
 const InfoDetail = ({
   methods,
-  unitsOptions,
+  unitsOptions
 }: {
   methods: UseFormReturn<ProductDataInterface, any, undefined>;
   unitsOptions: UnitItem[];
 }) => {
   const { messages } = useIntl();
-
   return (
     <Box
       sx={{
-        padding: " 0 30px",
+        padding: " 0 30px"
       }}
     >
       <Typography fontSize="20px" fontWeight="600" mb="20px">
@@ -131,7 +130,7 @@ const InfoDetail = ({
               fieldState={fieldState}
               options={unitsOptions.map((unit) => ({
                 value: unit.id,
-                label: unit.name,
+                label: unit.name
               }))}
               label={`${messages["product.unit"] as string}`}
               {...field}
@@ -142,14 +141,29 @@ const InfoDetail = ({
           rules={{ required: "Trường này bắt buộc nhập" }}
           name="status"
           control={methods.control}
-          render={({ field, fieldState }) => (
-            <UISelect
-              fieldState={fieldState}
-              options={optionStatus}
-              label={`${messages["product.status"] as string}`}
-              {...field}
-            />
-          )}
+          render={({ field, fieldState }) => {
+            return (
+              <UISelect
+                fieldState={fieldState}
+                name="status"
+                options={[
+                  {
+                    value: Status.active,
+                    label: mapStatus[Status.active].text
+                  },
+                  {
+                    value: Status.inactive,
+                    label: mapStatus[Status.inactive].text
+                  }
+                ]}
+                label={messages["common.status"].toString()}
+                renderValue={(value) => {
+                  return mapStatus[value as Status].text;
+                }}
+                {...field}
+              />
+            );
+          }}
         />
       </Box>
     </Box>

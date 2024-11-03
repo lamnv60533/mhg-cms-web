@@ -10,18 +10,18 @@ const AddEditCampaign = React.lazy(
 
 export const campaignConfig = [
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Campaign,
     path: "/campaign",
-    element: <Compaign />,
+    element: <Compaign />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Campaign,
     path: "/campaign/add",
-    element: <AddEditCampaign isAddNew />,
+    element: <AddEditCampaign isAddNew />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Campaign,
     path: "/campaign/edit",
-    element: <AddEditCampaign isAddNew={false} />,
-  },
+    element: <AddEditCampaign isAddNew={false} />
+  }
 ];

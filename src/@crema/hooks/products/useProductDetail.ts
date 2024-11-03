@@ -1,6 +1,5 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { ProductDataInterface } from "@crema/types/models/products/Products";
-import { Status } from "@csm/constants/AppEnums";
 import {
   BaseListResponse,
   BaseResponse,
@@ -38,11 +37,11 @@ const useProductDetail = () => {
       category: item.category?.name,
       img: item.image_url,
       note: item.product_properties,
-      price: item.unit_price.toLocaleString(),
+      price: item.unit_price.formatWithCommas(),
       unitName: item.unit?.name,
       unitCode: item.unit?.code,
       unit: item.unit?.id,
-      stockNumber: item.quantity_instock.toLocaleString(),
+      stockNumber: item.quantity_instock.formatWithCommas(),
       imagesList: item.image,
       type: item.label,
       description: item.description,
@@ -53,7 +52,7 @@ const useProductDetail = () => {
       packaging: item.packing_info,
       expiryDate: item.expired_date,
       shippingInfo: item.shipping_info,
-      status: item.status ? Status.active : Status.inactive
+      status: item.status
     };
   }, []);
   const init = useCallback(async () => {

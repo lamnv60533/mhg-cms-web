@@ -2,30 +2,30 @@ import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import React from "react";
 
 const NotificationManual = React.lazy(
-  () => import("../../../modules/notifySetting/notifyManual"),
+  () => import("../../../modules/notifySetting/notifyManual")
 );
 const NotificationHistory = React.lazy(
-  () => import("../../../modules/notifySetting/notifyHistory"),
+  () => import("../../../modules/notifySetting/notifyHistory")
 );
 
 const NotificationManualAdd = React.lazy(
-  () => import("../../../modules/notifySetting/notifyManualAdd/index"),
+  () => import("../../../modules/notifySetting/notifyManualAdd/index")
 );
 
 export const notifyConfigs = [
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.NotificationMaster,
     path: "/notification-manual",
-    element: <NotificationManual />,
+    element: <NotificationManual />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.NotificationMaster,
     path: "/notification-history",
-    element: <NotificationHistory />,
+    element: <NotificationHistory />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.NotificationMaster,
     path: "/notification-manual/add",
-    element: <NotificationManualAdd />,
-  },
+    element: <NotificationManualAdd />
+  }
 ];

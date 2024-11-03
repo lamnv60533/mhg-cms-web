@@ -1,7 +1,7 @@
-import dayjs from "dayjs";
 import { clientId } from "@crema/constants/AppConst";
 import { InfoViewActions } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { uploadDataApi } from "@crema/hooks/APIHooks";
+import dayjs from "dayjs";
 
 export const getYouTubeVideoId = (url: string) => {
   const regex =
@@ -42,7 +42,7 @@ export const handleUploadImage = async (
 };
 
 export const stringToNumber = (value: string) => {
-  return parseFloat(value.replace(/,/g, ""));
+  return Number(value.replace(/[^\d.-]/g, ""));
 };
 
 export const getTodayLastDay = () => {
