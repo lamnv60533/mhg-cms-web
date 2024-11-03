@@ -31,8 +31,8 @@ const AuthWrapper: React.FC<AuthWrapperProps> = ({ children }) => {
             maxWidth: "500px",
             width: { xs: "90%", sm: "70%" },
             maxHeight: "700px",
-            height: { xs: "80%", sm: "70%" }, 
-            minHeight: { xs: 320, sm: 450 },
+            height: { xs: "80%", sm: "70%" },
+            minHeight: "fit-content",
             overflow: "hidden",
             position: "relative",
             display: "flex",
@@ -43,7 +43,7 @@ const AuthWrapper: React.FC<AuthWrapperProps> = ({ children }) => {
         >
           <Box
             sx={{
-              padding: "60px 60px 0px"
+              padding: "20px 60px"
             }}
           >
             <img src={LogoImage} alt="" />
