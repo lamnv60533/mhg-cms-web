@@ -1,10 +1,10 @@
 import defaultConfig from "@crema/constants/defaultConfig";
-import { Box, InputProps, styled } from "@mui/material";
-import { FieldError } from "react-hook-form";
-import { Label } from "../UI.styles";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+import { Box, InputProps, styled } from "@mui/material";
 import { useState } from "react";
+import { FieldError } from "react-hook-form";
+import { Label } from "../UI.styles";
 
 interface UIInputProps {
   label: string;
@@ -50,10 +50,8 @@ const UIInput = ({
   isAsterisk,
   disabled,
   isNumber,
-  type = "text",
-  isPassword = false,
+  isPassword = false
 }: UIInputProps) => {
-
   const [showPassword, setShowPassword] = useState(false);
 
   const togglePasswordVisibility = () => {
@@ -86,7 +84,7 @@ const UIInput = ({
           }}
           value={field.value ?? ""}
           style={{
-            borderColor: fieldState.error ? "red" : "rgba(0, 0, 0, 0.12)",
+            borderColor: fieldState.error ? "red" : "rgba(0, 0, 0, 0.12)"
           }}
         />
         {isPassword && (
@@ -94,21 +92,23 @@ const UIInput = ({
             position="absolute"
             right="10px"
             top="50%"
-            sx={{ transform: "translateY(-44%)", cursor: "pointer", color: "#959FA3" }}
+            sx={{
+              transform: "translateY(-44%)",
+              cursor: "pointer",
+              color: "#959FA3"
+            }}
             onClick={togglePasswordVisibility}
           >
             {showPassword ? <VisibilityIcon /> : <VisibilityOffIcon />}
           </Box>
         )}
       </Box>
-      {
-        fieldState.error && (
-          <span style={{ color: "red", fontSize: "12px" }}>
-            {fieldState.error.message}
-          </span>
-        )
-      }
-    </Box >
+      {fieldState.error && (
+        <span style={{ color: "red", fontSize: "12px" }}>
+          {fieldState.error.message}
+        </span>
+      )}
+    </Box>
   );
 };
 
