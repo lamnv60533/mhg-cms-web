@@ -22,6 +22,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { handleUploadImage } from "../../../utils/helper";
+import { isNull, isEmpty } from "lodash";
 
 interface formData {
   roles?: RoleAssign[];
@@ -106,7 +107,7 @@ export const useUserAdd = (isEdit: boolean) => {
     imageFile.value = file;
   };
 
-  const onSubmit = async (data: formData) => {
+  const handleCheckRequiredField = (data: formData) => {
     if (
       Object.values(data.userInfo).some((item) => item === "") &&
       value !== UserTab.User
@@ -120,8 +121,25 @@ export const useUserAdd = (isEdit: boolean) => {
         });
       });
 
-      return;
+      return false;
     }
+    if (
+      (isNull(data.moreInfo.email) || isEmpty(data.moreInfo.email)) &&
+      value !== UserTab.MoreInfo
+    ) {
+      setValue(UserTab.MoreInfo);
+      setTimeout(() => {
+        methods.trigger(`moreInfo.email`);
+      });
+
+      return false;
+    }
+
+    return true;
+  };
+
+  const onSubmit = async (data: formData) => {
+    if (!handleCheckRequiredField(data)) return;
 
     try {
       const role = data.roles.filter((item) => item.isAssigned);
