@@ -1,6 +1,5 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { ProductDataInterface } from "@crema/types/models/products/Products";
-import { Status } from "@csm/constants/AppEnums";
 import {
   BaseListResponse,
   BaseResponse,
@@ -53,7 +52,7 @@ const useProductDetail = () => {
       packaging: item.packing_info,
       expiryDate: item.expired_date,
       shippingInfo: item.shipping_info,
-      status: item.status ? Status.active : Status.inactive
+      status: item.status
     };
   }, []);
   const init = useCallback(async () => {

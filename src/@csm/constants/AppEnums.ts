@@ -5,7 +5,8 @@ const cache = createIntlCache();
 const intl = createIntl({ locale: "vi-VN", messages: messageVi }, cache);
 export enum Status {
   active = "ACTIVE",
-  inactive = "INACTIVE"
+  inactive = "INACTIVE",
+  unknown = ""
 }
 
 export enum Gender {
