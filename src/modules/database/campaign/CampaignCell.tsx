@@ -12,6 +12,7 @@ import { FormattedMessage } from "react-intl";
 import ReactPlayer from "react-player";
 import { useNavigate } from "react-router-dom";
 import Slider from "react-slick";
+import logo from "../../../assets/icon/mahai_logo.png";
 import { getThumbnailImg } from "../../../utils/helper";
 import PreviewModal from "./PreviewCampaign/PreviewModal";
 
@@ -37,27 +38,40 @@ const CampaignCell = ({
           "0px 2px 4px rgba(0, 0, 0, 0.05), 0px 4px 8px rgba(0, 0, 0, 0.05)"
         }
       >
-        {item.training?.link_URL && (
-          <MediaSliderContainer
+        {item.training ? (
+          item.training?.link_URL && (
+            <MediaSliderContainer
+              sx={{
+                width: "100%",
+                mx: "auto",
+                overflow: "hidden"
+              }}
+            >
+              <Slider {...mediaSliderConfig}>
+                {[item?.training?.link_URL].map((url, index) => (
+                  <ReactPlayer
+                    key={"video" + index}
+                    controls={false}
+                    width={345}
+                    height={246}
+                    light={
+                      item?.training?.link_thumbnail ?? getThumbnailImg(url)
+                    }
+                    url={url}
+                  />
+                ))}
+              </Slider>
+            </MediaSliderContainer>
+          )
+        ) : (
+          <Box
+            component="img"
+            src={logo}
             sx={{
-              width: "100%",
-              mx: "auto",
-              overflow: "hidden"
+              width: 345,
+              height: 263
             }}
-          >
-            <Slider {...mediaSliderConfig}>
-              {[item?.training?.link_URL].map((url, index) => (
-                <ReactPlayer
-                  key={"video" + index}
-                  controls={false}
-                  width={345}
-                  height={246}
-                  light={item?.training?.link_thumbnail ?? getThumbnailImg(url)}
-                  url={url}
-                />
-              ))}
-            </Slider>
-          </MediaSliderContainer>
+          ></Box>
         )}
         <Box display="flex" flexDirection="column" px={5}>
           <Typography fontSize={20} fontWeight={600}>

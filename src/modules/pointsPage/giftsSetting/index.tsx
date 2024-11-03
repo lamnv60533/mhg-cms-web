@@ -31,13 +31,13 @@ const GiftSetting = () => {
     mapData: (item) => {
       return {
         id: item?.id,
-        name: item?.products.product_name || "",
-        productsId: item?.products.id || "",
-        unitId: item?.unit.id || "",
-        code: item?.products.product_code || "",
+        name: item?.products?.product_name || "",
+        productsId: item?.products?.id || "",
+        unitId: item?.unit?.id || "",
+        code: item?.products?.product_code || "",
         numberConvert:
           parseFloat(item?.redemption_quantity).toLocaleString() || "0",
-        unitConvert: item?.unit.name || "",
+        unitConvert: item?.unit?.name || "",
         pointConvert:
           parseFloat(item?.redemption_points).toLocaleString() || "0",
         industry: item?.products?.category?.name || "",

@@ -22,20 +22,22 @@ const Roles = () => {
     loading,
     handleRemove,
     handleSearch,
-    onPageChange,
+    rawData,
+    onPageChange
   } = useRoleList();
 
   return (
     <Container
       title={messages["sidebar.admin.roles"] as string}
       titleStyle={{
-        fontSize: 20,
+        fontSize: 20
       }}
     >
       <AdminHeader
         page={page.value}
         pageCount={roleCount}
         handlePageChange={onPageChange}
+        createTitle={null}
         handleSearch={(event) => handleSearch(event.target.value)}
         navigateUrl={ADD_ROLE}
         exportData={{
@@ -46,8 +48,8 @@ const Roles = () => {
               role.roleDescription,
             [messages["table.roleList.creator"].toString()]: role.creator,
             [messages["table.roleList.creationDate"].toString()]:
-              role.creationDate,
-          })),
+              role.creationDate
+          }))
         }}
       />
 
@@ -59,12 +61,16 @@ const Roles = () => {
           isStop={false}
           isOrderAction
           handleRemove={(item) => handleRemove(item.id)}
-          handleEdit={(item) => navigate(EDIT_ROLE, { state: { item: item } })}
+          handleEdit={(item) =>
+            navigate(EDIT_ROLE, {
+              state: { item: rawData.find((rawItem) => rawItem.id === item.id) }
+            })
+          }
           defaultValue={{
             roleName: "",
             roleDescription: "",
             creator: "",
-            creationDate: "",
+            creationDate: ""
           }}
           customColumns={{
             roleName: {
@@ -72,13 +78,13 @@ const Roles = () => {
                 <Box
                   sx={{
                     color: "primary.main",
-                    display: "inline-block",
+                    display: "inline-block"
                   }}
                 >
                   {info.getValue()}
                 </Box>
-              ),
-            },
+              )
+            }
           }}
         />
       </AppTableContainer>

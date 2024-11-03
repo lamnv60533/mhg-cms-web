@@ -7,12 +7,13 @@ export const NotifyTab = () => {
   const { control } = useFormContext();
   const { fields } = useFieldArray({
     control,
-    name: "notify",
+    name: "notify"
   });
+
   return (
     <Box
       sx={{
-        p: "32px 20px",
+        p: "32px 20px"
       }}
     >
       <Stack spacing="30px">
@@ -24,7 +25,15 @@ export const NotifyTab = () => {
             render={({ field }) => {
               const { ref, ...controlField } = field;
               return (
-                <Stack flexDirection="row">
+                <Stack
+                  flexDirection="row"
+                  onClick={() => {
+                    controlField?.onChange(!controlField.value);
+                  }}
+                  sx={{
+                    cursor: "pointer"
+                  }}
+                >
                   <CSMSwitch
                     {...controlField}
                     checked={controlField.value}

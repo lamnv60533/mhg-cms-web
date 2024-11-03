@@ -15,29 +15,30 @@ import { TableHead, TableCell, styled } from "@mui/material";
 import TableHeader from "@crema/components/AppTable/TableHeader.tsx";
 import TableBody from "@mui/material/TableBody";
 import TableRow from "@mui/material/TableRow";
+import AppLoader from "@crema/components/AppLoader";
 
 const StyledTableCell = styled(TableCell)(() => ({
   fontSize: 14,
   padding: 8,
 
   "&:first-of-type": {
-    paddingLeft: 20,
+    paddingLeft: 20
   },
   "&:last-of-type": {
-    paddingRight: 20,
-  },
+    paddingRight: 20
+  }
 }));
 
 const label = { inputProps: { "aria-label": "Switch " } };
 
 const AddRole = ({ isEdit }: { isEdit: boolean }) => {
   const { messages } = useIntl();
-  const { matches, methods, onSearchCustomer, handleBack, onSubmit } =
+  const { matches, methods, loading, handleBack, onSubmit } =
     useRoleAdd(isEdit);
 
   const { fields } = useFieldArray({
     control: methods.control,
-    name: "dashboard",
+    name: "dashboard"
   });
 
   return (
@@ -49,7 +50,7 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
             color: "var(--text-color5)",
             mb: { xs: 4, sm: 4, xl: 6 },
             fontSize: 20,
-            fontWeight: Fonts.BOLD,
+            fontWeight: Fonts.BOLD
           }}
         >
           <IntlMessages
@@ -77,12 +78,11 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
               flexDirection: "row",
               alignItems: "center",
               width: 1,
-              paddingLeft: matches ? "30px" : "0",
+              paddingLeft: matches ? "30px" : "0"
             }}
           >
             <AppSearchBar
               overlap={false}
-              onChange={onSearchCustomer}
               placeholder={messages["common.searchHere"] as string}
             />
             <Box
@@ -90,7 +90,7 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
                 display: "flex",
                 flexDirection: "row",
                 alignItems: "center",
-                ml: "auto",
+                ml: "auto"
               }}
             ></Box>
           </Box>
@@ -99,101 +99,133 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
         <AppsContent
           sx={{
             paddingTop: 2.5,
-            paddingBottom: 2.5,
+            paddingBottom: 2.5
           }}
         >
-          <Table sx={{ width: "100%" }} stickyHeader className="table">
-            <TableHead>
-              <TableHeader>
-                <TableCell>
-                  <Box display="flex" justifyContent="space-between">
-                    <IntlMessages id="table.screenDataList.name" />
-                  </Box>
-                </TableCell>
-                <TableCell>
-                  <Box display="flex" justifyContent="space-between">
-                    <IntlMessages id="table.screenDataList.view" />
-                  </Box>
-                </TableCell>
-                <TableCell>
-                  <Box display="flex" justifyContent="space-between">
-                    <IntlMessages id="table.screenDataList.edit" />
-                  </Box>
-                </TableCell>
-                <TableCell>
-                  <Box display="flex" justifyContent="space-between">
-                    <IntlMessages id="table.screenDataList.export" />
-                  </Box>
-                </TableCell>
-              </TableHeader>
-            </TableHead>
-            <TableBody>
-              {fields.map((field, index) => (
-                <TableRow key={field.id}>
-                  <Controller
-                    name={`dashboard.${index}.name`}
-                    control={methods.control}
-                    render={({ field }) => (
-                      <StyledTableCell>
-                        <Box
-                          display="flex"
-                          justifyContent="space-between"
-                          fontSize={{ sm: "14px" }}
-                        >
-                          {field.value}
-                        </Box>
-                      </StyledTableCell>
-                    )}
-                  />
-                  <Controller
-                    name={`dashboard.${index}.view`}
-                    control={methods.control}
-                    render={({ field }) => (
-                      <StyledTableCell>
-                        <Box
-                          display="flex"
-                          justifyContent="space-between"
-                          fontSize={{ sm: "14px" }}
-                        >
-                          <CSMSwitch {...label} {...field} />
-                        </Box>
-                      </StyledTableCell>
-                    )}
-                  />
-                  <Controller
-                    name={`dashboard.${index}.edit`}
-                    control={methods.control}
-                    render={({ field }) => (
-                      <StyledTableCell>
-                        <Box
-                          display="flex"
-                          justifyContent="space-between"
-                          fontSize={{ sm: "14px" }}
-                        >
-                          <CSMSwitch {...label} {...field} />
-                        </Box>
-                      </StyledTableCell>
-                    )}
-                  />
-                  <Controller
-                    name={`dashboard.${index}.export`}
-                    control={methods.control}
-                    render={({ field }) => (
-                      <StyledTableCell>
-                        <Box
-                          display="flex"
-                          justifyContent="space-between"
-                          fontSize={{ sm: "14px" }}
-                        >
-                          <CSMSwitch {...label} {...field} />
-                        </Box>
-                      </StyledTableCell>
-                    )}
-                  />
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          {loading.value ? (
+            <Box
+              sx={{
+                flexDirection: "row",
+                minHeight: "450px",
+                height: "100%",
+                flex: 1,
+                display: "flex",
+                p: 5,
+                justifyContent: "center",
+                alignItems: "center",
+                borderColor: "transparent",
+                borderRadius: "4px",
+                textAlign: "center"
+              }}
+            >
+              <AppLoader />
+            </Box>
+          ) : (
+            <Table sx={{ width: "100%" }} stickyHeader className="table">
+              <TableHead>
+                <TableHeader>
+                  <TableCell>
+                    <Box display="flex" justifyContent="space-between">
+                      <IntlMessages id="table.screenDataList.name" />
+                    </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Box display="flex" justifyContent="space-between">
+                      <IntlMessages id="table.screenDataList.view" />
+                    </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Box display="flex" justifyContent="space-between">
+                      <IntlMessages id="table.screenDataList.edit" />
+                    </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Box display="flex" justifyContent="space-between">
+                      <IntlMessages id="table.screenDataList.export" />
+                    </Box>
+                  </TableCell>
+                </TableHeader>
+              </TableHead>
+              <TableBody>
+                {fields.map((field, index) => (
+                  <TableRow key={field.id}>
+                    <Controller
+                      name={`dashboard.${index}.path`}
+                      control={methods.control}
+                      render={({ field }) => (
+                        <StyledTableCell>
+                          <Box
+                            display="flex"
+                            justifyContent="space-between"
+                            fontSize={{ sm: "14px" }}
+                          >
+                            {field.value}
+                          </Box>
+                        </StyledTableCell>
+                      )}
+                    />
+                    <Controller
+                      name={`dashboard.${index}.permission.read`}
+                      control={methods.control}
+                      render={({ field }) => (
+                        <StyledTableCell>
+                          <Box
+                            display="flex"
+                            justifyContent="space-between"
+                            fontSize={{ sm: "14px" }}
+                          >
+                            <CSMSwitch
+                              {...label}
+                              {...field}
+                              checked={field.value}
+                            />
+                          </Box>
+                        </StyledTableCell>
+                      )}
+                    />
+                    <Controller
+                      name={`dashboard.${index}.permission.write`}
+                      control={methods.control}
+                      render={({ field }) => (
+                        <StyledTableCell>
+                          <Box
+                            display="flex"
+                            justifyContent="space-between"
+                            fontSize={{ sm: "14px" }}
+                          >
+                            <CSMSwitch
+                              {...label}
+                              {...field}
+                              checked={field.value}
+                            />
+                          </Box>
+                        </StyledTableCell>
+                      )}
+                    />
+                    <Controller
+                      name={`dashboard.${index}.permission.export`}
+                      control={methods.control}
+                      render={({ field }) => (
+                        <StyledTableCell>
+                          <Box
+                            display="flex"
+                            justifyContent="space-between"
+                            fontSize={{ sm: "14px" }}
+                          >
+                            <CSMSwitch
+                              {...label}
+                              {...field}
+                              checked={field.value}
+                            />
+                          </Box>
+                        </StyledTableCell>
+                      )}
+                    />
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
         </AppsContent>
       </Box>
     </Box>
