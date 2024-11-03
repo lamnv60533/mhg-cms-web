@@ -18,11 +18,11 @@ import {
   UserInfoType
 } from "@csm/types/UserApp.ts";
 import { useSignal } from "@preact/signals-react";
+import { isEmpty, isNull } from "lodash";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { handleUploadImage } from "../../../utils/helper";
-import { isNull, isEmpty } from "lodash";
 
 interface formData {
   roles?: RoleAssign[];
@@ -69,8 +69,8 @@ export const useUserAdd = (isEdit: boolean) => {
         name: isEdit ? state?.item?.name : "",
         user_name: isEdit ? state?.item?.user_name : "",
         telephone_number: isEdit ? state?.item?.telephone_number : "",
-        password: isEdit ? state?.item?.password : "",
-        passwordConfirm: isEdit ? state?.item?.password : "",
+        password: undefined,
+        passwordConfirm: undefined,
         status: isEdit ? state?.item?.status : Status.active,
         is_force_password_change: isEdit
           ? state?.item?.is_force_password_change

@@ -1,19 +1,20 @@
-import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
-import { Box, Stack } from "@mui/material";
-import React from "react";
 import AppGridContainer from "@crema/components/AppGridContainer";
+import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import { CSMSwitch } from "@csm/components/CSMSwitch";
+import { Status, mapStatus } from "@csm/constants/AppEnums.ts";
+import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
+import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
+import { Box, Stack } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import { Controller, useFormContext } from "react-hook-form";
 import { useIntl } from "react-intl";
-import { CSMSwitch } from "@csm/components/CSMSwitch";
-import IntlMessages from "@crema/helpers/IntlMessages.tsx";
-import UIInput from "@csm/form-components/UIInput";
-import UISelect from "@csm/form-components/UISelect";
-import { Status, mapStatus } from "@csm/constants/AppEnums.ts";
 
 export const UserInfo = ({
+  isEdit,
   onChanged
 }: {
+  isEdit: boolean;
   onChanged?: (file: Blob) => void;
 }) => {
   const { messages } = useIntl();
@@ -108,9 +109,13 @@ export const UserInfo = ({
             <Controller
               name="userInfo.password"
               control={control}
-              rules={{
-                required: `${messages["superAdmin.user.add.password"] as string} ${messages["superAdmin.user.add.required"] as string}`
-              }}
+              rules={
+                isEdit
+                  ? undefined
+                  : {
+                      required: `${messages["superAdmin.user.add.password"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                    }
+              }
               render={({ field, fieldState }) => (
                 <UIInput
                   field={{ ...field, type: "password" }}
@@ -128,12 +133,16 @@ export const UserInfo = ({
             <Controller
               name="userInfo.passwordConfirm"
               control={control}
-              rules={{
-                required: `${messages["superAdmin.user.add.passwordConfirm"] as string} ${messages["superAdmin.user.add.required"] as string}`,
-                validate: (value) =>
-                  value === password ||
-                  `${messages["superAdmin.user.add.passwordConfirm"] as string} ${messages["superAdmin.user.add.isMatch"] as string} ${messages["superAdmin.user.add.password"] as string}`
-              }}
+              rules={
+                isEdit
+                  ? undefined
+                  : {
+                      required: `${messages["superAdmin.user.add.passwordConfirm"] as string} ${messages["superAdmin.user.add.required"] as string}`,
+                      validate: (value) =>
+                        value === password ||
+                        `${messages["superAdmin.user.add.passwordConfirm"] as string} ${messages["superAdmin.user.add.isMatch"] as string} ${messages["superAdmin.user.add.password"] as string}`
+                    }
+              }
               render={({ field, fieldState }) => (
                 <UIInput
                   field={{ ...field, type: "password" }}
