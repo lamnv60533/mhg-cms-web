@@ -24,18 +24,18 @@ const Input = styled("input")(() => ({
   color: "#000",
   padding: "10px 16px",
   "::placeholder": {
-    color: "#959FA3",
+    color: "#959FA3"
   },
   "-moz-appearance": "textfield",
   "&:hover": {
-    "-moz-appearance": "textfield",
+    "-moz-appearance": "textfield"
   },
   "&:focus": {
-    "-moz-appearance": "textfield",
+    "-moz-appearance": "textfield"
   },
   "&::-webkit-outer-spin-button, &::-webkit-inner-spin-button": {
-    "-webkit-appearance": "none",
-  },
+    "-webkit-appearance": "none"
+  }
 }));
 
 const UIInput = ({
@@ -46,7 +46,7 @@ const UIInput = ({
   isAsterisk,
   disabled,
   isNumber,
-  type = "text",
+  type = "text"
 }: UIInputProps) => {
   return (
     <Box>
@@ -67,13 +67,13 @@ const UIInput = ({
           if (isNumber) {
             e.target.value = Number(
               e.target.value.replace(/\D/g, "")
-            ).toLocaleString();
+            ).formatWithCommas();
           }
           field.onChange(e);
         }}
         value={field.value ?? ""}
         style={{
-          borderColor: fieldState.error ? "red" : "rgba(0, 0, 0, 0.12)",
+          borderColor: fieldState.error ? "red" : "rgba(0, 0, 0, 0.12)"
         }}
       />
       {fieldState.error && (

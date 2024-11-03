@@ -23,9 +23,9 @@ const useProducts = () => {
         status: item.status,
         img: item.image_url,
         note: "",
-        price: item.unit_price.toLocaleString(),
+        price: item.unit_price.formatWithCommas(),
         unit: item.usage_unit_id_text,
-        stockNumber: item.quantity_instock.toLocaleString()
+        stockNumber: item.quantity_instock.formatWithCommas()
       };
     }
   });
