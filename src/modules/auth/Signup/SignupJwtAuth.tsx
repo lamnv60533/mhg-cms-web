@@ -183,7 +183,6 @@ const SignupJwtAuth = () => {
             </Link>
           </Box>
         </Box>
-
         <AppInfoView />
       </Box>
     </AuthWrapper>

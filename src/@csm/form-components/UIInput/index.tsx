@@ -2,6 +2,9 @@ import defaultConfig from "@crema/constants/defaultConfig";
 import { Box, InputProps, styled } from "@mui/material";
 import { FieldError } from "react-hook-form";
 import { Label } from "../UI.styles";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+import { useState } from "react";
 
 interface UIInputProps {
   label: string;
@@ -14,6 +17,7 @@ interface UIInputProps {
   };
   type?: string;
   isNumber?: boolean;
+  isPassword?: boolean;
 }
 
 const Input = styled("input")(() => ({
@@ -47,7 +51,15 @@ const UIInput = ({
   disabled,
   isNumber,
   type = "text",
+  isPassword = false,
 }: UIInputProps) => {
+
+  const [showPassword, setShowPassword] = useState(false);
+
+  const togglePasswordVisibility = () => {
+    setShowPassword((prevShowPassword) => !prevShowPassword);
+  };
+
   return (
     <Box>
       <Label>
@@ -56,32 +68,47 @@ const UIInput = ({
           <span style={{ color: "var(--text-color4)" }}> (*)</span>
         )}
       </Label>
-      <Input
-        type={type}
-        disabled={disabled}
-        placeholder={placeholder}
-        onBlur={field.onBlur}
-        pattern={isNumber ? "[0-9]*" : undefined}
-        {...field}
-        onChange={(e) => {
-          if (isNumber) {
-            e.target.value = Number(
-              e.target.value.replace(/\D/g, "")
-            ).toLocaleString();
-          }
-          field.onChange(e);
-        }}
-        value={field.value ?? ""}
-        style={{
-          borderColor: fieldState.error ? "red" : "rgba(0, 0, 0, 0.12)",
-        }}
-      />
-      {fieldState.error && (
-        <span style={{ color: "red", fontSize: "12px" }}>
-          {fieldState.error.message}
-        </span>
-      )}
-    </Box>
+      <Box sx={{ position: "relative" }}>
+        <Input
+          type={isPassword && !showPassword ? "password" : "text"}
+          disabled={disabled}
+          placeholder={placeholder}
+          onBlur={field.onBlur}
+          pattern={isNumber ? "[0-9]*" : undefined}
+          {...field}
+          onChange={(e) => {
+            if (isNumber) {
+              e.target.value = Number(
+                e.target.value.replace(/\D/g, "")
+              ).toLocaleString();
+            }
+            field.onChange(e);
+          }}
+          value={field.value ?? ""}
+          style={{
+            borderColor: fieldState.error ? "red" : "rgba(0, 0, 0, 0.12)",
+          }}
+        />
+        {isPassword && (
+          <Box
+            position="absolute"
+            right="10px"
+            top="50%"
+            sx={{ transform: "translateY(-44%)", cursor: "pointer", color: "#959FA3" }}
+            onClick={togglePasswordVisibility}
+          >
+            {showPassword ? <VisibilityIcon /> : <VisibilityOffIcon />}
+          </Box>
+        )}
+      </Box>
+      {
+        fieldState.error && (
+          <span style={{ color: "red", fontSize: "12px" }}>
+            {fieldState.error.message}
+          </span>
+        )
+      }
+    </Box >
   );
 };
 

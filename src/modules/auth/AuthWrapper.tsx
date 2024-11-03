@@ -28,10 +28,10 @@ const AuthWrapper: React.FC<AuthWrapperProps> = ({ children }) => {
       >
         <Card
           sx={{
-            maxWidth: "598px",
-            width: "70%",
-            maxHeight: "747px",
-            height: "90%",
+            maxWidth: "500px",
+            width: { xs: "90%", sm: "70%" },
+            maxHeight: "700px",
+            height: { xs: "80%", sm: "70%" }, 
             minHeight: { xs: 320, sm: 450 },
             overflow: "hidden",
             position: "relative",
