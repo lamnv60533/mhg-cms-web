@@ -81,7 +81,10 @@ const ForgetPasswordJwtAuth = () => {
                 }}
               >
                 <Typography
-                  sx={{ marginRight: "13px", textTransform: "uppercase" }}
+                  sx={{
+                    marginRight: "13px",
+                    textTransform: "uppercase",
+                  }}
                 >
                   <IntlMessages id="forgetPassword.button" />
                 </Typography>
@@ -89,13 +92,13 @@ const ForgetPasswordJwtAuth = () => {
               </ButtonRound>
             </Box>
           </FormProvider>
-          <Box sx={{ display: "flex", justifyContent: "center", marginTop: "10px" }}>
+          <Box sx={{ display: "flex", justifyContent: "center", marginTop: "100px" }}>
             <Typography display="inline" sx={{ marginRight: "3px" }}>
               <IntlMessages id="forgetPassword.havePasswordQuestion" />
             </Typography>
             <Typography
               display="inline"
-              sx={{ color: "orange", cursor: "pointer" }}
+              sx={{ color: "rgba(244, 116, 88, 1)", cursor: "pointer" }}
               onClick={onGoToSignin}
             >
               <IntlMessages id="common.signIn" />
