@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import { clientId } from "@crema/constants/AppConst";
 import { InfoViewActions } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { uploadDataApi } from "@crema/hooks/APIHooks";
@@ -42,4 +43,14 @@ export const handleUploadImage = async (
 
 export const stringToNumber = (value: string) => {
   return parseFloat(value.replace(/,/g, ""));
+};
+
+export const getTodayLastDay = () => {
+  const today = dayjs();
+  const lastDayOfMonth = today.endOf("month");
+
+  return {
+    today: today.format("YYYY-MM-DD"),
+    lastDayOfMonth: lastDayOfMonth.format("YYYY-MM-DD")
+  };
 };
