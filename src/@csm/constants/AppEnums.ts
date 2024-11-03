@@ -5,55 +5,65 @@ const cache = createIntlCache();
 const intl = createIntl({ locale: "vi-VN", messages: messageVi }, cache);
 export enum Status {
   active = "ACTIVE",
-  inactive = "INACTIVE",
+  inactive = "INACTIVE"
 }
 
 export enum Gender {
   male = "MALE",
-  female = "FEMALE",
+  female = "FEMALE"
 }
 
 export enum QuestionEnum {
   SINGLE_CHOICE = "SINGLE_CHOICE",
   MULTIPLE_CHOICE = "MULTIPLE_CHOICE",
   SHORT_ANSWER = "SHORT_ANSWER",
-  GET_PICTURE = "GET_PICTURE",
+  GET_PICTURE = "GET_PICTURE"
 }
 
 export const mapStatus = {
   [Status.active]: {
     text: intl.formatMessage({ id: "common.active" }),
     color: "#0A8A30",
-    oposite: Status.inactive,
+    oposite: Status.inactive
   },
   [Status.active.toLocaleLowerCase()]: {
     text: intl.formatMessage({ id: "common.active" }),
     color: "#0A8A30",
-    oposite: Status.inactive,
+    oposite: Status.inactive
+  },
+  ["true"]: {
+    text: intl.formatMessage({ id: "common.active" }),
+    color: "#0A8A30",
+    oposite: Status.inactive
   },
   [Status.inactive]: {
     text: intl.formatMessage({ id: "common.inactive" }),
     color: "#F35F4C",
-    oposite: Status.active,
+    oposite: Status.active
   },
   [Status.inactive.toLocaleLowerCase()]: {
     text: intl.formatMessage({ id: "common.inactive" }),
     color: "#F35F4C",
-    oposite: Status.active,
+    oposite: Status.active
   },
+  ["false"]: {
+    text: intl.formatMessage({ id: "common.inactive" }),
+    color: "#F35F4C",
+    oposite: Status.active
+  }
 };
 
 export const CampaignProcessStatus = {
   ALL: "ALL",
   INPROCESS: "INPROCESS",
-  INCOMMING: "INCOMMING",
+  INCOMMING: "INCOMING",
   NOT_STARTED: "NOT_STARTED",
-  COMPLETED: "COMPLETED",
+  COMPLETED: "COMPLETED"
 };
 
 export const GenderStatus = {
   [Gender.male.toString()]: intl.formatMessage({ id: "common.male" }),
-  [Gender.female.toString()]: intl.formatMessage({ id: "common.female" }),
+  [Gender.female.toString()]: intl.formatMessage({ id: "common.female" })
 };
 
 export enum UserTab {
@@ -61,5 +71,5 @@ export enum UserTab {
   MoreInfo,
   RoleAssign,
   CustomerCategoryAssign,
-  Notify,
+  Notify
 }

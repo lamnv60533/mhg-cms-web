@@ -3,6 +3,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import React from "react";
 import { ControllerRenderProps, Path } from "react-hook-form";
+import dayjs from "dayjs";
 
 const UIDatePicker = <T, TName extends Path<T>>({
   field,
@@ -23,12 +24,12 @@ const UIDatePicker = <T, TName extends Path<T>>({
             height: "40px",
             "& fieldset": {
               borderColor: "rgb(229, 231, 232)",
-              borderRadius: "4px",
-            },
-          },
+              borderRadius: "4px"
+            }
+          }
         }}
         format="DD/MM/YYYY"
-        value={value}
+        value={dayjs(value)}
         label=""
         {...rest}
       />

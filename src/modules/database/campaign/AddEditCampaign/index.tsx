@@ -6,7 +6,7 @@ import AppInfoView from "@crema/components/AppInfoView";
 import AppLoader from "@crema/components/AppLoader";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import useAddEditCampaign from "@crema/hooks/campaign/useAddEditCampaign";
-import { categories } from "@crema/hooks/useInit";
+import { subCategories } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { CampaignItem } from "@csm/constants/AppInterfaces";
@@ -16,6 +16,7 @@ import UISelect from "@csm/form-components/UISelect";
 import moment from "moment";
 import { Controller, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
+import { stringToNumber } from "../../../../utils/helper";
 import PreviewCampaign from "../PreviewCampaign";
 
 export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
@@ -25,12 +26,13 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
     location.state || {}; // Access passed data
   const navigate = useNavigate();
   const { loading, survey, training, addEditCampaign } = useAddEditCampaign();
-
   const { control, getValues, handleSubmit } = useForm<CampaignItem>({
     defaultValues: {
-      time: moment().format("07:00"),
+      time: selectedProd?.start_date
+        ? moment(selectedProd?.start_date).format("hh:mm")
+        : "07:00",
       name: selectedProd?.name,
-      status: Status.active,
+      status: selectedProd?.status ?? Status.active,
       start_date: (selectedProd?.start_date
         ? moment(selectedProd?.start_date)
         : moment()
@@ -48,8 +50,8 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
       scheduled_at: (selectedProd?.scheduled_at
         ? moment(selectedProd?.scheduled_at)
         : moment()
-      ).format("YYYY-MM-DD HH:mm"),
-    },
+      ).format("YYYY-MM-DD HH:mm")
+    }
   });
 
   const onSubmit = async (data) => {
@@ -57,21 +59,23 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
       ...data,
       trainingId: data.trainingId
         ? {
-            id: data.trainingId,
+            id: data.trainingId
           }
         : undefined,
       surveyId: data.surveyId
         ? {
-            id: data.surveyId,
+            id: data.surveyId
           }
         : undefined,
       subCategoryId: data.sub_categories.map((item) => ({
-        id: item,
+        id: item
       })),
-      pointAmount: data.point_amount,
+      pointAmount: data.point_amount
+        ? stringToNumber(data.point_amount)
+        : undefined,
       startDate: moment(`${data.start_date} ${data.time}`).toDate(),
       endDate: moment(data.end_date).toDate(),
-      scheduledAt: moment(data.scheduled_at).toDate(),
+      scheduledAt: moment(data.scheduled_at).toDate()
     }).then(() => {
       navigate("/campaign");
     });
@@ -90,7 +94,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
             sx={{
               mb: 5,
               fontSize: 20,
-              fontWeight: Fonts.BOLD,
+              fontWeight: Fonts.BOLD
             }}
           >
             <IntlMessages
@@ -123,7 +127,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
             <Box
               sx={{
                 display: "flex",
-                flexDirection: "column",
+                flexDirection: "column"
               }}
             >
               <Slide direction="left" in mountOnEnter unmountOnExit>
@@ -133,14 +137,14 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                     height: "100%",
                     display: "flex",
                     flexDirection: "column",
-                    position: "relative",
+                    position: "relative"
                   }}
                 >
                   <Box
                     sx={{
                       display: "grid",
                       gridTemplateColumns: "1fr 1fr 1fr",
-                      gap: 5,
+                      gap: 5
                     }}
                   >
                     <Controller
@@ -159,7 +163,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                     <Controller
                       name="descriptions"
                       rules={{
-                        required: "Mục tiêu chiến dịch không được để trống",
+                        required: "Mục tiêu chiến dịch không được để trống"
                       }}
                       control={control}
                       render={({ field, fieldState }) => (
@@ -174,7 +178,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                     <Controller
                       name="time"
                       rules={{
-                        required: "Thời gian bắt đầu không được để trống",
+                        required: "Thời gian bắt đầu không được để trống"
                       }}
                       control={control}
                       render={({ field, fieldState }) => (
@@ -220,9 +224,9 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                         <UISelect
                           fieldState={fieldState}
                           name="sub_categories"
-                          options={categories.value.map((item) => ({
+                          options={subCategories.value.map((item) => ({
                             value: item.id,
-                            label: item.name,
+                            label: item.name
                           }))}
                           label={messages["common.subCategory"] as string}
                           multiple
@@ -241,14 +245,18 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                           name="trainingId"
                           options={training.map((item) => ({
                             value: item.id,
-                            label: item.name,
+                            label: item.name
                           }))}
                           label={messages["campaign.training"].toString()}
                           renderValue={(value) => {
                             const selected = training.find(
                               (item) => item.id === value
                             );
-                            return selected?.name ?? "Chọn khóa đào tạo";
+                            return (
+                              selected?.name ??
+                              selectedProd?.training?.name ??
+                              "Chọn khóa đào tạo"
+                            );
                           }}
                           {...field}
                         />
@@ -265,14 +273,18 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                           name="surveyId"
                           options={survey.map((item) => ({
                             value: item.id,
-                            label: item.name,
+                            label: item.name
                           }))}
                           label={messages["campaign.survey"].toString()}
                           renderValue={(value) => {
                             const selected = survey.find(
                               (item) => item.id === value
                             );
-                            return selected?.name ?? "Chọn khảo sát";
+                            return (
+                              selected?.name ??
+                              selectedProd?.survey?.name ??
+                              "Chọn khảo sát"
+                            );
                           }}
                           fieldState={fieldState}
                           {...field}
@@ -282,8 +294,17 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                     <Controller
                       name="point_amount"
                       control={control}
+                      rules={{
+                        validate: (value) => {
+                          if (stringToNumber(String(value)) <= 0) {
+                            return messages["campaign.pointRule"] as string;
+                          }
+                          return true;
+                        }
+                      }}
                       render={({ field, fieldState }) => (
                         <UIInput
+                          isNumber
                           field={field}
                           fieldState={fieldState}
                           label={messages["campaign.point"] as string}
@@ -319,12 +340,12 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                           options={[
                             {
                               value: Status.active,
-                              label: mapStatus[Status.active].text,
+                              label: mapStatus[Status.active].text
                             },
                             {
                               value: Status.inactive,
-                              label: mapStatus[Status.inactive].text,
-                            },
+                              label: mapStatus[Status.inactive].text
+                            }
                           ]}
                           label={messages["common.status"].toString()}
                           renderValue={(value) =>

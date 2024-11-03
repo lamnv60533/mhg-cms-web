@@ -23,9 +23,7 @@ export const useSurveyTypeForm = ({ defaultValues = defaultSurveyType }) => {
   }) => {
     try {
       await postDataApi("kind-survey", infoViewActionsContext, data);
-      infoViewActionsContext.showMessage({
-        message: "Thêm mới thành công",
-      });
+
       navigate("/survey-type");
     } catch (error) {
       console.error(error);

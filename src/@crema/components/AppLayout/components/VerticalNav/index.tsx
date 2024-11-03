@@ -27,7 +27,8 @@ const VerticalNav = ({ routesConfig }: Props) => {
             <VerticalCollapse item={item} level={0} />
           )}
 
-          {item.type === "item" && <VerticalItem item={item} level={0} />}
+          {item.type === "item" && <VerticalItem item={item} level={0} />} 
+         
         </React.Fragment>
       ))}
     </List>

@@ -32,7 +32,7 @@ export interface CustomerCategoryAssignForm {
 export interface CategoryAssign {
   group: string;
   label: string;
-  value: string;
+  value: number;
 }
 export interface Customer {
   label: string;
@@ -118,7 +118,7 @@ export interface ProductItem {
   usage_unit_id_text: string;
   vendor_name_id: number;
   version_support: string;
-  status: boolean;
+  status: Status;
   categoryId: number;
   subCategoryId: number;
   category: Category;
@@ -135,7 +135,7 @@ export interface ProductItem {
 }
 
 export interface UnitItem {
-  id: number;
+  id?: number;
   name?: string;
   code?: string;
   created_by?: string;
@@ -255,8 +255,33 @@ export interface CustomerItem {
 export interface NotificationMasterItem {
   id?: string;
   notificationMasterId?: string;
+  notificationMaster?: {
+    createdAt: string;
+    id: string;
+    is_active: string;
+    name: string;
+    updatedAt: string;
+  };
   name?: string;
   value?: string;
+  label?: string;
   is_active?: boolean;
   isActive?: boolean;
+}
+
+export interface subCategories {
+  id: number;
+  async_id: string;
+  name: string;
+  created_by: string;
+  created_date: string;
+  categoryId: number;
+  campainsId: number;
+  category: {
+    id: number;
+    async_id: string;
+    name: string;
+    created_by: string;
+    created_date: string;
+  };
 }

@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import { clientId } from "@crema/constants/AppConst";
 import { InfoViewActions } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { uploadDataApi } from "@crema/hooks/APIHooks";
@@ -15,6 +16,12 @@ export const getThumbnailImg = (url: string) => {
     : undefined;
 };
 
+interface ImageData {
+  url?: string;
+  thumbUrl?: string;
+  title?: string;
+}
+
 export const handleUploadImage = async (
   imageFile: Blob,
   viewContext: InfoViewActions
@@ -24,18 +31,26 @@ export const handleUploadImage = async (
 
   try {
     // TBD Upload to mock sever waiting BE
-    return await uploadDataApi(
-      "https://api.imgur.com/3/image",
-      viewContext,
-      formData,
-      true,
-      null,
-      false,
-      {
-        Authorization: `Client-ID ${clientId}`,
-      }
-    );
+    return await uploadDataApi<{
+      data: ImageData;
+    }>(`https://api.imgbb.com/1/upload?key=${clientId}`, viewContext, formData);
   } catch (error) {
-    return {};
+    return { data: {} } as {
+      data: ImageData;
+    };
   }
+};
+
+export const stringToNumber = (value: string) => {
+  return parseFloat(value.replace(/,/g, ""));
+};
+
+export const getTodayLastDay = () => {
+  const today = dayjs();
+  const lastDayOfMonth = today.endOf("month");
+
+  return {
+    today: today.format("YYYY-MM-DD"),
+    lastDayOfMonth: lastDayOfMonth.format("YYYY-MM-DD")
+  };
 };

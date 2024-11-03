@@ -10,6 +10,7 @@ import CoreTable from "@csm/components/Table/CoreTable";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { SurveyTable } from "@csm/types/survey/SurveyType";
 import { Hidden, Link, Typography } from "@mui/material";
+import dayjs from "dayjs";
 import { BsPlusLg } from "react-icons/bs";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
@@ -26,7 +27,7 @@ const SurveyInfo = () => {
     total,
     handleSearch,
     handleRemove,
-    handleUpdateStatus,
+    handleUpdateStatus
   } = useSurveyInfo();
 
   return (
@@ -45,7 +46,7 @@ const SurveyInfo = () => {
               <BsPlusLg
                 style={{
                   marginRight: 5,
-                  marginTop: 3,
+                  marginTop: 3
                 }}
               />
               <Typography lineHeight={1}>
@@ -58,7 +59,7 @@ const SurveyInfo = () => {
       <AppsContent
         sx={{
           paddingTop: 2.5,
-          paddingBottom: 2.5,
+          paddingBottom: 2.5
         }}
       >
         <AppTableContainer>
@@ -72,7 +73,7 @@ const SurveyInfo = () => {
               describe: "",
               status: Status.active,
               note: "",
-              created_at: "",
+              created_at: ""
             }}
             handleEdit={(item) => {
               navigate(`/survey-info/edit/`, { state: { surveyProp: item } });
@@ -87,7 +88,7 @@ const SurveyInfo = () => {
                   questionIds: item.question_ids,
                   question_ids: undefined,
                   kind_survey: { id: item.typeSurvey },
-                  typeSurvey: undefined,
+                  typeSurvey: undefined
                 },
                 mapStatus[item.status].oposite
               );
@@ -97,12 +98,12 @@ const SurveyInfo = () => {
                 cell: (info) => (
                   <Link
                     sx={{
-                      textDecoration: "none",
+                      textDecoration: "none"
                     }}
                   >
                     {info.getValue()}
                   </Link>
-                ),
+                )
               },
               status: {
                 cell: (info) => {
@@ -110,8 +111,13 @@ const SurveyInfo = () => {
                   return (
                     <BadgeCustom color={value?.color} value={value?.text} />
                   );
-                },
+                }
               },
+              created_at: {
+                cell: (info) => {
+                  return dayjs(info.getValue()).format("DD/MM/YYYY");
+                }
+              }
             }}
           />
         </AppTableContainer>

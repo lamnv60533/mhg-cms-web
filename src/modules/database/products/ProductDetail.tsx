@@ -65,6 +65,7 @@ const ProductDetail = () => {
       expiryDate: productProd?.expiryDate,
       warningInfo: productProd?.warningInfo,
       shippingInfo: productProd?.shippingInfo,
+      price: productProd?.price,
     },
   });
 
@@ -156,7 +157,7 @@ const ProductDetail = () => {
                 afterChange={(index) => (imageIndex.value = index)}
                 images={[
                   productProd?.img,
-                  ...tempImageList.value.map((item) => item.images),
+                  ...tempImageList.value.map((item) => item.images ?? item.url),
                 ]}
               />
               <Button

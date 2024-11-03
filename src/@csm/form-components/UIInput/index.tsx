@@ -13,6 +13,7 @@ interface UIInputProps {
     value?: string | number;
   };
   type?: string;
+  isNumber?: boolean;
 }
 
 const Input = styled("input")(() => ({
@@ -44,6 +45,7 @@ const UIInput = ({
   field,
   isAsterisk,
   disabled,
+  isNumber,
   type = "text",
 }: UIInputProps) => {
   return (
@@ -58,10 +60,17 @@ const UIInput = ({
         type={type}
         disabled={disabled}
         placeholder={placeholder}
-        onChange={field.onChange}
         onBlur={field.onBlur}
-        pattern={type === "number" ? "[0-9]*" : undefined}
+        pattern={isNumber ? "[0-9]*" : undefined}
         {...field}
+        onChange={(e) => {
+          if (isNumber) {
+            e.target.value = Number(
+              e.target.value.replace(/\D/g, "")
+            ).toLocaleString();
+          }
+          field.onChange(e);
+        }}
         value={field.value ?? ""}
         style={{
           borderColor: fieldState.error ? "red" : "rgba(0, 0, 0, 0.12)",

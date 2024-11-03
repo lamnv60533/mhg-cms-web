@@ -110,6 +110,20 @@ const InfoDetail = ({
         />
         <Controller
           rules={{ required: "Trường này bắt buộc nhập" }}
+          name="price"
+          control={methods.control}
+          render={({ field, fieldState }) => (
+            <UIInput
+              isNumber
+              field={field}
+              fieldState={fieldState}
+              label={`${messages["common.price"] as string}`}
+              placeholder={messages["common.price"] as string}
+            />
+          )}
+        />
+        <Controller
+          rules={{ required: "Trường này bắt buộc nhập" }}
           name="unit"
           control={methods.control}
           render={({ field, fieldState }) => (

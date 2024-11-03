@@ -1,4 +1,5 @@
 import { Status } from "@csm/constants/AppEnums";
+import { getTodayLastDay } from "./helper";
 
 export const bankList = [
   {
@@ -33,7 +34,7 @@ export const optionStatus = [
 export const defaultSurveyType = {
   name: "",
   describe: "",
-  status: "active",
+  status: Status.active,
   note: "",
 };
 
@@ -58,7 +59,7 @@ export const defaultSurveyInfo = {
   type: null,
   describe: "",
   note: "",
-  status: "active",
+  status: Status.active,
   typeSurvey: "",
   question_ids: [],
 };
@@ -67,13 +68,13 @@ export const defaultPoints = {
   id: "",
   title: "",
   present: "",
-  method: "Chiết khấu trên tổng đơn hàng",
-  dateFrom: "",
-  dateTo: "",
+  method: "",
+  dateFrom: getTodayLastDay().today,
+  dateTo: getTodayLastDay().lastDayOfMonth,
   subIndustry: "",
   money: "",
   point: "",
-  status: "active",
+  status: Status.active,
 };
 
 export const defaultGifts = {
@@ -83,5 +84,5 @@ export const defaultGifts = {
   pointConvert: "",
   industry: "",
   subIndustry: "",
-  status: "active"
+  status: Status.active
 };

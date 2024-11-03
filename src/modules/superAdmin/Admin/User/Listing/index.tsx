@@ -24,20 +24,21 @@ const Users = () => {
     handleRemove,
     handleUpdateStatus,
     handleSearch,
-    onPageChange,
+    onPageChange
   } = useUserList();
 
   return (
     <Container
       title={messages["sidebar.admin.users"] as string}
       titleStyle={{
-        fontSize: 20,
+        fontSize: 20
       }}
     >
       <AdminHeader
         page={page.value}
         pageCount={userCount}
         handlePageChange={onPageChange}
+        createTitle={null}
         handleSearch={(event) => handleSearch(event.target.value)}
         exportData={{
           name: `${messages["export.name.list"].toString()} ${messages["sidebar.admin.users"].toString()}`,
@@ -52,15 +53,15 @@ const Users = () => {
             [messages["table.userList.status"].toString()]: user.status,
             [messages["table.userList.creator"].toString()]: user.creator,
             [messages["table.userList.creationDate"].toString()]:
-              user.creationDate,
-          })),
+              user.creationDate
+          }))
         }}
       />
 
       <AppsContent
         sx={{
           paddingTop: 2.5,
-          paddingBottom: 2.5,
+          paddingBottom: 2.5
         }}
       >
         <CoreTable
@@ -68,10 +69,11 @@ const Users = () => {
           tableName="userList"
           tableData={users}
           isOrderAction
-          handleEdit={(item) => navigate(EDIT_USER, { state: { id: item.id } })}
+          handleEdit={(_, index) =>
+            navigate(EDIT_USER, { state: { item: rawUsers[index] } })
+          }
           handleRemove={(item) => handleRemove(item.id)}
           handleStop={(item, index) => {
-
             return handleUpdateStatus(
               rawUsers[index],
               mapStatus[item.status].oposite
@@ -86,7 +88,7 @@ const Users = () => {
             role: "",
             status: "",
             creator: "",
-            creationDate: "",
+            creationDate: ""
           }}
           customColumns={{
             fullName: {
@@ -94,20 +96,20 @@ const Users = () => {
                 <Box
                   sx={{
                     color: "primary.main",
-                    display: "inline-block",
+                    display: "inline-block"
                   }}
                 >
                   {info.getValue()}
                 </Box>
               ), // Capitalize first letter of the column name
-              enableSorting: false,
+              enableSorting: false
             },
             status: {
               cell: (info) => {
                 const value = mapStatus[info.getValue() as Status];
                 return <BadgeCustom color={value?.color} value={value?.text} />;
-              },
-            },
+              }
+            }
           }}
         />
       </AppsContent>

@@ -25,24 +25,27 @@ const GiftSetting = () => {
     total,
     loading,
     handleRemove,
-    handleUpdateStatus,
+    handleUpdateStatus
   } = useCommonGetList<any, GiftTable>({
     url: "/gift-redemption",
     mapData: (item) => {
       return {
-        id: item.id,
-        name: item.products.product_name,
-        productsId: item.products.id,
-        unitId: item.unit.id,
-        code: item.products.product_code,
-        numberConvert: item.redemption_quantity,
-        unitConvert: item.unit.name,
-        pointConvert: parseInt(item.redemption_points),
-        industry: item.products.category.name,
-        subIndustry: item.products.subCategory.name,
-        status: item.status,
+        id: item?.id,
+        name: item?.products?.product_name || "",
+        productsId: item?.products?.id || "",
+        unitId: item?.unit?.id || "",
+        code: item?.products?.product_code || "",
+        numberConvert:
+          parseFloat(item?.redemption_quantity).toLocaleString() || "0",
+        unitConvert: item?.unit?.name || "",
+        pointConvert:
+          parseFloat(item?.redemption_points).toLocaleString() || "0",
+        industry: item?.products?.category?.name || "",
+        subIndustry: item?.products?.subCategory?.name || "",
+        status: item?.status || Status.active,
+        img: item?.products?.image_url || ""
       };
-    },
+    }
   });
 
   return (
@@ -61,7 +64,7 @@ const GiftSetting = () => {
               <BsPlusLg
                 style={{
                   marginRight: 5,
-                  marginTop: 3,
+                  marginTop: 3
                 }}
               />
               <Typography lineHeight={1}>
@@ -74,7 +77,7 @@ const GiftSetting = () => {
       <AppsContent
         sx={{
           paddingTop: 2.5,
-          paddingBottom: 2.5,
+          paddingBottom: 2.5
         }}
       >
         <AppTableContainer>
@@ -90,7 +93,12 @@ const GiftSetting = () => {
               handleRemove(item.id);
             }}
             handleStop={(item) => {
-              handleUpdateStatus(item, mapStatus[item.status].oposite);
+              handleUpdateStatus(
+                {
+                  id: item.id
+                },
+                mapStatus[item.status].oposite
+              );
             }}
             defaultValue={{
               name: "",
@@ -100,7 +108,7 @@ const GiftSetting = () => {
               pointConvert: 0,
               industry: "",
               subIndustry: "",
-              status: Status.active,
+              status: Status.active
             }}
             customColumns={{
               name: {
@@ -109,25 +117,25 @@ const GiftSetting = () => {
                     display="flex"
                     alignItems="center"
                     sx={{
-                      cursor: "pointer",
+                      cursor: "pointer"
                     }}
                     maxHeight={"100%"}
                     width={"fit-content"}
                   >
                     <Avatar
-                      src="https://example.com/non-existing-image.jpg"
-                      alt="Profile Image"
+                      src={info.row.original.img}
+                      alt={info.getValue()}
                       sx={{ width: 40, height: 40, objectFit: "cover", mr: 2 }}
                     />
                     <Link
                       sx={{
-                        textDecoration: "none",
+                        textDecoration: "none"
                       }}
                     >
                       {info.getValue()}
                     </Link>
                   </Box>
-                ),
+                )
               },
               status: {
                 cell: (info) => {
@@ -135,8 +143,8 @@ const GiftSetting = () => {
                   return (
                     <BadgeCustom color={value?.color} value={value?.text} />
                   );
-                },
-              },
+                }
+              }
             }}
           />
         </AppTableContainer>

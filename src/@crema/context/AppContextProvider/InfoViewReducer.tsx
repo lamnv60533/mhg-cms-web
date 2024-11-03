@@ -1,11 +1,11 @@
-import { InfoViewData } from './InfoViewContextProvider';
+import { InfoViewData } from "./InfoViewContextProvider";
 
 export const InFoViewActions = {
-  FETCH_STARTS: 'FETCH_STARTS',
-  FETCH_SUCCESS: 'FETCH_SUCCESS',
-  SET_MESSAGE: 'SET_MESSAGE',
-  SET_ERROR: 'SET_ERROR',
-  CLEAR_INFOVIEW: 'CLEAR_INFOVIEW',
+  FETCH_STARTS: "FETCH_STARTS",
+  FETCH_SUCCESS: "FETCH_SUCCESS",
+  SET_MESSAGE: "SET_MESSAGE",
+  SET_ERROR: "SET_ERROR",
+  CLEAR_INFOVIEW: "CLEAR_INFOVIEW",
 } as const;
 
 export function contextReducer(state: InfoViewData, action: any) {
@@ -15,12 +15,12 @@ export function contextReducer(state: InfoViewData, action: any) {
         ...state,
         loading: true,
         message: {
-          title:"",
-          message: ""
+          title: "",
+          message: "",
         },
         error: {
-          title:"",
-          message:""
+          title: "",
+          message: "",
         },
       };
     }
@@ -29,12 +29,12 @@ export function contextReducer(state: InfoViewData, action: any) {
         ...state,
         loading: false,
         message: {
-          title:"",
-          message: ""
+          title: action.payload.title || state.message.title,
+          message: action.payload.message || state.message.message,
         },
         error: {
-          title:"",
-          message:""
+          title: "",
+          message: "",
         },
       };
     }
@@ -44,8 +44,8 @@ export function contextReducer(state: InfoViewData, action: any) {
         loading: false,
         message: action.payload,
         error: {
-          title:"",
-          message:""
+          title: "",
+          message: "",
         },
       };
     }
@@ -54,8 +54,8 @@ export function contextReducer(state: InfoViewData, action: any) {
         ...state,
         loading: false,
         message: {
-          title:"",
-          message: ""
+          title: "",
+          message: "",
         },
         error: action.payload,
       };
@@ -65,12 +65,12 @@ export function contextReducer(state: InfoViewData, action: any) {
         ...state,
         loading: false,
         message: {
-          title:"",
-          message: ""
+          title: "",
+          message: "",
         },
         error: {
-          title:"",
-          message:""
+          title: "",
+          message: "",
         },
       };
     }

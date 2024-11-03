@@ -8,7 +8,7 @@ import {
   CheckBox,
   CheckBoxOutlineBlank,
   ExpandLess,
-  ExpandMore,
+  ExpandMore
 } from "@mui/icons-material";
 import TextField from "@mui/material/TextField";
 import Autocomplete from "@mui/material/Autocomplete";
@@ -16,89 +16,66 @@ import {
   Controller,
   ControllerRenderProps,
   FieldValues,
-  useFormContext,
+  useFormContext
 } from "react-hook-form";
 import IntlMessages from "@crema/helpers/IntlMessages";
 
-const options2 = [
-  {
-    group: "Category001 - Đồ ăn nhanh",
-    label: "SubCategory001- Bánh mì",
-    value: "1-1",
-  },
-  {
-    group: "Category001 - Đồ ăn nhanh",
-    label: "SubCategory002 - Gà",
-    value: "2-1",
-  },
-  {
-    group: "Category002 - Đồ uống",
-    label: "SubCategory003 - Cà phê",
-    value: "1-2",
-  },
-  {
-    group: "Category002 - Đồ uống",
-    label: "SubCategory004 - Sinh tố",
-    value: "2-2",
-  },
-];
-
 export const CustomerCategoryAssignTab = ({
   customers,
+  subCategories
 }: {
   customers: Customer[];
+  subCategories: CategoryAssign[];
 }) => {
   const { messages } = useIntl();
-  const { control, watch } = useFormContext();
+  const { control, watch, setValue } = useFormContext();
   const icon = <CheckBoxOutlineBlank fontSize="small" />;
   const checkedIcon = <CheckBox fontSize="small" />;
   const [collapsedGroups, setCollapsedGroups] = useState({});
-  const [categorySelectedItems, setCategorySelectedItems] = useState<
-    CategoryAssign[]
-  >([]);
   const selectedCustomers = watch("customers") as Customer;
+  const selectedSubCategories = watch("categories") as CategoryAssign[];
 
   const handleToggleGroup = (group) => {
     setCollapsedGroups((prev) => ({
       ...prev,
-      [group]: !prev[group],
+      [group]: !prev[group]
     }));
   };
 
   const isGroupSelected = (groupOptions: CategoryAssign[]) => {
     return groupOptions.every((option) =>
-      categorySelectedItems.includes(option),
+      selectedSubCategories.some((item) => item.value === option.value)
     );
   };
 
   const handleSelectAll = (
     groupOptions: CategoryAssign[],
-    field: ControllerRenderProps<FieldValues, "categories">,
+    field: ControllerRenderProps<FieldValues, "categories">
   ) => {
     let newSelectedItems: CategoryAssign[];
     const allSelected = isGroupSelected(groupOptions);
 
     if (allSelected) {
-      newSelectedItems = categorySelectedItems.filter(
-        (item) => !groupOptions.some((option) => option.value === item.value),
+      newSelectedItems = selectedSubCategories.filter(
+        (item) => !groupOptions.some((option) => option.value === item.value)
       );
     } else {
       newSelectedItems = [
-        ...categorySelectedItems,
+        ...selectedSubCategories,
         ...groupOptions.filter(
           (option) =>
-            !categorySelectedItems.some((item) => item.value === option.value),
-        ),
+            !selectedSubCategories.some((item) => item.value === option.value)
+        )
       ];
     }
-    setCategorySelectedItems(newSelectedItems);
+    setValue("categories", newSelectedItems);
     field.onChange(newSelectedItems);
   };
 
   return (
     <Box
       sx={{
-        p: "32px 20px",
+        p: "32px 20px"
       }}
     >
       <AppGridContainer spacing="16px">
@@ -114,14 +91,23 @@ export const CustomerCategoryAssignTab = ({
               <Autocomplete
                 {...field}
                 multiple
-                options={options2}
+                options={subCategories}
                 disableCloseOnSelect
                 getOptionLabel={(option) => option.label}
                 groupBy={(option) => option.group}
-                value={categorySelectedItems}
-                onChange={(event, newValue) => {
+                isOptionEqualToValue={(option, value) =>
+                  option?.value === value?.value
+                }
+                value={selectedSubCategories}
+                onChange={(_, newValue) => {
                   field.onChange(newValue);
-                  setCategorySelectedItems(newValue);
+                }}
+                ListboxProps={{
+                  style: {
+                    maxHeight: 200,
+                    overflow: "auto",
+                    padding: "0"
+                  }
                 }}
                 renderOption={(props, option, { selected }) => {
                   const { key, ...rest } = props;
@@ -129,7 +115,7 @@ export const CustomerCategoryAssignTab = ({
                     <li
                       {...rest}
                       key={`label${option.value}`}
-                      style={{ paddingLeft: "60px", cursor: "pointer" }}
+                      style={{ paddingLeft: "70px", cursor: "pointer" }}
                     >
                       <Checkbox
                         icon={icon}
@@ -154,32 +140,49 @@ export const CustomerCategoryAssignTab = ({
                 renderGroup={(params) => {
                   const { group, children } = params;
                   const isCollapsed = collapsedGroups[group] || false;
-                  const groupOptions: CategoryAssign[] = options2.filter(
-                    (option) => option.group === group,
+                  const groupOptions: CategoryAssign[] = subCategories.filter(
+                    (option) => option.group === group
                   );
 
                   return [
                     <ListSubheader
                       key={`header-${group}`}
-                      onClick={() => handleToggleGroup(group)}
+                      onClick={() => {
+                        handleToggleGroup(group);
+                      }}
                       style={{
                         cursor: "pointer",
                         display: "flex",
                         alignItems: "center",
-                        fontWeight: "bold",
+                        fontWeight: "bold"
                       }}
                     >
                       {isCollapsed ? (
-                        <ExpandMore style={{ marginRight: 8 }} />
+                        <ExpandMore
+                          style={{ marginRight: 8 }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleToggleGroup(group);
+                          }}
+                        />
                       ) : (
-                        <ExpandLess style={{ marginRight: 8 }} />
+                        <ExpandLess
+                          style={{ marginRight: 8 }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleToggleGroup(group);
+                          }}
+                        />
                       )}
                       <Checkbox
                         checked={isGroupSelected(groupOptions)}
                         indeterminate={
-                          groupOptions.some((option) =>
-                            categorySelectedItems.includes(option),
-                          ) && !isGroupSelected(groupOptions)
+                          !isGroupSelected(groupOptions) &&
+                          groupOptions.filter((option) =>
+                            selectedSubCategories.some(
+                              (item) => item.value === option.value
+                            )
+                          )?.length > 0
                         }
                         onClick={(e) => {
                           e.stopPropagation();
@@ -189,7 +192,7 @@ export const CustomerCategoryAssignTab = ({
                       />
                       {group}
                     </ListSubheader>,
-                    !isCollapsed && children,
+                    !isCollapsed && children
                   ];
                 }}
               />

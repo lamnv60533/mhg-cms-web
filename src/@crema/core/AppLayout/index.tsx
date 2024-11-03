@@ -1,3 +1,4 @@
+import DialogGlobal, { dialogRef } from "@crema/components/AppConfirmDialog";
 import AppContentView from "@crema/components/AppContentView";
 import { Layouts } from "@crema/components/AppLayout";
 import { initialUrl } from "@crema/constants/AppConst";
@@ -11,7 +12,7 @@ import { useUrlSearchParams } from "use-url-search-params";
 import {
   anonymousStructure,
   authorizedStructure,
-  publicStructure,
+  publicStructure
 } from "../AppRoutes";
 import routesConfig from "../AppRoutes/routeconfig";
 
@@ -29,7 +30,7 @@ const AppLayout = () => {
     userRole: user?.role,
     publicStructure: publicStructure(initURL as string),
     authorizedStructure: authorizedStructure(loginUrl),
-    anonymousStructure: anonymousStructure(initURL as string),
+    anonymousStructure: anonymousStructure(initURL as string)
   });
   const routes = useRoutes(generatedRoutes);
 
@@ -44,8 +45,14 @@ const AppLayout = () => {
       {isAuthenticated ? (
         <AppLayout routes={routes} routesConfig={routesConfig} />
       ) : (
-        <AppContentView routes={routes} />
+        <AppContentView
+          routes={routes}
+          sxStyle={{
+            p: 0
+          }}
+        />
       )}
+      <DialogGlobal ref={dialogRef} />
     </>
   );
 };

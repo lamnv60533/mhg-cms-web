@@ -12,7 +12,7 @@ type SearchWrapperProps = {
 
 export const SearchWrapper: React.FC<SearchWrapperProps> = ({
   iconPosition,
-  children,
+  children
 }) => {
   return (
     <Box
@@ -21,9 +21,11 @@ export const SearchWrapper: React.FC<SearchWrapperProps> = ({
         display: "block",
         cursor: "pointer",
         "& .searchRoot .MuiInputBase-input": {
+          borderRadius: "4px",
           paddingLeft: iconPosition === "right" ? 5 : "calc(1em + 28px)",
-          paddingRight: iconPosition === "right" ? "calc(1em + 28px)" : 5,
+          paddingRight: iconPosition === "right" ? "calc(1em + 28px)" : 5
         },
+        marginLeft: "25px"
       }}
     >
       {children}
@@ -36,7 +38,7 @@ export const SearchInputBase = styled(InputBase)(({ theme }) => ({
 
   [`& .${inputBaseClasses.root}`]: {
     color: "inherit",
-    width: "100%",
+    width: "100%"
   },
   [`& .${inputBaseClasses.input}`]: {
     border: "0 none",
@@ -49,21 +51,21 @@ export const SearchInputBase = styled(InputBase)(({ theme }) => ({
     height: 40,
     boxSizing: "border-box",
     [theme.breakpoints.down("md")]: {
-      width: 110,
+      width: 110
     },
     [theme.breakpoints.up("lg")]: {
-      width: 352,
+      width: 352
     },
     "&:focus": {
       backgroundColor: lighten(theme.palette.background.default, 0.25),
       [theme.breakpoints.down("md")]: {
-        width: 162,
-      },
+        width: 162
+      }
     },
     "&:hover": {
-      backgroundColor: lighten(theme.palette.background.default, 0.2),
-    },
-  },
+      backgroundColor: lighten(theme.palette.background.default, 0.2)
+    }
+  }
 }));
 
 type SearchIconBoxProps = {
@@ -87,22 +89,22 @@ export const SearchIconBox = styled("div")(
         "&:focus": {
           width: 235,
           borderRadius: 50,
-          paddingLeft: `calc(1em + ${4})`,
-        },
-      },
+          paddingLeft: `calc(1em + ${4})`
+        }
+      }
     },
     "&.hs-disableFocus": {
       "& .MuiInputBase-root": {
-        width: "100%",
+        width: "100%"
       },
       "& .MuiInputBase-input": {
         width: "100%",
         "&:focus": {
-          width: "100%",
-        },
-      },
-    },
-  }),
+          width: "100%"
+        }
+      }
+    }
+  })
 );
 export const SearchIconWrapper = styled("div")(({ theme }) => ({
   height: "100%",
@@ -119,7 +121,7 @@ export const SearchIconWrapper = styled("div")(({ theme }) => ({
     right: 12,
     "& + $inputRoot $inputInput": {
       paddingLeft: theme.spacing(5),
-      paddingRight: `calc(1em + ${theme.spacing(7)})`,
-    },
-  },
+      paddingRight: `calc(1em + ${theme.spacing(7)})`
+    }
+  }
 }));

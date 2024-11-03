@@ -58,7 +58,7 @@ const TrainingCellItem = ({
       <Box display="flex" flexDirection="column" px={5}>
         <Typography
           fontSize={20}
-          minHeight={40}
+          minHeight={60}
           fontWeight={600}
           overflow="hidden"
           textOverflow="ellipsis"
@@ -71,14 +71,16 @@ const TrainingCellItem = ({
           {item.name}
         </Typography>
         <Typography
-          paddingY={3}
+          marginY={3}
           minHeight={69}
+          height={69}
           fontSize={15}
           overflow="hidden"
           textOverflow="ellipsis"
           sx={{
             display: "-webkit-box",
             WebkitLineClamp: 2,
+            overflow: "hidden",
             WebkitBoxOrient: "vertical",
           }}
         >

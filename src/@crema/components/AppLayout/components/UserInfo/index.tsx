@@ -1,5 +1,7 @@
 import { Fonts } from "@crema/constants/AppEnums";
+import IntlMessages from "@crema/helpers/IntlMessages";
 import { useAuthMethod, useAuthUser } from "@crema/hooks/AuthHooks";
+import { LogoutOutlined } from "@mui/icons-material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { Box } from "@mui/material";
 import Avatar from "@mui/material/Avatar";
@@ -17,6 +19,7 @@ const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
   const { logout } = useAuthMethod();
   const { user } = useAuthUser();
   const navigate = useNavigate();
+  console.log("user", user);
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 
@@ -29,11 +32,11 @@ const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
   };
 
   const getUserAvatar = () => {
-    if (user.displayName) {
-      return user.displayName.charAt(0).toUpperCase();
+    if (user?.displayName) {
+      return user?.displayName?.charAt(0)?.toUpperCase();
     }
-    if (user.email) {
-      return user.email.charAt(0).toUpperCase();
+    if (user?.email) {
+      return user?.email?.charAt(0)?.toUpperCase();
     }
   };
 
@@ -46,7 +49,7 @@ const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
           px: 3,
           display: "flex",
           alignItems: "center",
-          cursor: "pointer",
+          cursor: "pointer"
         }}
         className="user-info-view"
       >
@@ -57,7 +60,7 @@ const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
                 height: 40,
                 width: 40,
                 fontSize: 24,
-                backgroundColor: orange[500],
+                backgroundColor: orange[500]
               }}
               src={user.photoURL}
             />
@@ -67,7 +70,7 @@ const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
                 height: 40,
                 width: 40,
                 fontSize: 24,
-                backgroundColor: orange[500],
+                backgroundColor: orange[500]
               }}
             >
               {getUserAvatar()}
@@ -78,7 +81,7 @@ const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
           sx={{
             width: { xs: "calc(100% - 62px)", xl: "calc(100% - 72px)" },
             ml: 4,
-            color: color,
+            color: color
           }}
           className="user-info"
         >
@@ -86,7 +89,7 @@ const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
             sx={{
               display: "flex",
               alignItems: "center",
-              justifyContent: "space-between",
+              justifyContent: "space-between"
             }}
           >
             <Box
@@ -97,17 +100,17 @@ const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
                 whiteSpace: "nowrap",
                 fontSize: 16,
                 fontWeight: Fonts.MEDIUM,
-                color: "inherit",
+                color: "inherit"
               }}
               component="span"
             >
-              {user.displayName ? user.displayName : "Admin User "}
+              {user?.displayName ? user.displayName : "Admin User "}
             </Box>
             <Box
               sx={{
                 ml: 3,
                 color: "inherit",
-                display: "flex",
+                display: "flex"
               }}
             >
               <ExpandMoreIcon />
@@ -118,10 +121,10 @@ const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
               mt: -0.5,
               textOverflow: "ellipsis",
               whiteSpace: "nowrap",
-              color: "inherit",
+              color: "inherit"
             }}
           >
-            System Manager
+            {user?.userName}
           </Box>
         </Box>
       </Box>
@@ -133,22 +136,27 @@ const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
         onClose={handleClose}
         anchorOrigin={{
           vertical: "bottom",
-          horizontal: "right",
+          horizontal: "right"
         }}
         transformOrigin={{
           vertical: "top",
-          horizontal: "right",
+          horizontal: "right"
         }}
       >
         <MenuItem
-          onClick={() => {
-            handleClose();
-            navigate("/my-account");
+          sx={{
+            color: "text.active"
           }}
+          onClick={logout}
         >
-          My account
+          <LogoutOutlined
+            sx={{
+              mr: 2,
+              color: "text.active"
+            }}
+          />
+          <IntlMessages id="common.logout" />
         </MenuItem>
-        <MenuItem onClick={logout}>Logout</MenuItem>
       </Menu>
     </>
   );

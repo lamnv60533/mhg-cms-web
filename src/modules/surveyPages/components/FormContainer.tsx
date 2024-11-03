@@ -1,44 +1,52 @@
-import { QuestionEnum } from "@csm/constants/AppEnums"
-import { Box, MenuItem, SelectChangeEvent } from "@mui/material"
-import { DndProvider } from "react-dnd"
-import { HTML5Backend } from "react-dnd-html5-backend"
-import DraggableFormContainer from "./DraggableFormContainer"
+import { QuestionEnum } from "@csm/constants/AppEnums";
+import { Box, MenuItem, SelectChangeEvent, Button } from "@mui/material";
+import {
+  DragDropContext,
+  Droppable,
+  Draggable
+} from "react-beautiful-dnd-next";
 import {
   SurveyHead,
   SurveyList,
   SurveySelect,
   SurveyTitle,
-} from "./Survey.styles"
-import SurveyAnswer from "./SurveyAnswer"
-import SurveyCheckbox from "./SurveyCheckbox"
-import SurveyFooter from "./SurveyFooter"
-import SurveyImg from "./SurveyImg"
-import SurveyOther from "./SurveyOther"
-import SurveyRadio from "./SurveyRadio"
-import AnswerIcon from "/src/assets/icon/answer_icon.svg"
-import CameraIcon from "/src/assets/icon/camera_icon.svg"
-import CheckBoxIcon from "/src/assets/icon/checkbox_icon.svg"
-import DragIcon from "/src/assets/icon/drag.svg"
-import RadioIcon from "/src/assets/icon/radio_icon.svg"
+  FormContainerStyle
+} from "./Survey.styles";
+import SurveyAnswer from "./SurveyAnswer";
+import SurveyCheckbox from "./SurveyCheckbox";
+import SurveyFooter from "./SurveyFooter";
+import SurveyImg from "./SurveyImg";
+import SurveyOther from "./SurveyOther";
+import SurveyRadio from "./SurveyRadio";
+import DraggableAnswer from "./DraggableAnswer";
+import AnswerIcon from "/src/assets/icon/answer_icon.svg";
+import CameraIcon from "/src/assets/icon/camera_icon.svg";
+import CheckBoxIcon from "/src/assets/icon/checkbox_icon.svg";
+import RadioIcon from "/src/assets/icon/radio_icon.svg";
+import { useCallback, useMemo, useState } from "react";
+import { HiOutlineDotsHorizontal } from "react-icons/hi";
+import DragIcon from "/src/assets/icon/drag.svg";
+import { DndProvider } from "react-dnd";
+import { HTML5Backend } from "react-dnd-html5-backend";
 
 const optionSelect = [
   {
     value: QuestionEnum["MULTIPLE_CHOICE"],
     label: "Nhiều lựa chọn",
-    icon: CheckBoxIcon,
+    icon: CheckBoxIcon
   },
   {
     value: QuestionEnum["SINGLE_CHOICE"],
     label: "Một lựa chọn",
-    icon: RadioIcon,
+    icon: RadioIcon
   },
   {
     value: QuestionEnum["SHORT_ANSWER"],
     label: "Trả lời ngắn",
-    icon: AnswerIcon,
+    icon: AnswerIcon
   },
-  { value: QuestionEnum["GET_PICTURE"], label: "Chụp hình", icon: CameraIcon },
-]
+  { value: QuestionEnum["GET_PICTURE"], label: "Chụp hình", icon: CameraIcon }
+];
 
 const FormContainer = (props) => {
   const {
@@ -53,15 +61,42 @@ const FormContainer = (props) => {
     handleDeleteAnswer,
     handleRequired,
     handleDeleteQuestion,
-    handleCopyQuestion,
-  } = props
+    handleCopyQuestion
+  } = props;
 
-  const moveItem = (fromIndex, toIndex) => {
-    const updatedItems = [...surveyData]
-    const [movedItem] = updatedItems.splice(fromIndex, 1)
-    updatedItems.splice(toIndex, 0, movedItem)
-    setSurveyData(updatedItems)
-  }
+  const moveItem = useCallback(
+    (fromIndex, toIndex) => {
+      if (fromIndex === toIndex) return;
+
+      setSurveyData((prevSurveyData) => {
+        const updatedItems = [...prevSurveyData];
+        const [movedItem] = updatedItems.splice(fromIndex, 1);
+        updatedItems.splice(toIndex, 0, movedItem);
+        return updatedItems;
+      });
+    },
+    [setSurveyData]
+  );
+
+  const moveAnswer = useCallback(
+    (surveyId, fromIndex, toIndex) => {
+      setSurveyData((prevSurveyData) => {
+        const updatedSurveyData = [...prevSurveyData];
+        const surveyIndex = updatedSurveyData.findIndex(
+          (survey) => survey.id === surveyId
+        );
+        if (surveyIndex === -1) return prevSurveyData;
+
+        const updatedAnswers = [...updatedSurveyData[surveyIndex].answers];
+        const [movedAnswer] = updatedAnswers.splice(fromIndex, 1);
+        updatedAnswers.splice(toIndex, 0, movedAnswer);
+
+        updatedSurveyData[surveyIndex].answers = updatedAnswers;
+        return updatedSurveyData;
+      });
+    },
+    [setSurveyData]
+  );
 
   const renderQuestion = ({ type, id, answerId, valueAnswer, isOther }) => {
     switch (type) {
@@ -79,7 +114,7 @@ const FormContainer = (props) => {
               handleChangeAnswer(e, id, answerId)
             }
           />
-        )
+        );
       case QuestionEnum["SINGLE_CHOICE"]:
         return (
           <SurveyRadio
@@ -94,13 +129,13 @@ const FormContainer = (props) => {
               handleChangeAnswer(e, id, answerId)
             }
           />
-        )
+        );
       case QuestionEnum["SHORT_ANSWER"]:
-        return <SurveyAnswer />
+        return <SurveyAnswer />;
       case QuestionEnum["GET_PICTURE"]:
         return (
           <SurveyImg
-          valueAnswer={valueAnswer}
+            valueAnswer={valueAnswer}
             onAnswer={(e: SelectChangeEvent<string>) =>
               handleChangeAnswer(
                 e as React.ChangeEvent<HTMLInputElement>,
@@ -109,91 +144,96 @@ const FormContainer = (props) => {
               )
             }
           />
-        )
+        );
       default:
-        return null
+        return null;
     }
-  }
+  };
 
-  return (
-    <DndProvider backend={HTML5Backend}>
-      <Box>
-        {surveyData.map((survey, index) => (
-          <DraggableFormContainer
-            key={survey.id}
-            item={survey}
-            index={index}
-            moveItem={moveItem}
-          >
-            {(dragRef) => (
-              <>
-                <Box>
-                  <Box
-                    component={"img"}
-                    src={DragIcon}
-                    alt={DragIcon}
-                    ref={dragRef}
-                    sx={{
-                      width: "20px",
-                      height: "20px",
-                      cursor: "grab",
-                      position: "absolute",
-                      top: "20px",
-                      left: "50%",
-                      transform: "translateX(-50%)",
-                    }}
+  const handleOnDragEnd = (result) => {
+    if (!result.destination) return;
+    moveItem(result.source.index, result.destination.index);
+  };
+
+  const renderedItems = useMemo(() => {
+    return surveyData.map((survey, index) => (
+      <Draggable key={survey.id} draggableId={survey.id} index={index}>
+        {(provided, snapshot) => (
+          <Box ref={provided.innerRef} {...provided.draggableProps}>
+            <FormContainerStyle>
+              <Box
+                component={"img"}
+                src={DragIcon}
+                alt={DragIcon}
+                {...provided.dragHandleProps}
+                sx={{
+                  width: "20px",
+                  height: "20px",
+                  cursor: "grab",
+                  position: "absolute",
+                  top: "20px",
+                  left: "50%",
+                  transform: "translateX(-50%)"
+                }}
+              />
+              <Box className="form-container">
+                <SurveyHead>
+                  <SurveyTitle
+                    value={survey?.question}
+                    variant="filled"
+                    onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                      handleChangeQuestion(event, survey.id)
+                    }
                   />
-
-                  <SurveyHead>
-                    <SurveyTitle
-                      value={survey?.question}
-                      variant="filled"
-                      onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-                        handleChangeQuestion(event, survey.id)
-                      }
-                    />
-                    <SurveySelect
-                      value={survey.type}
-                      onChange={(event: SelectChangeEvent<string>) =>
-                        handleChangeType(event, survey.id)
-                      }
-                      defaultValue="checkbox"
-                    >
-                      {optionSelect.map((option) => (
-                        <MenuItem
-                          key={option.value}
+                  <SurveySelect
+                    value={survey.type}
+                    onChange={(event: SelectChangeEvent<string>) =>
+                      handleChangeType(event, survey.id)
+                    }
+                    defaultValue="checkbox"
+                  >
+                    {optionSelect.map((option) => (
+                      <MenuItem
+                        key={option.value}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center"
+                        }}
+                        value={option.value}
+                      >
+                        <Box
+                          component="img"
+                          src={option.icon}
                           sx={{
-                            display: "flex",
-                            alignItems: "center",
+                            width: "16px",
+                            marginRight: "16px",
+                            marginTop: "2px"
                           }}
-                          value={option.value}
-                        >
-                          <Box
-                            component="img"
-                            src={option.icon}
-                            sx={{
-                              width: "16px",
-                              marginRight: "16px",
-                              marginTop: "2px",
-                            }}
-                            alt=""
-                          />
-                          {option.label}
-                        </MenuItem>
-                      ))}
-                    </SurveySelect>
-                  </SurveyHead>
+                          alt=""
+                        />
+                        {option.label}
+                      </MenuItem>
+                    ))}
+                  </SurveySelect>
+                </SurveyHead>
+                {!snapshot.isDraggingOver ? (
                   <SurveyList>
                     {survey.answers.map((answer, index) => (
-                      <Box key={index}>
-                        {renderQuestion({
+                      <DraggableAnswer
+                        key={index}
+                        index={index}
+                        answer={{
                           type: survey.type,
                           id: survey.id,
                           answerId: index,
                           valueAnswer: answer,
-                          isOther: answer?.isOther,
-                        })}
-                      </Box>
+                          isOther: answer?.isOther
+                        }}
+                        moveAnswer={(fromIndex, toIndex) =>
+                          moveAnswer(survey.id, fromIndex, toIndex)
+                        }
+                        renderQuestion={renderQuestion}
+                      />
                     ))}
                     {survey?.isOther && (
                       <Box>
@@ -202,7 +242,7 @@ const FormContainer = (props) => {
                           id: survey.id,
                           answerId: survey.answers.length,
                           valueAnswer: "",
-                          isOther: survey?.isOther,
+                          isOther: survey?.isOther
                         })}
                       </Box>
                     )}
@@ -216,22 +256,54 @@ const FormContainer = (props) => {
                       />
                     )}
                   </SurveyList>
-                </Box>
-                <SurveyFooter
-                  onAddQuestion={() => handleAddQuestion(index)}
-                  onCopy={() => handleCopyQuestion(survey.id, index)}
-                  onDelete={() => handleDeleteQuestion(survey.id)}
-                  onRequired={(value: boolean) =>
-                    handleRequired({ id: survey.id, value })
-                  }
-                />
-              </>
-            )}
-          </DraggableFormContainer>
-        ))}
-      </Box>
-    </DndProvider>
-  )
-}
+                ) : (
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      height: "100px"
+                    }}
+                  >
+                    <HiOutlineDotsHorizontal
+                      style={{
+                        fontSize: "24px",
+                        color: "#BDBDBD",
+                        marginTop: "16px"
+                      }}
+                    />
+                  </Box>
+                )}
+              </Box>
+              <SurveyFooter
+                onAddQuestion={() => handleAddQuestion(index)}
+                onCopy={() => handleCopyQuestion(survey.id, index)}
+                onDelete={() => handleDeleteQuestion(survey.id)}
+                onRequired={(value: boolean) =>
+                  handleRequired({ id: survey.id, value })
+                }
+              />
+            </FormContainerStyle>
+          </Box>
+        )}
+      </Draggable>
+    ));
+  }, [surveyData, moveItem]);
 
-export default FormContainer
+  return (
+    <DndProvider backend={HTML5Backend}>
+      <DragDropContext onDragEnd={handleOnDragEnd}>
+        <Droppable droppableId="droppable">
+          {(provided) => (
+            <Box ref={provided.innerRef} {...provided.droppableProps}>
+              <Box>{renderedItems}</Box>
+              {provided.placeholder}
+            </Box>
+          )}
+        </Droppable>
+      </DragDropContext>
+    </DndProvider>
+  );
+};
+
+export default FormContainer;

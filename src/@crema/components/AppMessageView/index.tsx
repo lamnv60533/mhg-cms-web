@@ -1,18 +1,17 @@
-import CloseIcon from '@mui/icons-material/Close';
-import { Alert, AlertTitle, Slide, Typography } from '@mui/material';
-import { amber, green } from '@mui/material/colors';
-import IconButton from '@mui/material/IconButton';
-import Snackbar from '@mui/material/Snackbar';
-import { styled } from '@mui/material/styles';
-import clsx from 'clsx';
-import React, { useEffect } from 'react';
-import InfoRoundedIcon from '@mui/icons-material/InfoRounded';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import ErrorRoundedIcon from '@mui/icons-material/ErrorRounded';
-import WarningRoundedIcon from '@mui/icons-material/WarningRounded';
+import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
+import CloseIcon from "@mui/icons-material/Close";
+import ErrorRoundedIcon from "@mui/icons-material/ErrorRounded";
+import InfoRoundedIcon from "@mui/icons-material/InfoRounded";
+import WarningRoundedIcon from "@mui/icons-material/WarningRounded";
+import { Alert, AlertTitle, Slide, Typography } from "@mui/material";
+import { amber, green } from "@mui/material/colors";
+import IconButton from "@mui/material/IconButton";
+import Snackbar from "@mui/material/Snackbar";
+import { styled } from "@mui/material/styles";
+import clsx from "clsx";
+import React, { useEffect } from "react";
 
-
-const PREFIX = 'AppMessageView';
+const PREFIX = "AppMessageView";
 
 const classes = {
   success: `${PREFIX}-success`,
@@ -76,8 +75,8 @@ const StyledSnackbar = styled(Snackbar)(({ theme }) => ({
   },
 
   [`& .${classes.message}`]: {
-    display: 'flex',
-    alignItems: 'center',
+    display: "flex",
+    alignItems: "center",
   },
 }));
 
@@ -89,7 +88,7 @@ const variantIcon = {
 };
 
 function TransitionLeft(props: any) {
-  return <Slide {...props} direction='left' />;
+  return <Slide {...props} direction="left" />;
 }
 
 type AppMessageViewProps = {
@@ -97,7 +96,7 @@ type AppMessageViewProps = {
   message: string;
   title?: string;
   clearInfoView: () => void;
-  variant: 'success' | 'error' | 'warning' | 'info';
+  variant: "success" | "error" | "warning" | "info";
 
   [x: string]: any;
 };
@@ -124,22 +123,26 @@ const AppMessageView: React.FC<AppMessageViewProps> = (props) => {
       autoHideDuration={3500}
       TransitionComponent={TransitionLeft}
       anchorOrigin={{
-        vertical: 'bottom',
-        horizontal: 'right',
+        vertical: "bottom",
+        horizontal: "right",
       }}
     >
       <Alert
         className={clsx(classes[variant], className)}
-        icon={<Icon className={clsx(
-          classes.iconVariant,
-          variant === 'success' && classes.iconSuccess,
-          variant === 'warning' && classes.iconWarning,
-          variant === 'info' && classes.iconInfo,
-          variant === 'error' && classes.iconError,)} />}
+        icon={
+          <Icon
+            className={clsx(
+              classes.iconVariant,
+              variant === "success" && classes.iconSuccess,
+              variant === "warning" && classes.iconWarning,
+              variant === "info" && classes.iconInfo,
+              variant === "error" && classes.iconError
+            )}
+          />
+        }
         variant="outlined"
         sx={{
-          width: '420px',
-          height: "78px",
+          width: "420px",
           backgroundColor: "white",
           color: "black",
           fontSize: "14px",
@@ -147,20 +150,22 @@ const AppMessageView: React.FC<AppMessageViewProps> = (props) => {
         }}
         action={[
           <IconButton
-            key='close'
-            aria-label='close'
-            color='inherit'
+            key="close"
+            aria-label="close"
+            color="inherit"
             onClick={onClose}
-            size='large'
+            size="large"
           >
-            <CloseIcon className={classes.icon} sx={{ fontSize: "18px", color: "rgba(98, 108, 112, 1)" }} />
-
+            <CloseIcon
+              className={classes.icon}
+              sx={{ fontSize: "18px", color: "rgba(98, 108, 112, 1)" }}
+            />
           </IconButton>,
         ]}
       >
-        {title && <AlertTitle sx={{ color: "rgba(25, 27, 28, 1)" }}>
-          {title} 
-        </AlertTitle>}
+        {title && (
+          <AlertTitle sx={{ color: "rgba(25, 27, 28, 1)" }}>{title}</AlertTitle>
+        )}
         <Typography sx={{ color: "rgba(98, 108, 112, 1)" }}>
           {message}
         </Typography>
