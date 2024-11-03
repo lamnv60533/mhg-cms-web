@@ -66,7 +66,7 @@ function createColumnsFromType<T extends { [key: string]: any }>(
     cell: (info) => (
       <Typography>
         {customColumn?.[key]?.isNumber
-          ? parseFloat(info.getValue()).toLocaleString()
+          ? parseFloat(info.getValue()).formatWithCommas()
           : info.getValue()}
       </Typography>
     ), // Capitalize first letter of the column name

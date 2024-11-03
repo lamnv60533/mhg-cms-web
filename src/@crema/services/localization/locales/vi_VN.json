@@ -589,6 +589,7 @@
   "validation.pinLength": "Độ dài mã PIN phải là 6 chữ số",
   "validation.tryAgain": "Vui lòng thử lại",
   "common.noRecordFound": "Không tìm thấy dữ liệu",
+  "common.noValidRecords": "Không tìm thấy dữ liệu hợp lệ",
   "message.starredStatus": "Trạng thái đánh dấu sao đã thay đổi!",
   "message.somethingWentWrong": "Có lỗi xảy ra, vui lòng thử lại!",
   "message.contactDeleted": "Đã xóa liên hệ thành công!",

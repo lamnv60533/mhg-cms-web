@@ -85,7 +85,9 @@ const AddUser = ({ isEdit }: { isEdit: boolean }) => {
             ) : (
               <FormProvider {...methods}>
                 <form onSubmit={methods.handleSubmit(onSubmit)}>
-                  {value === UserTab.User && <UserInfo onChanged={onChanged} />}
+                  {value === UserTab.User && (
+                    <UserInfo isEdit={isEdit} onChanged={onChanged} />
+                  )}
                   {value === UserTab.MoreInfo && <MoreInfoTab />}
                   {value === UserTab.RoleAssign && <RoleAssignTab />}
                   {value === UserTab.CustomerCategoryAssign &&

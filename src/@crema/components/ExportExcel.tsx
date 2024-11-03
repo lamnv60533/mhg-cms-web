@@ -8,7 +8,7 @@ import ExcelFileIcon from "/assets/images/ExcelFile_Icon.svg";
 
 const ExportTableToExcel = <T,>({
   name = "data",
-  tableData,
+  tableData
 }: {
   name: string;
   tableData: T[];
@@ -40,13 +40,14 @@ const ExportTableToExcel = <T,>({
         backgroundColor: "var(--text-color)",
         "&:hover": {
           backgroundColor: "var(--bg-color3)",
-          borderColor: "var(--bg-color3)",
+          borderColor: "var(--bg-color3)"
         },
         ".MuiButton-icon": {
           marginRight: matches ? "8px" : "0",
-          marginLeft: matches ? "-4px" : "0",
+          marginLeft: matches ? "-4px" : "0"
         },
         borderRadius: "30px",
+        height: "40px"
       }}
       startIcon={<img src={ExcelFileIcon} alt={"ExcelFile icon"} />}
       onClick={exportToExcel}
