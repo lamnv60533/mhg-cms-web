@@ -1,19 +1,18 @@
-import React from "react";
-import { Box } from "@mui/material";
-import { MoreInfoTab } from "@csm/containers/admin/moreInfoTab";
-import { RoleAssignTab } from "@csm/containers/admin/roleAssignTab";
-import { CustomerCategoryAssignTab } from "@csm/containers/admin/CustomerCategoryAssignTab";
-import { NotifyTab } from "@csm/containers/admin/notifyTab";
+import AppLoader from "@crema/components/AppLoader";
 import { Fonts } from "@crema/constants/AppEnums.ts";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
-import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
-import { AdminTab } from "@csm/containers/admin/tab";
-import { FormProvider } from "react-hook-form";
-import { UserInfo } from "@csm/containers/admin/userInfoTab";
 import { useUserAdd } from "@crema/hooks/superAdmin/useUserAdd.ts";
+import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
 import { UserTab } from "@csm/constants/AppEnums.ts";
+import { CustomerCategoryAssignTab } from "@csm/containers/admin/CustomerCategoryAssignTab";
+import { MoreInfoTab } from "@csm/containers/admin/moreInfoTab";
+import { NotifyTab } from "@csm/containers/admin/notifyTab";
+import { RoleAssignTab } from "@csm/containers/admin/roleAssignTab";
+import { AdminTab } from "@csm/containers/admin/tab";
+import { UserInfo } from "@csm/containers/admin/userInfoTab";
+import { Box } from "@mui/material";
 import { isEmpty } from "lodash";
-import AppLoader from "@crema/components/AppLoader";
+import { FormProvider } from "react-hook-form";
 
 const AddUser = ({ isEdit }: { isEdit: boolean }) => {
   const {

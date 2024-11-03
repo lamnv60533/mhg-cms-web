@@ -5,15 +5,16 @@ import {
   BaseListResponse,
   BaseResponse,
   ProductItem,
-  UnitItem,
+  UnitItem
 } from "@csm/constants/AppInterfaces";
 import { useSignal } from "@preact/signals-react";
 import { useCallback, useEffect } from "react";
-import { useParams } from "react-router-dom";
-import { handleUploadImage } from "../../../utils/helper";
+import { useNavigate, useParams } from "react-router-dom";
+import { handleUploadImage, stringToNumber } from "../../../utils/helper";
 import { getDataApi, postDataApi } from "../APIHooks";
 
 const useProductDetail = () => {
+  const navigate = useNavigate();
   const { id } = useParams();
   const loading = useSignal(true);
   const infoContextView = useInfoViewActionsContext();
@@ -21,7 +22,7 @@ const useProductDetail = () => {
     raw?: ProductItem;
     processedData: ProductDataInterface;
   }>({
-    processedData: {},
+    processedData: {}
   });
   const tempImageList = useSignal<
     { images?: string; blobs?: Blob; url?: string; title?: string }[]
@@ -52,7 +53,7 @@ const useProductDetail = () => {
       packaging: item.packing_info,
       expiryDate: item.expired_date,
       shippingInfo: item.shipping_info,
-      status: item.status ? Status.active : Status.inactive,
+      status: item.status ? Status.active : Status.inactive
     };
   }, []);
   const init = useCallback(async () => {
@@ -71,7 +72,7 @@ const useProductDetail = () => {
         unit.value = res[1].data.items;
         tempImageList.value = item.image.map((item) => ({
           url: item.image_url,
-          title: item.name_image,
+          title: item.name_image
         }));
       })
       .finally(() => {
@@ -95,7 +96,7 @@ const useProductDetail = () => {
       ).map((item) => ({
         image_url: item.data?.url,
         name_image: item.data?.title,
-        created_by: "admin",
+        created_by: "admin"
       }));
 
       const requestData: ProductItem = {
@@ -111,12 +112,12 @@ const useProductDetail = () => {
         shipping_info: updateData.shippingInfo,
         expired_date: updateData.expiryDate,
         unit: {
-          id: Number(updateData.unit),
+          id: Number(updateData.unit)
         },
         status: updateData.status,
         images: images,
         image: undefined,
-        unit_price: Number(updateData.price.replace(/,/g, "")),
+        unit_price: stringToNumber(updateData.price)
       };
 
       postDataApi<BaseResponse<ProductItem>>(
@@ -126,6 +127,7 @@ const useProductDetail = () => {
       )
         .then((res) => {
           data.value = { raw: res.data, processedData: mapData(res.data) };
+          navigate("/products/product-info");
         })
         .finally(() => {
           loading.value = false;
@@ -143,7 +145,7 @@ const useProductDetail = () => {
     data: data.value.processedData ?? {},
     units: unit.value ?? [],
     updateProduct,
-    tempImageList,
+    tempImageList
   };
 };
 

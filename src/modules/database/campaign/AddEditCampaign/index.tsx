@@ -252,7 +252,11 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                             const selected = training.find(
                               (item) => item.id === value
                             );
-                            return selected?.name ?? "Chọn khóa đào tạo";
+                            return (
+                              selected?.name ??
+                              selectedProd?.training?.name ??
+                              "Chọn khóa đào tạo"
+                            );
                           }}
                           {...field}
                         />
@@ -276,7 +280,11 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                             const selected = survey.find(
                               (item) => item.id === value
                             );
-                            return selected?.name ?? "Chọn khảo sát";
+                            return (
+                              selected?.name ??
+                              selectedProd?.survey?.name ??
+                              "Chọn khảo sát"
+                            );
                           }}
                           fieldState={fieldState}
                           {...field}
@@ -286,6 +294,14 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                     <Controller
                       name="point_amount"
                       control={control}
+                      rules={{
+                        validate: (value) => {
+                          if (stringToNumber(String(value)) <= 0) {
+                            return messages["campaign.pointRule"] as string;
+                          }
+                          return true;
+                        }
+                      }}
                       render={({ field, fieldState }) => (
                         <UIInput
                           isNumber

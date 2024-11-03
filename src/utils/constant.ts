@@ -1,4 +1,5 @@
 import { Status } from "@csm/constants/AppEnums";
+import { getTodayLastDay } from "./helper";
 
 export const bankList = [
   {
@@ -67,9 +68,9 @@ export const defaultPoints = {
   id: "",
   title: "",
   present: "",
-  method: "Chiết khấu trên tổng đơn hàng",
-  dateFrom: "",
-  dateTo: "",
+  method: "",
+  dateFrom: getTodayLastDay().today,
+  dateTo: getTodayLastDay().lastDayOfMonth,
   subIndustry: "",
   money: "",
   point: "",
