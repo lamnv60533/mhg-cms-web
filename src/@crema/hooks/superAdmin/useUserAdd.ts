@@ -23,6 +23,7 @@ import { useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { handleUploadImage } from "../../../utils/helper";
 import { isNull, isEmpty } from "lodash";
+import userInfo from "@crema/components/AppLayout/components/UserInfo";
 
 interface formData {
   roles?: RoleAssign[];
@@ -184,6 +185,7 @@ export const useUserAdd = (isEdit: boolean) => {
         ...data.moreInfo,
         notification_user_config: notifyRes.map((item) => item.value.data),
         created_at: new Date().toJSON(),
+        created_by: userInfo?.displayName,
         avatar: methods.getValues().avatar,
         customer: customerId ? { id: customerId } : null,
         subCategories: methods

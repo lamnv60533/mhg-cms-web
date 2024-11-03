@@ -7,7 +7,6 @@ export const useRoleList = () => {
     loading,
     data: roles,
     total: roleCount,
-    rawData,
     page,
     handleRemove,
     handleSearch
@@ -24,7 +23,7 @@ export const useRoleList = () => {
     }
   });
 
-  const onPageChange = (event: any, value: number) => {
+  const onPageChange = (_, value: number) => {
     page.value = value;
   };
 
@@ -35,7 +34,6 @@ export const useRoleList = () => {
     loading,
     handleRemove,
     handleSearch,
-    rawData,
     onPageChange
   };
 };

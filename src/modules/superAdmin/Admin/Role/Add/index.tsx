@@ -16,6 +16,8 @@ import TableHeader from "@crema/components/AppTable/TableHeader.tsx";
 import TableBody from "@mui/material/TableBody";
 import TableRow from "@mui/material/TableRow";
 import AppLoader from "@crema/components/AppLoader";
+import UIInput from "@csm/form-components/UIInput";
+import { ScreenNameMap } from "@csm/constants/AppEnums.ts";
 
 const StyledTableCell = styled(TableCell)(() => ({
   fontSize: 14,
@@ -33,7 +35,7 @@ const label = { inputProps: { "aria-label": "Switch " } };
 
 const AddRole = ({ isEdit }: { isEdit: boolean }) => {
   const { messages } = useIntl();
-  const { matches, methods, loading, handleBack, onSubmit } =
+  const { matches, methods, loading, handleSearch, handleBack, onSubmit } =
     useRoleAdd(isEdit);
 
   const { fields } = useFieldArray({
@@ -83,6 +85,9 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
           >
             <AppSearchBar
               overlap={false}
+              onChange={(
+                e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
+              ) => handleSearch(e.target.value)}
               placeholder={messages["common.searchHere"] as string}
             />
             <Box
@@ -131,6 +136,16 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
                   </TableCell>
                   <TableCell>
                     <Box display="flex" justifyContent="space-between">
+                      <IntlMessages id="table.roleList.roleName" />
+                    </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Box display="flex" justifyContent="space-between">
+                      <IntlMessages id="table.roleList.roleDescription" />
+                    </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Box display="flex" justifyContent="space-between">
                       <IntlMessages id="table.screenDataList.view" />
                     </Box>
                   </TableCell>
@@ -159,8 +174,45 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
                             justifyContent="space-between"
                             fontSize={{ sm: "14px" }}
                           >
-                            {field.value}
+                            <IntlMessages id={ScreenNameMap[field.value]} />
                           </Box>
+                        </StyledTableCell>
+                      )}
+                    />
+                    <Controller
+                      name={`dashboard.${index}.name`}
+                      control={methods.control}
+                      rules={{
+                        required: `${messages["table.roleList.roleName"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                      }}
+                      render={({ field, fieldState }) => (
+                        <StyledTableCell>
+                          <UIInput
+                            field={field}
+                            fieldState={fieldState}
+                            label=""
+                            placeholder={
+                              messages["table.roleList.roleName"] as string
+                            }
+                          />
+                        </StyledTableCell>
+                      )}
+                    />
+                    <Controller
+                      name={`dashboard.${index}.description`}
+                      control={methods.control}
+                      render={({ field, fieldState }) => (
+                        <StyledTableCell>
+                          <UIInput
+                            field={field}
+                            fieldState={fieldState}
+                            label=""
+                            placeholder={
+                              messages[
+                                "table.roleList.roleDescription"
+                              ] as string
+                            }
+                          />
                         </StyledTableCell>
                       )}
                     />

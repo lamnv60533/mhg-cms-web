@@ -52,12 +52,12 @@ const useCommonGetList = <T, D = T>({
       title: messages["common.deteteConfirmTitle"] as string,
       iconSrc: "/src/assets/icon/question.png",
       negative: {
-        text: messages["common.cancel"] as string,
+        text: messages["common.cancel"] as string
       },
       positive: {
-        text: messages["common.delete"] as string,
+        text: messages["common.delete"] as string
       },
-      message: messages["common.deleteConfirm"] as string,
+      message: messages["common.deleteConfirm"] as string
     });
     if (!resultConfirm) return;
     await deleteDataApi(`${url}/${id}`, infoViewActionsContext);
@@ -68,7 +68,7 @@ const useCommonGetList = <T, D = T>({
     await postDataApi(initialUrl, infoViewActionsContext, { ...data, status });
     infoViewActionsContext?.showMessage({
       message: messages["common.updateSuccess"] as string,
-      title: messages["common.success"] as string,
+      title: messages["common.success"] as string
     });
     getData();
   };
@@ -80,8 +80,8 @@ const useCommonGetList = <T, D = T>({
     {
       data: {
         items: [],
-        total: 0,
-      },
+        total: 0
+      }
     },
     false,
     false
@@ -121,7 +121,7 @@ const useCommonGetList = <T, D = T>({
     getData,
     handleUpdateStatus,
     handleRemove,
-    setQueryParams,
+    setQueryParams
   };
 };
 

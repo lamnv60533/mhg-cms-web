@@ -73,3 +73,37 @@ export enum UserTab {
   CustomerCategoryAssign,
   Notify
 }
+
+export enum ScreenNameMap {
+  "campaigns" = "sidebar.data.campaign",
+  "banks" = "sidebar.setting.bank",
+  "address-book" = "common.address",
+  "gift-redemption" = "sidebar.setting.gifts",
+  "category" = "product.category",
+  "customer" = "sidebar.ecommerce.customers",
+  "image" = "notify.image",
+  "kind-survey" = "survey.create.surveyKind",
+  "notification-master" = "common.notifications",
+  "points" = "sidebar.points",
+  "products" = "sidebar.ecommerce.products",
+  "role" = "sidebar.admin.role",
+  "sale" = "dashboard.sales",
+  "sub" = "common.subscribers",
+  "sub-category" = "table.productList.subCategory",
+  "training" = "sidebar.data.training",
+  "unit" = "table.productList.unit",
+  "master-user" = "master-user",
+  "notification-user-config" = "notification-user-config",
+  "permission" = "permission",
+  "points-histories" = "points-histories",
+  "points-master" = "points-master",
+  "questions" = "questions",
+  "ranking" = "ranking",
+  "ranking-master" = "ranking-master",
+  "role-group" = "role-group",
+  "sale-orders" = "sale-orders",
+  "sale-order-product-mappings" = "sale-order-product-mappings",
+  "users" = "sidebar.admin.users",
+  "surveys" = "surveys",
+  "tenant" = "tenant"
+}

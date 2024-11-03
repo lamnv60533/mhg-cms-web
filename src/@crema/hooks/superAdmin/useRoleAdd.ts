@@ -1,38 +1,29 @@
-import { useEffect } from "react";
+import { useEffect, useCallback } from "react";
 import { useMediaQuery, useTheme } from "@mui/material";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
 import { RoleDataTypeInterface, RoleList } from "@csm/types/UserApp.ts";
 import { postDataApi, getDataApi } from "@crema/hooks/APIHooks.tsx";
-import { ROLE } from "@csm/constants/AppConstant.ts";
-import { BaseResponse } from "@csm/constants/AppInterfaces.ts";
+import {
+  BaseResponse,
+  BaseListResponse
+} from "@csm/constants/AppInterfaces.ts";
 import { useSignal } from "@preact/signals-react";
+import { ROLE } from "@csm/constants/AppConstant.ts";
+import userInfo from "@crema/components/AppLayout/components/UserInfo";
+import { debounce } from "lodash";
 
 export const useRoleAdd = (isEdit: boolean) => {
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.up("sm"));
   const navigate = useNavigate();
   const infoViewActionsContext = useInfoViewActionsContext();
-  const location = useLocation();
-  const { item }: { item: RoleDataTypeInterface } = location.state ?? {};
   const loading = useSignal<boolean>(false);
 
   const methods = useForm({
     defaultValues: {
-      dashboard: isEdit
-        ? [
-            {
-              path: item.name,
-              name: "",
-              permission: {
-                read: item.role_list?.permission?.read,
-                write: item.role_list?.permission?.write,
-                export: item.role_list?.permission?.export
-              }
-            }
-          ]
-        : []
+      dashboard: []
     }
   });
 
@@ -45,12 +36,15 @@ export const useRoleAdd = (isEdit: boolean) => {
 
     dashboard.forEach((dashboardItem) => {
       const _item = {
-        id: isEdit ? item.id : null,
-        name: dashboardItem?.path,
+        id: isEdit ? dashboardItem.id : null,
+        path: dashboardItem?.path,
+        name: dashboardItem?.name ?? dashboardItem.path,
+        description: dashboardItem?.description,
         role_list: methods
           .getValues()
-          .dashboard.find((dashboardItem) => dashboardItem.path === item.name),
-        created_at: new Date().toJSON()
+          .dashboard.find((item) => dashboardItem.path === item.path),
+        created_at: new Date().toJSON(),
+        created_by: userInfo.displayName
       };
       promises.push(postDataApi("role", infoViewActionsContext, _item));
     });
@@ -58,28 +52,84 @@ export const useRoleAdd = (isEdit: boolean) => {
     navigate(ROLE);
   };
 
-  useEffect(() => {
-    if (isEdit) return;
-    // Call API get Role list
+  const getRoleList = async () => {
     loading.value = true;
-    getDataApi<BaseResponse<RoleList[]>>(
-      "role/config",
-      infoViewActionsContext,
-      {}
-    )
-      .then((res) => {
-        methods.setValue("dashboard", res.data);
+    if (isEdit) {
+      try {
+        const userRoleRes = await getDataApi<
+          BaseListResponse<RoleDataTypeInterface>
+        >("role?page=1&perPage=999", infoViewActionsContext, {});
+        methods.setValue(
+          "dashboard",
+          userRoleRes.data.items.map((item) => ({
+            id: item?.id,
+            path: item.role_list.path,
+            name: item.name,
+            description: item?.description,
+            permission: {
+              read: item.role_list?.permission?.read,
+              write: item.role_list?.permission?.write,
+              export: item.role_list?.permission?.export
+            }
+          }))
+        );
         loading.value = false;
-      })
-      .catch(() => {
+      } catch (error) {
         loading.value = false;
-      });
+      }
+    } else {
+      getDataApi<BaseResponse<RoleList[]>>(
+        "role/config",
+        infoViewActionsContext,
+        {}
+      )
+        .then(async (res) => {
+          methods.setValue("dashboard", res.data);
+
+          loading.value = false;
+        })
+        .catch(() => {
+          loading.value = false;
+        });
+    }
+  };
+
+  const handleSearch = useCallback(
+    debounce(
+      async (value: string) => {
+        const userRoleRes = await getDataApi<
+          BaseListResponse<RoleDataTypeInterface>
+        >(`role?page=1&perPage=999&name=${value}`, infoViewActionsContext, {});
+        methods.setValue(
+          "dashboard",
+          userRoleRes.data.items.map((item) => ({
+            id: item?.id,
+            path: item.role_list.path,
+            name: item.name,
+            description: item?.description,
+            permission: {
+              read: item.role_list?.permission?.read,
+              write: item.role_list?.permission?.write,
+              export: item.role_list?.permission?.export
+            }
+          }))
+        );
+      },
+      200,
+      { leading: true }
+    ),
+    []
+  );
+
+  useEffect(() => {
+    getRoleList();
   }, []);
 
   return {
     methods,
     matches,
     loading,
+    handleSearch,
     handleBack,
     onSubmit
   };

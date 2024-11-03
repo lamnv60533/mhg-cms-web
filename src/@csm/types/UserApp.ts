@@ -156,8 +156,10 @@ export type RoleDataTypeInterface = {
   id?: string;
   roleName: string;
   name?: string;
+  description?: string;
   roleDescription: string;
   role_list?: {
+    path?: string;
     permission: {
       read: boolean;
       write: boolean;
@@ -171,6 +173,7 @@ export type RoleDataTypeInterface = {
 export type RoleDataType = {
   id?: string;
   name?: string;
+  path?: string;
   description?: string;
   created_by?: string;
   created_at?: string;
@@ -217,7 +220,9 @@ export type RoleType = {
 
 export type RoleList = {
   version?: string;
+  id: string;
   name: string;
+  description: string;
   path: string;
   permission: {
     read: boolean;
