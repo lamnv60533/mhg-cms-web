@@ -52,7 +52,7 @@ const ForgetPasswordJwtAuth = () => {
                       label={`${messages["common.emailAddress"] as string}`}
                       placeholder={`${messages["login.username.placeholder"]}`}
                       fieldState={fieldState}
-                      field={field}
+                      field={{ ...field, autoFocus: true }}
                       disabled={false}
                     />
                   </Box>
