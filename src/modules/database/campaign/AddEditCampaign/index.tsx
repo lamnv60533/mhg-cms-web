@@ -294,14 +294,6 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                     <Controller
                       name="point_amount"
                       control={control}
-                      rules={{
-                        validate: (value) => {
-                          if (stringToNumber(String(value)) <= 0) {
-                            return messages["campaign.pointRule"] as string;
-                          }
-                          return true;
-                        }
-                      }}
                       render={({ field, fieldState }) => (
                         <UIInput
                           isNumber

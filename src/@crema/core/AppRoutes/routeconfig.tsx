@@ -126,15 +126,15 @@ const routesConfig = [
             type: "item",
             permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
             url: "/products/unit"
-          },
-          {
-            id: "product-stock",
-            title: "Thông tin tồn kho",
-            messageId: "sidebar.data.productStock",
-            type: "item",
-            permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
-            url: "/products/product-stock"
           }
+          // {
+          //   id: "product-stock",
+          //   title: "Thông tin tồn kho",
+          //   messageId: "sidebar.data.productStock",
+          //   type: "item",
+          //   permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
+          //   url: "/products/product-stock"
+          // }
           // {
           //   id: "product-price",
           //   title: "Thông tin giá",
