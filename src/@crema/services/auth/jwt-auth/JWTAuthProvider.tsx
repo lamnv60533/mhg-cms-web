@@ -70,7 +70,6 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
 
   const setUserInfo = useCallback(
     (userInfo: UserDataType, accessToken: string) => {
-      console.log(userInfo);
       //TODO: update roles mapping
 
       setJWTAuthData({

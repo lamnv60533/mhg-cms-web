@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import AppInfoView from "@crema/components/AppInfoView";
 import { Fonts } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
@@ -12,8 +11,6 @@ import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import AuthWrapper from "../AuthWrapper";
 import ArrowRight from "/src/assets/login/Vector.svg";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 
 const SigninJwtAuth = () => {
   const navigate = useNavigate();
@@ -23,11 +20,9 @@ const SigninJwtAuth = () => {
   const methods = useForm({
     defaultValues: {
       email: "crema.demo@gmail.com",
-      password: "Pass@1!@all",
-    },
+      password: "Pass@1!@all"
+    }
   });
-
-  const [showPassword, setShowPassword] = useState(false);
 
   const onGoToForgetPassword = () => {
     navigate("/forget-password");
@@ -36,7 +31,7 @@ const SigninJwtAuth = () => {
   const onSubmit = (data: any) => {
     signInUser({
       email: data.email,
-      password: data.password,
+      password: data.password
     });
   };
 
@@ -46,7 +41,7 @@ const SigninJwtAuth = () => {
         <Typography
           sx={{
             fontWeight: Fonts.REGULAR,
-            color: "rgba(0, 0, 0, 0.5)",
+            color: "rgba(0, 0, 0, 0.5)"
           }}
         >
           <IntlMessages id="login.welcome" />
@@ -69,8 +64,8 @@ const SigninJwtAuth = () => {
                   required: String(messages["validation.emailRequired"]),
                   pattern: {
                     value: /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/,
-                    message: String(messages["validation.emailFormat"]),
-                  },
+                    message: String(messages["validation.emailFormat"])
+                  }
                 }}
                 render={({ field, fieldState }) => (
                   <Box sx={{ mb: "20px" }}>
@@ -89,7 +84,7 @@ const SigninJwtAuth = () => {
                 control={methods.control}
                 defaultValue=""
                 rules={{
-                  required: String(messages["validation.passwordRequired"]),
+                  required: String(messages["validation.passwordRequired"])
                 }}
                 render={({ field, fieldState }) => (
                   <Box position={"relative"} sx={{ mb: "40px" }}>
@@ -103,8 +98,8 @@ const SigninJwtAuth = () => {
                         cursor: "pointer",
                         zIndex: 1,
                         "&:hover": {
-                          textDecoration: "underline",
-                        },
+                          textDecoration: "underline"
+                        }
                       }}
                       onClick={onGoToForgetPassword}
                     >
@@ -135,17 +130,18 @@ const SigninJwtAuth = () => {
                   display: "flex",
                   margin: "auto",
                   "&:hover": {
-                    backgroundColor: "#f48d76",
-                    "& img": {
-                      transform: "translateY(-1.5px)",
-                    },
-                  },
+                    backgroundColor: "#f48d76"
+                  }
                 }}
               >
                 <Typography sx={{ marginRight: "13px" }}>
                   <IntlMessages id="login.button" />
                 </Typography>
-                <img src={ArrowRight} alt="" style={{ transition: "transform 0.2s ease" }} />
+                <img
+                  src={ArrowRight}
+                  alt=""
+                  style={{ transition: "transform 0.2s ease" }}
+                />
               </ButtonRound>
             </Box>
           </FormProvider>
