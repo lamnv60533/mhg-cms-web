@@ -1,15 +1,15 @@
 import React from "react";
 
-import { Box, BoxProps, Hidden, useMediaQuery, useTheme } from "@mui/material";
-import IntlMessages from "@crema/helpers/IntlMessages.tsx";
-import { ADD_USER } from "@csm/constants/AppConstant.ts";
 import AppsPagination from "@crema/components/AppsPagination";
-import { useNavigate } from "react-router-dom";
-import { useIntl } from "react-intl";
-import SearchBar from "@csm/components/SearchBar";
-import ButtonRound from "@csm/components/Button/ButtonRound";
 import ExportTableToExcel from "@crema/components/ExportExcel";
+import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import SearchBar from "@csm/components/SearchBar";
+import { ADD_USER } from "@csm/constants/AppConstant.ts";
+import { Box, BoxProps, Hidden, useMediaQuery, useTheme } from "@mui/material";
 import { BsPlusLg } from "react-icons/bs";
+import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
 
 type AdminHeaderProps = {
   page: number;
@@ -77,7 +77,7 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
           <SearchBar
             overlap={false}
             onChange={handleSearch}
-            placeholder={messages["common.searchHere"] as string}
+            placeholder={messages["common.search"] as string}
           />
         )}
         <Box
