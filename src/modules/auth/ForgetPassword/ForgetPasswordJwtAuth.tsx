@@ -1,27 +1,22 @@
 import AppInfoView from "@crema/components/AppInfoView";
 import { Fonts } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import UIInput from "@csm/form-components/UIInput";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import AuthWrapper from "../AuthWrapper";
-import ButtonRound from "@csm/components/Button/ButtonRound";
-import UIInput from "@csm/form-components/UIInput";
 import ArrowRight from "/src/assets/login/Vector.svg";
-import { FormProvider, Controller, useForm } from "react-hook-form";
-
 
 const ForgetPasswordJwtAuth = () => {
   const { messages } = useIntl();
   const navigate = useNavigate();
 
-  const onSubmit = (data: any) => {
-
-  };
-  const methods = useForm({
-
-  });
+  const onSubmit = (data: any) => {};
+  const methods = useForm({});
 
   const onGoToSignin = () => {
     navigate(`/signin`);
@@ -48,8 +43,8 @@ const ForgetPasswordJwtAuth = () => {
                   required: String(messages["validation.emailRequired"]),
                   pattern: {
                     value: /^[\w-\\.]+@([\w-]+\.)+[\w-]{2,4}$/,
-                    message: String(messages["validation.emailFormat"]),
-                  },
+                    message: String(messages["validation.emailFormat"])
+                  }
                 }}
                 render={({ field, fieldState }) => (
                   <Box sx={{ mb: "40px" }}>
@@ -57,13 +52,15 @@ const ForgetPasswordJwtAuth = () => {
                       label={`${messages["common.emailAddress"] as string}`}
                       placeholder={`${messages["login.username.placeholder"]}`}
                       fieldState={fieldState}
-                      field={field} disabled={false}                    />
+                      field={field}
+                      disabled={false}
+                    />
                   </Box>
                 )}
               />
-
               <ButtonRound
                 customVariant="primary"
+                type="submit"
                 sx={{
                   variant: "contained",
                   backgroundColor: "rgba(244, 116, 88, 1)",
@@ -72,22 +69,40 @@ const ForgetPasswordJwtAuth = () => {
                   borderRadius: "23px",
                   display: "flex",
                   margin: "auto",
+                  "&:hover": {
+                    backgroundColor: "#f48d76"
+                  }
                 }}
               >
                 <Typography
-                  sx={{ marginRight: "13px", textTransform: "uppercase" }}
+                  sx={{
+                    marginRight: "13px",
+                    textTransform: "uppercase"
+                  }}
                 >
                   <IntlMessages id="forgetPassword.button" />
                 </Typography>
-                <img src={ArrowRight} alt="" />
+                <img
+                  src={ArrowRight}
+                  alt=""
+                  style={{ transition: "transform 0.2s ease" }}
+                />
               </ButtonRound>
             </Box>
           </FormProvider>
-          <Box sx={{ display: "flex", justifyContent: "center", marginTop: "120px" }}>
-            <Typography display="inline"><IntlMessages id="forgetPassword.havePasswordQuestion" /></Typography>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "80px"
+            }}
+          >
+            <Typography display="inline" sx={{ marginRight: "3px" }}>
+              <IntlMessages id="forgetPassword.havePasswordQuestion" />
+            </Typography>
             <Typography
               display="inline"
-              sx={{ color: "orange", cursor: "pointer" }}
+              sx={{ color: "rgba(244, 116, 88, 1)", cursor: "pointer" }}
               onClick={onGoToSignin}
             >
               <IntlMessages id="common.signIn" />
