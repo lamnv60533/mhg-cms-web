@@ -95,22 +95,17 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
             />
           )}
           <ButtonRound
-            variant="contained"
             onClick={() => navigate(navigateUrl)}
             style={{
               marginLeft: "10px"
             }}
-            startIcon={
-              createTitle ? null : (
-                <BsPlusLg
-                  style={{
-                    marginRight: 5,
-                    marginTop: 3
-                  }}
-                />
-              )
-            }
           >
+            <BsPlusLg
+              style={{
+                marginRight: 5,
+                marginTop: 3
+              }}
+            />
             {matches ? <IntlMessages id="superAdmin.user.create" /> : ""}
           </ButtonRound>
           <Hidden smDown>

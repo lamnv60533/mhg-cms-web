@@ -12,7 +12,7 @@ import UISelect from "@csm/form-components/UISelect";
 import { Status, mapStatus } from "@csm/constants/AppEnums.ts";
 
 export const UserInfo = ({
-  onChanged,
+  onChanged
 }: {
   onChanged?: (file: Blob) => void;
 }) => {
@@ -22,7 +22,7 @@ export const UserInfo = ({
   const avatar = watch("avatar");
 
   return (
-    <Stack spacing="50px" direction="row" sx={{ p: "32px 20px" }}>
+    <Stack spacing="50px" direction="row" sx={{ p: "20px" }}>
       <ImageUpload onChanged={onChanged} defaultSrc={avatar} />
       <Box flex={1}>
         <AppGridContainer>
@@ -31,7 +31,7 @@ export const UserInfo = ({
               name="userInfo.surname"
               control={control}
               rules={{
-                required: `${messages["superAdmin.user.add.lastName"] as string} ${messages["superAdmin.user.add.required"] as string}`,
+                required: `${messages["superAdmin.user.add.lastName"] as string} ${messages["superAdmin.user.add.required"] as string}`
               }}
               render={({ field, fieldState }) => (
                 <UIInput
@@ -51,7 +51,7 @@ export const UserInfo = ({
               name="userInfo.name"
               control={control}
               rules={{
-                required: `${messages["superAdmin.user.add.firstName"] as string} ${messages["superAdmin.user.add.required"] as string}`,
+                required: `${messages["superAdmin.user.add.firstName"] as string} ${messages["superAdmin.user.add.required"] as string}`
               }}
               render={({ field, fieldState }) => (
                 <UIInput
@@ -71,7 +71,7 @@ export const UserInfo = ({
               name="userInfo.user_name"
               control={control}
               rules={{
-                required: `${messages["superAdmin.user.add.userName"] as string} ${messages["superAdmin.user.add.required"] as string}`,
+                required: `${messages["superAdmin.user.add.userName"] as string} ${messages["superAdmin.user.add.required"] as string}`
               }}
               render={({ field, fieldState }) => (
                 <UIInput
@@ -91,7 +91,7 @@ export const UserInfo = ({
               name="userInfo.telephone_number"
               control={control}
               rules={{
-                required: `${messages["superAdmin.user.add.phone"] as string} ${messages["superAdmin.user.add.required"] as string}`,
+                required: `${messages["superAdmin.user.add.phone"] as string} ${messages["superAdmin.user.add.required"] as string}`
               }}
               render={({ field, fieldState }) => (
                 <UIInput
@@ -109,7 +109,7 @@ export const UserInfo = ({
               name="userInfo.password"
               control={control}
               rules={{
-                required: `${messages["superAdmin.user.add.password"] as string} ${messages["superAdmin.user.add.required"] as string}`,
+                required: `${messages["superAdmin.user.add.password"] as string} ${messages["superAdmin.user.add.required"] as string}`
               }}
               render={({ field, fieldState }) => (
                 <UIInput
@@ -132,7 +132,7 @@ export const UserInfo = ({
                 required: `${messages["superAdmin.user.add.passwordConfirm"] as string} ${messages["superAdmin.user.add.required"] as string}`,
                 validate: (value) =>
                   value === password ||
-                  `${messages["superAdmin.user.add.passwordConfirm"] as string} ${messages["superAdmin.user.add.isMatch"] as string} ${messages["superAdmin.user.add.password"] as string}`,
+                  `${messages["superAdmin.user.add.passwordConfirm"] as string} ${messages["superAdmin.user.add.isMatch"] as string} ${messages["superAdmin.user.add.password"] as string}`
               }}
               render={({ field, fieldState }) => (
                 <UIInput
@@ -152,7 +152,7 @@ export const UserInfo = ({
               name="userInfo.status"
               control={control}
               rules={{
-                required: `${messages["superAdmin.user.add.status"] as string} ${messages["superAdmin.user.add.required"] as string}`,
+                required: `${messages["superAdmin.user.add.status"] as string} ${messages["superAdmin.user.add.required"] as string}`
               }}
               render={({ field, fieldState }) => (
                 <UISelect
@@ -161,12 +161,12 @@ export const UserInfo = ({
                   options={[
                     {
                       value: Status.active,
-                      label: messages["common.active"].toString(),
+                      label: messages["common.active"].toString()
                     },
                     {
                       value: Status.inactive,
-                      label: messages["common.inactive"].toString(),
-                    },
+                      label: messages["common.inactive"].toString()
+                    }
                   ]}
                   label={`${messages["settings.bank.status"].toString()}`}
                   renderValue={(value) => mapStatus[value as Status].text}

@@ -16,16 +16,24 @@ export const MoreInfoTab = () => {
   const { messages } = useIntl();
 
   return (
-    <Box sx={{ p: "32px 20px" }}>
+    <Box sx={{ p: "20px" }}>
       <AppGridContainer>
         <Grid item xs={3}>
           <Controller
             name="moreInfo.email"
             control={control}
+            rules={{
+              required: `${messages["superAdmin.user.moreInfo.email"].toString()} ${messages["superAdmin.user.add.required"].toString()}`,
+              pattern: {
+                value: /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/,
+                message: `${messages["superAdmin.user.moreInfo.email"]} không hợp lệ`
+              }
+            }}
             render={({ field, fieldState }) => (
               <UIInput
                 field={field}
                 fieldState={fieldState}
+                isAsterisk
                 label={`${messages["superAdmin.user.moreInfo.email"] as string} `}
                 placeholder={
                   messages["superAdmin.user.moreInfo.email"] as string
@@ -45,12 +53,12 @@ export const MoreInfoTab = () => {
                 options={[
                   {
                     value: Gender.male,
-                    label: messages["common.male"].toString(),
+                    label: messages["common.male"].toString()
                   },
                   {
                     value: Gender.female,
-                    label: messages["common.female"].toString(),
-                  },
+                    label: messages["common.female"].toString()
+                  }
                 ]}
                 label={`${messages["superAdmin.user.moreInfo.gender"].toString()}`}
                 renderValue={(value) => GenderStatus[value as Gender]}
@@ -99,14 +107,14 @@ export const MoreInfoTab = () => {
                   {...field}
                   inputProps={{
                     "aria-label": "description",
-                    style: { minHeight: "50px" },
+                    style: { minHeight: "50px" }
                   }}
                   placeholder={
                     messages["superAdmin.user.moreInfo.note"] as string
                   }
                   sx={{
                     pt: "6px",
-                    width: "100%",
+                    width: "100%"
                   }}
                 />
               </Stack>
