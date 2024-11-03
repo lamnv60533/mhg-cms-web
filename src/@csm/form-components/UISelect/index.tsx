@@ -62,7 +62,8 @@ const UISelect = forwardRef(
               ? (value) => {
                   return !value ? field.placeholder : value.toString();
                 }
-              : defaultValueName
+              : defaultValueName &&
+                  !options.some((option) => option.value === field.value)
                 ? () => {
                     return defaultValueName;
                   }
