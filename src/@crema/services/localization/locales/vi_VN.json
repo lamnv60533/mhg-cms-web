@@ -1105,5 +1105,19 @@
   "common.success": "Thành công",
   "common.updateSuccess": "Cập nhật thành công",
   "common.insertData": "Nhập dữ liệu",
-  "campaign.pointRule": "Điểm chiến dịch phải lớn hơn 0"
+  "campaign.pointRule": "Điểm chiến dịch phải lớn hơn 0",
+  "notification-user-config": "Thông báo người dùng",
+  "permission": "Quyền hạng",
+  "points-histories": "Lịch sử tích điểm",
+  "points-master": "quản lí tích điểm",
+  "questions": "Câu hỏi",
+  "ranking": "Xếp hạng",
+  "ranking-master": "Quản lý Thứ hạng",
+  "role-group": "Vai trò",
+  "sale-orders": "Doanh số",
+  "sale-order-product-mappings": "Doanh số",
+  "surveys": "Khảo sát",
+  "tenant": "Tenant",
+  "users": "Người dùng",
+  "master-user": "Người dùng cao cấp"
 }

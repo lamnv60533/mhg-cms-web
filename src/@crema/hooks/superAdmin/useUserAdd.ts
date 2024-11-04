@@ -18,11 +18,11 @@ import {
   UserInfoType
 } from "@csm/types/UserApp.ts";
 import { useSignal } from "@preact/signals-react";
-import { isEmpty, isNull } from "lodash";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { handleUploadImage } from "../../../utils/helper";
+import { isNull, isEmpty } from "lodash";
 
 interface formData {
   roles?: RoleAssign[];
