@@ -3,7 +3,6 @@ import { Box, Card, Slide } from "@mui/material";
 import { useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import AppInfoView from "@crema/components/AppInfoView";
 import { joditConfig } from "@crema/constants/defaultConfig";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import useTrainingAddEdit from "@crema/hooks/training/useTrainingAddEdit";
@@ -39,8 +38,8 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
       target: selectedProd?.target,
       object_train: selectedProd?.object_train,
       content: selectedProd?.content,
-      id: selectedProd?.id,
-    },
+      id: selectedProd?.id
+    }
   });
 
   const onSubmit: SubmitHandler<any> = async (data) => {
@@ -48,8 +47,8 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
       ...data,
       link_thumbnail: data.link_thumbnail || getThumbnailImg(data.link_URL),
       sub_categories: data.sub_categories.map((item) => ({
-        id: item,
-      })),
+        id: item
+      }))
     }).then(() => {
       navigate("/training");
     });
@@ -64,7 +63,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
         sx={{
           mb: 5,
           fontSize: 20,
-          fontWeight: Fonts.BOLD,
+          fontWeight: Fonts.BOLD
         }}
       >
         <IntlMessages
@@ -89,7 +88,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
         <Box
           sx={{
             display: "flex",
-            flexDirection: "column",
+            flexDirection: "column"
           }}
         >
           <Slide direction="left" in mountOnEnter unmountOnExit>
@@ -99,14 +98,14 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                 height: "100%",
                 display: "flex",
                 flexDirection: "column",
-                position: "relative",
+                position: "relative"
               }}
             >
               <Box
                 sx={{
                   display: "grid",
                   gridTemplateColumns: "1fr 1fr 1fr",
-                  gap: 5,
+                  gap: 5
                 }}
               >
                 <Controller
@@ -148,8 +147,8 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                       options={[
                         {
                           value: TrainingType.ONLINE,
-                          label: messages["training.online"] as string,
-                        },
+                          label: messages["training.online"] as string
+                        }
                       ]}
                       label={messages["training.trainingType"] as string}
                       {...field}
@@ -180,7 +179,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                       name="sub_categories"
                       options={subCategories.value.map((item) => ({
                         value: item.id,
-                        label: item.name,
+                        label: item.name
                       }))}
                       label={messages["common.subCategory"] as string}
                       multiple
@@ -199,12 +198,12 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                       options={[
                         {
                           value: Status.active,
-                          label: messages["common.active"].toString(),
+                          label: messages["common.active"].toString()
                         },
                         {
                           value: Status.inactive,
-                          label: messages["common.inactive"].toString(),
-                        },
+                          label: messages["common.inactive"].toString()
+                        }
                       ]}
                       label={messages["common.status"].toString()}
                       renderValue={(value) => mapStatus[value as Status].text}
@@ -214,6 +213,17 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                 />
                 <Controller
                   name="link_thumbnail"
+                  rules={{
+                    validate: (value) => {
+                      if (!value) return true;
+                      //must be a valid image URL
+                      if (!value.match(/\.(jpeg|jpg|gif|png)$/)) {
+                        return "Link ảnh không hợp lệ";
+                      }
+
+                      return true;
+                    }
+                  }}
                   control={control}
                   render={({ field, fieldState }) => (
                     <UIInput
@@ -225,7 +235,19 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                   )}
                 />
                 <Controller
-                  rules={{ required: "Link video không được để trống" }}
+                  rules={{
+                    required: "Link video không được để trống",
+                    validate: (value) => {
+                      if (
+                        !value.match(
+                          /^(https?\:\/\/)?(www\.)?(youtube\.com|youtu\.?be)\/.+$/
+                        )
+                      ) {
+                        return "Link video không hợp lệ";
+                      }
+                      return true;
+                    }
+                  }}
                   name="link_URL"
                   control={control}
                   render={({ field, fieldState }) => (
@@ -248,7 +270,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                   <Box
                     id="joditEditor"
                     sx={{
-                      width: "100%",
+                      width: "100%"
                     }}
                   >
                     <JoditEditor ref={editor} config={joditConfig} {...field} />
@@ -257,7 +279,6 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
               />
             </Card>
           </Slide>
-          <AppInfoView />
         </Box>
       </FormContainer>
     </Box>

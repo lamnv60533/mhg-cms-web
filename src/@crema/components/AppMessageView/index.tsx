@@ -24,67 +24,67 @@ const classes = {
   iconSuccess: `${PREFIX}-iconSuccess`,
   iconWarning: `${PREFIX}-iconWarning`,
   iconError: `${PREFIX}-iconError`,
-  iconInfo: `${PREFIX}-iconInfo`,
+  iconInfo: `${PREFIX}-iconInfo`
 };
 
 const StyledSnackbar = styled(Snackbar)(({ theme }) => ({
   [`& .${classes.success}`]: {
-    borderColor: green[100],
+    borderColor: green[100]
   },
 
   [`& .${classes.error}`]: {
-    borderColor: "rgba(139, 42, 42, 0.12)",
+    borderColor: "rgba(139, 42, 42, 0.12)"
   },
 
   [`& .${classes.info}`]: {
-    borderColor: "rgba(8, 57, 130, 0.12)",
+    borderColor: "rgba(8, 57, 130, 0.12)"
   },
 
   [`& .${classes.warning}`]: {
-    borderColor: amber[200],
+    borderColor: amber[200]
   },
 
   [`& .${classes.iconSuccess}`]: {
     fontSize: 20,
-    color: green[600],
+    color: green[600]
   },
 
   [`& .${classes.iconError}`]: {
     fontSize: 20,
-    color: theme.palette.error.main,
+    color: theme.palette.error.main
   },
 
   [`& .${classes.iconWarning}`]: {
     fontSize: 20,
-    color: amber[700],
+    color: amber[700]
   },
 
   [`& .${classes.iconInfo}`]: {
     fontSize: 20,
-    color: theme.palette.primary.light,
+    color: theme.palette.primary.light
   },
 
   [`& .${classes.icon}`]: {
     fontSize: 20,
-    color: "rgba(98, 108, 112, 1)",
+    color: "rgba(98, 108, 112, 1)"
   },
 
   [`& .${classes.iconVariant}`]: {
     opacity: 0.9,
-    marginRight: theme.spacing(1),
+    marginRight: theme.spacing(1)
   },
 
   [`& .${classes.message}`]: {
     display: "flex",
-    alignItems: "center",
-  },
+    alignItems: "center"
+  }
 }));
 
 const variantIcon = {
   success: CheckCircleRoundedIcon,
   warning: ErrorRoundedIcon,
   error: WarningRoundedIcon,
-  info: InfoRoundedIcon,
+  info: InfoRoundedIcon
 };
 
 function TransitionLeft(props: any) {
@@ -105,15 +105,22 @@ const AppMessageView: React.FC<AppMessageViewProps> = (props) => {
   const [open, setOpen] = React.useState(false);
   const { clearInfoView, className, message, variant, title, ...other } = props;
   const Icon = variantIcon[variant];
+  const timeoutRef = React.useRef<NodeJS.Timeout>();
 
   const onClose = () => {
     setOpen(false);
-    setTimeout(() => clearInfoView(), 500);
+    clearTimeout(timeoutRef.current);
+    timeoutRef.current = setTimeout(() => {
+      console.log("clearInfoView");
+    }, 2000);
   };
   useEffect(() => {
     if (message) {
       setOpen(true);
     }
+    return () => {
+      clearTimeout(timeoutRef.current);
+    };
   }, [message]);
 
   return (
@@ -124,7 +131,7 @@ const AppMessageView: React.FC<AppMessageViewProps> = (props) => {
       TransitionComponent={TransitionLeft}
       anchorOrigin={{
         vertical: "bottom",
-        horizontal: "right",
+        horizontal: "right"
       }}
     >
       <Alert
@@ -146,7 +153,7 @@ const AppMessageView: React.FC<AppMessageViewProps> = (props) => {
           backgroundColor: "white",
           color: "black",
           fontSize: "14px",
-          borderRadius: "8px",
+          borderRadius: "8px"
         }}
         action={[
           <IconButton
@@ -160,7 +167,7 @@ const AppMessageView: React.FC<AppMessageViewProps> = (props) => {
               className={classes.icon}
               sx={{ fontSize: "18px", color: "rgba(98, 108, 112, 1)" }}
             />
-          </IconButton>,
+          </IconButton>
         ]}
       >
         {title && (
