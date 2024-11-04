@@ -202,7 +202,7 @@ const routesConfig = [
         title: "Campaign",
         messageId: "sidebar.data.campaign",
         icon: <Lightning />,
-        permittedRole: [RoutePermittedRole.MasterUser],
+        permittedRole: [RoutePermittedRole.Campaign],
         type: "item",
         url: "/campaign"
       },
