@@ -224,7 +224,19 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                   )}
                 />
                 <Controller
-                  rules={{ required: "Link video không được để trống" }}
+                  rules={{
+                    required: "Link video không được để trống",
+                    validate: (value) => {
+                      if (
+                        !value.match(
+                          /^(https?\:\/\/)?(www\.)?(youtube\.com|youtu\.?be)\/.+$/
+                        )
+                      ) {
+                        return "Link video không hợp lệ";
+                      }
+                      return true;
+                    }
+                  }}
                   name="link_URL"
                   control={control}
                   render={({ field, fieldState }) => (
