@@ -157,7 +157,11 @@ const FormContainer = (props) => {
 
   const renderedItems = useMemo(() => {
     return surveyData.map((survey, index) => (
-      <Draggable key={survey.id} draggableId={survey.id} index={index}>
+      <Draggable
+        key={survey.id}
+        draggableId={survey.id ?? "survey" + index}
+        index={index}
+      >
         {(provided, snapshot) => (
           <Box ref={provided.innerRef} {...provided.draggableProps}>
             <FormContainerStyle>
