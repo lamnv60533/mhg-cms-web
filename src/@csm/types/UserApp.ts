@@ -173,7 +173,6 @@ export type RoleDataTypeInterface = {
 export type RoleDataType = {
   id?: string;
   name?: string;
-  path?: string;
   description?: string;
   created_by?: string;
   created_at?: string;
@@ -211,19 +210,8 @@ export type FileType = Partial<File> & {
   id?: number;
 };
 
-export type RoleType = {
-  name: string;
-  description: string;
-  view: boolean;
-  edit: boolean;
-  export: boolean;
-};
-
 export type RoleList = {
   version?: string;
-  id: string;
-  name: string;
-  description: string;
   path: string;
   permission: {
     read: boolean;
