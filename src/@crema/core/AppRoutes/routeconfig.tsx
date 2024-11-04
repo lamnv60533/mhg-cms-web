@@ -35,7 +35,7 @@ const routesConfig = [
     title: "Senior Admin",
     messageId: "sidebar.superAdmin",
     type: "group",
-    permittedRole: [RoutePermittedRole.Admin],
+    // permittedRole: [RoutePermittedRole.Admin],
     icon: <GrUserAdmin />,
     children: [
       {
@@ -43,7 +43,7 @@ const routesConfig = [
         title: "Admin",
         messageId: "sidebar.admin",
         type: "collapse",
-        permittedRole: [RoutePermittedRole.Admin],
+        // permittedRole: [RoutePermittedRole.Admin],
         icon: <User />,
         children: [
           {
@@ -51,7 +51,7 @@ const routesConfig = [
             title: "User",
             messageId: "sidebar.admin.user",
             type: "item",
-            permittedRole: [RoutePermittedRole.Admin],
+            // permittedRole: [RoutePermittedRole.Admin],
             url: "/admin/user"
           },
           {
@@ -59,7 +59,7 @@ const routesConfig = [
             title: "Role",
             messageId: "sidebar.admin.role",
             type: "item",
-            permittedRole: [RoutePermittedRole.Admin],
+            // permittedRole: [RoutePermittedRole.Admin],
             url: "/admin/role"
           }
         ]

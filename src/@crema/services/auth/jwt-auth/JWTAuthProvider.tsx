@@ -33,6 +33,7 @@ interface JWTAuthActionsProps {
   signUpUser: (data: SignUpProps) => void;
   signInUser: (data: SignInProps) => void;
   logout: () => void;
+  updateUserInfo: (userInfo: UserDataType) => void;
 }
 
 const JWTAuthContext = createContext<JWTAuthContextProps>({
@@ -43,7 +44,8 @@ const JWTAuthContext = createContext<JWTAuthContextProps>({
 const JWTAuthActionsContext = createContext<JWTAuthActionsProps>({
   signUpUser: () => {},
   signInUser: () => {},
-  logout: () => {}
+  logout: () => {},
+  updateUserInfo: () => {}
 });
 
 export const useJWTAuth = () => useContext(JWTAuthContext);
@@ -71,11 +73,26 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     (userInfo: UserDataType, accessToken: string) => {
       const listRole = (
         userInfo?.role?.map((role) => role.role_list ?? []) ?? []
-      )
-        .flat()
-        .filter((item) => item.permission.read)
-        .map((item) => item.path.toLowerCase());
-      const roles = new Set(listRole);
+      ).flat();
+      const listRoleRead: string[] = [];
+      const listRoleWrite: string[] = [];
+      const listRoleExport: string[] = [];
+
+      listRole.forEach((role) => {
+        if (role.permission.read) {
+          listRoleRead.push(`${role.path}-read`);
+        }
+        if (role.permission.write) {
+          listRoleWrite.push(`${role.path}-write`);
+        }
+        if (role.permission.export) {
+          listRoleExport.push(`${role.path}-export`);
+        }
+      });
+      const roles = new Set(
+        listRoleRead.concat(listRoleWrite).concat(listRoleExport)
+      );
+
       setJWTAuthData({
         user: {
           id: userInfo?.id,
@@ -209,6 +226,47 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     });
   };
 
+  const updateUserInfo = useCallback(
+    async (userInfo: UserDataType) => {
+      if (data.user.id !== userInfo.id) return;
+      const listRole = (
+        userInfo?.role?.map((role) => role.role_list ?? []) ?? []
+      ).flat();
+      const listRoleRead: string[] = [];
+      const listRoleWrite: string[] = [];
+      const listRoleExport: string[] = [];
+
+      listRole.forEach((role) => {
+        if (role.permission.read) {
+          listRoleRead.push(`${role.path}-read`);
+        }
+        if (role.permission.write) {
+          listRoleWrite.push(`${role.path}-write`);
+        }
+        if (role.permission.export) {
+          listRoleExport.push(`${role.path}-export`);
+        }
+      });
+      const roles = new Set(
+        listRoleRead.concat(listRoleWrite).concat(listRoleExport)
+      );
+      setJWTAuthData({
+        ...data,
+        user: {
+          ...data.user,
+          id: userInfo?.id,
+          displayName: userInfo ? `${userInfo.surname} ${userInfo?.name}` : "",
+          email: userInfo?.email,
+          photoURL: userInfo?.avatar,
+          roleData: userInfo?.role,
+          userName: userInfo?.user_name,
+          role: Array.from(roles)
+        }
+      });
+    },
+    [data.user]
+  );
+
   return (
     <JWTAuthContext.Provider
       value={{
@@ -219,7 +277,8 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         value={{
           signUpUser,
           signInUser,
-          logout
+          logout,
+          updateUserInfo
         }}
       >
         {children}
