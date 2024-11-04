@@ -24,7 +24,9 @@ const useProducts = ({
         img: item.image_url,
         note: "",
         price: item.unit_price.formatWithCommas(),
-        unit: item.usage_unit_id_text,
+        unit: item.unit?.id,
+        unitName: item.unit?.name,
+        unitCode: item.unit?.code,
         stockNumber: item.quantity_instock.formatWithCommas()
       };
     },
