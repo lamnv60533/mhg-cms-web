@@ -1,5 +1,4 @@
 import { ProductDataInterface } from "@crema/types/models/products/Products";
-import { Status } from "@csm/constants/AppEnums";
 import { ProductItem } from "@csm/constants/AppInterfaces";
 import useCommonGetList from "../useCommonGetList";
 
@@ -21,12 +20,12 @@ const useProducts = () => {
         source: item.product_properties,
         subCategory: item.subCategory?.name,
         category: item.category?.name,
-        status: item.inactive ? Status.inactive : Status.inactive,
+        status: item.status,
         img: item.image_url,
         note: "",
-        price: item.unit_price.toLocaleString(),
+        price: item.unit_price.formatWithCommas(),
         unit: item.usage_unit_id_text,
-        stockNumber: item.quantity_instock.toLocaleString()
+        stockNumber: item.quantity_instock.formatWithCommas()
       };
     }
   });

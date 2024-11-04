@@ -8,8 +8,9 @@ export const useRoleList = () => {
     data: roles,
     total: roleCount,
     page,
+    rawData,
     handleRemove,
-    handleSearch,
+    handleSearch
   } = useCommonGetList<RoleDataType, RoleDataTypeInterface>({
     url: "/role",
     mapData: (item) => {
@@ -18,12 +19,12 @@ export const useRoleList = () => {
         roleName: item.name,
         roleDescription: item.description,
         creator: item.created_by,
-        creationDate: getFormattedDate(item.created_at, "DD/MM/YYYY"),
+        creationDate: getFormattedDate(item.created_at, "DD/MM/YYYY")
       };
-    },
+    }
   });
 
-  const onPageChange = (event: any, value: number) => {
+  const onPageChange = (_, value: number) => {
     page.value = value;
   };
 
@@ -32,8 +33,9 @@ export const useRoleList = () => {
     roleCount,
     page,
     loading,
+    rawData,
     handleRemove,
     handleSearch,
-    onPageChange,
+    onPageChange
   };
 };

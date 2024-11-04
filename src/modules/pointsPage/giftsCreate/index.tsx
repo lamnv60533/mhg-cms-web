@@ -1,3 +1,4 @@
+import AppLoader from "@crema/components/AppLoader";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import useProducts from "@crema/hooks/products/useProducts";
 import useUnit from "@crema/hooks/products/useUnit";
@@ -20,17 +21,17 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
   const { messages } = useIntl();
   const { methods, handleBack, onSubmit } = useGiftsForm({
     defaultValues,
-    isEdit,
+    isEdit
   });
-  const { data: productsData } = useProducts();
+  const { data: productsData, loading: loadingProduct } = useProducts();
   const { data: unitData } = useUnit();
   const { setValue } = methods;
 
   const optionProduct = useMemo(
     () =>
       productsData.map((item) => ({
-        title: item?.name||"",
-        value: item?.id||"",
+        title: item?.name || "",
+        value: item?.id || ""
       })),
     [productsData]
   );
@@ -39,7 +40,7 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
     () =>
       unitData.map((item) => ({
         label: item.name,
-        value: item.id,
+        value: item.id
       })),
     [unitData]
   );
@@ -53,7 +54,9 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
     [productsData, setValue]
   );
 
-  return (
+  return loadingProduct ? (
+    <AppLoader />
+  ) : (
     <Box>
       <Box display={"flex"} justifyContent={"space-between"} mb={9}>
         <Box
@@ -61,7 +64,7 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
             color: "#191B1C",
             mb: { xs: 4, sm: 4, xl: 6 },
             fontSize: 20,
-            fontWeight: "bold",
+            fontWeight: "bold"
           }}
         >
           <IntlMessages
@@ -124,6 +127,7 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
           />
           <Controller
             name="unitId"
+            rules={{ required: "Trường này bắt buộc chọn" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UISelect

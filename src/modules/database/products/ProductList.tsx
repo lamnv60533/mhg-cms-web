@@ -18,7 +18,15 @@ import ProductCellColumn from "./ProductCellColumn";
 
 const ProductList = () => {
   const { messages } = useIntl();
-  const { data: orderData, handleSearch, total, page, loading } = useProducts();
+  const {
+    data: orderData,
+    handleSearch,
+    total,
+    page,
+    loading,
+    rawData,
+    handleUpdateStatus
+  } = useProducts();
   const navigate = useNavigate();
 
   const infoViewContext = useInfoViewActionsContext();
@@ -65,6 +73,12 @@ const ProductList = () => {
             tableData={orderData}
             handleEdit={(item) => {
               navigate(`/products/product-info/${item.id}`);
+            }}
+            handleStop={(item, index) => {
+              handleUpdateStatus(
+                { ...rawData[index], images: rawData[index].image },
+                item.status === Status.active ? Status.inactive : Status.active
+              );
             }}
             defaultValue={{
               name: "",

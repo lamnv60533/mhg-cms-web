@@ -1,21 +1,29 @@
 // src/modules/settingPages/components/UISelect/index.tsx
-import { textLight } from "@crema/constants/defaultConfig"
-import { Box } from "@mui/material"
-import MenuItem from "@mui/material/MenuItem"
-import Select, { SelectProps } from "@mui/material/Select"
-import { forwardRef } from "react"
-import { FieldError } from "react-hook-form"
-import { Label } from "../UI.styles"
+import { textLight } from "@crema/constants/defaultConfig";
+import { Box } from "@mui/material";
+import MenuItem from "@mui/material/MenuItem";
+import Select, { SelectProps } from "@mui/material/Select";
+import { forwardRef } from "react";
+import { FieldError } from "react-hook-form";
+import { Label } from "../UI.styles";
 interface UISelectProps {
-  name: string
-  label: string
-  options: { value: string | number; label: string }[]
-  fieldState?: { error?: FieldError }
+  name: string;
+  label: string;
+  options: { value: string | number; label: string }[];
+  fieldState?: { error?: FieldError };
+  defaultValueName?: string;
 }
 
 const UISelect = forwardRef(
   (
-    { name, label, options, fieldState, ...field }: UISelectProps & SelectProps,
+    {
+      name,
+      label,
+      options,
+      defaultValueName,
+      fieldState,
+      ...field
+    }: UISelectProps & SelectProps,
     ref
   ) => {
     return (
@@ -32,29 +40,34 @@ const UISelect = forwardRef(
             boxShadow: "none",
 
             "::placeholder": {
-              color: "#959FA3",
+              color: "#959FA3"
             },
             ".MuiOutlinedInput-notchedOutline": {
-              borderColor: fieldState?.error ? "red" : "rgba(0, 0, 0, 0.12)",
+              borderColor: fieldState?.error ? "red" : "rgba(0, 0, 0, 0.12)"
             },
             "&:hover&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-              borderColor: "rgb(0, 95, 204)",
+              borderColor: "rgb(0, 95, 204)"
             },
             "&:hover .MuiOutlinedInput-notchedOutline": {
-              borderColor: fieldState?.error ? "red" : "rgba(0, 0, 0, 0.12)",
-            },
+              borderColor: fieldState?.error ? "red" : "rgba(0, 0, 0, 0.12)"
+            }
           }}
           SelectDisplayProps={{
             style: {
-              color: !field.value ? textLight.secondary : undefined,
-            },
+              color: !field.value ? textLight.secondary : undefined
+            }
           }}
           renderValue={
             !field.value
               ? (value) => {
                   return !value ? field.placeholder : value.toString();
                 }
-              : undefined
+              : defaultValueName &&
+                  !options.some((option) => option.value === field.value)
+                ? () => {
+                    return defaultValueName;
+                  }
+                : undefined
           }
           {...field}
         >
@@ -70,8 +83,8 @@ const UISelect = forwardRef(
           </Box>
         )}
       </Box>
-    )
+    );
   }
-)
+);
 
-export default UISelect
+export default UISelect;

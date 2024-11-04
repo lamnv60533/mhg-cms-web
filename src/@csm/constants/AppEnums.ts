@@ -6,41 +6,52 @@ const intl = createIntl({ locale: "vi-VN", messages: messageVi }, cache);
 export enum Status {
   active = "ACTIVE",
   inactive = "INACTIVE",
+  unknown = ""
 }
 
 export enum Gender {
   male = "MALE",
-  female = "FEMALE",
+  female = "FEMALE"
 }
 
 export enum QuestionEnum {
   SINGLE_CHOICE = "SINGLE_CHOICE",
   MULTIPLE_CHOICE = "MULTIPLE_CHOICE",
   SHORT_ANSWER = "SHORT_ANSWER",
-  GET_PICTURE = "GET_PICTURE",
+  GET_PICTURE = "GET_PICTURE"
 }
 
 export const mapStatus = {
   [Status.active]: {
     text: intl.formatMessage({ id: "common.active" }),
     color: "#0A8A30",
-    oposite: Status.inactive,
+    oposite: Status.inactive
   },
   [Status.active.toLocaleLowerCase()]: {
     text: intl.formatMessage({ id: "common.active" }),
     color: "#0A8A30",
-    oposite: Status.inactive,
+    oposite: Status.inactive
+  },
+  ["true"]: {
+    text: intl.formatMessage({ id: "common.active" }),
+    color: "#0A8A30",
+    oposite: Status.inactive
   },
   [Status.inactive]: {
     text: intl.formatMessage({ id: "common.inactive" }),
     color: "#F35F4C",
-    oposite: Status.active,
+    oposite: Status.active
   },
   [Status.inactive.toLocaleLowerCase()]: {
     text: intl.formatMessage({ id: "common.inactive" }),
     color: "#F35F4C",
-    oposite: Status.active,
+    oposite: Status.active
   },
+  ["false"]: {
+    text: intl.formatMessage({ id: "common.inactive" }),
+    color: "#F35F4C",
+    oposite: Status.active
+  }
 };
 
 export const CampaignProcessStatus = {
@@ -48,12 +59,12 @@ export const CampaignProcessStatus = {
   INPROCESS: "INPROCESS",
   INCOMMING: "INCOMING",
   NOT_STARTED: "NOT_STARTED",
-  COMPLETED: "COMPLETED",
+  COMPLETED: "COMPLETED"
 };
 
 export const GenderStatus = {
   [Gender.male.toString()]: intl.formatMessage({ id: "common.male" }),
-  [Gender.female.toString()]: intl.formatMessage({ id: "common.female" }),
+  [Gender.female.toString()]: intl.formatMessage({ id: "common.female" })
 };
 
 export enum UserTab {
@@ -61,5 +72,39 @@ export enum UserTab {
   MoreInfo,
   RoleAssign,
   CustomerCategoryAssign,
-  Notify,
+  Notify
+}
+
+export enum ScreenNameMap {
+  "campaigns" = "sidebar.data.campaign",
+  "banks" = "sidebar.setting.bank",
+  "address-book" = "common.address",
+  "gift-redemption" = "sidebar.setting.gifts",
+  "category" = "product.category",
+  "customer" = "sidebar.ecommerce.customers",
+  "image" = "notify.image",
+  "kind-survey" = "survey.create.surveyKind",
+  "notification-master" = "common.notifications",
+  "points" = "sidebar.points",
+  "products" = "sidebar.ecommerce.products",
+  "role" = "sidebar.admin.role",
+  "sale" = "dashboard.sales",
+  "sub" = "common.subscribers",
+  "sub-category" = "table.productList.subCategory",
+  "training" = "sidebar.data.training",
+  "unit" = "table.productList.unit",
+  "master-user" = "master-user",
+  "notification-user-config" = "notification-user-config",
+  "permission" = "permission",
+  "points-histories" = "points-histories",
+  "points-master" = "points-master",
+  "questions" = "questions",
+  "ranking" = "ranking",
+  "ranking-master" = "ranking-master",
+  "role-group" = "role-group",
+  "sale-orders" = "sale-orders",
+  "sale-order-product-mappings" = "sale-order-product-mappings",
+  "users" = "sidebar.admin.users",
+  "surveys" = "surveys",
+  "tenant" = "tenant"
 }

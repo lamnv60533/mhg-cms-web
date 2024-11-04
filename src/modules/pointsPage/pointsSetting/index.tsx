@@ -39,8 +39,8 @@ const PointsSetting = () => {
         dateFrom: item?.start_date || "",
         dateTo: item?.end_date || "",
         subIndustry: item?.subCategoryId || "",
-        money: parseFloat(item?.price).toLocaleString() || "",
-        point: parseFloat(item?.point_amount).toLocaleString() || "",
+        money: parseFloat(item?.price).formatWithCommas() || "",
+        point: parseFloat(item?.point_amount).formatWithCommas() || "",
         status: item?.status || Status.active,
         method: item?.accumulation_method || ""
       };

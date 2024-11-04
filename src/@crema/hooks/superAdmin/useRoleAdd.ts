@@ -1,135 +1,104 @@
-import { useState } from "react";
+import { useEffect, useCallback } from "react";
 import { useMediaQuery, useTheme } from "@mui/material";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useForm } from "react-hook-form";
-import { postDataApi } from "@crema/hooks/APIHooks.tsx";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
+import { RoleList, RoleDataType } from "@csm/types/UserApp.ts";
+import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
+import { BaseResponse } from "@csm/constants/AppInterfaces.ts";
+import { useSignal } from "@preact/signals-react";
+import { debounce, isEmpty } from "lodash";
+import userInfo from "@crema/components/AppLayout/components/UserInfo";
 import { ROLE } from "@csm/constants/AppConstant.ts";
-import { RoleType, RoleDataTypeInterface } from "@csm/types/UserApp.ts";
+import { ScreenNameMap } from "@csm/constants/AppEnums.ts";
+import { useIntl } from "react-intl";
 
 export const useRoleAdd = (isEdit: boolean) => {
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.up("sm"));
+  const { messages } = useIntl();
   const navigate = useNavigate();
-  const [_, setSearchQuery] = useState("");
   const infoViewActionsContext = useInfoViewActionsContext();
+  const loading = useSignal<boolean>(false);
   const location = useLocation();
-  const { item }: { item: RoleDataTypeInterface } = location.state ?? {};
+  const { item }: { item: RoleDataType } = location?.state ?? {};
+  const rawRoleList = useSignal<RoleList[]>(isEdit ? item.role_list : []);
 
   const methods = useForm({
     defaultValues: {
-      dashboard: isEdit
-        ? [
-            {
-              name: item.roleName,
-              description: item.roleDescription,
-              view: false,
-              edit: false,
-              export: false,
-            },
-          ]
-        : [
-            {
-              name: "Dashboard",
-              description: "Manage Dashboard",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "User",
-              description: "Manage User",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "Role",
-              description: "Manage Role",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "Campaign",
-              description: "Manage Campaign",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "Products",
-              description: "Manage Products",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "Training",
-              description: "Manage Training",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "Survey",
-              description: "Manage Survey",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "Points",
-              description: "Manage Points",
-              view: false,
-              edit: false,
-              export: false,
-            },
-            {
-              name: "Setting",
-              description: "Manage Setting",
-              view: false,
-              edit: false,
-              export: false,
-            },
-          ],
-    },
+      name: isEdit ? item.name : "",
+      description: isEdit ? item.description : "",
+      role_list: isEdit ? item.role_list : []
+    }
   });
-
-  const onSearchCustomer = (e: any) => {
-    setSearchQuery(e.target.value);
-  };
 
   const handleBack = () => {
     navigate(-1);
   };
 
-  const onSubmit = ({ dashboard }: { dashboard: RoleType[] }) => {
-    const promises = [];
-    dashboard.forEach(async (item) => {
-      const _item = {
-        name: item.name,
-        description: item.description,
-        roleGroup: [
-          {
-            id: 1,
-          },
-        ],
-        created_at: new Date().toJSON(),
-      };
-      promises.push(postDataApi("role", infoViewActionsContext, _item));
-    });
-
-    Promise.allSettled(promises).then(() => {
-      navigate(ROLE);
-    });
+  const onSubmit = async (data: RoleDataType) => {
+    data = {
+      ...data,
+      id: isEdit ? item.id : undefined,
+      created_at: new Date().toJSON(),
+      created_by: userInfo.displayName,
+      role_list: data.role_list.map((dashboardItem) => {
+        return {
+          path: dashboardItem?.path,
+          permission: {
+            read: dashboardItem.permission.read,
+            write: dashboardItem.permission.write,
+            export: dashboardItem.permission.export
+          }
+        };
+      })
+    };
+    await postDataApi("role", infoViewActionsContext, data);
+    navigate(ROLE);
   };
+
+  const handleSearch = useCallback(
+    debounce(
+      async (value: string) => {
+        const roleFilter = rawRoleList.value.filter(
+          (item) =>
+            isEmpty(value) ||
+            (!isEmpty(value) &&
+              messages[ScreenNameMap[item.path]].toString().includes(value))
+        );
+        methods.setValue("role_list", roleFilter);
+      },
+      200,
+      { leading: true }
+    ),
+    []
+  );
+
+  useEffect(() => {
+    if (isEdit) return;
+
+    loading.value = true;
+    getDataApi<BaseResponse<RoleList[]>>(
+      "role/config",
+      infoViewActionsContext,
+      {}
+    )
+      .then(async (res) => {
+        methods.setValue("role_list", res.data);
+        rawRoleList.value = res.data;
+        loading.value = false;
+      })
+      .catch(() => {
+        loading.value = false;
+      });
+  }, []);
 
   return {
     methods,
     matches,
-    onSearchCustomer,
+    loading,
+    handleSearch,
     handleBack,
-    onSubmit,
+    onSubmit
   };
 };

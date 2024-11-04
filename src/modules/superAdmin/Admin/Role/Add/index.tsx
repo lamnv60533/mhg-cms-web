@@ -3,41 +3,44 @@ import { useIntl } from "react-intl";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import Box from "@mui/material/Box";
-import AppSearchBar from "@crema/components/AppSearchBar";
 import { CSMSwitch } from "@csm/components/CSMSwitch";
 import { useRoleAdd } from "@crema/hooks/superAdmin/useRoleAdd.ts";
 import { Fonts } from "@crema/constants/AppEnums.ts";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
-import { useFieldArray, Controller } from "react-hook-form";
+import { useFieldArray, Controller, FormProvider } from "react-hook-form";
 import Table from "@mui/material/Table";
-import { TableHead, TableCell, styled } from "@mui/material";
+import { TableHead, TableCell, styled, Stack } from "@mui/material";
 import TableHeader from "@crema/components/AppTable/TableHeader.tsx";
 import TableBody from "@mui/material/TableBody";
 import TableRow from "@mui/material/TableRow";
+import AppLoader from "@crema/components/AppLoader";
+import UIInput from "@csm/form-components/UIInput";
+import { ScreenNameMap } from "@csm/constants/AppEnums.ts";
+import SearchBar from "@csm/components/SearchBar";
 
 const StyledTableCell = styled(TableCell)(() => ({
   fontSize: 14,
   padding: 8,
 
   "&:first-of-type": {
-    paddingLeft: 20,
+    paddingLeft: 20
   },
   "&:last-of-type": {
-    paddingRight: 20,
-  },
+    paddingRight: 20
+  }
 }));
 
 const label = { inputProps: { "aria-label": "Switch " } };
 
 const AddRole = ({ isEdit }: { isEdit: boolean }) => {
   const { messages } = useIntl();
-  const { matches, methods, onSearchCustomer, handleBack, onSubmit } =
+  const { methods, loading, handleSearch, handleBack, onSubmit } =
     useRoleAdd(isEdit);
 
   const { fields } = useFieldArray({
     control: methods.control,
-    name: "dashboard",
+    name: "role_list"
   });
 
   return (
@@ -49,7 +52,7 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
             color: "var(--text-color5)",
             mb: { xs: 4, sm: 4, xl: 6 },
             fontSize: 20,
-            fontWeight: Fonts.BOLD,
+            fontWeight: Fonts.BOLD
           }}
         >
           <IntlMessages
@@ -76,21 +79,22 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
               display: "flex",
               flexDirection: "row",
               alignItems: "center",
-              width: 1,
-              paddingLeft: matches ? "30px" : "0",
+              width: 1
             }}
           >
-            <AppSearchBar
+            <SearchBar
               overlap={false}
-              onChange={onSearchCustomer}
-              placeholder={messages["common.searchHere"] as string}
+              onChange={(
+                e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
+              ) => handleSearch(e.target.value)}
+              placeholder={messages["common.search"] as string}
             />
             <Box
               sx={{
                 display: "flex",
                 flexDirection: "row",
                 alignItems: "center",
-                ml: "auto",
+                ml: "auto"
               }}
             ></Box>
           </Box>
@@ -99,101 +103,176 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
         <AppsContent
           sx={{
             paddingTop: 2.5,
-            paddingBottom: 2.5,
+            paddingBottom: 2.5
           }}
         >
-          <Table sx={{ width: "100%" }} stickyHeader className="table">
-            <TableHead>
-              <TableHeader>
-                <TableCell>
-                  <Box display="flex" justifyContent="space-between">
-                    <IntlMessages id="table.screenDataList.name" />
-                  </Box>
-                </TableCell>
-                <TableCell>
-                  <Box display="flex" justifyContent="space-between">
-                    <IntlMessages id="table.screenDataList.view" />
-                  </Box>
-                </TableCell>
-                <TableCell>
-                  <Box display="flex" justifyContent="space-between">
-                    <IntlMessages id="table.screenDataList.edit" />
-                  </Box>
-                </TableCell>
-                <TableCell>
-                  <Box display="flex" justifyContent="space-between">
-                    <IntlMessages id="table.screenDataList.export" />
-                  </Box>
-                </TableCell>
-              </TableHeader>
-            </TableHead>
-            <TableBody>
-              {fields.map((field, index) => (
-                <TableRow key={field.id}>
+          {loading.value ? (
+            <Box
+              sx={{
+                flexDirection: "row",
+                minHeight: "450px",
+                height: "100%",
+                flex: 1,
+                display: "flex",
+                p: 5,
+                justifyContent: "center",
+                alignItems: "center",
+                borderColor: "transparent",
+                borderRadius: "4px",
+                textAlign: "center"
+              }}
+            >
+              <AppLoader />
+            </Box>
+          ) : (
+            <FormProvider {...methods}>
+              <form onSubmit={methods.handleSubmit(onSubmit)}>
+                <Stack flexDirection="row" gap={3} padding="10px">
                   <Controller
-                    name={`dashboard.${index}.name`}
+                    name="name"
                     control={methods.control}
-                    render={({ field }) => (
-                      <StyledTableCell>
-                        <Box
-                          display="flex"
-                          justifyContent="space-between"
-                          fontSize={{ sm: "14px" }}
-                        >
-                          {field.value}
-                        </Box>
-                      </StyledTableCell>
+                    rules={{
+                      required: `${messages["table.roleList.roleName"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                    }}
+                    render={({ field, fieldState }) => (
+                      <UIInput
+                        field={field}
+                        flex={1}
+                        fieldState={fieldState}
+                        isAsterisk
+                        label={messages["table.roleList.roleName"].toString()}
+                        placeholder={messages[
+                          "table.roleList.roleName"
+                        ].toString()}
+                      />
                     )}
                   />
                   <Controller
-                    name={`dashboard.${index}.view`}
+                    name="description"
                     control={methods.control}
-                    render={({ field }) => (
-                      <StyledTableCell>
-                        <Box
-                          display="flex"
-                          justifyContent="space-between"
-                          fontSize={{ sm: "14px" }}
-                        >
-                          <CSMSwitch {...label} {...field} />
-                        </Box>
-                      </StyledTableCell>
+                    render={({ field, fieldState }) => (
+                      <UIInput
+                        field={field}
+                        flex={1}
+                        fieldState={fieldState}
+                        label={messages[
+                          "table.roleList.roleDescription"
+                        ].toString()}
+                        placeholder={messages[
+                          "table.roleList.roleDescription"
+                        ].toString()}
+                      />
                     )}
                   />
-                  <Controller
-                    name={`dashboard.${index}.edit`}
-                    control={methods.control}
-                    render={({ field }) => (
-                      <StyledTableCell>
-                        <Box
-                          display="flex"
-                          justifyContent="space-between"
-                          fontSize={{ sm: "14px" }}
-                        >
-                          <CSMSwitch {...label} {...field} />
+                </Stack>
+                <Table sx={{ width: "100%" }} stickyHeader className="table">
+                  <TableHead>
+                    <TableHeader>
+                      <TableCell>
+                        <Box display="flex" justifyContent="space-between">
+                          <IntlMessages id="table.screenDataList.name" />
                         </Box>
-                      </StyledTableCell>
-                    )}
-                  />
-                  <Controller
-                    name={`dashboard.${index}.export`}
-                    control={methods.control}
-                    render={({ field }) => (
-                      <StyledTableCell>
-                        <Box
-                          display="flex"
-                          justifyContent="space-between"
-                          fontSize={{ sm: "14px" }}
-                        >
-                          <CSMSwitch {...label} {...field} />
+                      </TableCell>
+                      <TableCell>
+                        <Box display="flex" justifyContent="space-between">
+                          <IntlMessages id="table.screenDataList.view" />
                         </Box>
-                      </StyledTableCell>
-                    )}
-                  />
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+                      </TableCell>
+                      <TableCell>
+                        <Box display="flex" justifyContent="space-between">
+                          <IntlMessages id="table.screenDataList.edit" />
+                        </Box>
+                      </TableCell>
+                      <TableCell>
+                        <Box display="flex" justifyContent="space-between">
+                          <IntlMessages id="table.screenDataList.export" />
+                        </Box>
+                      </TableCell>
+                    </TableHeader>
+                  </TableHead>
+                  <TableBody>
+                    {fields.map((field, index) => (
+                      <TableRow key={field.id}>
+                        <Controller
+                          name={`role_list.${index}.path`}
+                          control={methods.control}
+                          render={({ field }) => (
+                            <StyledTableCell>
+                              <Box
+                                display="flex"
+                                justifyContent="space-between"
+                                fontSize={{ sm: "14px" }}
+                              >
+                                <IntlMessages id={ScreenNameMap[field.value]} />
+                              </Box>
+                            </StyledTableCell>
+                          )}
+                        />
+
+                        <Controller
+                          name={`role_list.${index}.permission.read`}
+                          control={methods.control}
+                          render={({ field }) => (
+                            <StyledTableCell>
+                              <Box
+                                display="flex"
+                                justifyContent="space-between"
+                                fontSize={{ sm: "14px" }}
+                              >
+                                <CSMSwitch
+                                  {...label}
+                                  {...field}
+                                  checked={field.value}
+                                />
+                              </Box>
+                            </StyledTableCell>
+                          )}
+                        />
+                        <Controller
+                          name={`role_list.${index}.permission.write`}
+                          control={methods.control}
+                          render={({ field }) => (
+                            <StyledTableCell>
+                              <Box
+                                display="flex"
+                                justifyContent="space-between"
+                                fontSize={{ sm: "14px" }}
+                              >
+                                <CSMSwitch
+                                  {...label}
+                                  {...field}
+                                  checked={field.value}
+                                />
+                              </Box>
+                            </StyledTableCell>
+                          )}
+                        />
+                        <Controller
+                          name={`role_list.${index}.permission.export`}
+                          control={methods.control}
+                          render={({ field }) => (
+                            <StyledTableCell>
+                              <Box
+                                display="flex"
+                                justifyContent="space-between"
+                                fontSize={{ sm: "14px" }}
+                              >
+                                <CSMSwitch
+                                  {...label}
+                                  {...field}
+                                  checked={field.value}
+                                />
+                              </Box>
+                            </StyledTableCell>
+                          )}
+                        />
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </form>
+            </FormProvider>
+          )}
         </AppsContent>
       </Box>
     </Box>

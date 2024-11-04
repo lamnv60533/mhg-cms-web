@@ -19,9 +19,9 @@ const SigninJwtAuth = () => {
 
   const methods = useForm({
     defaultValues: {
-      email: "crema.demo@gmail.com",
-      password: "Pass@1!@all",
-    },
+      emailOrPhoneNumber: "crema.demo@gmail.com",
+      password: "Pass@1!@all"
+    }
   });
 
   const onGoToForgetPassword = () => {
@@ -30,8 +30,8 @@ const SigninJwtAuth = () => {
 
   const onSubmit = (data: any) => {
     signInUser({
-      email: data.email,
-      password: data.password,
+      email: data.emailOrPhoneNumber,
+      password: data.password
     });
   };
 
@@ -41,7 +41,7 @@ const SigninJwtAuth = () => {
         <Typography
           sx={{
             fontWeight: Fonts.REGULAR,
-            color: "rgba(0, 0, 0, 0.5)",
+            color: "rgba(0, 0, 0, 0.5)"
           }}
         >
           <IntlMessages id="login.welcome" />
@@ -58,14 +58,14 @@ const SigninJwtAuth = () => {
               bgcolor={"#fff"}
             >
               <Controller
-                name="email"
+                name="emailOrPhoneNumber"
                 control={methods.control}
                 rules={{
                   required: String(messages["validation.emailRequired"]),
                   pattern: {
-                    value: /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/,
-                    message: String(messages["validation.emailFormat"]),
-                  },
+                    value: /^(?:\d{10}|[\w-.]+@([\w-]+\.)+[\w-]{2,4})$/i,
+                    message: String(messages["validation.emailFormat"])
+                  }
                 }}
                 render={({ field, fieldState }) => (
                   <Box sx={{ mb: "20px" }}>
@@ -73,7 +73,7 @@ const SigninJwtAuth = () => {
                       label={`${messages["login.username.title"] as string}`}
                       placeholder={`${messages["login.username.placeholder"]}`}
                       fieldState={fieldState}
-                      field={field}
+                      field={{ ...field, autoFocus: true }}
                       disabled={false}
                     />
                   </Box>
@@ -84,7 +84,7 @@ const SigninJwtAuth = () => {
                 control={methods.control}
                 defaultValue=""
                 rules={{
-                  required: String(messages["validation.passwordRequired"]),
+                  required: String(messages["validation.passwordRequired"])
                 }}
                 render={({ field, fieldState }) => (
                   <Box position={"relative"} sx={{ mb: "40px" }}>
@@ -98,8 +98,8 @@ const SigninJwtAuth = () => {
                         cursor: "pointer",
                         zIndex: 1,
                         "&:hover": {
-                          textDecoration: "underline",
-                        },
+                          textDecoration: "underline"
+                        }
                       }}
                       onClick={onGoToForgetPassword}
                     >
@@ -110,16 +110,16 @@ const SigninJwtAuth = () => {
                       placeholder={`${messages["login.password.placeholder"]}`}
                       fieldState={fieldState}
                       field={field}
-                      type="password"
                       disabled={false}
+                      isPassword={true}
                     />
                   </Box>
                 )}
               />
-
               <ButtonRound
                 onClick={methods.handleSubmit(onSubmit)}
                 customVariant="primary"
+                type="submit"
                 sx={{
                   variant: "contained",
                   backgroundColor: "rgba(244, 116, 88, 1)",
@@ -129,12 +129,19 @@ const SigninJwtAuth = () => {
                   borderRadius: "23px",
                   display: "flex",
                   margin: "auto",
+                  "&:hover": {
+                    backgroundColor: "#f48d76"
+                  }
                 }}
               >
                 <Typography sx={{ marginRight: "13px" }}>
                   <IntlMessages id="login.button" />
                 </Typography>
-                <img src={ArrowRight} alt="" />
+                <img
+                  src={ArrowRight}
+                  alt=""
+                  style={{ transition: "transform 0.2s ease" }}
+                />
               </ButtonRound>
             </Box>
           </FormProvider>

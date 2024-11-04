@@ -18,38 +18,38 @@ const ProductPrice = React.lazy(
 );
 export const productsConfigs = [
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Products,
     path: "/products/product-info",
-    element: <ProductList />,
+    element: <ProductList />
   },
+  // {
+  //   permittedRole: RoutePermittedRole.Products,
+  //   path: "/products/product-stock",
+  //   element: <ProductStock />,
+  // },
   {
-    permittedRole: RoutePermittedRole.User,
-    path: "/products/product-stock",
-    element: <ProductStock />,
-  },
-  {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Products,
     path: "/products/unit",
-    element: <ProductUnits />,
+    element: <ProductUnits />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Products,
     path: "/products/unit/add",
-    element: <AddEditUnits isEdit={false} />,
+    element: <AddEditUnits isEdit={false} />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Products,
     path: "/products/unit/edit",
-    element: <AddEditUnits isEdit />,
+    element: <AddEditUnits isEdit />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Products,
     path: "/products/price",
-    element: <ProductPrice />,
+    element: <ProductPrice />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Products,
     path: ["/products/product-info/:id"],
-    element: <ProductDetail />,
-  },
+    element: <ProductDetail />
+  }
 ];

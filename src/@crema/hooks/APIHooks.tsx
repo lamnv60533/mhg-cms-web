@@ -1,12 +1,12 @@
 import {
   InfoViewActions,
-  useInfoViewActionsContext,
+  useInfoViewActionsContext
 } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { isRequestSuccessful, sanitizeData } from "@crema/helpers/ApiHelper";
 import jwtAxios from "@crema/services/axios";
 import {
   APIErrorProps,
-  APIErrorResProps,
+  APIErrorResProps
 } from "@crema/types/models/APIDataProps";
 import axios, { AxiosResponse } from "axios";
 import _ from "lodash";
@@ -53,7 +53,7 @@ export const useGetDataApi = <T,>(
       let params = {};
       if (!_.isEmpty(queryParams)) {
         params = {
-          ...trimObjectValues(queryParams),
+          ...trimObjectValues(queryParams)
         };
       }
       jwtAxios
@@ -85,11 +85,11 @@ export const useGetDataApi = <T,>(
             console.log(initialUrl, error.response.data.message);
             if (callbackFun) callbackFun(error.response.data as T);
             fetchError({
-              message: error.response.data.message,
+              message: error.response.data.message
             });
           } else {
             fetchError({
-              message: error.message!,
+              message: error.message!
             });
             if (callbackFun) callbackFun(error as T);
           }
@@ -105,15 +105,15 @@ export const useGetDataApi = <T,>(
     {
       loading,
       apiData,
-      initialUrl,
+      initialUrl
     },
     {
       setData,
       setLoading,
       updateInitialUrl,
       setQueryParams,
-      reCallAPI,
-    },
+      reCallAPI
+    }
   ] as const;
 };
 
@@ -154,7 +154,6 @@ const handleAPIError = (
   error: APIErrorProps,
   reject: (data: APIErrorResProps) => void
 ) => {
-  fetchSuccess();
   fetchError({ message: error.response?.data?.message });
   if (error.response?.data?.message) {
     return reject(error.response.data);
@@ -296,8 +295,8 @@ export const uploadDataApi = <T,>(
         onUploadProgress,
         headers: {
           "content-type": "application/x-www-form-urlencoded",
-          ...headers,
-        },
+          ...headers
+        }
       })
       .then((data: AxiosResponse) => {
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
@@ -321,8 +320,8 @@ export const uploadPutDataApi = <T,>(
     jwtAxios
       .put(url, payload, {
         headers: {
-          "content-type": "multipart/form-data",
-        },
+          "content-type": "multipart/form-data"
+        }
       })
       .then((data: AxiosResponse) => {
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);

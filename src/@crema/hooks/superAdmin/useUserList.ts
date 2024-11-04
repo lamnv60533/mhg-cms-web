@@ -12,11 +12,11 @@ export const useUserList = () => {
     total: userCount,
     page,
     handleRemove,
-    handleUpdateStatus,
+    handleUpdateStatus
   } = useCommonGetList<UserDataType, UserDataTypeInterface>({
     url: "/users",
     additionalParams: {
-      email: email.value,
+      email: email.value
     },
     mapData: (item) => {
       return {
@@ -29,9 +29,9 @@ export const useUserList = () => {
         role: item.role.map((item) => item.name).join(", "),
         status: item.status,
         creator: item.created_by,
-        creationDate: getFormattedDate(item.created_at, "DD/MM/YYYY"),
+        creationDate: getFormattedDate(item.created_at, "DD/MM/YYYY")
       };
-    },
+    }
   });
 
   const onPageChange = (event: any, value: number) => {
@@ -51,6 +51,6 @@ export const useUserList = () => {
     handleRemove,
     handleUpdateStatus,
     handleSearch,
-    onPageChange,
+    onPageChange
   };
 };

@@ -4,19 +4,17 @@ import { Controller, useFieldArray, useFormContext } from "react-hook-form";
 import AppGridContainer from "@crema/components/AppGridContainer";
 import Grid from "@mui/material/Grid";
 import FormControlLabel from "@mui/material/FormControlLabel";
-import { useIntl } from "react-intl";
 
 export const RoleAssignTab = () => {
   const { control } = useFormContext();
-  const { messages } = useIntl();
   const { fields } = useFieldArray({
     control,
-    name: "roles",
+    name: "roles"
   });
 
   return (
-    <Box sx={{ p: "32px 20px" }}>
-      <AppGridContainer spacing="16px">
+    <Box sx={{ p: "20px" }}>
+      <AppGridContainer spacing="10px">
         {fields.map((role, index) => (
           <Grid key={role.id} item xs={3}>
             <Controller
@@ -32,12 +30,12 @@ export const RoleAssignTab = () => {
                           style={{
                             fontSize: 16,
                             fontWeight: 500,
-                            display: "block",
+                            display: "block"
                           }}
                         >
                           {role["role"]}
                         </span>
-                        {messages[role["description"]] as string}
+                        {role["description"]}
                       </p>
                     }
                   />

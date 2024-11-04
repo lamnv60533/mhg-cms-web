@@ -3,7 +3,7 @@ import { Status } from "@csm/constants/AppEnums";
 import {
   BaseListResponse,
   CampaignItemRequest,
-  TrainingItem,
+  TrainingItem
 } from "@csm/constants/AppInterfaces";
 import { SurveyInfoTable } from "@csm/types/survey/SurveyType";
 import { useSignal } from "@preact/signals-react";
@@ -16,6 +16,8 @@ const useAddEditCampaign = () => {
   const infoViewActionsContext = useInfoViewActionsContext();
   const training = useSignal<TrainingItem[] | null>([]);
   const survey = useSignal<SurveyInfoTable[] | null>([]);
+  const trainingFull = useSignal<TrainingItem[] | null>([]);
+  const surveyFull = useSignal<SurveyInfoTable[] | null>([]);
   const isLoading = useSignal(false);
   const getInitialData = async () => {
     try {
@@ -34,7 +36,7 @@ const useAddEditCampaign = () => {
       );
       const [trainingData, surveyData] = await Promise.all([
         trainingRes,
-        surveyRes,
+        surveyRes
       ]);
       training.value = trainingData.data.items.filter(
         (item) => item.status === Status.active
@@ -42,12 +44,14 @@ const useAddEditCampaign = () => {
       survey.value = surveyData.data.items.filter(
         (item) => item.status === Status.active
       );
+      trainingFull.value = trainingData.data.items;
+      surveyFull.value = surveyData.data.items;
       isLoading.value = false;
     } catch (error) {
       isLoading.value = false;
       setTimeout(() => {
         infoViewActionsContext.fetchError({
-          message: messages["common.fetchDataFailed"] as string,
+          message: messages["common.fetchDataFailed"] as string
         });
       }, 500);
     }
@@ -63,8 +67,10 @@ const useAddEditCampaign = () => {
   return {
     loading: isLoading.value,
     training: training.value,
+    trainingFull: trainingFull.value,
+    surveyFull: surveyFull.value,
     survey: survey.value,
-    addEditCampaign,
+    addEditCampaign
   };
 };
 
