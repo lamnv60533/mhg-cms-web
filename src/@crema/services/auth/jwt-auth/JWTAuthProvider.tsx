@@ -1,4 +1,3 @@
-import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import useInitMasterData from "@crema/hooks/useInit";
 import apiConfig, { setAuthToken } from "@crema/services/axios/ApiConfig";
@@ -70,8 +69,13 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
 
   const setUserInfo = useCallback(
     (userInfo: UserDataType, accessToken: string) => {
-      //TODO: update roles mapping
-
+      const listRole = (
+        userInfo?.role?.map((role) => role.role_list ?? []) ?? []
+      )
+        .flat()
+        .filter((item) => item.permission.read)
+        .map((item) => item.path.toLowerCase());
+      const roles = new Set(listRole);
       setJWTAuthData({
         user: {
           id: userInfo?.id,
@@ -81,7 +85,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
           token: accessToken,
           roleData: userInfo?.role,
           userName: userInfo?.user_name,
-          role: [RoutePermittedRole.User, RoutePermittedRole.Admin]
+          role: Array.from(roles)
         },
         isAuthenticated: true,
         isLoading: false
@@ -196,6 +200,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   };
 
   const logout = async () => {
+    infoViewActionsContext.clearInfoView();
     setAuthToken();
     setJWTAuthData({
       user: null,

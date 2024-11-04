@@ -20,9 +20,9 @@ const Roles = () => {
     roles,
     roleCount,
     loading,
+    rawData,
     handleRemove,
     handleSearch,
-    rawData,
     onPageChange
   } = useRoleList();
 
@@ -61,10 +61,8 @@ const Roles = () => {
           isStop={false}
           isOrderAction
           handleRemove={(item) => handleRemove(item.id)}
-          handleEdit={(item) =>
-            navigate(EDIT_ROLE, {
-              state: { item: rawData.find((rawItem) => rawItem.id === item.id) }
-            })
+          handleEdit={(_, index) =>
+            navigate(EDIT_ROLE, { state: { item: rawData[index] } })
           }
           defaultValue={{
             roleName: "",

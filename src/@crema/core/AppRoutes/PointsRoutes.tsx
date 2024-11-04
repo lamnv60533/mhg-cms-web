@@ -1,52 +1,51 @@
-import { RoutePermittedRole } from "@crema/constants/AppEnums"
-import React from "react"
+import { RoutePermittedRole } from "@crema/constants/AppEnums";
+import React from "react";
 
 const PointsCreate = React.lazy(
   () => import("../../../modules/pointsPage/pointsCreate")
-)
+);
 
 const GiftsSetting = React.lazy(
   () => import("../../../modules/pointsPage/giftsSetting")
-)
+);
 
 const PointsSetting = React.lazy(
   () => import("../../../modules/pointsPage/pointsSetting")
-)
+);
 
 const GiftsCreate = React.lazy(
   () => import("../../../modules/pointsPage/giftsCreate")
-)
-
+);
 
 export const pointsPagesConfigs = [
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Points,
     path: "/points/create",
-    element: <PointsCreate isEdit={false}/>,
+    element: <PointsCreate isEdit={false} />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Points,
     path: "/points/edit",
-    element: <PointsCreate isEdit={true}/>,
+    element: <PointsCreate isEdit={true} />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Points,
     path: "/points",
-    element: <PointsSetting />,
+    element: <PointsSetting />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.GiftRedemption,
     path: "/gifts",
-    element: <GiftsSetting />,
+    element: <GiftsSetting />
   },
   {
-    permittedRole: RoutePermittedRole.User, 
+    permittedRole: RoutePermittedRole.GiftRedemption,
     path: "/gifts/create",
-    element: <GiftsCreate isEdit={false}/>,
+    element: <GiftsCreate isEdit={false} />
   },
   {
-    permittedRole: RoutePermittedRole.User, 
+    permittedRole: RoutePermittedRole.GiftRedemption,
     path: "/gifts/edit/",
-    element: <GiftsCreate isEdit={true}/>,
-  },
-]
+    element: <GiftsCreate isEdit={true} />
+  }
+];

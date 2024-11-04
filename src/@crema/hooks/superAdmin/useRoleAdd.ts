@@ -1,38 +1,34 @@
-import { useEffect } from "react";
+import { useEffect, useCallback } from "react";
 import { useMediaQuery, useTheme } from "@mui/material";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
-import { RoleDataTypeInterface, RoleList } from "@csm/types/UserApp.ts";
-import { postDataApi, getDataApi } from "@crema/hooks/APIHooks.tsx";
-import { ROLE } from "@csm/constants/AppConstant.ts";
+import { RoleList, RoleDataType } from "@csm/types/UserApp.ts";
+import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
 import { BaseResponse } from "@csm/constants/AppInterfaces.ts";
 import { useSignal } from "@preact/signals-react";
+import { debounce, isEmpty } from "lodash";
+import userInfo from "@crema/components/AppLayout/components/UserInfo";
+import { ROLE } from "@csm/constants/AppConstant.ts";
+import { ScreenNameMap } from "@csm/constants/AppEnums.ts";
+import { useIntl } from "react-intl";
 
 export const useRoleAdd = (isEdit: boolean) => {
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.up("sm"));
+  const { messages } = useIntl();
   const navigate = useNavigate();
   const infoViewActionsContext = useInfoViewActionsContext();
-  const location = useLocation();
-  const { item }: { item: RoleDataTypeInterface } = location.state ?? {};
   const loading = useSignal<boolean>(false);
+  const location = useLocation();
+  const { item }: { item: RoleDataType } = location?.state ?? {};
+  const rawRoleList = useSignal<RoleList[]>(isEdit ? item.role_list : []);
 
   const methods = useForm({
     defaultValues: {
-      dashboard: isEdit
-        ? [
-            {
-              path: item.name,
-              name: "",
-              permission: {
-                read: item.role_list?.permission?.read,
-                write: item.role_list?.permission?.write,
-                export: item.role_list?.permission?.export
-              }
-            }
-          ]
-        : []
+      name: isEdit ? item.name : "",
+      description: isEdit ? item.description : "",
+      role_list: isEdit ? item.role_list : []
     }
   });
 
@@ -40,35 +36,56 @@ export const useRoleAdd = (isEdit: boolean) => {
     navigate(-1);
   };
 
-  const onSubmit = async ({ dashboard }: { dashboard: RoleList[] }) => {
-    const promises = [];
-
-    dashboard.forEach((dashboardItem) => {
-      const _item = {
-        id: isEdit ? item.id : null,
-        name: dashboardItem?.path,
-        role_list: methods
-          .getValues()
-          .dashboard.find((dashboardItem) => dashboardItem.path === item.name),
-        created_at: new Date().toJSON()
-      };
-      promises.push(postDataApi("role", infoViewActionsContext, _item));
-    });
-    await Promise.allSettled(promises);
+  const onSubmit = async (data: RoleDataType) => {
+    data = {
+      ...data,
+      id: isEdit ? item.id : undefined,
+      created_at: new Date().toJSON(),
+      created_by: userInfo.displayName,
+      role_list: data.role_list.map((dashboardItem) => {
+        return {
+          path: dashboardItem?.path,
+          permission: {
+            read: dashboardItem.permission.read,
+            write: dashboardItem.permission.write,
+            export: dashboardItem.permission.export
+          }
+        };
+      })
+    };
+    await postDataApi("role", infoViewActionsContext, data);
     navigate(ROLE);
   };
 
+  const handleSearch = useCallback(
+    debounce(
+      async (value: string) => {
+        const roleFilter = rawRoleList.value.filter(
+          (item) =>
+            isEmpty(value) ||
+            (!isEmpty(value) &&
+              messages[ScreenNameMap[item.path]].toString().includes(value))
+        );
+        methods.setValue("role_list", roleFilter);
+      },
+      200,
+      { leading: true }
+    ),
+    []
+  );
+
   useEffect(() => {
     if (isEdit) return;
-    // Call API get Role list
+
     loading.value = true;
     getDataApi<BaseResponse<RoleList[]>>(
       "role/config",
       infoViewActionsContext,
       {}
     )
-      .then((res) => {
-        methods.setValue("dashboard", res.data);
+      .then(async (res) => {
+        methods.setValue("role_list", res.data);
+        rawRoleList.value = res.data;
         loading.value = false;
       })
       .catch(() => {
@@ -80,6 +97,7 @@ export const useRoleAdd = (isEdit: boolean) => {
     methods,
     matches,
     loading,
+    handleSearch,
     handleBack,
     onSubmit
   };

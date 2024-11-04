@@ -55,6 +55,7 @@ function createColumnsFromType<T extends { [key: string]: any }>(
   return keys.map((key) => ({
     header: () => (
       <Typography
+        component="div"
         justifyContent="space-between"
         align="center"
         fontSize="14"

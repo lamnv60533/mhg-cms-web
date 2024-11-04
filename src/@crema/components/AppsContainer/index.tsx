@@ -4,7 +4,6 @@ import Card from "@mui/material/Card";
 import Hidden from "@mui/material/Hidden";
 import IconButton from "@mui/material/IconButton";
 import React, { CSSProperties, ReactNode, useEffect, useState } from "react";
-import AppInfoView from "../AppInfoView";
 
 import { Fonts, NavStyle } from "@crema/constants/AppEnums";
 import { useLayoutContext } from "@crema/context/AppContextProvider/LayoutContextProvider";
@@ -46,7 +45,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
         overflow: "hidden",
         margin: -4,
         padding: 3,
-        ...props.sxStyle,
+        ...props.sxStyle
       }}
     >
       <Box
@@ -56,12 +55,12 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
           alignItems: "center",
           mb: {
             xs: fullView ? 4 : 2,
-            lg: 4,
+            lg: 4
           },
           mt: {
             xs: fullView ? 0 : -4,
-            lg: 0,
-          },
+            lg: 0
+          }
         }}
       >
         {fullView || !sidebarContent ? null : (
@@ -69,7 +68,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
             <IconButton
               edge="start"
               sx={{
-                marginRight: (theme) => theme.spacing(2),
+                marginRight: (theme) => theme.spacing(2)
               }}
               color="inherit"
               aria-label="open drawer"
@@ -79,7 +78,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
               <MenuIcon
                 sx={{
                   width: 35,
-                  height: 35,
+                  height: 35
                 }}
               />
             </IconButton>
@@ -91,7 +90,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
             sx={{
               fontSize: 20,
               color: "text.primary",
-              fontWeight: Fonts.SEMI_BOLD,
+              fontWeight: Fonts.SEMI_BOLD
             }}
           >
             {title}
@@ -103,7 +102,7 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
         {sidebarContent ? (
           <Box
             pr={{
-              lg: props.fullView ? 0 : 8,
+              lg: props.fullView ? 0 : 8
             }}
           >
             <AppSidebar
@@ -122,8 +121,8 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
             flexDirection: "column",
             width: {
               xs: "100%",
-              lg: `calc(100% - ${fullView ? 0 : sidebarContent ? 280 : 0}px)`,
-            },
+              lg: `calc(100% - ${fullView ? 0 : sidebarContent ? 280 : 0}px)`
+            }
           }}
         >
           <Slide direction="left" in mountOnEnter unmountOnExit>
@@ -133,13 +132,12 @@ const AppsContainer: React.FC<AppsContainerProps> = (props) => {
                 display: "flex",
                 flexDirection: "column",
                 position: "relative",
-                ...props.cardStyle,
+                ...props.cardStyle
               }}
             >
               {children}
             </Card>
           </Slide>
-          <AppInfoView />
         </Box>
       </AppContainerWrapper>
     </Box>
