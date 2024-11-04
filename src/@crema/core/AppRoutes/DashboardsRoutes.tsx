@@ -8,7 +8,7 @@ const Dashboard = React.lazy(
 
 export const dashBoardConfigs = [
   {
-    permittedRole: RoutePermittedRole.Guest,
+    permittedRole: [RoutePermittedRole.Guest, RoutePermittedRole.SaleOrders],
     path: "/dashboards/dashboard",
     element: <Box></Box> //<Dashboard />,
   }

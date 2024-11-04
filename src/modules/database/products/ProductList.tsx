@@ -3,6 +3,7 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
+import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import useProducts from "@crema/hooks/products/useProducts";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
@@ -26,7 +27,9 @@ const ProductList = () => {
     loading,
     rawData,
     handleUpdateStatus
-  } = useProducts();
+  } = useProducts({
+    permittedRole: [RoutePermittedRoleWrite.Products]
+  });
   const navigate = useNavigate();
 
   const infoViewContext = useInfoViewActionsContext();

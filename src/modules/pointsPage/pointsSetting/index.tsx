@@ -3,6 +3,7 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
+import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import { getFormattedDate } from "@crema/helpers/DateHelper";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
 import { subCategories } from "@crema/hooks/useInit";
@@ -44,7 +45,8 @@ const PointsSetting = () => {
         status: item?.status || Status.active,
         method: item?.accumulation_method || ""
       };
-    }
+    },
+    permittedRole: [RoutePermittedRoleWrite.PointsMaster]
   });
 
   return (

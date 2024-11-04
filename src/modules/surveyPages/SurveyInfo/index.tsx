@@ -3,6 +3,7 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
+import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
@@ -28,7 +29,9 @@ const SurveyInfo = () => {
     handleSearch,
     handleRemove,
     handleUpdateStatus
-  } = useSurveyInfo();
+  } = useSurveyInfo({
+    permittedRole: [RoutePermittedRoleWrite.Surveys]
+  });
 
   return (
     <AppsContainer title={messages["survey.info.title"] as string}>

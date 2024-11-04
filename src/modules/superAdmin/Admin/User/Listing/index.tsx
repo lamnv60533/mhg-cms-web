@@ -1,5 +1,9 @@
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
+import {
+  RoutePermittedRoleExport,
+  RoutePermittedRoleWrite
+} from "@crema/constants/AppEnums";
 import { useUserList } from "@crema/hooks/superAdmin/useUserList.ts";
 import AdminHeader from "@csm/components/AdminHeader";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
@@ -25,7 +29,9 @@ const Users = () => {
     handleUpdateStatus,
     handleSearch,
     onPageChange
-  } = useUserList();
+  } = useUserList({
+    permittedRole: [RoutePermittedRoleWrite.MasterUser]
+  });
 
   return (
     <Container
@@ -40,6 +46,7 @@ const Users = () => {
         handlePageChange={onPageChange}
         createTitle={null}
         handleSearch={(event) => handleSearch(event.target.value)}
+        permittedRole={[RoutePermittedRoleExport.MasterUser]}
         exportData={{
           name: `${messages["export.name.list"].toString()} ${messages["sidebar.admin.users"].toString()}`,
           tableData: users.map((user) => ({

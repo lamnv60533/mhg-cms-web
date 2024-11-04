@@ -111,8 +111,8 @@ const AppMessageView: React.FC<AppMessageViewProps> = (props) => {
     setOpen(false);
     clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(() => {
-      console.log("clearInfoView");
-    }, 2000);
+      clearInfoView();
+    }, 500);
   };
   useEffect(() => {
     if (message) {

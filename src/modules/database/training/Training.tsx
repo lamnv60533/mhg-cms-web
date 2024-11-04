@@ -2,6 +2,7 @@ import AppAnimate from "@crema/components/AppAnimate";
 import AppLoader from "@crema/components/AppLoader";
 import AppsContainer from "@crema/components/AppsContainer";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
@@ -27,9 +28,10 @@ const Training = () => {
     category,
     handleRemove,
     handleUpdateStatus,
-    handleSearch,
+    handleSearch
   } = useCommonGetList<TrainingItem>({
     url: "/training",
+    permittedRole: [RoutePermittedRoleWrite.Training]
   });
 
   const handleButtonClick = (item: number) => {
@@ -58,7 +60,7 @@ const Training = () => {
                   <BsPlusLg
                     style={{
                       marginRight: 5,
-                      marginTop: 3,
+                      marginTop: 3
                     }}
                   />
                   <Typography lineHeight={1}>
@@ -85,7 +87,7 @@ const Training = () => {
               display: "flex",
               flexWrap: "wrap",
 
-              gap: 10,
+              gap: 10
             }}
           >
             {data?.map((item) => (

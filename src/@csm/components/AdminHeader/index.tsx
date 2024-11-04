@@ -21,6 +21,7 @@ type AdminHeaderProps = {
     name: string;
     tableData: { [x: string]: string }[];
   };
+  permittedRole?: string[] | string;
   isSearch?: boolean;
   handlePageChange: (
     event: React.MouseEvent<HTMLButtonElement> | null,
@@ -33,6 +34,7 @@ type AdminHeaderProps = {
 
 const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
   page,
+  permittedRole,
   pageCount,
   handlePageChange,
   handleSearch,
@@ -90,6 +92,7 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
         >
           {isExport && (
             <ExportTableToExcel
+              permittedRole={permittedRole}
               name={exportData?.name}
               tableData={exportData?.tableData}
             />

@@ -2,6 +2,7 @@ import AppAnimate from "@crema/components/AppAnimate";
 import AppLoader from "@crema/components/AppLoader";
 import AppsContainer from "@crema/components/AppsContainer";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
@@ -32,7 +33,8 @@ const Campaign = () => {
           campaignProcessStatus.value === CampaignProcessStatus.ALL
             ? undefined
             : campaignProcessStatus.value
-      }
+      },
+      permittedRole: [RoutePermittedRoleWrite.Campaign]
     });
 
   const handleButtonClick = (item: string) => {
