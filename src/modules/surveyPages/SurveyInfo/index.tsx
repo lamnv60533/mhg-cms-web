@@ -5,14 +5,13 @@ import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
 import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
-import ButtonRound from "@csm/components/Button/ButtonRound";
+import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { SurveyTable } from "@csm/types/survey/SurveyType";
-import { Hidden, Link, Typography } from "@mui/material";
+import { Hidden, Link } from "@mui/material";
 import dayjs from "dayjs";
-import { BsPlusLg } from "react-icons/bs";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import { useSurveyInfo } from "../../../hooks/survey/useSurveyInfo";
@@ -45,17 +44,10 @@ const SurveyInfo = () => {
           totalProducts={total}
           page={page.value}
           trailingButton={
-            <ButtonRound onClick={() => navigate("/survey-info/create")}>
-              <BsPlusLg
-                style={{
-                  marginRight: 5,
-                  marginTop: 3
-                }}
-              />
-              <Typography lineHeight={1}>
-                {messages["common.addNew"] as string}
-              </Typography>
-            </ButtonRound>
+            <ButtonAdd
+              permittedRole={RoutePermittedRoleWrite.Surveys}
+              onClick={() => navigate("/survey-info/create")}
+            />
           }
         />
       </AppsHeader>
@@ -70,6 +62,7 @@ const SurveyInfo = () => {
             loading={loading}
             tableName="survey"
             tableData={data}
+            permittedRole={RoutePermittedRoleWrite.Surveys}
             isOrderAction
             defaultValue={{
               name: "",

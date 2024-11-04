@@ -45,7 +45,10 @@ const Roles = () => {
         createTitle={null}
         handleSearch={(event) => handleSearch(event.target.value)}
         navigateUrl={ADD_ROLE}
-        permittedRole={[RoutePermittedRoleExport.Role]}
+        permittedRole={[
+          RoutePermittedRoleExport.Role,
+          RoutePermittedRoleWrite.Role
+        ]}
         exportData={{
           name: `${messages["export.name.list"].toString()} ${messages["sidebar.admin.roles"].toString()}`,
           tableData: roles.map((role) => ({
@@ -66,6 +69,7 @@ const Roles = () => {
           tableData={roles}
           isStop={false}
           isOrderAction
+          permittedRole={RoutePermittedRoleWrite.Role}
           handleRemove={(item) => handleRemove(item.id)}
           handleEdit={(_, index) =>
             navigate(EDIT_ROLE, { state: { item: rawData[index] } })

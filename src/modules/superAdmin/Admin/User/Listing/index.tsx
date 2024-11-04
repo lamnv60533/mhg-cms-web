@@ -30,7 +30,10 @@ const Users = () => {
     handleSearch,
     onPageChange
   } = useUserList({
-    permittedRole: [RoutePermittedRoleWrite.MasterUser]
+    permittedRole: [
+      RoutePermittedRoleExport.MasterUser,
+      RoutePermittedRoleWrite.MasterUser
+    ]
   });
 
   return (
@@ -75,6 +78,7 @@ const Users = () => {
           loading={loading}
           tableName="userList"
           tableData={users}
+          permittedRole={RoutePermittedRoleWrite.MasterUser}
           isOrderAction
           handleEdit={(_, index) =>
             navigate(EDIT_USER, { state: { item: rawUsers[index] } })

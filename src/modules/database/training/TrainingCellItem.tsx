@@ -1,3 +1,4 @@
+import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import { mediaSliderConfig } from "@crema/constants/defaultConfig";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import MediaSliderContainer from "@csm/components/Container/MediaSliderContainer";
@@ -15,7 +16,7 @@ import { getThumbnailImg } from "../../../utils/helper";
 const TrainingCellItem = ({
   item,
   onDelete,
-  onActive,
+  onActive
 }: {
   item: TrainingItem;
   onDelete: (id: string) => void;
@@ -38,7 +39,7 @@ const TrainingCellItem = ({
           sx={{
             width: "100%",
             mx: "auto", // Center horizontally
-            overflow: "hidden",
+            overflow: "hidden"
           }}
         >
           <Slider {...mediaSliderConfig}>
@@ -65,7 +66,7 @@ const TrainingCellItem = ({
           sx={{
             display: "-webkit-box",
             WebkitLineClamp: 2,
-            WebkitBoxOrient: "vertical",
+            WebkitBoxOrient: "vertical"
           }}
         >
           {item.name}
@@ -81,7 +82,7 @@ const TrainingCellItem = ({
             display: "-webkit-box",
             WebkitLineClamp: 2,
             overflow: "hidden",
-            WebkitBoxOrient: "vertical",
+            WebkitBoxOrient: "vertical"
           }}
         >
           {item.target}
@@ -103,6 +104,7 @@ const TrainingCellItem = ({
             onEdit={function (): void {
               navigate(`/training/edit`, { state: { selectedProd: item } });
             }}
+            permittedRole={[RoutePermittedRoleWrite.Training]}
             status={item.status}
             onDelete={() => onDelete(item.id)}
             onStop={(value) => onActive(item, value)}

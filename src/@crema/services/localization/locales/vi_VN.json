@@ -986,7 +986,7 @@
   "login.title": "Đăng nhập",
   "login.welcome": "Chào mừng bạn quay lại!!!",
   "login.button": "ĐĂNG NHẬP",
-  "login.username.title": "Tên đăng nhập",
+  "login.username.title": "Email hoặc số điện thoại",
   "login.username.placeholder": "Nhập email hoặc số điện thoại của bạn",
   "login.password.title": "Mật khẩu",
   "login.password.placeholder": "Nhập mật khẩu của bạn",

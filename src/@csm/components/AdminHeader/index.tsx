@@ -2,14 +2,12 @@ import React from "react";
 
 import AppsPagination from "@crema/components/AppsPagination";
 import ExportTableToExcel from "@crema/components/ExportExcel";
-import IntlMessages from "@crema/helpers/IntlMessages.tsx";
-import ButtonRound from "@csm/components/Button/ButtonRound";
 import SearchBar from "@csm/components/SearchBar";
 import { ADD_USER } from "@csm/constants/AppConstant.ts";
 import { Box, BoxProps, Hidden, useMediaQuery, useTheme } from "@mui/material";
-import { BsPlusLg } from "react-icons/bs";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
+import ButtonAdd from "../Button/ButtonAdd";
 
 type AdminHeaderProps = {
   page: number;
@@ -92,25 +90,19 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
         >
           {isExport && (
             <ExportTableToExcel
-              permittedRole={permittedRole}
+              permittedRole={permittedRole?.[0]}
               name={exportData?.name}
               tableData={exportData?.tableData}
             />
           )}
-          <ButtonRound
+          <ButtonAdd
             onClick={() => navigate(navigateUrl)}
             style={{
               marginLeft: "10px"
             }}
-          >
-            <BsPlusLg
-              style={{
-                marginRight: 5,
-                marginTop: 3
-              }}
-            />
-            {matches ? <IntlMessages id="superAdmin.user.create" /> : ""}
-          </ButtonRound>
+            permittedRole={permittedRole?.[1]}
+          />
+
           <Hidden smDown>
             <AppsPagination
               rowsPerPage={10}

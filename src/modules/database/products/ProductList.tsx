@@ -83,6 +83,7 @@ const ProductList = () => {
                 item.status === Status.active ? Status.inactive : Status.active
               );
             }}
+            permittedRole={RoutePermittedRoleWrite.Products}
             defaultValue={{
               name: "",
               SKU: "",

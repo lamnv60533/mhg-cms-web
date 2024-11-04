@@ -6,13 +6,12 @@ import AppTableContainer from "@crema/components/AppTableContainer";
 import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
-import ButtonRound from "@csm/components/Button/ButtonRound";
+import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { GiftTable } from "@csm/types/points/PointGift";
-import { Avatar, Box, Hidden, Link, Typography } from "@mui/material";
-import { BsPlusLg } from "react-icons/bs";
+import { Avatar, Box, Hidden, Link } from "@mui/material";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 
@@ -62,17 +61,10 @@ const GiftSetting = () => {
           totalProducts={total}
           page={0}
           trailingButton={
-            <ButtonRound onClick={() => navigate("/gifts/create")}>
-              <BsPlusLg
-                style={{
-                  marginRight: 5,
-                  marginTop: 3
-                }}
-              />
-              <Typography lineHeight={1}>
-                {messages["common.addNew"] as string}
-              </Typography>
-            </ButtonRound>
+            <ButtonAdd
+              permittedRole={RoutePermittedRoleWrite.GiftRedemption}
+              onClick={() => navigate("/gifts/create")}
+            />
           }
         />
       </AppsHeader>
@@ -86,6 +78,7 @@ const GiftSetting = () => {
           <CoreTable
             loading={loading}
             tableName="gifts"
+            permittedRole={RoutePermittedRoleWrite.GiftRedemption}
             tableData={Array.isArray(giftsData) ? giftsData : []}
             isOrderAction
             handleEdit={(item) => {

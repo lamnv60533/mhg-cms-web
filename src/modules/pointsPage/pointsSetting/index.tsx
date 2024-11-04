@@ -8,13 +8,12 @@ import { getFormattedDate } from "@crema/helpers/DateHelper";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
 import { subCategories } from "@crema/hooks/useInit";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
-import ButtonRound from "@csm/components/Button/ButtonRound";
+import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { PointsTable, PointsTableRequest } from "@csm/types/points/PointGift";
-import { Hidden, Link, Typography } from "@mui/material";
-import { BsPlusLg } from "react-icons/bs";
+import { Hidden, Link } from "@mui/material";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 
@@ -61,17 +60,10 @@ const PointsSetting = () => {
           totalProducts={total}
           page={0}
           trailingButton={
-            <ButtonRound onClick={() => navigate("/points/create")}>
-              <BsPlusLg
-                style={{
-                  marginRight: 5,
-                  marginTop: 3
-                }}
-              />
-              <Typography lineHeight={1}>
-                {messages["common.addNew"] as string}
-              </Typography>
-            </ButtonRound>
+            <ButtonAdd
+              permittedRole={RoutePermittedRoleWrite.PointsMaster}
+              onClick={() => navigate("/points/create")}
+            />
           }
         />
       </AppsHeader>
@@ -84,6 +76,7 @@ const PointsSetting = () => {
         <AppTableContainer>
           <CoreTable
             loading={loading}
+            permittedRole={RoutePermittedRoleWrite.PointsMaster}
             tableName="points"
             tableData={Array.isArray(pointsData) ? pointsData : []}
             isOrderAction
