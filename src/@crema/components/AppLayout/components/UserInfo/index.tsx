@@ -19,7 +19,6 @@ const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
   const { logout } = useAuthMethod();
   const { user } = useAuthUser();
   const navigate = useNavigate();
-  console.log("user", user);
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 

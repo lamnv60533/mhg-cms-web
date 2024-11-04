@@ -1,23 +1,23 @@
-import React from "react";
-import { useIntl } from "react-intl";
-import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import AppLoader from "@crema/components/AppLoader";
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
-import Box from "@mui/material/Box";
+import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppSearchBar from "@crema/components/AppSearchBar";
-import { CSMSwitch } from "@csm/components/CSMSwitch";
-import { useRoleAdd } from "@crema/hooks/superAdmin/useRoleAdd.ts";
+import TableHeader from "@crema/components/AppTable/TableHeader.tsx";
 import { Fonts } from "@crema/constants/AppEnums.ts";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import { useRoleAdd } from "@crema/hooks/superAdmin/useRoleAdd.ts";
 import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
-import { useFieldArray, Controller } from "react-hook-form";
+import { CSMSwitch } from "@csm/components/CSMSwitch";
+import { ScreenNameMap } from "@csm/constants/AppEnums.ts";
+import UIInput from "@csm/form-components/UIInput";
+import { TableCell, TableHead, styled } from "@mui/material";
+import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
-import { TableHead, TableCell, styled } from "@mui/material";
-import TableHeader from "@crema/components/AppTable/TableHeader.tsx";
 import TableBody from "@mui/material/TableBody";
 import TableRow from "@mui/material/TableRow";
-import AppLoader from "@crema/components/AppLoader";
-import UIInput from "@csm/form-components/UIInput";
-import { ScreenNameMap } from "@csm/constants/AppEnums.ts";
+import React from "react";
+import { Controller, useFieldArray } from "react-hook-form";
+import { useIntl } from "react-intl";
 
 const StyledTableCell = styled(TableCell)(() => ({
   fontSize: 14,
@@ -198,43 +198,7 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
                         </StyledTableCell>
                       )}
                     />
-                    <Controller
-                      name={`dashboard.${index}.description`}
-                      control={methods.control}
-                      render={({ field, fieldState }) => (
-                        <StyledTableCell>
-                          <UIInput
-                            field={field}
-                            fieldState={fieldState}
-                            label=""
-                            placeholder={
-                              messages[
-                                "table.roleList.roleDescription"
-                              ] as string
-                            }
-                          />
-                        </StyledTableCell>
-                      )}
-                    />
-                    <Controller
-                      name={`dashboard.${index}.permission.read`}
-                      control={methods.control}
-                      render={({ field }) => (
-                        <StyledTableCell>
-                          <Box
-                            display="flex"
-                            justifyContent="space-between"
-                            fontSize={{ sm: "14px" }}
-                          >
-                            <CSMSwitch
-                              {...label}
-                              {...field}
-                              checked={field.value}
-                            />
-                          </Box>
-                        </StyledTableCell>
-                      )}
-                    />
+
                     <Controller
                       name={`dashboard.${index}.permission.write`}
                       control={methods.control}

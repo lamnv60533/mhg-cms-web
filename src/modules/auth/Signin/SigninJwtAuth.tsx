@@ -19,7 +19,7 @@ const SigninJwtAuth = () => {
 
   const methods = useForm({
     defaultValues: {
-      email: "crema.demo@gmail.com",
+      emailOrPhoneNumber: "crema.demo@gmail.com",
       password: "Pass@1!@all"
     }
   });
@@ -30,7 +30,7 @@ const SigninJwtAuth = () => {
 
   const onSubmit = (data: any) => {
     signInUser({
-      email: data.email,
+      email: data.emailOrPhoneNumber,
       password: data.password
     });
   };
@@ -58,12 +58,12 @@ const SigninJwtAuth = () => {
               bgcolor={"#fff"}
             >
               <Controller
-                name="email"
+                name="emailOrPhoneNumber"
                 control={methods.control}
                 rules={{
                   required: String(messages["validation.emailRequired"]),
                   pattern: {
-                    value: /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/,
+                    value: /^(?:\d{10}|[\w-.]+@([\w-]+\.)+[\w-]{2,4})$/i,
                     message: String(messages["validation.emailFormat"])
                   }
                 }}
