@@ -9,7 +9,7 @@ import { v4 as uuidv4 } from "uuid";
 import { defaultSurveyInfo } from "../../utils/constant";
 
 interface Survey {
-  id: string;
+  id?: string;
   question: string;
   type: string;
   isRequired: boolean;
@@ -26,7 +26,7 @@ const surveyTemplate: Omit<Survey, "id"> = {
   isRequired: true,
   isOther: false,
   answers: [answerTemplate],
-  isNew: true,
+  isNew: true
 };
 
 const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
@@ -38,8 +38,8 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       describe: valueSurveys.describe,
       note: valueSurveys.note,
       status: valueSurveys.status,
-      typeSurvey: valueSurveys.typeSurvey,
-    },
+      typeSurvey: valueSurveys.typeSurvey
+    }
   });
 
   const questionDefault = valueSurveys.question_ids.map((question) => ({
@@ -49,12 +49,12 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
     answers: question.answers.includes("khác")
       ? question.answers.slice(0, -1)
       : question.answers,
-    isRequired: question.is_required,
-    isOther: question.answers.includes("khác"),
+    isRequired: question.required,
+    isOther: question.answers.includes("khác")
   }));
 
   const [surveyData, setSurveyData] = useState<Survey[]>(
-    isEdit ? questionDefault : [{ ...surveyTemplate, id: uuidv4() }]
+    isEdit ? questionDefault : [{ ...surveyTemplate }]
   );
 
   const handleBack = () => {
@@ -76,7 +76,9 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       ...survey,
       type: value as string,
       isOther: noChoice ? false : survey.isOther,
-      answers: noChoice ? [QuestionEnum["GET_PICTURE"] ? "1" : ""] : [...survey.answers],
+      answers: noChoice
+        ? [QuestionEnum["GET_PICTURE"] ? "1" : ""]
+        : [...survey.answers]
     }));
   };
 
@@ -95,7 +97,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
   ) => {
     updateSurvey(id, (survey) => ({
       ...survey,
-      question: event.target.value,
+      question: event.target.value
     }));
   };
 
@@ -118,21 +120,21 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
   const handleRequired = ({ id, value }: { id: string; value: boolean }) => {
     updateSurvey(id, (survey) => ({
       ...survey,
-      isRequired: value,
+      isRequired: value
     }));
   };
 
   const handleAddAnswer = (id: string) => {
     updateSurvey(id, (survey) => ({
       ...survey,
-      answers: [...survey.answers, answerTemplate],
+      answers: [...survey.answers, answerTemplate]
     }));
   };
 
   const handleUpdateOtherAnswer = (id: string, value = true) => {
     updateSurvey(id, (survey) => ({
       ...survey,
-      isOther: value,
+      isOther: value
     }));
   };
 
@@ -146,14 +148,14 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       ...survey,
       answers: survey.answers.map((answer, index) =>
         index === answerId ? value : answer
-      ),
+      )
     }));
   };
 
   const handleDeleteAnswer = (id: string, answerId: number) => {
     updateSurvey(id, (survey) => ({
       ...survey,
-      answers: survey.answers.filter((_, index) => index !== answerId),
+      answers: survey.answers.filter((_, index) => index !== answerId)
     }));
   };
 
@@ -168,9 +170,9 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
         name: survey.question,
         type: survey.type,
         answers: answers,
-        is_required: survey.isRequired,
+        required: survey.isRequired,
         correct_answers: [""],
-        point: 0,
+        point: 0
       };
     };
 
@@ -181,7 +183,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       note: data.note,
       status: data.status,
       kind_survey: { id: data.typeSurvey },
-      questionIds: surveyData.map(formatSurvey),
+      questionIds: surveyData.map(formatSurvey)
     };
 
     await postDataApi("surveys", infoViewActionsContext, totalData);
@@ -203,7 +205,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
     handleDeleteAnswer,
     handleRequired,
     handleDeleteQuestion,
-    handleCopyQuestion,
+    handleCopyQuestion
   };
 };
 

@@ -1,4 +1,7 @@
-import { RoutePermittedRole } from "@crema/constants/AppEnums";
+import {
+  RoutePermittedRole,
+  RoutePermittedRoleWrite
+} from "@crema/constants/AppEnums";
 import React from "react";
 
 const PointsCreate = React.lazy(
@@ -19,17 +22,17 @@ const GiftsCreate = React.lazy(
 
 export const pointsPagesConfigs = [
   {
-    permittedRole: RoutePermittedRole.Points,
+    permittedRole: RoutePermittedRole.PointsMaster,
     path: "/points/create",
     element: <PointsCreate isEdit={false} />
   },
   {
-    permittedRole: RoutePermittedRole.Points,
+    permittedRole: RoutePermittedRoleWrite.PointsMaster,
     path: "/points/edit",
     element: <PointsCreate isEdit={true} />
   },
   {
-    permittedRole: RoutePermittedRole.Points,
+    permittedRole: RoutePermittedRoleWrite.PointsMaster,
     path: "/points",
     element: <PointsSetting />
   },
@@ -39,12 +42,12 @@ export const pointsPagesConfigs = [
     element: <GiftsSetting />
   },
   {
-    permittedRole: RoutePermittedRole.GiftRedemption,
+    permittedRole: RoutePermittedRoleWrite.GiftRedemption,
     path: "/gifts/create",
     element: <GiftsCreate isEdit={false} />
   },
   {
-    permittedRole: RoutePermittedRole.GiftRedemption,
+    permittedRole: RoutePermittedRoleWrite.GiftRedemption,
     path: "/gifts/edit/",
     element: <GiftsCreate isEdit={true} />
   }

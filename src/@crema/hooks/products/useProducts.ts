@@ -2,11 +2,11 @@ import { ProductDataInterface } from "@crema/types/models/products/Products";
 import { ProductItem } from "@csm/constants/AppInterfaces";
 import useCommonGetList from "../useCommonGetList";
 
-interface ProductsResponse {
-  data?: { items: ProductItem[]; total: number };
-  statusCode?: number;
-}
-const useProducts = () => {
+const useProducts = ({
+  permittedRole
+}: {
+  permittedRole?: string[] | string;
+} = {}) => {
   const { data: orderData, ...props } = useCommonGetList<
     ProductItem,
     ProductDataInterface
@@ -27,7 +27,8 @@ const useProducts = () => {
         unit: item.usage_unit_id_text,
         stockNumber: item.quantity_instock.formatWithCommas()
       };
-    }
+    },
+    permittedRole
   });
 
   return {

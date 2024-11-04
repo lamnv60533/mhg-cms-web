@@ -3,18 +3,20 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
+import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import useUnit from "@crema/hooks/products/useUnit";
-import ButtonRound from "@csm/components/Button/ButtonRound";
+import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
-import { Hidden, Link, Typography } from "@mui/material";
-import { BsPlusLg } from "react-icons/bs";
+import { Hidden, Link } from "@mui/material";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 
 const ProductUnits = () => {
   const { messages } = useIntl();
-  const { data, handleSearch, page, total, loading, handleRemove } = useUnit();
+  const { data, handleSearch, page, total, loading, handleRemove } = useUnit({
+    permittedRole: [RoutePermittedRoleWrite.Unit]
+  });
   const navigate = useNavigate();
   return (
     <AppsContainer title={messages["sidebar.data.unitsInfo"] as string}>
@@ -28,17 +30,10 @@ const ProductUnits = () => {
           totalProducts={total}
           page={page.value}
           trailingButton={
-            <ButtonRound onClick={() => navigate("/products/unit/add")}>
-              <BsPlusLg
-                style={{
-                  marginRight: 5,
-                  marginTop: 3
-                }}
-              />
-              <Typography lineHeight={1}>
-                {messages["common.addNew"] as string}
-              </Typography>
-            </ButtonRound>
+            <ButtonAdd
+              permittedRole={RoutePermittedRoleWrite.Unit}
+              onClick={() => navigate("/products/unit/add")}
+            />
           }
         />
       </AppsHeader>
@@ -58,6 +53,7 @@ const ProductUnits = () => {
               code: "",
               description: ""
             }}
+            permittedRole={RoutePermittedRoleWrite.Unit}
             isOrderAction
             isStop={false}
             handleEdit={(item) => {

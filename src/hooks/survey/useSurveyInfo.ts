@@ -1,6 +1,10 @@
 import useCommonGetList from "@crema/hooks/useCommonGetList";
 
-export const useSurveyInfo = () => {
+export const useSurveyInfo = ({
+  permittedRole
+}: {
+  permittedRole?: string[] | string;
+} = {}) => {
   const { data: surveyData, ...props } = useCommonGetList<any>({
     url: "/surveys",
     mapData: (item) => {
@@ -15,7 +19,8 @@ export const useSurveyInfo = () => {
         typeSurvey: item.kind_surveyId || {},
         kind_survey: item.kind_survey || {}
       };
-    }
+    },
+    permittedRole
   });
 
   return {

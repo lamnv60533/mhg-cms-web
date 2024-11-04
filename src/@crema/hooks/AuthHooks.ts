@@ -1,7 +1,7 @@
 import { getUserFromJwtAuth } from "@crema/helpers/AuthHelper";
 import {
   useJWTAuth,
-  useJWTAuthActions,
+  useJWTAuthActions
 } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 
 export const useAuthUser = () => {
@@ -9,7 +9,7 @@ export const useAuthUser = () => {
   return {
     isLoading,
     isAuthenticated,
-    user: getUserFromJwtAuth(user),
+    user: getUserFromJwtAuth(user)
   };
 };
 
@@ -19,6 +19,6 @@ export const useAuthMethod = () => {
   return {
     logInWithEmailAndPassword: signInUser,
     registerUserWithEmailAndPassword: signUpUser,
-    logout,
+    logout
   };
 };

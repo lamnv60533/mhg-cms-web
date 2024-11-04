@@ -1,16 +1,21 @@
 import { QuestionEnum } from "@csm/constants/AppEnums";
-import { Box, MenuItem, SelectChangeEvent, Button } from "@mui/material";
+import { Box, MenuItem, SelectChangeEvent } from "@mui/material";
+import { useCallback, useMemo } from "react";
 import {
   DragDropContext,
-  Droppable,
-  Draggable
+  Draggable,
+  Droppable
 } from "react-beautiful-dnd-next";
+import { DndProvider } from "react-dnd";
+import { HTML5Backend } from "react-dnd-html5-backend";
+import { HiOutlineDotsHorizontal } from "react-icons/hi";
+import DraggableAnswer from "./DraggableAnswer";
 import {
+  FormContainerStyle,
   SurveyHead,
   SurveyList,
   SurveySelect,
-  SurveyTitle,
-  FormContainerStyle
+  SurveyTitle
 } from "./Survey.styles";
 import SurveyAnswer from "./SurveyAnswer";
 import SurveyCheckbox from "./SurveyCheckbox";
@@ -18,16 +23,11 @@ import SurveyFooter from "./SurveyFooter";
 import SurveyImg from "./SurveyImg";
 import SurveyOther from "./SurveyOther";
 import SurveyRadio from "./SurveyRadio";
-import DraggableAnswer from "./DraggableAnswer";
 import AnswerIcon from "/src/assets/icon/answer_icon.svg";
 import CameraIcon from "/src/assets/icon/camera_icon.svg";
 import CheckBoxIcon from "/src/assets/icon/checkbox_icon.svg";
-import RadioIcon from "/src/assets/icon/radio_icon.svg";
-import { useCallback, useMemo, useState } from "react";
-import { HiOutlineDotsHorizontal } from "react-icons/hi";
 import DragIcon from "/src/assets/icon/drag.svg";
-import { DndProvider } from "react-dnd";
-import { HTML5Backend } from "react-dnd-html5-backend";
+import RadioIcon from "/src/assets/icon/radio_icon.svg";
 
 const optionSelect = [
   {
@@ -157,7 +157,11 @@ const FormContainer = (props) => {
 
   const renderedItems = useMemo(() => {
     return surveyData.map((survey, index) => (
-      <Draggable key={survey.id} draggableId={survey.id} index={index}>
+      <Draggable
+        key={survey.id}
+        draggableId={survey.id ?? "survey" + index}
+        index={index}
+      >
         {(provided, snapshot) => (
           <Box ref={provided.innerRef} {...provided.draggableProps}>
             <FormContainerStyle>
@@ -276,6 +280,7 @@ const FormContainer = (props) => {
                 )}
               </Box>
               <SurveyFooter
+                isRequired={survey.isRequired}
                 onAddQuestion={() => handleAddQuestion(index)}
                 onCopy={() => handleCopyQuestion(survey.id, index)}
                 onDelete={() => handleDeleteQuestion(survey.id)}

@@ -1,8 +1,12 @@
-import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
 import { getFormattedDate } from "@crema/helpers/DateHelper.ts";
+import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
 import { RoleDataType, RoleDataTypeInterface } from "@csm/types/UserApp.ts";
 
-export const useRoleList = () => {
+export const useRoleList = ({
+  permittedRole
+}: {
+  permittedRole?: string[] | string;
+} = {}) => {
   const {
     loading,
     data: roles,
@@ -21,7 +25,8 @@ export const useRoleList = () => {
         creator: item.created_by,
         creationDate: getFormattedDate(item.created_at, "DD/MM/YYYY")
       };
-    }
+    },
+    permittedRole
   });
 
   const onPageChange = (_, value: number) => {

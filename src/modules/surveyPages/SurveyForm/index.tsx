@@ -17,9 +17,10 @@ import FormContainer from "../components/FormContainer";
 
 interface SurveyFormProps {
   isEdit?: boolean;
+  permittedRole?: string[] | string;
 }
 
-const SurveyForm = ({ isEdit }: SurveyFormProps) => {
+const SurveyForm = ({ isEdit, permittedRole }: SurveyFormProps) => {
   const { data: surveyKind } = useCommonGetList<SurveyTable, SurveyTable>({
     url: "/kind-survey",
     mapData: (item) => {
@@ -28,7 +29,8 @@ const SurveyForm = ({ isEdit }: SurveyFormProps) => {
         name: item.name,
         status: item.status
       };
-    }
+    },
+    permittedRole
   });
 
   const optionSurveyKind = useMemo(() => {

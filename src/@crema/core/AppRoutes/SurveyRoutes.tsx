@@ -1,4 +1,7 @@
-import { RoutePermittedRole } from "@crema/constants/AppEnums";
+import {
+  RoutePermittedRole,
+  RoutePermittedRoleWrite
+} from "@crema/constants/AppEnums";
 import React from "react";
 
 const SurveyForm = React.lazy(
@@ -24,27 +27,27 @@ export const surveyPagesConfigs = [
     element: <SurveyInfo />
   },
   {
-    permittedRole: RoutePermittedRole.Surveys,
+    permittedRole: RoutePermittedRoleWrite.Surveys,
     path: "/survey-info/create",
     element: <SurveyForm isEdit={false} />
   },
   {
-    permittedRole: RoutePermittedRole.Surveys,
+    permittedRole: RoutePermittedRoleWrite.Surveys,
     path: "/survey-info/edit",
     element: <SurveyForm isEdit />
   },
   {
-    permittedRole: RoutePermittedRole.Surveys,
+    permittedRole: RoutePermittedRole.KindSurvey,
     path: "/survey-type",
     element: <SurveyType />
   },
   {
-    permittedRole: RoutePermittedRole.Surveys,
+    permittedRole: RoutePermittedRoleWrite.KindSurvey,
     path: "/survey-type/create",
     element: <SurveyTypeCreate isEdit={false} />
   },
   {
-    permittedRole: RoutePermittedRole.Surveys,
+    permittedRole: RoutePermittedRoleWrite.KindSurvey,
     path: "/survey-type/edit",
     element: <SurveyTypeCreate isEdit />
   }
