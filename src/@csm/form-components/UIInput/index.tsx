@@ -5,6 +5,7 @@ import { Box, InputProps, styled } from "@mui/material";
 import { useState } from "react";
 import { FieldError } from "react-hook-form";
 import { Label } from "../UI.styles";
+import { SxProps } from "@mui/system";
 
 interface UIInputProps {
   label: string;
@@ -50,8 +51,9 @@ const UIInput = ({
   isAsterisk,
   disabled,
   isNumber,
-  isPassword = false
-}: UIInputProps) => {
+  isPassword = false,
+  ...rest
+}: UIInputProps & SxProps) => {
   const [showPassword, setShowPassword] = useState(false);
 
   const togglePasswordVisibility = () => {
@@ -59,7 +61,7 @@ const UIInput = ({
   };
 
   return (
-    <Box>
+    <Box sx={{ ...rest }}>
       <Label>
         {label}
         {isAsterisk && (

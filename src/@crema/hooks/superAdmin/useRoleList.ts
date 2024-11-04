@@ -8,6 +8,7 @@ export const useRoleList = () => {
     data: roles,
     total: roleCount,
     page,
+    rawData,
     handleRemove,
     handleSearch
   } = useCommonGetList<RoleDataType, RoleDataTypeInterface>({
@@ -32,6 +33,7 @@ export const useRoleList = () => {
     roleCount,
     page,
     loading,
+    rawData,
     handleRemove,
     handleSearch,
     onPageChange
