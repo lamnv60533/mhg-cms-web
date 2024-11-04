@@ -213,6 +213,17 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                 />
                 <Controller
                   name="link_thumbnail"
+                  rules={{
+                    validate: (value) => {
+                      if (!value) return true;
+                      //must be a valid image URL
+                      if (!value.match(/\.(jpeg|jpg|gif|png)$/)) {
+                        return "Link ảnh không hợp lệ";
+                      }
+
+                      return true;
+                    }
+                  }}
                   control={control}
                   render={({ field, fieldState }) => (
                     <UIInput
