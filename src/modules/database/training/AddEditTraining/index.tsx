@@ -240,7 +240,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                     validate: (value) => {
                       if (
                         !value.match(
-                          /^(https?\:\/\/)?(www\.)?(youtube\.com|youtu\.?be)\/.+$/
+                          /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.?be)\/.+$/
                         )
                       ) {
                         return "Link video không hợp lệ";

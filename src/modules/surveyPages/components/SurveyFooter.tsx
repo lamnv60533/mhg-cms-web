@@ -1,21 +1,24 @@
-import AddIcon from "@mui/icons-material/Add"
-import ContentCopyIcon from "@mui/icons-material/ContentCopy"
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline"
-import { Box, FormControlLabel, FormGroup, Switch } from "@mui/material"
+import AddIcon from "@mui/icons-material/Add";
+import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import { Box, FormControlLabel, FormGroup, Switch } from "@mui/material";
 
 interface SurveyFooterProps {
-  onDelete: () => void
-  onCopy: () => void
-  onAddQuestion: () => void
-  onRequired: (value: boolean) => void
+  onDelete: () => void;
+  onCopy: () => void;
+  onAddQuestion: () => void;
+  onRequired: (value: boolean) => void;
+  isRequired: boolean;
 }
 
 const SurveyFooter = ({
+  isRequired,
   onDelete,
   onCopy,
   onAddQuestion,
   onRequired
 }: SurveyFooterProps) => {
+
   return (
     <Box
       sx={{
@@ -23,7 +26,7 @@ const SurveyFooter = ({
         justifyContent: "flex-end",
         alignItems: "center",
         gap: "10px",
-        mt: "20px",
+        mt: "20px"
       }}
     >
       <Box
@@ -32,7 +35,7 @@ const SurveyFooter = ({
           alignItems: "center",
           gap: "20px",
           paddingRight: "20px",
-          borderRight: "1px solid #e0e0e0",
+          borderRight: "1px solid #e0e0e0"
         }}
       >
         <AddIcon
@@ -51,21 +54,22 @@ const SurveyFooter = ({
       <FormGroup>
         <FormControlLabel
           onChange={(e) => {
-            onRequired((e.target as HTMLInputElement).checked)
+            onRequired((e.target as HTMLInputElement).checked);
           }}
-          control={<Switch defaultChecked />}
+          name="isRequired"
+          control={<Switch checked={isRequired} />}
           labelPlacement="start"
           label="Required"
           sx={{
             color: "#9F9A9A",
             "& .MuiFormControlLabel-label": {
-              color: "#9F9A9A",
-            },
+              color: "#9F9A9A"
+            }
           }}
         />
       </FormGroup>
     </Box>
-  )
-}
+  );
+};
 
-export default SurveyFooter
+export default SurveyFooter;
