@@ -1,30 +1,33 @@
-import { RoutePermittedRole } from "@crema/constants/AppEnums"
-import React from "react"
+import {
+  RoutePermittedRole,
+  RoutePermittedRoleWrite
+} from "@crema/constants/AppEnums";
+import React from "react";
 
 const BankInfo = React.lazy(
   () => import("../../../modules/settingPages/BankInfo")
-)
+);
 const BankInfoCreate = React.lazy(
   () => import("../../../modules/settingPages/BankInfoCreate")
-)
+);
 const IndustryPage = React.lazy(
   () => import("../../../modules/settingPages/IndustryPage")
-)
+);
 
 export const settingPagesConfigs = [
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Bank,
     path: "/bank-info",
-    element: <BankInfo />,
+    element: <BankInfo />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRoleWrite.Bank,
     path: "/bank-info/create",
-    element: <BankInfoCreate />,
+    element: <BankInfoCreate />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRoleWrite.SubCategory,
     path: "/industry",
-    element: <IndustryPage />,
-  },
-]
+    element: <IndustryPage />
+  }
+];

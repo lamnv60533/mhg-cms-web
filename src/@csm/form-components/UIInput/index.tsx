@@ -2,6 +2,7 @@ import defaultConfig from "@crema/constants/defaultConfig";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { Box, InputProps, styled } from "@mui/material";
+import { SxProps } from "@mui/system";
 import { useState } from "react";
 import { FieldError } from "react-hook-form";
 import { Label } from "../UI.styles";
@@ -50,8 +51,9 @@ const UIInput = ({
   isAsterisk,
   disabled,
   isNumber,
-  isPassword = false
-}: UIInputProps) => {
+  isPassword = false,
+  ...rest
+}: UIInputProps & SxProps) => {
   const [showPassword, setShowPassword] = useState(false);
 
   const togglePasswordVisibility = () => {
@@ -59,7 +61,7 @@ const UIInput = ({
   };
 
   return (
-    <Box>
+    <Box sx={{ ...rest }}>
       <Label>
         {label}
         {isAsterisk && (
@@ -78,7 +80,7 @@ const UIInput = ({
             if (isNumber) {
               e.target.value = Number(
                 e.target.value.replace(/\D/g, "")
-              ).toLocaleString();
+              ).formatWithCommas();
             }
             field.onChange(e);
           }}

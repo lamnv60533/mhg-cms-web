@@ -1,3 +1,4 @@
+import AppInfoView from "@crema/components/AppInfoView";
 import { LayoutType } from "@crema/constants/AppEnums";
 import { useLayoutContext } from "@crema/context/AppContextProvider/LayoutContextProvider";
 import { RouterConfigData } from "@crema/types/models/Apps";
@@ -30,14 +31,14 @@ const DefaultLayout = ({ routes, routesConfig }: Props) => {
     <DefaultLayoutContainer
       className={clsx({
         boxedLayout: layoutType === LayoutType.BOXED,
-        framedLayout: layoutType === LayoutType.FRAMED,
+        framedLayout: layoutType === LayoutType.FRAMED
       })}
     >
       <DefaultLayoutWrapper
         className={clsx("defaultLayoutWrapper", {
           appMainFooter: footer && footerType === "fluid",
           appMainFixedFooter: footer && footerType === "fixed",
-          appMainFixedHeader: headerType === "fixed",
+          appMainFixedHeader: headerType === "fixed"
         })}
       >
         <AppSidebar
@@ -49,6 +50,7 @@ const DefaultLayout = ({ routes, routesConfig }: Props) => {
         <MainContent>
           <AppHeader toggleNavCollapsed={toggleNavCollapsed} />
           <AppContentView routes={routes} />
+          <AppInfoView />
         </MainContent>
       </DefaultLayoutWrapper>
     </DefaultLayoutContainer>

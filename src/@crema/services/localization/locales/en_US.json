@@ -1118,5 +1118,19 @@
   "imageUpload.remove": "Remove Image",
   "export.name.list": "List",
   "product.unitName": "Unit name",
-  "product.unitCode": "Unit code"
+  "product.unitCode": "Unit code",
+  "notification-user-config": "Notification User-Config",
+  "permission": "Permission",
+  "points-histories": "Points Histories",
+  "points-master": "Points Master",
+  "questions": "Questions",
+  "ranking": "Ranking",
+  "ranking-master": "Ranking Master",
+  "role-group": "Role Group",
+  "sale-orders": "Sale Orders",
+  "sale-order-product-mappings": "Sale Order Product Mappings",
+  "surveys": "Surveys",
+  "tenant": "Tenant",
+  "users": "Users",
+  "master-user": "Master User"
 }

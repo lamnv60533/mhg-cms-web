@@ -3,7 +3,11 @@ import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
 import { UserDataType, UserDataTypeInterface } from "@csm/types/UserApp.ts";
 import { useSignal } from "@preact/signals-react";
 
-export const useUserList = () => {
+export const useUserList = ({
+  permittedRole
+}: {
+  permittedRole?: string[] | string;
+} = {}) => {
   const email = useSignal<string>();
   const {
     loading,
@@ -31,7 +35,8 @@ export const useUserList = () => {
         creator: item.created_by,
         creationDate: getFormattedDate(item.created_at, "DD/MM/YYYY")
       };
-    }
+    },
+    permittedRole
   });
 
   const onPageChange = (event: any, value: number) => {

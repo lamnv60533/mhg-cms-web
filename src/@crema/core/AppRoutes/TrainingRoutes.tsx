@@ -1,4 +1,7 @@
-import { RoutePermittedRole } from "@crema/constants/AppEnums";
+import {
+  RoutePermittedRole,
+  RoutePermittedRoleWrite
+} from "@crema/constants/AppEnums";
 import React from "react";
 
 const Training = React.lazy(
@@ -10,18 +13,18 @@ const AddEditTraining = React.lazy(
 
 export const trainingConfigs = [
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Training,
     path: "/training",
-    element: <Training />,
+    element: <Training />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRoleWrite.Training,
     path: "/training/add",
-    element: <AddEditTraining isAddNew />,
+    element: <AddEditTraining isAddNew />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRoleWrite.Training,
     path: "/training/edit",
-    element: <AddEditTraining isAddNew={false} />,
-  },
+    element: <AddEditTraining isAddNew={false} />
+  }
 ];

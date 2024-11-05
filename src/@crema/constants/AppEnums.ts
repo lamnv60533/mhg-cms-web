@@ -1,22 +1,22 @@
 export enum ThemeStyle {
   MODERN = "modern",
-  STANDARD = "standard",
+  STANDARD = "standard"
 }
 
 export enum ThemeStyleRadius {
   MODERN = 30,
-  STANDARD = 16,
+  STANDARD = 16
 }
 
 export enum ThemeMode {
   LIGHT = "light",
-  DARK = "dark",
+  DARK = "dark"
 }
 
 export enum LayoutType {
   FULL_WIDTH = "full-width",
   BOXED = "boxed",
-  FRAMED = "framed",
+  FRAMED = "framed"
 }
 
 export enum MenuStyle {
@@ -24,12 +24,12 @@ export enum MenuStyle {
   STANDARD = "standard",
   ROUNDED = "rounded",
   ROUNDED_REVERSE = "rounded-reverse",
-  CURVED_MENU = "curved-menu",
+  CURVED_MENU = "curved-menu"
 }
 
 export enum LayoutDirection {
   RTL = "rtl",
-  LTR = "ltr",
+  LTR = "ltr"
 }
 
 export enum NavStyle {
@@ -43,17 +43,17 @@ export enum NavStyle {
   HEADER_USER_MINI = "user-mini-header",
   H_DEFAULT = "h-default",
   HOR_HEADER_FIXED = "hor-header-fixed",
-  HOR_DARK_LAYOUT = "hor-dark-layout",
+  HOR_DARK_LAYOUT = "hor-dark-layout"
 }
 
 export enum FooterType {
   FIXED = "fixed",
-  FLUID = "fluid",
+  FLUID = "fluid"
 }
 
 export enum HeaderType {
   FLUID = "fluid",
-  FIXED = "fixed",
+  FIXED = "fixed"
 }
 
 export enum RouteTransition {
@@ -61,7 +61,7 @@ export enum RouteTransition {
   SLIDE_LEFT = "slideLeft",
   SLIDE_RIGHT = "slideRight",
   SLIDE_UP = "slideUp",
-  SLIDE_DOWN = "slideDown",
+  SLIDE_DOWN = "slideDown"
 }
 
 export enum Fonts {
@@ -69,26 +69,115 @@ export enum Fonts {
   REGULAR = "400",
   MEDIUM = "500",
   SEMI_BOLD = "600",
-  BOLD = "700",
+  BOLD = "700"
 }
 
 export enum AuthType {
   FIREBASE = "firebase",
   AWS_COGNITO = "aws_cognito",
   AUTH0 = "auth0",
-  JWT_AUTH = "jwt_auth",
+  JWT_AUTH = "jwt_auth"
 }
 
 export enum MessageType {
   MEDIA = 1,
-  TEXT = 2,
+  TEXT = 2
 }
 
 export enum RoutePermittedRole {
-  Admin = "admin",
-  User = "user",
+  Guest = "guest",
+  Campaign = "campaigns-read",
+  Bank = "banks-read",
+  AddressBook = "address-book-read",
+  GiftRedemption = "gift-redemption-read",
+  Category = "category-read",
+  Customer = "customer-read",
+  Image = "image-read",
+  KindSurvey = "kind-survey-read",
+  MasterUser = "master-user-read",
+  NotificationMaster = "notification-master-read",
+  NotificationUserConfig = "notification-user-config-read",
+  Permission = "permission-read",
+  Points = "points-read",
+  PointsHistories = "points-histories-read",
+  PointsMaster = "points-master-read",
+  Products = "products-read",
+  Questions = "questions-read",
+  RankingMaster = "ranking-master-read",
+  Role = "role-read",
+  RoleGroup = "role-group-read",
+  SaleOrders = "sale-orders-read",
+  SaleOrderProductMappings = "sale-order-product-mappings-read",
+  SubCategory = "sub-category-read",
+  Surveys = "surveys-read",
+  Tenant = "tenant-read",
+  Training = "training-read",
+  Unit = "unit-read",
+  Users = "users-read"
+}
+
+export enum RoutePermittedRoleWrite {
+  Campaign = "campaigns-write",
+  Bank = "banks-write",
+  AddressBook = "address-book-write",
+  GiftRedemption = "gift-redemption-write",
+  Category = "category-write",
+  Customer = "customer-write",
+  Image = "image-write",
+  KindSurvey = "kind-survey-write",
+  MasterUser = "master-user-write",
+  NotificationMaster = "notification-master-write",
+  NotificationUserConfig = "notification-user-config-write",
+  Permission = "permission-write",
+  Points = "points-write",
+  PointsHistories = "points-histories-write",
+  PointsMaster = "points-master-write",
+  Products = "products-write",
+  Questions = "questions-write",
+  RankingMaster = "ranking-master-write",
+  Role = "role-write",
+  RoleGroup = "role-group-write",
+  SaleOrders = "sale-orders-write",
+  SaleOrderProductMappings = "sale-order-product-mappings-write",
+  SubCategory = "sub-category-write",
+  Surveys = "surveys-write",
+  Tenant = "tenant-write",
+  Training = "training-write",
+  Unit = "unit-write",
+  Users = "users-write"
+}
+
+export enum RoutePermittedRoleExport {
+  Campaign = "campaigns-export",
+  Bank = "banks-export",
+  AddressBook = "address-book-export",
+  GiftRedemption = "gift-redemption-export",
+  Category = "category-export",
+  Customer = "customer-export",
+  Image = "image-export",
+  KindSurvey = "kind-survey-export",
+  MasterUser = "master-user-export",
+  NotificationMaster = "notification-master-export",
+  NotificationUserConfig = "notification-user-config-export",
+  Permission = "permission-export",
+  Points = "points-export",
+  PointsHistories = "points-histories-export",
+  PointsMaster = "points-master-export",
+  Products = "products-export",
+  Questions = "questions-export",
+  RankingMaster = "ranking-master-export",
+  Role = "role-export",
+  RoleGroup = "role-group-export",
+  SaleOrders = "sale-orders-export",
+  SaleOrderProductMappings = "sale-order-product-mappings-export",
+  SubCategory = "sub-category-export",
+  Surveys = "surveys-export",
+  Tenant = "tenant-export",
+  Training = "training-export",
+  Unit = "unit-export",
+  Users = "users-export"
 }
 
 export enum TrainingType {
-  ONLINE = "online",
+  ONLINE = "online"
 }

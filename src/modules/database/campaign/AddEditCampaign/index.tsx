@@ -2,7 +2,6 @@ import { Fonts } from "@crema/constants/AppEnums";
 import { Box, Card, Slide } from "@mui/material";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import AppInfoView from "@crema/components/AppInfoView";
 import AppLoader from "@crema/components/AppLoader";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import useAddEditCampaign from "@crema/hooks/campaign/useAddEditCampaign";
@@ -357,7 +356,6 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                   </Box>
                 </Card>
               </Slide>
-              <AppInfoView />
             </Box>
           </FormContainer>
         </>

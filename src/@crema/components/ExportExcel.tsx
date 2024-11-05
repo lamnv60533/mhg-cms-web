@@ -1,19 +1,24 @@
-import { saveAs } from "file-saver";
-import * as XLSX from "xlsx";
-import React from "react";
-import ButtonRound from "@csm/components/Button/ButtonRound";
 import IntlMessages from "@crema/helpers/IntlMessages";
+import { checkPermission } from "@crema/helpers/RouteHelper";
+import { useAuthUser } from "@crema/hooks/AuthHooks";
+import ButtonRound from "@csm/components/Button/ButtonRound";
 import { useMediaQuery, useTheme } from "@mui/material";
+import { saveAs } from "file-saver";
+import { useMemo } from "react";
+import * as XLSX from "xlsx";
 import ExcelFileIcon from "/assets/images/ExcelFile_Icon.svg";
 
 const ExportTableToExcel = <T,>({
   name = "data",
-  tableData
+  tableData,
+  permittedRole
 }: {
   name: string;
   tableData: T[];
+  permittedRole?: string | string[];
 }) => {
   const theme = useTheme();
+  const { user } = useAuthUser();
 
   const matches = useMediaQuery(theme.breakpoints.up("sm"));
 
@@ -32,6 +37,15 @@ const ExportTableToExcel = <T,>({
     const data = new Blob([excelBuffer], { type: "application/octet-stream" });
     saveAs(data, `${name}.xlsx`);
   };
+
+  const hasPermission = useMemo(
+    () => checkPermission(permittedRole, user?.role),
+    [permittedRole, user?.role]
+  );
+
+  if (!hasPermission) {
+    return null;
+  }
 
   return (
     <ButtonRound

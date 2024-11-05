@@ -34,22 +34,23 @@ const useInitMasterData = () => {
       "/sub-category",
       infoViewActionsContext,
       {},
-      false
+      true
     );
     const getCategory = getDataApi<BaseListResponse<Category>>(
       "/category",
       infoViewActionsContext,
       {},
-      false
+      true
     );
     const getUserInformation = getDataApi<BaseListResponse<UserDataType>>(
       "/users",
       infoViewActionsContext,
       {
-        email: payload?.email,
+        email: payload?.email
       },
-      false
+      true
     );
+
     const subCategoriesRes = await getSubCategory;
     const categoriesRes = await getCategory;
     const userInformationRes = await getUserInformation;
@@ -58,7 +59,7 @@ const useInitMasterData = () => {
     categories.value = categoriesRes.data.items;
     userInformation.value = userInformationRes.data?.items?.[0];
     return {
-      userInfo: userInformation.value,
+      userInfo: userInformation.value
     };
   }, []);
 

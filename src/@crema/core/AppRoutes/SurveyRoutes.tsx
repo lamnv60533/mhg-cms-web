@@ -1,52 +1,54 @@
-import { RoutePermittedRole } from "@crema/constants/AppEnums"
-import React from "react"
+import {
+  RoutePermittedRole,
+  RoutePermittedRoleWrite
+} from "@crema/constants/AppEnums";
+import React from "react";
 
 const SurveyForm = React.lazy(
   () => import("../../../modules/surveyPages/SurveyForm")
-)
+);
 
 const SurveyType = React.lazy(
   () => import("../../../modules/surveyPages/SurveyType")
-)
+);
 
 const SurveyInfo = React.lazy(
   () => import("../../../modules/surveyPages/SurveyInfo")
-)
-
+);
 
 const SurveyTypeCreate = React.lazy(
   () => import("../../../modules/surveyPages/SurveyTypeCreate")
-)
+);
 
 export const surveyPagesConfigs = [
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Surveys,
     path: "/survey-info",
-    element: <SurveyInfo />,
+    element: <SurveyInfo />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRoleWrite.Surveys,
     path: "/survey-info/create",
-    element: <SurveyForm isEdit={false}/>,
+    element: <SurveyForm isEdit={false} />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRoleWrite.Surveys,
     path: "/survey-info/edit",
-    element: <SurveyForm  isEdit/>,
+    element: <SurveyForm isEdit />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.KindSurvey,
     path: "/survey-type",
-    element: <SurveyType />,
+    element: <SurveyType />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRoleWrite.KindSurvey,
     path: "/survey-type/create",
-    element: <SurveyTypeCreate isEdit={false}/>,
+    element: <SurveyTypeCreate isEdit={false} />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRoleWrite.KindSurvey,
     path: "/survey-type/edit",
-    element: <SurveyTypeCreate isEdit/>,
-  },
-]
+    element: <SurveyTypeCreate isEdit />
+  }
+];

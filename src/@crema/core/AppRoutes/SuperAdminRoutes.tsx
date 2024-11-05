@@ -1,4 +1,7 @@
-import { RoutePermittedRole } from "@crema/constants/AppEnums";
+import {
+  RoutePermittedRole,
+  RoutePermittedRoleWrite
+} from "@crema/constants/AppEnums";
 import React from "react";
 
 const User = React.lazy(
@@ -16,32 +19,32 @@ const AddUser = React.lazy(
 
 export const superAdminConfig = [
   {
-    // permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.MasterUser,
     path: "/admin/user",
     element: <User />
   },
   {
-    // permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRoleWrite.MasterUser,
     path: "/admin/user/add",
     element: <AddUser isEdit={false} />
   },
   {
-    // permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRoleWrite.MasterUser,
     path: "/admin/user/edit",
     element: <AddUser isEdit />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Role,
     path: "/admin/role",
     element: <Role />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRoleWrite.Role,
     path: "/admin/role/add",
     element: <AddRole isEdit={false} />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRoleWrite.Role,
     path: "/admin/role/edit",
     element: <AddRole isEdit />
   }

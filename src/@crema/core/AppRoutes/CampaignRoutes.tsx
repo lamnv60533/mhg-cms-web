@@ -1,4 +1,7 @@
-import { RoutePermittedRole } from "@crema/constants/AppEnums";
+import {
+  RoutePermittedRole,
+  RoutePermittedRoleWrite
+} from "@crema/constants/AppEnums";
 import React from "react";
 
 const Compaign = React.lazy(
@@ -10,18 +13,18 @@ const AddEditCampaign = React.lazy(
 
 export const campaignConfig = [
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.Campaign,
     path: "/campaign",
-    element: <Compaign />,
+    element: <Compaign />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRoleWrite.Campaign,
     path: "/campaign/add",
-    element: <AddEditCampaign isAddNew />,
+    element: <AddEditCampaign isAddNew />
   },
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRoleWrite.Campaign,
     path: "/campaign/edit",
-    element: <AddEditCampaign isAddNew={false} />,
-  },
+    element: <AddEditCampaign isAddNew={false} />
+  }
 ];
