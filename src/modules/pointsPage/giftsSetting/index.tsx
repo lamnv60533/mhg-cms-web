@@ -38,6 +38,7 @@ const GiftSetting = () => {
         numberConvert:
           parseFloat(item?.redemption_quantity).formatWithCommas() || "0",
         unitConvert: item?.unit?.name || "",
+        unitName: item?.unit?.name || "",
         pointConvert:
           parseFloat(item?.redemption_points).formatWithCommas() || "0",
         industry: item?.products?.category?.name || "",

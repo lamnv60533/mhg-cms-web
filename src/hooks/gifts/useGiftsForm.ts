@@ -18,6 +18,7 @@ export const useGiftsForm = ({ defaultValues = defaultGifts, isEdit }) => {
     productsId: string | number;
     numberConvert: string;
     unitId: string;
+    unitName: string;
     pointConvert: string;
     industry?: string;
     subIndustry?: string;
