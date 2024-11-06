@@ -43,7 +43,7 @@ const routesConfig = [
         title: "Admin",
         messageId: "sidebar.admin",
         type: "collapse",
-        permittedRole: [RoutePermittedRole.MasterUser],
+        permittedRole: [RoutePermittedRole.MasterUser, RoutePermittedRole.Role],
         icon: <User />,
         children: [
           {
@@ -176,7 +176,10 @@ const routesConfig = [
         messageId: "sidebar.survey",
         icon: <ListDashes />,
         type: "collapse",
-        permittedRole: [RoutePermittedRole.Surveys],
+        permittedRole: [
+          RoutePermittedRole.Surveys,
+          RoutePermittedRole.KindSurvey
+        ],
         url: "",
         children: [
           {
@@ -202,7 +205,7 @@ const routesConfig = [
         title: "Campaign",
         messageId: "sidebar.data.campaign",
         icon: <Lightning />,
-        permittedRole: [RoutePermittedRole.MasterUser],
+        permittedRole: [RoutePermittedRole.Campaign],
         type: "item",
         url: "/campaign"
       },

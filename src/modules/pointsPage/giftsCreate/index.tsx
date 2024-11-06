@@ -1,7 +1,6 @@
 import AppLoader from "@crema/components/AppLoader";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import useProducts from "@crema/hooks/products/useProducts";
-import useUnit from "@crema/hooks/products/useUnit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import SelectionSearch from "@csm/components/Selection/SelectionSearch";
 import UIInput from "@csm/form-components/UIInput";
@@ -24,7 +23,6 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
     isEdit
   });
   const { data: productsData, loading: loadingProduct } = useProducts();
-  const { data: unitData } = useUnit();
   const { setValue } = methods;
 
   const optionProduct = useMemo(
@@ -36,23 +34,17 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
     [productsData]
   );
 
-  const optionUnitConvert = useMemo(
-    () =>
-      unitData.map((item) => ({
-        label: item.name,
-        value: item.id
-      })),
-    [unitData]
-  );
-
   const renderCategory = useCallback(
     (id: string) => {
       const product = productsData.find((item) => item.id === id);
       setValue("industry", product?.category || "");
       setValue("subIndustry", product?.subCategory || "");
+      setValue("unitId", product?.unit ? String(product?.unit) : "");
+      setValue("unitName", product?.unitName || "");
     },
     [productsData, setValue]
   );
+
 
   return loadingProduct ? (
     <AppLoader />
@@ -126,15 +118,15 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
             )}
           />
           <Controller
-            name="unitId"
-            rules={{ required: "Trường này bắt buộc chọn" }}
+            name="unitName"
             control={methods.control}
             render={({ field, fieldState }) => (
-              <UISelect
+              <UIInput
+                disabled
                 fieldState={fieldState}
-                options={optionUnitConvert}
                 label={`${messages["gifts.form.unitConvert"] as string}`}
-                {...field}
+                placeholder={messages["gifts.form.unitConvert"] as string}
+                field={field}
               />
             )}
           />
