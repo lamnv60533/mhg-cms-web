@@ -4,10 +4,9 @@ import { useAuthUser } from "@crema/hooks/AuthHooks";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { RestartAlt } from "@mui/icons-material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { Box } from "@mui/material";
+import { Box, MenuItem } from "@mui/material";
 import Button from "@mui/material/Button";
 import Menu, { MenuProps } from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
 import { alpha, styled } from "@mui/material/styles";
 import { CSSProperties, useMemo, useState } from "react";
 import EditIcon from "/src/assets/icon/edit.svg";
@@ -127,54 +126,54 @@ const MenuAction = ({
         onClose={handleClose}
       >
         {...options ?? []}
-        {hasPermission && (
-          <>
-            <MenuItem
-              sx={{
-                color: "#328EB2"
-              }}
-              onClick={() => {
-                handleAction(onEdit);
-              }}
-              disableRipple
-            >
-              <img src={EditIcon} alt="" />
-              Chỉnh sửa
-            </MenuItem>
-            {showRemove && (
+        {...hasPermission
+          ? [
               <MenuItem
                 sx={{
-                  color: "#E84646"
+                  color: "#328EB2"
                 }}
                 onClick={() => {
-                  handleAction(onDelete);
+                  handleAction(onEdit);
                 }}
                 disableRipple
               >
-                <img src={TrashIcon} alt="" />
-                Xóa
-              </MenuItem>
-            )}
-            {isStop && (
-              <MenuItem
-                sx={{
-                  color: "#777D7F"
-                }}
-                onClick={() => {
-                  handleAction(() => onStop(mapStatus[status]?.oposite));
-                }}
-                disableRipple
-              >
-                {status == Status.active ? (
-                  <img src={StopIcon} alt="" />
-                ) : (
-                  <RestartAlt />
-                )}
-                {mapStatus[mapStatus[status]?.oposite]?.text}
-              </MenuItem>
-            )}
-          </>
-        )}
+                <img src={EditIcon} alt="" />
+                Chỉnh sửa
+              </MenuItem>,
+              showRemove && (
+                <MenuItem
+                  sx={{
+                    color: "#E84646"
+                  }}
+                  onClick={() => {
+                    handleAction(onDelete);
+                  }}
+                  disableRipple
+                >
+                  <img src={TrashIcon} alt="" />
+                  Xóa
+                </MenuItem>
+              ),
+              isStop && (
+                <MenuItem
+                  sx={{
+                    color: "#777D7F"
+                  }}
+                  onClick={() => {
+                    handleAction(() => onStop(mapStatus[status]?.oposite));
+                  }}
+                  disableRipple
+                >
+                  {status == Status.active ? (
+                    <img src={StopIcon} alt="" />
+                  ) : (
+                    <RestartAlt />
+                  )}
+                  {mapStatus[mapStatus[status]?.oposite]?.text}
+                </MenuItem>
+              )
+            ]
+          : []}
       </StyledMenu>
     </Box>
   );
