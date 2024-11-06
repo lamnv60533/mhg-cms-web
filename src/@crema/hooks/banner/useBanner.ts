@@ -1,0 +1,61 @@
+import { getFormattedDate } from "@crema/helpers/DateHelper.ts";
+import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
+import { UserDataType, UserDataTypeInterface } from "@csm/types/UserApp.ts";
+import { useSignal } from "@preact/signals-react";
+
+export const useBanner = ({
+  permittedRole
+}: {
+  permittedRole?: string[] | string;
+} = {}) => {
+  const email = useSignal<string>();
+  const {
+    loading,
+    rawData: rawUsers,
+    data: users,
+    total: userCount,
+    page,
+    handleRemove,
+    handleUpdateStatus
+  } = useCommonGetList<UserDataType, UserDataTypeInterface>({
+    url: "/users",
+    additionalParams: {
+      email: email.value
+    },
+    mapData: (item) => {
+      return {
+        id: item.id,
+        fullName: `${item.surname} ${item.name}`,
+        userName: item.user_name,
+        email: item.email,
+        phoneNumber: item.telephone_number,
+        birthDay: getFormattedDate(item.date_of_birth, "DD/MM/YYYY"),
+        role: item.role.map((item) => item.name).join(", "),
+        status: item.status,
+        creator: item.created_by,
+        creationDate: getFormattedDate(item.created_at, "DD/MM/YYYY")
+      };
+    },
+    permittedRole
+  });
+
+  const onPageChange = (event: any, value: number) => {
+    page.value = value;
+  };
+
+  const handleSearch = (value: string) => {
+    email.value = value;
+  };
+
+  return {
+    loading,
+    users,
+    userCount,
+    page,
+    rawUsers,
+    handleRemove,
+    handleUpdateStatus,
+    handleSearch,
+    onPageChange
+  };
+};

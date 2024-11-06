@@ -1119,5 +1119,11 @@
   "surveys": "Khảo sát",
   "tenant": "Tenant",
   "users": "Người dùng",
-  "master-user": "Người dùng cao cấp"
+  "master-user": "Người dùng cao cấp",
+  "sidebar.banner": "Hình ảnh banner",
+  "banner.addImage": "Thêm hình ảnh",
+  "banner.add.imageHeader": "Thêm thông tin hình ảnh",
+  "banner.add.fileName": "Tên tập tin",
+  "banner.add.URL": "Đường link URL"
+
 }

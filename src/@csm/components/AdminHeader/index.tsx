@@ -1,4 +1,4 @@
-import React from "react";
+import React, { ReactNode } from "react";
 
 import AppsPagination from "@crema/components/AppsPagination";
 import ExportTableToExcel from "@crema/components/ExportExcel";
@@ -28,6 +28,7 @@ type AdminHeaderProps = {
   handleSearch?: (
     event: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
   ) => void;
+  addButton?: ReactNode;
 };
 
 const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
@@ -41,6 +42,7 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
   isSearch = true,
   exportData,
   createTitle = "superAdmin.user.create",
+  addButton,
   ...rest
 }) => {
   const { messages } = useIntl();
@@ -95,13 +97,15 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
               tableData={exportData?.tableData}
             />
           )}
-          <ButtonAdd
-            onClick={() => navigate(navigateUrl)}
-            style={{
-              marginLeft: "10px"
-            }}
-            permittedRole={permittedRole?.[1]}
-          />
+          {addButton ?? (
+            <ButtonAdd
+              onClick={() => navigate(navigateUrl)}
+              style={{
+                marginLeft: "10px"
+              }}
+              permittedRole={permittedRole?.[1]}
+            />
+          )}
 
           <Hidden smDown>
             <AppsPagination

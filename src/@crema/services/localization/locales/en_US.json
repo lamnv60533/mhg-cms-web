@@ -1132,5 +1132,10 @@
   "surveys": "Surveys",
   "tenant": "Tenant",
   "users": "Users",
-  "master-user": "Master User"
+  "master-user": "Master User",
+  "sidebar.banner": "Banner",
+  "banner.addImage": "Add image",
+  "banner.add.imageHeader": "Image information",
+  "banner.add.fileName": "File name",
+  "banner.add.URL": "URL"
 }

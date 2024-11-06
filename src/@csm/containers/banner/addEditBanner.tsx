@@ -1,0 +1,247 @@
+import { Box, Modal, Checkbox, ListSubheader } from "@mui/material";
+import { Signal } from "@preact/signals-react";
+import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import { FormProvider, Controller } from "react-hook-form";
+import { Status, mapStatus } from "@csm/constants/AppEnums.ts";
+import { CategoryAssign } from "@csm/constants/AppInterfaces.ts";
+import UIInput from "@csm/form-components/UIInput";
+import { useIntl } from "react-intl";
+import UISelect from "@csm/form-components/UISelect";
+import Autocomplete from "@mui/material/Autocomplete";
+import TextField from "@mui/material/TextField";
+import {
+  ExpandMore,
+  ExpandLess,
+  CheckBoxOutlineBlank,
+  CheckBox
+} from "@mui/icons-material";
+import React from "react";
+import { useAddEditBanner } from "@crema/hooks/banner/useAddEditBanner.ts";
+
+const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
+  const {
+    methods,
+    collapsedGroups,
+    selectedSubCategories,
+    subCategories,
+    handleToggleGroup,
+    isGroupSelected,
+    handleSelectAll
+  } = useAddEditBanner();
+  const { messages } = useIntl();
+  const icon = <CheckBoxOutlineBlank fontSize="small" />;
+  const checkedIcon = <CheckBox fontSize="small" />;
+
+  return (
+    <Modal
+      open={isOpen.value}
+      onClose={() => (isOpen.value = false)}
+      aria-labelledby="modal-title"
+      aria-describedby="modal-description"
+    >
+      <Box
+        sx={{
+          position: "absolute",
+          top: "50%",
+          left: "50%",
+          transform: "translate(-50%, -50%)",
+          width: 472,
+          maxHeight: "80vh",
+          overflowY: "auto",
+          bgcolor: "background.paper",
+          boxShadow: 24,
+          borderRadius: "10px"
+        }}
+      >
+        <Box
+          p="16px 24px"
+          fontSize="16px"
+          fontWeight="medium"
+          borderBottom="1px solid var(--border-color1)"
+        >
+          <IntlMessages id="banner.add.imageHeader" />
+        </Box>
+        <Box p="24px">
+          <FormProvider {...methods}>
+            <form
+            // onSubmit={methods.handleSubmit(onSubmit)}
+            >
+              <Controller
+                name="name"
+                control={methods.control}
+                render={({ field, fieldState }) => (
+                  <UIInput
+                    field={field}
+                    fieldState={fieldState}
+                    label={`${messages["banner.add.fileName"].toString()} `}
+                    placeholder={messages["banner.add.fileName"].toString()}
+                  />
+                )}
+              />
+              <Controller
+                name="categories"
+                control={methods.control}
+                render={({ field }) => (
+                  <>
+                    <IntlMessages id="table.productList.subCategory" />
+                    <Autocomplete
+                      {...field}
+                      multiple
+                      options={subCategories.value}
+                      disableCloseOnSelect
+                      getOptionLabel={(option) => option.label}
+                      groupBy={(option) => option.group}
+                      isOptionEqualToValue={(option, value) =>
+                        option?.value === value?.value
+                      }
+                      value={selectedSubCategories}
+                      onChange={(_, newValue) => {
+                        field.onChange(newValue);
+                      }}
+                      ListboxProps={{
+                        style: {
+                          maxHeight: 200,
+                          overflow: "auto",
+                          padding: "0"
+                        }
+                      }}
+                      renderOption={(props, option, { selected }) => {
+                        const { key, ...rest } = props;
+                        return (
+                          <li
+                            {...rest}
+                            key={`label${option.value}`}
+                            style={{ paddingLeft: "70px", cursor: "pointer" }}
+                          >
+                            <Checkbox
+                              icon={icon}
+                              checkedIcon={checkedIcon}
+                              style={{ marginRight: 8 }}
+                              value={option.value}
+                              checked={selected}
+                            />
+                            {option.label}
+                          </li>
+                        );
+                      }}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          variant="outlined"
+                          placeholder={
+                            messages[
+                              "superAdmin.user.addRole.placeholder"
+                            ] as string
+                          }
+                        />
+                      )}
+                      renderGroup={(params) => {
+                        const { group, children } = params;
+                        const isCollapsed =
+                          collapsedGroups.value[group] || false;
+                        const groupOptions: CategoryAssign[] =
+                          subCategories.value.filter(
+                            (option) => option.group === group
+                          );
+
+                        return [
+                          <ListSubheader
+                            key={`header-${group}`}
+                            onClick={() => {
+                              handleToggleGroup(group);
+                            }}
+                            style={{
+                              cursor: "pointer",
+                              display: "flex",
+                              alignItems: "center",
+                              fontWeight: "bold"
+                            }}
+                          >
+                            {isCollapsed ? (
+                              <ExpandMore
+                                style={{ marginRight: 8 }}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleToggleGroup(group);
+                                }}
+                              />
+                            ) : (
+                              <ExpandLess
+                                style={{ marginRight: 8 }}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleToggleGroup(group);
+                                }}
+                              />
+                            )}
+                            <Checkbox
+                              checked={isGroupSelected(groupOptions)}
+                              indeterminate={
+                                !isGroupSelected(groupOptions) &&
+                                groupOptions?.filter((option) =>
+                                  selectedSubCategories?.some(
+                                    (item) => item.value === option.value
+                                  )
+                                )?.length > 0
+                              }
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleSelectAll(groupOptions, field);
+                              }}
+                              style={{ marginRight: 8 }}
+                            />
+                            {group}
+                          </ListSubheader>,
+                          !isCollapsed && children
+                        ];
+                      }}
+                    />
+                  </>
+                )}
+              />
+              <Controller
+                name="url"
+                control={methods.control}
+                render={({ field, fieldState }) => (
+                  <UIInput
+                    field={field}
+                    fieldState={fieldState}
+                    label={`${messages["banner.add.URL"].toString()} `}
+                    placeholder="https://"
+                  />
+                )}
+              />
+              <Controller
+                name="status"
+                control={methods.control}
+                rules={{
+                  required: `${messages["superAdmin.user.add.status"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                }}
+                render={({ field, fieldState }) => (
+                  <UISelect
+                    {...field}
+                    fieldState={fieldState}
+                    options={[
+                      {
+                        value: Status.active,
+                        label: messages["common.active"].toString()
+                      },
+                      {
+                        value: Status.inactive,
+                        label: messages["common.inactive"].toString()
+                      }
+                    ]}
+                    label={`${messages["settings.bank.status"].toString()}`}
+                    renderValue={(value) => mapStatus[value as Status].text}
+                  />
+                )}
+              />
+            </form>
+          </FormProvider>
+        </Box>
+      </Box>
+    </Modal>
+  );
+};
+
+export default AddEditBanner;

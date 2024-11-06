@@ -1,6 +1,7 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import {
   Cube,
+  FolderOpen,
   Leaf,
   Lightning,
   ListDashes,
@@ -238,7 +239,7 @@ const routesConfig = [
             url: "/gifts"
           }
         ]
-      }
+      },
       // {
       //   id: "ranking",
       //   title: "Ranking",
@@ -289,6 +290,25 @@ const routesConfig = [
       //     },
       //   ],
       // },
+      {
+        id: "banner",
+        title: "Banner",
+        messageId: "sidebar.banner",
+        type: "item",
+        url: "/banner",
+        permittedRole: [RoutePermittedRole.Image],
+        icon: <FolderOpen />
+        // children: [
+        //   {
+        //     id: "notification-history",
+        //     title: "Notification History",
+        //     messageId: "sidebar.notifyHistory",
+        //     type: "item",
+        //     permittedRole: [RoutePermittedRole.Image],
+        //     url: "/notification-history",
+        //   },
+        // ],
+      }
     ]
   }
   // {
