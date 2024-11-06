@@ -67,6 +67,7 @@ const SurveyInfo = () => {
             defaultValue={{
               name: "",
               describe: "",
+              kind: "",
               status: Status.active,
               note: "",
               created_at: ""

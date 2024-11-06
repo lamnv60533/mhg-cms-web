@@ -7,186 +7,84 @@ import { IndustryTableType } from "@crema/types/models/setting/Industry";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Hidden, Link } from "@mui/material";
-import { useState } from "react";
 import { useIntl } from "react-intl";
+import useCommonGetList from "@crema/hooks/useCommonGetList";
+
+interface SubCategory {
+  id: number;
+  async_id: string;
+  name: string;
+  created_by: string;
+  created_date: string;
+}
+
+interface Category {
+  id: number;
+  async_id: string;
+  name: string;
+  created_by: string;
+  created_date: string;
+  sub_category: SubCategory[];
+}
 
 const IndustryPage = () => {
   const { messages } = useIntl();
-  const [page, setPage] = useState(0);
-  const [viewType, setViewType] = useState("");
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const industryData: IndustryTableType[] = [
-    {
-      name: "Ngành hàng",
-      level: "1",
-      code: "Category001",
-      value: "Đồ ăn nhanh",
-      parent: "",
-      note: "",
-    },
-    {
-      name: "Ngành hàng",
-      level: "1",
-      code: "Category001",
-      value: "Đồ ăn nhanh",
-      parent: "",
-      note: "",
-    },
-    {
-      name: "Ngành hàng",
-      level: "1",
-      code: "Category001",
-      value: "Đồ ăn nhanh",
-      parent: "",
-      note: "",
-    },
-    {
-      name: "Ngành hàng",
-      level: "1",
-      code: "Category001",
-      value: "Đồ ăn nhanh",
-      parent: "",
-      note: "",
-    },
-    {
-      name: "Ngành hàng",
-      level: "1",
-      code: "Category001",
-      value: "Đồ ăn nhanh",
-      parent: "",
-      note: "",
-    },
-    {
-      name: "Ngành hàng",
-      level: "1",
-      code: "Category001",
-      value: "Đồ ăn nhanh",
-      parent: "",
-      note: "",
-    },
-    {
-      name: "Ngành hàng",
-      level: "1",
-      code: "Category001",
-      value: "Đồ ăn nhanh",
-      parent: "",
-      note: "",
-    },
-    {
-      name: "Ngành hàng",
-      level: "1",
-      code: "Category001",
-      value: "Đồ ăn nhanh",
-      parent: "",
-      note: "",
-    },
-    {
-      name: "Ngành hàng",
-      level: "1",
-      code: "Category001",
-      value: "Đồ ăn nhanh",
-      parent: "",
-      note: "",
-    },
-    {
-      name: "Ngành hàng",
-      level: "1",
-      code: "Category001",
-      value: "Đồ ăn nhanh",
-      parent: "",
-      note: "",
-    },
-    {
-      name: "Ngành hàng",
-      level: "1",
-      code: "Category001",
-      value: "Đồ ăn nhanh",
-      parent: "",
-      note: "",
-    },
-    {
-      name: "Ngành hàng",
-      level: "1",
-      code: "Category001",
-      value: "Đồ ăn nhanh",
-      parent: "",
-      note: "",
-    },
-    {
-      name: "Ngành hàng",
-      level: "1",
-      code: "Category001",
-      value: "Đồ ăn nhanh",
-      parent: "",
-      note: "",
-    },
-    {
-      name: "Ngành hàng",
-      level: "1",
-      code: "Category001",
-      value: "Đồ ăn nhanh",
-      parent: "",
-      note: "",
-    },
-    {
-      name: "Ngành hàng",
-      level: "1",
-      code: "Category001",
-      value: "Đồ ăn nhanh",
-      parent: "",
-      note: "",
-    },
-  ];
-
-  const handleSearch = (e: string) => {
-    setSearchQuery(e);
-    // Implement your search logic here
-  };
-
-  const handlePageChange = (event: any, value: number) => {
-    console.log(value);
-    setPage(value + 1);
-  };
-
-  const handleViewTypeChange = (data: string) => {
-    setViewType(data);
-    // Implement your view type change logic here
-  };
+  const {
+    data: categoryData,
+    total,
+    loading,
+    page,
+    handleSearch
+  } = useCommonGetList<Category, IndustryTableType>({
+    url: "/category",
+    mapData: (item) => {
+      return {
+        name: item.name,
+        level: "1",
+        code: item.async_id,
+        value: item.name,
+        parent: "",
+        note: ""
+      };
+    }
+  });
 
   return (
     <AppsContainer title={messages["settings.industry.title"] as string}>
       <AppsHeader>
         <CardTableHeader
           onSearch={handleSearch}
-          onPageChange={handlePageChange}
-          listLength={10}
-          totalProducts={industryData.length}
-          page={page}
+          onPageChange={(_, value: number) => {
+            page.value = value;
+          }}
+          listLength={categoryData?.length}
+          totalProducts={total}
+          page={0}
         />
       </AppsHeader>
       <AppsContent
         sx={{
           paddingTop: 2.5,
-          paddingBottom: 2.5,
+          paddingBottom: 2.5
         }}
       >
         <AppTableContainer>
           <CoreTable
+            loading={loading}
             tableName="industry"
-            tableData={industryData}
+            tableData={categoryData}
             customColumns={{
               name: {
                 cell: (info) => (
                   <Link
                     sx={{
-                      textDecoration: "none",
+                      textDecoration: "none"
                     }}
                   >
                     {info.getValue()}
                   </Link>
-                ),
-              },
+                )
+              }
             }}
             defaultValue={{
               name: "",
@@ -194,7 +92,7 @@ const IndustryPage = () => {
               code: "",
               value: "",
               parent: "",
-              note: "",
+              note: ""
             }}
           />
         </AppTableContainer>
