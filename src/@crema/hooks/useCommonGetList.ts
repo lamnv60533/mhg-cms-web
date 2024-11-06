@@ -5,8 +5,9 @@ import { PER_PAGE } from "@csm/constants/AppConstant";
 import { Status } from "@csm/constants/AppEnums";
 import { BaseListResponse } from "@csm/constants/AppInterfaces";
 import { batch, useSignal } from "@preact/signals-react";
+import axios, { CancelTokenSource } from "axios";
 import { debounce } from "lodash";
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useIntl } from "react-intl";
 import { deleteDataApi, postDataApi, useGetDataApi } from "./APIHooks";
 import { useAuthUser } from "./AuthHooks";
@@ -22,6 +23,7 @@ const useCommonGetList = <T, D = T>({
   additionalParams?: Record<string, any>;
   permittedRole?: string[] | string;
 }) => {
+  const cancelToken = useRef<CancelTokenSource>();
   const { messages } = useIntl();
   const page = useSignal(0);
   const name = useSignal<string>(undefined);
@@ -35,6 +37,8 @@ const useCommonGetList = <T, D = T>({
   );
 
   const getData = useCallback(() => {
+    cancelToken.current?.cancel();
+    cancelToken.current = axios.CancelToken.source();
     setQueryParams({
       page: page.value + 1,
       perPage: PER_PAGE,
@@ -109,7 +113,9 @@ const useCommonGetList = <T, D = T>({
       }
     },
     false,
-    false
+    false,
+    undefined,
+    cancelToken.current?.token
   );
 
   const handleSearch = useCallback(
@@ -121,7 +127,7 @@ const useCommonGetList = <T, D = T>({
         });
       },
       200,
-      { leading: true }
+      { leading: false, trailing: true }
     ),
     []
   );
