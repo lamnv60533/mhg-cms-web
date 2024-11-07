@@ -1,4 +1,7 @@
-import { RoutePermittedRole } from "@crema/constants/AppEnums";
+import {
+  RoutePermittedRole,
+  RoutePermittedRoleWrite
+} from "@crema/constants/AppEnums";
 import React from "react";
 
 const NotificationManual = React.lazy(
@@ -24,7 +27,7 @@ export const notifyConfigs = [
     element: <NotificationHistory />
   },
   {
-    permittedRole: RoutePermittedRole.NotificationMaster,
+    permittedRole: RoutePermittedRoleWrite.NotificationMaster,
     path: "/notification-manual/add",
     element: <NotificationManualAdd />
   }

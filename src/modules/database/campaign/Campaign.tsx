@@ -2,16 +2,16 @@ import AppAnimate from "@crema/components/AppAnimate";
 import AppLoader from "@crema/components/AppLoader";
 import AppsContainer from "@crema/components/AppsContainer";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
-import ButtonRound from "@csm/components/Button/ButtonRound";
+import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CategoryFilter from "@csm/components/CategoryFilter";
 import { CampaignProcessStatus } from "@csm/constants/AppEnums";
 import { CampaignItem } from "@csm/constants/AppInterfaces";
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 import { batch, useSignal } from "@preact/signals-react";
 import { useState } from "react";
-import { BsPlusLg } from "react-icons/bs";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import CampaignCell from "./CampaignCell";
@@ -32,7 +32,8 @@ const Campaign = () => {
           campaignProcessStatus.value === CampaignProcessStatus.ALL
             ? undefined
             : campaignProcessStatus.value
-      }
+      },
+      permittedRole: [RoutePermittedRoleWrite.Campaign]
     });
 
   const handleButtonClick = (item: string) => {
@@ -58,17 +59,10 @@ const Campaign = () => {
               totalProducts={total}
               page={page.value}
               trailingButton={
-                <ButtonRound onClick={() => navigate("/campaign/add")}>
-                  <BsPlusLg
-                    style={{
-                      marginRight: 5,
-                      marginTop: 3
-                    }}
-                  />
-                  <Typography lineHeight={1}>
-                    {messages["common.addNew"] as string}
-                  </Typography>
-                </ButtonRound>
+                <ButtonAdd
+                  onClick={() => navigate("/campaign/add")}
+                  permittedRole={RoutePermittedRoleWrite.Campaign}
+                />
               }
             />
             <CategoryFilter

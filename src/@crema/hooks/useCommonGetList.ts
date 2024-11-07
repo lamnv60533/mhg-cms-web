@@ -1,41 +1,56 @@
 import { dialogRef } from "@crema/components/AppConfirmDialog";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import { checkPermission } from "@crema/helpers/RouteHelper";
 import { PER_PAGE } from "@csm/constants/AppConstant";
 import { Status } from "@csm/constants/AppEnums";
 import { BaseListResponse } from "@csm/constants/AppInterfaces";
 import { batch, useSignal } from "@preact/signals-react";
+import axios, { CancelTokenSource } from "axios";
 import { debounce } from "lodash";
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useIntl } from "react-intl";
 import { deleteDataApi, postDataApi, useGetDataApi } from "./APIHooks";
+import { useAuthUser } from "./AuthHooks";
 
 const useCommonGetList = <T, D = T>({
   url,
   mapData,
   additionalParams = {},
+  permittedRole
 }: {
   url: string;
   mapData?: (item: T) => D;
   additionalParams?: Record<string, any>;
+  permittedRole?: string[] | string;
 }) => {
+  const cancelToken = useRef<CancelTokenSource>();
   const { messages } = useIntl();
   const page = useSignal(0);
   const name = useSignal<string>(undefined);
   const category = useSignal<number>(undefined);
   const infoViewActionsContext = useInfoViewActionsContext();
+
+  const { user } = useAuthUser();
+  const hasPermission = useMemo(
+    () => checkPermission(permittedRole, user?.role),
+    [permittedRole, user?.role]
+  );
+
   const getData = useCallback(() => {
+    cancelToken.current?.cancel();
+    cancelToken.current = axios.CancelToken.source();
     setQueryParams({
       page: page.value + 1,
       perPage: PER_PAGE,
       name: name.value,
       category_id: category.value >= 0 ? category.value : undefined,
-      ...additionalParams,
+      ...additionalParams
     });
   }, [
     page.value,
     category.value,
     name.value,
-    JSON.stringify(additionalParams),
+    JSON.stringify(additionalParams)
   ]);
 
   useEffect(() => {
@@ -44,10 +59,17 @@ const useCommonGetList = <T, D = T>({
     page.value,
     category.value,
     name.value,
-    JSON.stringify(additionalParams),
+    JSON.stringify(additionalParams)
   ]);
 
   const handleRemove = async (id: string | number) => {
+    if (!hasPermission) {
+      infoViewActionsContext?.fetchError({
+        message: "Bạn không có quyền thực hiện chức năng này",
+        title: messages["common.error"] as string
+      });
+      return;
+    }
     const resultConfirm = await dialogRef.current.show({
       title: messages["common.deteteConfirmTitle"] as string,
       iconSrc: "/src/assets/icon/question.png",
@@ -65,6 +87,13 @@ const useCommonGetList = <T, D = T>({
   };
 
   const handleUpdateStatus = async (data: T, status: Status) => {
+    if (!hasPermission) {
+      infoViewActionsContext?.fetchError({
+        message: "Bạn không có quyền thực hiện chức năng này",
+        title: messages["common.error"] as string
+      });
+      return;
+    }
     await postDataApi(initialUrl, infoViewActionsContext, { ...data, status });
     infoViewActionsContext?.showMessage({
       message: messages["common.updateSuccess"] as string,
@@ -84,7 +113,9 @@ const useCommonGetList = <T, D = T>({
       }
     },
     false,
-    false
+    false,
+    undefined,
+    cancelToken.current?.token
   );
 
   const handleSearch = useCallback(
@@ -96,7 +127,7 @@ const useCommonGetList = <T, D = T>({
         });
       },
       200,
-      { leading: true }
+      { leading: false, trailing: true }
     ),
     []
   );

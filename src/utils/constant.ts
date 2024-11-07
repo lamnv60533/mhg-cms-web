@@ -81,6 +81,7 @@ export const defaultGifts = {
   productsId: "",
   numberConvert: "",
   unitId: "",
+  unitName: "",
   pointConvert: "",
   industry: "",
   subIndustry: "",

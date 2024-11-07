@@ -1,7 +1,7 @@
 import { authRole } from "@crema/constants/AppConst";
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
-import { Navigate } from "react-router-dom";
 import { RouteObject } from "react-router";
+import { Navigate } from "react-router-dom";
 import { checkPermission } from "./RouteHelper";
 
 /**
@@ -22,14 +22,14 @@ const generateRoutes = (structure: any) => {
     anonymousStructure = {},
     authorizedStructure = {},
     publicStructure = {},
-    userRole = authRole.User,
+    userRole = authRole.User
   } = structure || {};
 
   const dynamicRoutes: RouteObject[] = [];
 
   if (anonymousStructure) {
     dynamicRoutes.push(
-      ...routesGenerator(isAuthenticated, anonymousStructure, "anonymous"),
+      ...routesGenerator(isAuthenticated, anonymousStructure, "anonymous")
     );
   }
 
@@ -39,14 +39,14 @@ const generateRoutes = (structure: any) => {
         isAuthenticated,
         authorizedStructure,
         "authorized",
-        isAuthenticated ? userRole : null,
-      ),
+        isAuthenticated ? userRole : null
+      )
     );
   }
 
   if (publicStructure) {
     dynamicRoutes.push(
-      ...routesGenerator(isAuthenticated, publicStructure, "public"),
+      ...routesGenerator(isAuthenticated, publicStructure, "public")
     );
   }
   return dynamicRoutes;
@@ -64,7 +64,7 @@ const routesGenerator = (
   isAuthenticated = false,
   routeSet: any = {},
   type = "anonymous",
-  userRole?: any,
+  userRole?: any
 ): any => {
   const generatedRoutes: any[] = [];
   const { fallbackPath = "" } = routeSet || {};
@@ -78,10 +78,10 @@ const routesGenerator = (
       routes.forEach((route /*index*/) => {
         const {
           path = "",
-          permittedRole = RoutePermittedRole.User,
+          permittedRole = RoutePermittedRole.Guest,
           // routeProps = {},
           redirectPath = "",
-          showRouteIf = true,
+          showRouteIf = true
         } = route || {};
         // Show Route only [ in The list ] if this prop is true
         if (showRouteIf) {
@@ -89,7 +89,7 @@ const routesGenerator = (
           if (!path) {
             console.log(
               `A [route] is skipped because one of the following, No valid [path] prop provided for the route`,
-              isAuthenticated,
+              isAuthenticated
             );
           } else {
             if (isAnonymous) {
@@ -108,11 +108,11 @@ const routesGenerator = (
                         ? {
                             element: route.element,
                             path: path,
-                            permittedRole: route.permittedRole,
+                            permittedRole: route.permittedRole
                           }
                         : {
                             path: path,
-                            element: routeSet.unAuthorizedComponent,
+                            element: routeSet.unAuthorizedComponent
                           }
                       : {
                           path: path,
@@ -121,8 +121,8 @@ const routesGenerator = (
                               to={redirectPath || fallbackPath}
                               replace
                             />
-                          ),
-                        },
+                          )
+                        }
                   );
                 });
               } else {
@@ -132,14 +132,14 @@ const routesGenerator = (
                       ? route
                       : {
                           path: route.path,
-                          element: routeSet.unAuthorizedComponent,
+                          element: routeSet.unAuthorizedComponent
                         }
                     : {
                         path: route.path,
                         element: (
                           <Navigate to={redirectPath || fallbackPath} replace />
-                        ),
-                      },
+                        )
+                      }
                 );
               }
               return generatedRoutes;
@@ -154,14 +154,14 @@ const routesGenerator = (
                     ? {
                         element: route.element,
                         path: path,
-                        permittedRole: route.permittedRole,
+                        permittedRole: route.permittedRole
                       }
                     : {
                         path: path,
                         element: (
                           <Navigate to={redirectPath || fallbackPath} replace />
-                        ),
-                      },
+                        )
+                      }
                 );
               });
             } else {
@@ -172,8 +172,8 @@ const routesGenerator = (
                       path: route.path,
                       element: (
                         <Navigate to={redirectPath || fallbackPath} replace />
-                      ),
-                    },
+                      )
+                    }
               );
             }
             return generatedRoutes;

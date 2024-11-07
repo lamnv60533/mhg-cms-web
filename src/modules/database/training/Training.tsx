@@ -2,15 +2,15 @@ import AppAnimate from "@crema/components/AppAnimate";
 import AppLoader from "@crema/components/AppLoader";
 import AppsContainer from "@crema/components/AppsContainer";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
-import ButtonRound from "@csm/components/Button/ButtonRound";
+import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CategoryFilter from "@csm/components/CategoryFilter";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 import { batch } from "@preact/signals-react";
 import { useState } from "react";
-import { BsPlusLg } from "react-icons/bs";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import TrainingCellItem from "./TrainingCellItem";
@@ -27,9 +27,10 @@ const Training = () => {
     category,
     handleRemove,
     handleUpdateStatus,
-    handleSearch,
+    handleSearch
   } = useCommonGetList<TrainingItem>({
     url: "/training",
+    permittedRole: [RoutePermittedRoleWrite.Training]
   });
 
   const handleButtonClick = (item: number) => {
@@ -54,17 +55,10 @@ const Training = () => {
               totalProducts={total}
               page={page.value}
               trailingButton={
-                <ButtonRound onClick={() => navigate("/training/add")}>
-                  <BsPlusLg
-                    style={{
-                      marginRight: 5,
-                      marginTop: 3,
-                    }}
-                  />
-                  <Typography lineHeight={1}>
-                    {messages["common.addNew"] as string}
-                  </Typography>
-                </ButtonRound>
+                <ButtonAdd
+                  permittedRole={RoutePermittedRoleWrite.Training}
+                  onClick={() => navigate("/training/add")}
+                />
               }
             />
             <CategoryFilter
@@ -85,7 +79,7 @@ const Training = () => {
               display: "flex",
               flexWrap: "wrap",
 
-              gap: 10,
+              gap: 10
             }}
           >
             {data?.map((item) => (

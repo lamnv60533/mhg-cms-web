@@ -1,5 +1,6 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
 import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
+import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 import { USER } from "@csm/constants/AppConstant.ts";
 import { Status, UserTab } from "@csm/constants/AppEnums.ts";
 import {
@@ -18,11 +19,11 @@ import {
   UserInfoType
 } from "@csm/types/UserApp.ts";
 import { useSignal } from "@preact/signals-react";
+import { isEmpty, isNull } from "lodash";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { handleUploadImage } from "../../../utils/helper";
-import { isNull, isEmpty } from "lodash";
 
 interface formData {
   roles?: RoleAssign[];
@@ -41,6 +42,7 @@ interface formData {
 }
 
 export const useUserAdd = (isEdit: boolean) => {
+  const { updateUserInfo } = useJWTAuthActions();
   const infoViewActionsContext = useInfoViewActionsContext();
   const location = useLocation();
   const { state }: { state: { item: UserDataType } } = location;
@@ -178,19 +180,24 @@ export const useUserAdd = (isEdit: boolean) => {
       const notifyRes = (await Promise.allSettled(
         notificationServices
       )) as PromiseFulfilledResult<BaseResponse<NotificationMasterItem>>[];
-      await postDataApi("/users", infoViewActionsContext, {
-        id: isEdit ? state?.item.id : null,
-        ...data.userInfo,
-        ...data.moreInfo,
-        notification_user_config: notifyRes.map((item) => item.value.data),
-        created_at: new Date().toJSON(),
-        avatar: methods.getValues().avatar,
-        customer: customerId ? { id: customerId } : null,
-        subCategories: methods
-          .getValues()
-          .categories.map((item) => ({ id: item.value })),
-        ...(role.length ? { role } : undefined)
-      });
+      const result = await postDataApi<BaseResponse<UserDataType>>(
+        "/users",
+        infoViewActionsContext,
+        {
+          id: isEdit ? state?.item.id : null,
+          ...data.userInfo,
+          ...data.moreInfo,
+          notification_user_config: notifyRes.map((item) => item.value.data),
+          created_at: new Date().toJSON(),
+          avatar: methods.getValues().avatar,
+          customer: customerId ? { id: customerId } : null,
+          subCategories: methods
+            .getValues()
+            .categories.map((item) => ({ id: item.value })),
+          ...(role.length ? { role } : undefined)
+        }
+      );
+      updateUserInfo(result.data);
       navigate(USER);
     } catch (error) {
       /* empty */
