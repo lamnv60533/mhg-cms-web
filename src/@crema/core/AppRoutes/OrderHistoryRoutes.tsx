@@ -7,7 +7,7 @@ const OrderHistory = React.lazy(
 
 export const orderHistoryConfigs = [
   {
-    permittedRole: RoutePermittedRole.User,
+    permittedRole: RoutePermittedRole.MasterUser,
     path: "/order-history",
     element: <OrderHistory />,
   },

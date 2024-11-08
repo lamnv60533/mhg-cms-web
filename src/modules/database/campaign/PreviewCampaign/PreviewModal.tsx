@@ -119,7 +119,6 @@ const PreviewModal = ({
               ))}
             </Box>
           )}
-
           <ButtonRound
             style={{
               marginTop: "20px",

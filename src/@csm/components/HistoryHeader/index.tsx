@@ -1,5 +1,4 @@
 import React from "react";
-
 import { Box, BoxProps, Hidden, Typography, useMediaQuery, useTheme } from "@mui/material";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import { ADD_USER } from "@csm/constants/AppConstant.ts";
@@ -7,16 +6,17 @@ import AppsPagination from "@crema/components/AppsPagination";
 import { useNavigate } from "react-router-dom";
 import { useIntl } from "react-intl";
 import plusIcon from "/assets/images/Plus.svg";
-import SearchBar from "@csm/components/SearchBar";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import ExportTableToExcel from "@crema/components/ExportExcel";
-import UIInput from "@csm/form-components/UIInput";
 import { Controller, FormProvider, useForm } from "react-hook-form";
+import UIDatePicker from "@csm/form-components/UIDatePicker";
+import UISelect from "@csm/form-components/UISelect";
+import ButtonAdd from "../Button/ButtonAdd";
 
 type HistoryHeaderProps = {
   page: number;
   pageCount: number;
-  navigateUrl?: string;
+  // navigateUrl?: string;vn
   createTitle?: string;
   isExport?: boolean;
   exportData?: {
@@ -24,21 +24,24 @@ type HistoryHeaderProps = {
     tableData: { [x: string]: string }[];
   };
   isSearch?: boolean;
-  handlePageChange: (
+  handlePageChange?: (
     event: React.MouseEvent<HTMLButtonElement> | null,
     page: number,
-  ) => void;
-  handleSearch?: (
-    event: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>,
-  ) => void;
+  ) => void
 };
+
+const optionMethod = [
+  {
+    label: "Chiết khấu trên tổng đơn hàng",
+    value: "DISCOUNT_ON_TOTAL_ORDER",
+  },
+];
 
 const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
   page,
   pageCount,
   handlePageChange,
-  handleSearch,
-  navigateUrl = ADD_USER,
+  // navigateUrl = ADD_USER,
   isExport = true,
   isSearch = true,
   exportData,
@@ -54,6 +57,7 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
   const onSubmit = (data: any) => {
 
   };
+
   const methods = useForm({
 
   });
@@ -61,7 +65,7 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
   return (
     <Box
       sx={{
-        height: 164,
+        height: 200,
         display: "flex",
         alignItems: "center",
         borderBottom: (theme) => `1px solid ${theme.palette.divider}`,
@@ -79,8 +83,9 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
           flexDirection: "column",
           alignItems: "center",
           width: 1,
-          paddingLeft: matches ? "30px" : "0",
-          paddingRight: matches ? "30px" : "0",
+          // paddingLeft: matches ? "30px" : "0",
+          // paddingRight: matches ? "30px" : "0",
+          padding: "0 30px",
         }}
       >
         <FormProvider {...methods}>
@@ -88,71 +93,82 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
             component="form"
             onSubmit={methods.handleSubmit(onSubmit)}
             bgcolor={"#fff"}
-            sx={{ display: "flex" , width: "100%", justifyContent: "space-between"}}
+            // sx={{ display: "flex", width: "100%", justifyContent: "space-between" }}
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "repeat(5, 1fr)",
+              gap: 5,
+              width: "100%",
+              justifyContent: "space-between",
+            }}
+            gap={5}
           >
             <Controller
-              name="email"
+              name="dateFrom"
+              rules={{ required: "Trường này bắt buộc chọn" }}
               control={methods.control}
               render={({ field, fieldState }) => (
-                <Box >
-                  <UIInput
-                    label="Từ ngày"
-                    placeholder={`${messages["login.username.placeholder"]}`}
-                    fieldState={fieldState}
-                    field={field} disabled={false} />
-                </Box>
+                <UIDatePicker
+                  label={`${messages["notify.from"] as string}`}
+                  fieldState={fieldState}
+                  field={field}
+                  format="DD/MM/YYYY"
+                />
               )}
             />
             <Controller
-              name="email"
+              name="dateTo"
+              rules={{ required: "Trường này bắt buộc chọn" }}
               control={methods.control}
               render={({ field, fieldState }) => (
-                <Box >
-                  <UIInput
-                    label="Đến ngày"
-                    placeholder={`${messages["login.username.placeholder"]}`}
-                    fieldState={fieldState}
-                    field={field} disabled={false} />
-                </Box>
+                <UIDatePicker
+                  label={`${messages["notify.to"] as string}`}
+                  fieldState={fieldState}
+                  field={field}
+                  format="DD/MM/YYYY"
+                />
               )}
             />
             <Controller
-              name="email"
+              name="orderType"
+              rules={{ required: "Trường này bắt buộc chọn" }}
               control={methods.control}
               render={({ field, fieldState }) => (
-                <Box >
-                  <UIInput
-                    label="Loại đơn hàng"
-                    placeholder={`${messages["login.username.placeholder"]}`}
-                    fieldState={fieldState}
-                    field={field} disabled={false} />
-                </Box>
+                <UISelect
+                  fieldState={fieldState}
+                  options={optionMethod}
+                  label={`${messages["table.orderHistoryList.orderType"] as string}`}
+                  placeholder="Chọn nhiều giá trị"
+                  {...field}
+                />
               )}
             />
             <Controller
-              name="email"
+              name="orderStatus"
+              rules={{ required: "Trường này bắt buộc chọn" }}
               control={methods.control}
               render={({ field, fieldState }) => (
-                <Box >
-                  <UIInput
-                    label="Trạng thái đơn hàng"
-                    placeholder={`${messages["login.username.placeholder"]}`}
-                    fieldState={fieldState}
-                    field={field} disabled={false} />
-                </Box>
+                <UISelect
+                  fieldState={fieldState}
+                  options={optionMethod}
+                  label={`${messages["table.orderHistoryList.orderStatus"] as string}`}
+                  placeholder="Chọn nhiều giá trị"
+                  {...field}
+                />
               )}
             />
             <Controller
-              name="email"
+              name="paymentStatus"
+              rules={{ required: "Trường này bắt buộc chọn" }}
               control={methods.control}
               render={({ field, fieldState }) => (
-                <Box >
-                  <UIInput
-                    label="Trạng thái thanh toán"
-                    placeholder={`${messages["login.username.placeholder"]}`}
-                    fieldState={fieldState}
-                    field={field} disabled={false} />
-                </Box>
+                <UISelect
+                  fieldState={fieldState}
+                  options={optionMethod}
+                  label={`${messages["table.orderHistoryList.paymentsStatus"] as string}`}
+                  placeholder="Chọn nhiều giá trị"
+                  {...field}
+                />
               )}
             />
           </Box>
@@ -174,22 +190,18 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
           )}
           <ButtonRound
             variant="contained"
-            onClick={() => navigate(navigateUrl)}
             sx={{
               backgroundColor: "var(--bg-color4)",
               ".MuiButton-icon": {
                 marginRight: matches ? "8px" : "0",
                 marginLeft: matches ? "-4px" : "0",
               },
+              padding: "10px 30px",
               borderRadius: "30px",
               ml: "10px",
             }}
-            startIcon={
-              createTitle ? null : <img src={plusIcon} alt={"plus icon"} />
-            }
           >
-            {/* {matches ? <IntlMessages id="superAdmin.user.create" /> : ""} */}
-            Lọc dữ liệu
+            {matches ? "Lọc dữ liệu" : ""}
           </ButtonRound>
           <Hidden smDown>
             <AppsPagination

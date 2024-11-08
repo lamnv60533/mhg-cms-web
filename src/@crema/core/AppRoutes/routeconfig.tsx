@@ -298,6 +298,7 @@ const routesConfig = [
     messageId: "Giao dịch",
     icon: <Notebook />,
     type: "group",
+    permittedRole: [RoutePermittedRole.MasterUser],
     url: "/",
     children: [
       {
@@ -306,33 +307,34 @@ const routesConfig = [
         messageId: "sidebar.orderHistory",
         icon: <Notebook />,
         type: "item",
+        permittedRole: [RoutePermittedRole.MasterUser],
         url: "/order-history",
       },
-    //   {
-    //     id: "",
-    //     title: "",
-    //     messageId: "Lịch sử tích điểm",
-    //     icon: <Notebook />,
-    //     type: "item",
-    //     url: "/",
-    //   },
-    //   {
-    //     id: "",
-    //     title: "",
-    //     messageId: "Lịch sử đổi quà",
-    //     icon: <Notebook />,
-    //     type: "item",
-    //     url: "/",
-    //   },
-    //   {
-    //     id: "",
-    //     title: "",
-    //     messageId: "Thông tin Ranking",
-    //     icon: <Notebook />,
-    //     type: "item",
-    //     url: "/",
-    //   }
-     ],
+      //   {
+      //     id: "",
+      //     title: "",
+      //     messageId: "Lịch sử tích điểm",
+      //     icon: <Notebook />,
+      //     type: "item",
+      //     url: "/",
+      //   },
+      //   {
+      //     id: "",
+      //     title: "",
+      //     messageId: "Lịch sử đổi quà",
+      //     icon: <Notebook />,
+      //     type: "item",
+      //     url: "/",
+      //   },
+      //   {
+      //     id: "",
+      //     title: "",
+      //     messageId: "Thông tin Ranking",
+      //     icon: <Notebook />,
+      //     type: "item",
+      //     url: "/",
+      //   }
+    ],
   },
 ];
 export default routesConfig;
