@@ -2,12 +2,16 @@ import { Fonts, RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import MenuAction from "@csm/components/MenuAction";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import BankCard from "../../../assets/bank/bank-card.png";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
 import { BankInfoRequest, BankData } from "@csm/types/BankSetting";
 import AppLoader from "@crema/components/AppLoader";
+import ChipIcon from "/src/assets/icon/chip.svg";
+import SubTractIcon from "/src/assets/icon/subtract.svg";
+import BgBank from "/src/assets/bank/bg-bank.jpeg";
+import { BsBox } from "react-icons/bs";
 
 const BankInfo = () => {
   const navigate = useNavigate();
@@ -66,11 +70,60 @@ const BankInfo = () => {
           <Box
             key={index}
             position={"relative"}
-            width={382}
-            height={218}
+            width={"382px"}
+            height={"218px"}
+            padding={"25px 27px"}
             borderRadius={1}
+            sx={{
+              backgroundImage: `url(${BgBank})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'top left',
+            }}
           >
-            <Box component={"img"} src={BankCard} alt="" />
+            
+            <Typography sx={{
+              color: "#fff",
+              fontSize: 15,
+              fontWeight: Fonts.BOLD
+            }}>{item.bank}</Typography>
+           <Box>
+              <Typography sx={{
+                color: "#fff",
+                fontSize: 15,
+                fontWeight: Fonts.BOLD
+              }}>{item.bank}</Typography>
+           </Box>
+            <Box>
+              <Typography sx={{
+                color: "#fff",
+                fontSize: 15,
+                fontWeight: Fonts.BOLD
+              }}>{item.bank}</Typography>
+            </Box>
+            <Box
+              component={"img"}
+              src={ChipIcon}
+              alt=""
+              sx={{
+                position: "absolute",
+                top: 60,
+                right: 27,
+                width: 40,
+                height: 40,
+              }}
+            />
+            <Box
+              component={"img"}
+              src={SubTractIcon}
+              alt=""
+              sx={{
+                position: "absolute",
+                top: "18px",
+                right: "15px",
+                width: "40px",
+                height: "29px"
+              }}
+            />
             <MenuAction
               onEdit={() => {
                 navigate(`/bank-info/edit`, { state: { bankProp: item } });
