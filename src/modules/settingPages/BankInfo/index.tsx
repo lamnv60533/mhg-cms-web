@@ -12,6 +12,7 @@ import ChipIcon from "/src/assets/icon/chip.svg";
 import SubTractIcon from "/src/assets/icon/subtract.svg";
 import BgBank from "/src/assets/bank/bg-bank.jpeg";
 import { BsBox } from "react-icons/bs";
+import BankBadge from "@csm/components/Badge/BankBadge";
 
 const BankInfo = () => {
   const navigate = useNavigate();
@@ -80,25 +81,32 @@ const BankInfo = () => {
               backgroundPosition: 'top left',
             }}
           >
-            
             <Typography sx={{
               color: "#fff",
               fontSize: 15,
-              fontWeight: Fonts.BOLD
+              fontWeight: Fonts.BOLD,
+              textTransform: "uppercase",
+              width: "70%",
+              wordWrap: "break-word"
             }}>{item.bank}</Typography>
-           <Box>
-              <Typography sx={{
-                color: "#fff",
-                fontSize: 15,
-                fontWeight: Fonts.BOLD
-              }}>{item.bank}</Typography>
-           </Box>
             <Box>
               <Typography sx={{
+                position: "absolute",
+                top: 115,
+                color: "#fff",
+                fontSize: 22,
+                fontWeight: Fonts.REGULAR,
+              }}>{item.accountNumber}</Typography>
+            </Box>
+            <Box>
+              <Typography sx={{
+                position: "absolute",
+                bottom: 25,
                 color: "#fff",
                 fontSize: 15,
-                fontWeight: Fonts.BOLD
-              }}>{item.bank}</Typography>
+                textTransform: "uppercase",
+                fontWeight: Fonts.MEDIUM
+              }}>{item.accountName}</Typography>
             </Box>
             <Box
               component={"img"}
@@ -112,6 +120,17 @@ const BankInfo = () => {
                 height: 40,
               }}
             />
+            {/* <Box>
+            sx={{
+                backgroundColor: "red",
+                position: "absolute",
+                top: 40,
+                right: 27,
+                width: 40,
+                height: 40,
+              }}
+            </Box> */}
+            <BankBadge backgroundColor="#2BC267" value="Đang sử dụng" position="absolute" top={115} right="15px"/>
             <Box
               component={"img"}
               src={SubTractIcon}
@@ -133,6 +152,7 @@ const BankInfo = () => {
               }}
               onStop={handleStop}
               style={{
+                color: "#fff",
                 position: "absolute",
                 bottom: 15,
                 right: 22
