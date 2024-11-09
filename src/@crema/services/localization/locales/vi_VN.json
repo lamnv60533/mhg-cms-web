@@ -837,6 +837,7 @@
   "settings.bank.accountName": "Tên chủ tài khoản",
   "settings.bank.status": "Trạng thái",
   "settings.bank.note": "Ghi chú",
+  "settings.bank.createNew": "Thêm tài khoản ngân hàng",
   "settings.industry.title": "Phân cấp ngành hàng",
   "sidebar.data": "Dữ liệu nền",
   "sidebar.data.training": "Đào tạo",

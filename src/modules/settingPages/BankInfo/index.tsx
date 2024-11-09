@@ -1,18 +1,15 @@
+import AppLoader from "@crema/components/AppLoader";
 import { Fonts, RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
+import useCommonGetList from "@crema/hooks/useCommonGetList";
 import MenuAction from "@csm/components/MenuAction";
+import { BankData, BankInfoRequest } from "@csm/types/BankSetting";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import { Box, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import BankCard from "../../../assets/bank/bank-card.png";
-import useCommonGetList from "@crema/hooks/useCommonGetList";
-import { BankInfoRequest, BankData } from "@csm/types/BankSetting";
-import AppLoader from "@crema/components/AppLoader";
+import BgBank from "/src/assets/bank/bg-bank.jpeg";
 import ChipIcon from "/src/assets/icon/chip.svg";
 import SubTractIcon from "/src/assets/icon/subtract.svg";
-import BgBank from "/src/assets/bank/bg-bank.jpeg";
-import { BsBox } from "react-icons/bs";
-import BankBadge from "@csm/components/Badge/BankBadge";
 
 const BankInfo = () => {
   const navigate = useNavigate();
@@ -71,78 +68,99 @@ const BankInfo = () => {
           <Box
             key={index}
             position={"relative"}
-            width={"382px"}
-            height={"218px"}
+            width={{
+              xs: "100%",
+              sm: "calc(50% - 24px)",
+              md: "382px"
+            }}
+            minHeight={"218px"}
             padding={"25px 27px"}
             borderRadius={1}
             sx={{
               backgroundImage: `url(${BgBank})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'top left',
+              backgroundSize: "cover",
+              backgroundPosition: "top left",
+              "::before": {
+                content: '""',
+                position: "absolute",
+                top: 66,
+                right: 27,
+                width: 40,
+                height: 40,
+                backgroundImage: `url(${ChipIcon})`,
+                backgroundSize: "contain",
+                backgroundRepeat: "no-repeat"
+              },
+              "::after": {
+                content: '""',
+                position: "absolute",
+                top: 18,
+                right: 15,
+                width: 40,
+                height: 29,
+                backgroundImage: `url(${SubTractIcon})`,
+                backgroundSize: "contain",
+                backgroundRepeat: "no-repeat"
+              }
             }}
           >
-            <Typography sx={{
-              color: "#fff",
-              fontSize: 15,
-              fontWeight: Fonts.BOLD,
-              textTransform: "uppercase",
-              width: "70%",
-              wordWrap: "break-word"
-            }}>{item.bank}</Typography>
-            <Box>
-              <Typography sx={{
-                position: "absolute",
-                top: 115,
-                color: "#fff",
-                fontSize: 22,
-                fontWeight: Fonts.REGULAR,
-              }}>{item.accountNumber}</Typography>
-            </Box>
-            <Box>
-              <Typography sx={{
-                position: "absolute",
-                bottom: 25,
+            <Typography
+              sx={{
                 color: "#fff",
                 fontSize: 15,
+                fontWeight: Fonts.BOLD,
                 textTransform: "uppercase",
-                fontWeight: Fonts.MEDIUM
-              }}>{item.accountName}</Typography>
+                paddingRight: "24px",
+                wordWrap: "break-word",
+                minHeight: "90px"
+              }}
+            >
+              {item.bank}
+            </Typography>
+            <Box
+              display={"flex"}
+              gap={"3px"}
+              justifyContent={"space-between"}
+              flexWrap={"wrap"}
+              alignItems={"center"}
+              mb={"18px"}
+            >
+              <Typography
+                sx={{
+                  color: "#fff",
+                  fontSize: 20,
+                  fontWeight: Fonts.REGULAR
+                }}
+              >
+                {item.accountNumber}
+              </Typography>
+              <Box
+                sx={{
+                  whiteSpace: "nowrap",
+                  color: "white",
+                  backgroundColor: "#2BC267",
+                  padding: "8px 12px",
+                  borderRadius: "30px",
+                  fontSize: 14,
+                  fontWeight: Fonts.MEDIUM,
+                  display: "inline-block"
+                }}
+              >
+                Đang sử dụng
+              </Box>
             </Box>
-            <Box
-              component={"img"}
-              src={ChipIcon}
-              alt=""
-              sx={{
-                position: "absolute",
-                top: 60,
-                right: 27,
-                width: 40,
-                height: 40,
-              }}
-            />
-            {/* <Box>
-            sx={{
-                backgroundColor: "red",
-                position: "absolute",
-                top: 40,
-                right: 27,
-                width: 40,
-                height: 40,
-              }}
-            </Box> */}
-            <BankBadge backgroundColor="#2BC267" value="Đang sử dụng" position="absolute" top={115} right="15px"/>
-            <Box
-              component={"img"}
-              src={SubTractIcon}
-              alt=""
-              sx={{
-                position: "absolute",
-                top: "18px",
-                right: "15px",
-                width: "40px",
-                height: "29px"
-              }}
-            />
+            <Box>
+              <Typography
+                sx={{
+                  color: "#fff",
+                  fontSize: 15,
+                  textTransform: "uppercase",
+                  fontWeight: Fonts.MEDIUM
+                }}
+              >
+                {item.accountName}
+              </Typography>
+            </Box>
             <MenuAction
               onEdit={() => {
                 navigate(`/bank-info/edit`, { state: { bankProp: item } });
@@ -190,7 +208,7 @@ const BankInfo = () => {
               fontWeight: "500"
             }}
           />
-          Thêm tài khoản ngân hàng
+          {<IntlMessages id="settings.bank.createNew" />}
         </Box>
       </Box>
     </>
