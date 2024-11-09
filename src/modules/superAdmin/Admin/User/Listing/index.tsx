@@ -49,7 +49,7 @@ const Users = () => {
         handlePageChange={onPageChange}
         createTitle={null}
         handleSearch={(event) => handleSearch(event.target.value)}
-        permittedRole={[RoutePermittedRoleExport.MasterUser]}
+        permittedRole={[RoutePermittedRoleExport.MasterUser, RoutePermittedRoleWrite.MasterUser]}
         exportData={{
           name: `${messages["export.name.list"].toString()} ${messages["sidebar.admin.users"].toString()}`,
           tableData: users.map((user) => ({

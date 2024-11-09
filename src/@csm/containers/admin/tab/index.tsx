@@ -21,7 +21,8 @@ function a11yProps(index: number) {
     "aria-controls": `simple-tabpanel-${index}`,
     sx: {
       gap: "10px",
-      p: "32px 20px",
+      p: "15px",
+      minHeight: "60px",
       backgroundColor: "var(--bg-color5)",
       border: "1px solid var(--border-color)",
       borderBottom: "0",
@@ -32,15 +33,15 @@ function a11yProps(index: number) {
       "&.Mui-selected": {
         color: "var(--bg-color4)",
         backgroundColor: "var(--bg-color6)",
-        borderBottom: "0",
+        borderBottom: "0"
       },
       ".MuiTabs-indicator": {
-        display: "none",
+        display: "none"
       },
       img: {
-        marginBottom: "0 !important",
-      },
-    },
+        marginBottom: "0 !important"
+      }
+    }
   };
 }
 
@@ -60,7 +61,7 @@ export const AdminTab = ({ value, setValue }: AdminTabProps) => {
     (index: number, src: string, selectSrc: string) => {
       return index === value ? selectSrc : src;
     },
-    [value],
+    [value]
   );
 
   return (
@@ -70,7 +71,7 @@ export const AdminTab = ({ value, setValue }: AdminTabProps) => {
         onChange={handleChange}
         aria-label="basic tabs example"
         TabIndicatorProps={{
-          sx: { display: "none" },
+          sx: { display: "none" }
         }}
       >
         <Tab
