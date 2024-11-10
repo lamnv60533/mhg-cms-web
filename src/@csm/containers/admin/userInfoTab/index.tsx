@@ -167,6 +167,7 @@ export const UserInfo = ({
                 <UISelect
                   {...field}
                   fieldState={fieldState}
+                  isAsterisk={true}
                   options={[
                     {
                       value: Status.active,

@@ -9,6 +9,7 @@ import { Status } from "@csm/constants/AppEnums.ts";
 import { useEffect } from "react";
 import { getDataApi } from "@crema/hooks/APIHooks.tsx";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
+import { BannerList } from "@csm/types/UserApp.ts";
 
 export const useAddEditBanner = () => {
   const methods = useForm({
@@ -69,6 +70,14 @@ export const useAddEditBanner = () => {
     field.onChange(newSelectedItems);
   };
 
+  const handleFileChanged = (files: Blob[]) => {
+    console.log(files);
+  };
+
+  const onSubmit = (data: BannerList) => {
+    console.log("=>(useAddEditBanner.ts:79) data", data);
+  };
+
   useEffect(() => {
     getDataApi<BaseListResponse<subCategories>>(
       "sub-category",
@@ -91,8 +100,10 @@ export const useAddEditBanner = () => {
     collapsedGroups,
     selectedSubCategories,
     subCategories,
+    onSubmit,
     handleToggleGroup,
     isGroupSelected,
-    handleSelectAll
+    handleSelectAll,
+    handleFileChanged
   };
 };

@@ -84,6 +84,7 @@
     "react-fusioncharts": "^4.1.0",
     "react-hook-form": "^7.53.0",
     "react-icons": "^4.10.1",
+    "react-image-crop": "^11.0.7",
     "react-intl": "^6.4.4",
     "react-notifications-component": "^4.0.1",
     "react-player": "^2.12.0",

@@ -6,12 +6,14 @@ import Select, { SelectProps } from "@mui/material/Select";
 import { forwardRef } from "react";
 import { FieldError } from "react-hook-form";
 import { Label } from "../UI.styles";
+
 interface UISelectProps {
   name: string;
   label: string;
   options: { value: string | number; label: string }[];
   fieldState?: { error?: FieldError };
   defaultValueName?: string;
+  isAsterisk?: boolean;
 }
 
 const UISelect = forwardRef(
@@ -22,13 +24,19 @@ const UISelect = forwardRef(
       options,
       defaultValueName,
       fieldState,
+      isAsterisk = false,
       ...field
     }: UISelectProps & SelectProps,
     ref
   ) => {
     return (
       <Box maxWidth="100%" overflow="hidden" pb={2}>
-        <Label id={`${name}-label`}>{label}</Label>
+        <Label id={`${name}-label`}>
+          {label}
+          {isAsterisk && (
+            <span style={{ color: "var(--text-color4)" }}> (*)</span>
+          )}
+        </Label>
         <Select
           ref={ref}
           labelId={`${name}-label`}

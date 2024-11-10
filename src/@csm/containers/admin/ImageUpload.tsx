@@ -1,44 +1,80 @@
-import React, { useState, ReactNode, useMemo, useEffect } from "react";
+import React, { ReactNode, useMemo, useEffect } from "react";
 import { Box, Button } from "@mui/material";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import defaultIcon from "/assets/images/Profile.svg";
 import uploadIcon from "/assets/images/UploadSimple.svg";
-import { isNull, isEmpty } from "lodash";
+import { isNull, isEmpty, cloneDeep } from "lodash";
+import { SxProps } from "@mui/system";
+import ImageSlider from "@csm/components/ImageSlider";
+import { useSignal } from "@preact/signals-react";
+import "react-image-crop/dist/ReactCrop.css";
+import ImageCrop from "@csm/components/ImageCrop";
 
 type Props = {
   note?: ReactNode;
   defaultSrc?: string;
-  onChanged?: (file?: Blob) => void;
+  isSlide?: boolean;
+  onChanged?: (file?: Blob | Blob[]) => void;
 };
-const ImageUpload = ({ note, defaultSrc, onChanged }: Props) => {
-  const [selectedImage, setSelectedImage] = useState(defaultSrc ?? defaultIcon);
+const ImageUpload = ({
+  note,
+  defaultSrc,
+  onChanged,
+  isSlide,
+  ...rest
+}: Props & SxProps) => {
+  const selectedImage = useSignal<string>(defaultSrc ?? defaultIcon);
+  const imageIndex = useSignal<number>(0);
+  const openCrop = useSignal<boolean>(false);
+  const images = useSignal<string[]>([]);
+  const imageCrop = useSignal<string>();
 
   const isRemove = useMemo(() => {
     if (defaultSrc) {
-      return selectedImage !== defaultSrc;
+      return selectedImage.value !== defaultSrc;
     }
 
-    return selectedImage !== defaultIcon;
-  }, [selectedImage]);
+    return selectedImage.value !== defaultIcon;
+  }, [selectedImage.value]);
 
   // Handle file upload
   const handleImageChange = (event) => {
     const file = event.target.files[0];
     if (file) {
-      setSelectedImage(URL.createObjectURL(file));
+      if (isSlide) {
+        openCrop.value = true;
+        imageCrop.value = URL.createObjectURL(file);
+        return;
+      }
+      selectedImage.value = URL.createObjectURL(file);
+
       onChanged?.(file);
     }
   };
 
   const handleRemove = () => {
-    setSelectedImage(defaultSrc ?? defaultIcon);
-    onChanged?.();
+    selectedImage.value = defaultSrc ?? defaultIcon;
+    if (isSlide) {
+      const newList = cloneDeep(images.value);
+      newList.splice(imageIndex.value, 1);
+      images.value = cloneDeep(newList);
+    }
+  };
+
+  const onCrop = (file: Blob | string) => {
+    images.value = [
+      ...images.value,
+      typeof file === "string" ? file : URL.createObjectURL(file)
+    ];
+    imageIndex.value = images.value.length - 1;
+    onChanged?.(
+      images.value.map((item) => new Blob([item], { type: "image/png" }))
+    );
   };
 
   useEffect(() => {
-    setSelectedImage(
-      !isNull(defaultSrc) && !isEmpty(defaultSrc) ? defaultSrc : defaultIcon,
-    );
+    selectedImage.value =
+      !isNull(defaultSrc) && !isEmpty(defaultSrc) ? defaultSrc : defaultIcon;
   }, [defaultSrc]);
 
   return (
@@ -50,16 +86,25 @@ const ImageUpload = ({ note, defaultSrc, onChanged }: Props) => {
         justifyContent: "center",
         padding: 2,
         width: "292px",
+        ...rest
       }}
     >
       <Box width={152} height={152}>
-        <img
-          src={selectedImage}
-          alt="Uploaded Preview"
-          width="100%"
-          height="100%"
-          style={{ maxHeight: "160px" }}
-        />
+        {isSlide && images.value.length ? (
+          <ImageSlider
+            index={imageIndex.value}
+            afterChange={(index) => (imageIndex.value = index)}
+            images={images.value}
+          />
+        ) : (
+          <img
+            src={selectedImage.value}
+            alt="Uploaded Preview"
+            width="100%"
+            height="100%"
+            style={{ maxHeight: "160px" }}
+          />
+        )}
       </Box>
 
       <Button
@@ -71,7 +116,7 @@ const ImageUpload = ({ note, defaultSrc, onChanged }: Props) => {
           width: "292px",
           height: "40px",
           border: "1.5px solid var(--bg-color4)",
-          color: "var(--bg-color4)",
+          color: "var(--bg-color4)"
         }}
         startIcon={<img src={uploadIcon} alt="upload icon" />}
       >
@@ -83,7 +128,7 @@ const ImageUpload = ({ note, defaultSrc, onChanged }: Props) => {
           onChange={handleImageChange}
         />
       </Button>
-      {isRemove && (
+      {((!isSlide && isRemove) || (isSlide && images.value.length > 0)) && (
         <Button
           sx={{
             mb: 2,
@@ -94,8 +139,8 @@ const ImageUpload = ({ note, defaultSrc, onChanged }: Props) => {
             backgroundColor: "var(--bg-color8)",
             border: "1.5px solid var(--bg-color8)",
             ":hover": {
-              backgroundColor: "var(--bg-color8)",
-            },
+              backgroundColor: "var(--bg-color8)"
+            }
           }}
           onClick={() => handleRemove()}
         >
@@ -109,6 +154,9 @@ const ImageUpload = ({ note, defaultSrc, onChanged }: Props) => {
           </b>
           <IntlMessages id="superAdmin.user.add.imageNote" />
         </Box>
+      )}
+      {openCrop.value && (
+        <ImageCrop isOpen={openCrop} imgSrc={imageCrop.value} onCrop={onCrop} />
       )}
     </Box>
   );

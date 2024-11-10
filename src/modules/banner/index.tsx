@@ -5,7 +5,6 @@ import AdminHeader from "@csm/components/AdminHeader";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import Container from "@csm/components/Container";
 import CoreTable from "@csm/components/Table/CoreTable.tsx";
-import { EDIT_USER } from "@csm/constants/AppConstant.ts";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { Hidden } from "@mui/material";
 import Box from "@mui/material/Box";
@@ -16,6 +15,7 @@ import React from "react";
 import { useBanner } from "@crema/hooks/banner/useBanner.ts";
 import { useSignal } from "@preact/signals-react";
 import AddEditBanner from "@csm/containers/banner/addEditBanner.tsx";
+import { subCategories } from "@csm/constants/AppInterfaces.ts";
 
 const Banner = () => {
   const { messages } = useIntl();
@@ -25,6 +25,7 @@ const Banner = () => {
     userCount,
     page,
     rawUsers,
+    banners,
     loading,
     handleRemove,
     handleUpdateStatus,
@@ -70,33 +71,31 @@ const Banner = () => {
       >
         <CoreTable
           loading={loading}
-          tableName="userList"
-          tableData={users}
+          tableName="bannerList"
+          tableData={banners.value}
           permittedRole={RoutePermittedRoleWrite.Image}
           isOrderAction
-          handleEdit={(_, index) =>
-            navigate(EDIT_USER, { state: { item: rawUsers[index] } })
-          }
-          handleRemove={(item) => handleRemove(item.id)}
-          handleStop={(item, index) => {
-            return handleUpdateStatus(
-              rawUsers[index],
-              mapStatus[item.status].oposite
-            );
-          }}
+          // handleEdit={(_, index) =>
+          //   navigate(EDIT_USER, { state: { item: rawUsers[index] } })
+          // }
+          // handleRemove={(item) => handleRemove(item.id)}
+          // handleStop={(item, index) => {
+          //   return handleUpdateStatus(
+          //     rawUsers[index],
+          //     mapStatus[item.status].oposite
+          //   );
+          // }}
           defaultValue={{
-            fullName: "",
-            userName: "",
-            email: "",
-            phoneNumber: "",
-            birthDay: "",
-            role: "",
-            status: "",
-            creator: "",
-            creationDate: ""
+            name: "",
+            kindFile: "",
+            size: "",
+            categories: [],
+            url: "",
+            status: Status.unknown,
+            created_at: ""
           }}
           customColumns={{
-            fullName: {
+            name: {
               cell: (info) => (
                 <Box
                   sx={{
@@ -113,6 +112,17 @@ const Banner = () => {
               cell: (info) => {
                 const value = mapStatus[info.getValue() as Status];
                 return <BadgeCustom color={value?.color} value={value?.text} />;
+              }
+            },
+            categories: {
+              cell: (info) => {
+                return (
+                  <Box>
+                    {(info.getValue() as subCategories[])
+                      .map((item) => item.name)
+                      .join(", ")}
+                  </Box>
+                );
               }
             }
           }}

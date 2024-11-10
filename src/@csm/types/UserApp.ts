@@ -1,7 +1,9 @@
 import {
   NotificationMasterItem,
-  subCategories
+  subCategories,
+  CategoryAssign
 } from "@csm/constants/AppInterfaces.ts";
+import { Status } from "@csm/constants/AppEnums.ts";
 
 export type BrandDataType = {
   id: number;
@@ -229,4 +231,15 @@ export type UserInfoType = {
   passwordConfirm: string;
   status: string;
   is_force_password_change?: boolean;
+};
+
+export type BannerList = {
+  name: string;
+  categories: subCategories[] | CategoryAssign[];
+  url: string;
+  status: Status;
+  images?: string[];
+  created_at?: string;
+  kindFile?: string;
+  size?: string;
 };

@@ -1137,5 +1137,12 @@
   "banner.addImage": "Add image",
   "banner.add.imageHeader": "Image information",
   "banner.add.fileName": "File name",
-  "banner.add.URL": "URL"
+  "banner.add.URL": "URL",
+  "table.bannerList.name": "File name",
+  "table.bannerList.kindFile": "Kind name",
+  "table.bannerList.size": "Size",
+  "table.bannerList.categories": "Subcategory",
+  "table.bannerList.url": "Link URL",
+  "table.bannerList.status": "Status",
+  "table.bannerList.created_at": "Created Date"
 }

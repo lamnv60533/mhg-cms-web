@@ -1,4 +1,4 @@
-import { Box, Modal, Checkbox, ListSubheader } from "@mui/material";
+import { Box, Modal, Checkbox, ListSubheader, Stack } from "@mui/material";
 import { Signal } from "@preact/signals-react";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import { FormProvider, Controller } from "react-hook-form";
@@ -17,6 +17,9 @@ import {
 } from "@mui/icons-material";
 import React from "react";
 import { useAddEditBanner } from "@crema/hooks/banner/useAddEditBanner.ts";
+import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
+import uploadIcon from "/assets/images/Image.svg";
+import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
 
 const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
   const {
@@ -24,9 +27,11 @@ const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
     collapsedGroups,
     selectedSubCategories,
     subCategories,
+    onSubmit,
     handleToggleGroup,
     isGroupSelected,
-    handleSelectAll
+    handleSelectAll,
+    handleFileChanged
   } = useAddEditBanner();
   const { messages } = useIntl();
   const icon = <CheckBoxOutlineBlank fontSize="small" />;
@@ -64,7 +69,8 @@ const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
         <Box p="24px">
           <FormProvider {...methods}>
             <form
-            // onSubmit={methods.handleSubmit(onSubmit)}
+              onSubmit={methods.handleSubmit(onSubmit)}
+              style={{ display: "flex", flexDirection: "column", gap: 15 }}
             >
               <Controller
                 name="name"
@@ -82,7 +88,7 @@ const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
                 name="categories"
                 control={methods.control}
                 render={({ field }) => (
-                  <>
+                  <Stack gap="8px">
                     <IntlMessages id="table.productList.subCategory" />
                     <Autocomplete
                       {...field}
@@ -196,7 +202,7 @@ const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
                         ];
                       }}
                     />
-                  </>
+                  </Stack>
                 )}
               />
               <Controller
@@ -221,6 +227,7 @@ const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
                   <UISelect
                     {...field}
                     fieldState={fieldState}
+                    isAsterisk={true}
                     options={[
                       {
                         value: Status.active,
@@ -236,6 +243,26 @@ const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
                   />
                 )}
               />
+              <ImageUpload
+                width="100%"
+                defaultSrc={uploadIcon}
+                isSlide
+                onChanged={handleFileChanged}
+              />
+              <Box display={"flex"} gap={2} justifyContent="space-between">
+                <ButtonRound
+                  customVariant="secondary"
+                  onClick={() => (isOpen.value = false)}
+                >
+                  <IntlMessages id="common.cancel" />
+                </ButtonRound>
+                <ButtonRound
+                  onClick={methods.handleSubmit(onSubmit)}
+                  customVariant="primary"
+                >
+                  <IntlMessages id="common.save" />
+                </ButtonRound>
+              </Box>
             </form>
           </FormProvider>
         </Box>

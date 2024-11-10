@@ -1124,6 +1124,12 @@
   "banner.addImage": "Thêm hình ảnh",
   "banner.add.imageHeader": "Thêm thông tin hình ảnh",
   "banner.add.fileName": "Tên tập tin",
-  "banner.add.URL": "Đường link URL"
-
+  "banner.add.URL": "Đường link URL",
+  "table.bannerList.name": "Tên Tập tin",
+  "table.bannerList.kindFile": "Loại tập tin",
+  "table.bannerList.size": "Kích thước",
+  "table.bannerList.categories": "Ngành hàng con",
+  "table.bannerList.url": "Đường link URL",
+  "table.bannerList.status": "Tình trạng",
+  "table.bannerList.created_at": "Ngày tạo"
 }

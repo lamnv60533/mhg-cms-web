@@ -298,16 +298,6 @@ const routesConfig = [
         url: "/banner",
         permittedRole: [RoutePermittedRole.Image],
         icon: <FolderOpen />
-        // children: [
-        //   {
-        //     id: "notification-history",
-        //     title: "Notification History",
-        //     messageId: "sidebar.notifyHistory",
-        //     type: "item",
-        //     permittedRole: [RoutePermittedRole.Image],
-        //     url: "/notification-history",
-        //   },
-        // ],
       }
     ]
   }
