@@ -1132,5 +1132,7 @@
   "surveys": "Surveys",
   "tenant": "Tenant",
   "users": "Users",
-  "master-user": "Master User"
+  "master-user": "Master User",
+  "banner": "Banner"
+
 }

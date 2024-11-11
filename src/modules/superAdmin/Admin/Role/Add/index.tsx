@@ -18,6 +18,7 @@ import AppLoader from "@crema/components/AppLoader";
 import UIInput from "@csm/form-components/UIInput";
 import { ScreenNameMap } from "@csm/constants/AppEnums.ts";
 import SearchBar from "@csm/components/SearchBar";
+import { isEmpty } from "lodash";
 
 const StyledTableCell = styled(TableCell)(() => ({
   fontSize: 14,
@@ -203,7 +204,13 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
                                 justifyContent="space-between"
                                 fontSize={{ sm: "14px" }}
                               >
-                                <IntlMessages id={ScreenNameMap[field.value]} />
+                                {isEmpty(ScreenNameMap[field.value]) ? (
+                                  field.value
+                                ) : (
+                                  <IntlMessages
+                                    id={ScreenNameMap[field.value]}
+                                  />
+                                )}
                               </Box>
                             </StyledTableCell>
                           )}
