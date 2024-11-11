@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 import BgBank from "/src/assets/bank/bg-bank.jpeg";
 import ChipIcon from "/src/assets/icon/chip.svg";
 import SubTractIcon from "/src/assets/icon/subtract.svg";
+import { mapStatus, Status } from "@csm/constants/AppEnums";
 
 const BankInfo = () => {
   const navigate = useNavigate();
@@ -23,11 +24,13 @@ const BankInfo = () => {
     mapData: (item) => {
       return {
         id: item?.id || "",
-        bank: item?.name || "",
-        accountNumber: item?.name || "",
-        accountName: item?.name || "",
-        status: item?.is_active || "",
-        note: item?.descriptions || ""
+        bank: item?.bank || "",
+        accountNumber: item?.account_number || "",
+        accountName: item?.account_name || "",
+        status: item?.status || "",
+        note: item?.descriptions || "",
+        name: item?.name || "",
+        descriptions: item?.descriptions || "",
       };
     },
     permittedRole: [RoutePermittedRoleWrite.Bank]
@@ -138,7 +141,7 @@ const BankInfo = () => {
                 sx={{
                   whiteSpace: "nowrap",
                   color: "white",
-                  backgroundColor: "#2BC267",
+                  backgroundColor: `${mapStatus[item.status].color}`,
                   padding: "8px 12px",
                   borderRadius: "30px",
                   fontSize: 14,
@@ -146,7 +149,7 @@ const BankInfo = () => {
                   display: "inline-block"
                 }}
               >
-                Đang sử dụng
+                {mapStatus[item.status].text}
               </Box>
             </Box>
             <Box>
@@ -162,13 +165,20 @@ const BankInfo = () => {
               </Typography>
             </Box>
             <MenuAction
+              status={item.status as Status}
               onEdit={() => {
                 navigate(`/bank-info/edit`, { state: { bankProp: item } });
               }}
               onDelete={() => {
                 handleRemove(item.id);
               }}
-              onStop={handleStop}
+              onStop={()=> handleUpdateStatus({
+                ...item,
+                account_name: item.accountName,
+                account_number: item.accountNumber,
+                logo_url: "",
+                status: mapStatus[item.status].oposite as Status
+              }, mapStatus[item.status].oposite as Status)}
               style={{
                 color: "#fff",
                 position: "absolute",

@@ -11,6 +11,7 @@ import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/Inf
 import { postDataApi } from "@crema/hooks/APIHooks";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
+import { stringToNumber } from "../../../utils/helper";
 
 const BankInfoCreate = ({ isEdit }: { isEdit: boolean }) => {
   const { messages } = useIntl();
@@ -46,13 +47,14 @@ const BankInfoCreate = ({ isEdit }: { isEdit: boolean }) => {
       await postDataApi("bank", infoViewActionsContext, {
         id: isEdit ? data?.id : undefined,
         bank: data.bank,
-        account_number: data.accountNumber,
+        account_number: +data.accountNumber,
+        account_name: data.accountName,
         name: data.accountName,
-        is_active: data.status,
+        status: data.status,
         descriptions: data.note,
         logo_url: ""
       });
-      navigate("/points");
+      navigate("/bank-info");
     } catch (error) {
       console.error(error);
     }
@@ -114,7 +116,17 @@ const BankInfoCreate = ({ isEdit }: { isEdit: boolean }) => {
           />
           <Controller
             name="accountNumber"
-            rules={{ required: "Vui lòng nhập số tài khoản" }}
+            rules={{
+              required: "Vui lòng nhập số tài khoản",
+              maxLength: {
+                value: 10,
+                message: "Số tài khoản không được vượt quá 10 ký tự"
+              },
+              pattern: {
+                value: /^[0-9]*$/,
+                message: "Số tài khoản không hợp lệ"
+              }
+            }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput

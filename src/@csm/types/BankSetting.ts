@@ -1,3 +1,5 @@
+import { Status } from "@csm/constants/AppEnums";
+
 export type BankData = {
   id?: string;
   bank?: string;
@@ -9,6 +11,10 @@ export type BankData = {
 export type BankInfoRequest = {
   id?: string;
   name?: string;
-  is_active?: string;
+  status?: Status;
   descriptions?: string;
+  account_number?: string;
+  account_name?: string;
+  bank?: string;
+  logo_url?: string;
 };

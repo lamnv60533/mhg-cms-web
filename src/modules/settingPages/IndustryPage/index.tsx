@@ -9,6 +9,7 @@ import CoreTable from "@csm/components/Table/CoreTable";
 import { Hidden, Link } from "@mui/material";
 import { useIntl } from "react-intl";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
+import { useMemo } from "react";
 
 interface SubCategory {
   id: number;
@@ -44,10 +45,39 @@ const IndustryPage = () => {
         code: item.async_id,
         value: item.name,
         parent: "",
-        note: ""
+        note: "",
+        suCategory: item.sub_category
       };
     }
   });
+
+  const formattedData = useMemo(() => {
+    const formattedDataArray = [];
+  
+    categoryData.forEach((category) => {
+      formattedDataArray.push({
+        name: category.name,
+        level: "1",
+        code: category.code,
+        value: category.name,
+        parent: "",
+        note: ""
+      });
+  
+      category.suCategory.forEach((sub) => {
+        formattedDataArray.push({
+          name: sub.name,
+          level: "2",
+          code: sub.async_id,
+          value: sub.name,
+          parent: category.name,
+          note: ""
+        });
+      });
+    });
+  
+    return formattedDataArray;
+  }, [categoryData]);
 
   return (
     <AppsContainer title={messages["settings.industry.title"] as string}>
@@ -57,7 +87,7 @@ const IndustryPage = () => {
           onPageChange={(_, value: number) => {
             page.value = value;
           }}
-          listLength={categoryData?.length}
+          listLength={formattedData?.length}
           totalProducts={total}
           page={0}
         />
@@ -72,7 +102,7 @@ const IndustryPage = () => {
           <CoreTable
             loading={loading}
             tableName="industry"
-            tableData={categoryData}
+            tableData={formattedData}
             customColumns={{
               name: {
                 cell: (info) => (
