@@ -106,5 +106,6 @@ export enum ScreenNameMap {
   "sale-order-product-mappings" = "sale-order-product-mappings",
   "users" = "sidebar.admin.users",
   "surveys" = "surveys",
-  "tenant" = "tenant"
+  "tenant" = "tenant",
+  banner = "banner"
 }

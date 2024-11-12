@@ -1159,5 +1159,6 @@
   "table.orderHistoryDetail.amount": "Quantity",
   "table.orderHistoryDetail.unit": "Unit",
   "table.orderHistoryDetail.unitPrice": "Unit Price",
-  "table.orderHistoryDetail.totalPrice": "Total Price"
+  "table.orderHistoryDetail.totalPrice": "Total Price",
+  "banner": "Banner"
 }

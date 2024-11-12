@@ -29,7 +29,7 @@ const UIDatePicker = <T, TName extends Path<T>>({
           }
         }}
         format="DD/MM/YYYY"
-        value={dayjs(value)}
+        value={value ? dayjs(value) : null}
         label=""
         {...rest}
       />

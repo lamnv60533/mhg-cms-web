@@ -1146,5 +1146,6 @@
   "table.orderHistoryDetail.amount": "Số lượng",
   "table.orderHistoryDetail.unit": "Đơn vị",
   "table.orderHistoryDetail.unitPrice": "Đơn giá",
-  "table.orderHistoryDetail.totalPrice": "Thành tiền"
+  "table.orderHistoryDetail.totalPrice": "Thành tiền",
+  "banner": "Banner"
 }
