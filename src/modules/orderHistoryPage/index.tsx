@@ -23,11 +23,15 @@ const orderHistoryData: OrderHistoryDataType[] = [
     orderType: "Online",
     orderStatus: "Đang xử lý",
     paymentStatus: "Đã thanh toán",
-    totalOrderAmount: "1,000,000 VND",
-    orderDiscount: "100,000 VND",
-    amountPaid: "900,000 VND",
-    totalPayment: "900,000 VND",
+    totalOrderAmount: "80,000 VND", 
+    orderDiscount: "100,000 VND",   
+    amountPaid: "80,000 VND",
+    totalPayment: "20,000 VND",
     orderCreator: "Admin",
+    products: [
+      { productName: "Sản phẩm 1", quantity: 1, unit: "Gói", unitPrice: "20,000 VND", totalPrice: "20,000 VND" },
+      { productName: "Sản phẩm 2", quantity: 2, unit: "Gói", unitPrice: "30,000 VND", totalPrice: "60,000 VND" },
+    ],
   },
   {
     serialNumber: "004",
@@ -41,27 +45,38 @@ const orderHistoryData: OrderHistoryDataType[] = [
     orderType: "In-store",
     orderStatus: "Đã giao",
     paymentStatus: "Chưa thanh toán",
-    totalOrderAmount: "1,200,000 VND",
-    orderDiscount: "120,000 VND",
-    amountPaid: "1,080,000 VND",
-    totalPayment: "1,080,000 VND",
+    totalOrderAmount: "850,000 VND", 
+    orderDiscount: "120,000 VND",     
+    amountPaid: "730,000 VND",
+    totalPayment: "730,000 VND",
     orderCreator: "Admin",
+    products: [
+      { productName: "Sản phẩm A", quantity: 3, unit: "Hộp", unitPrice: "50,000 VND", totalPrice: "150,000 VND" },
+      { productName: "Sản phẩm B", quantity: 1, unit: "Cái", unitPrice: "200,000 VND", totalPrice: "200,000 VND" },
+      { productName: "Sản phẩm C", quantity: 5, unit: "Chai", unitPrice: "30,000 VND", totalPrice: "150,000 VND" },
+      { productName: "Sản phẩm D", quantity: 2, unit: "Cái", unitPrice: "100,000 VND", totalPrice: "200,000 VND" },
+      { productName: "Sản phẩm E", quantity: 4, unit: "Gói", unitPrice: "25,000 VND", totalPrice: "100,000 VND" },
+      { productName: "Sản phẩm F", quantity: 3, unit: "Cái", unitPrice: "50,000 VND", totalPrice: "150,000 VND" },
+    ],
   },
 ];
+
 
 const onPageChange = () => {
 
 };
 
-
-
 const OrderHistory = () => {
+  const [rowsPerPage, setRowsPerPage] = useState(1)
+  const [count, setCount] = useState(1)
+  const [page, setPage] = useState(1)
   const { messages } = useIntl();
   const [open, setOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<OrderHistoryDataType | null>(null);
 
   const handleViewDetail = (item: OrderHistoryDataType) => {
     setSelectedItem(item);
+    console.log("item: " + item.products[0].productName)
     setOpen(true);
   };
 
@@ -73,8 +88,8 @@ const OrderHistory = () => {
       }}
     >
       <HistoryHeader
-        page={0}
-        pageCount={5}
+        page={page}
+        pageCount={count}
         handlePageChange={onPageChange}
         exportData={{
           name: `${messages["export.name.list"].toString()} ${messages["sidebar.orderHistory"].toString()}`,
@@ -126,7 +141,7 @@ const OrderHistory = () => {
             orderDiscount: "",
             amountPaid: "",
             totalPayment: "",
-            orderCreator: ""
+            orderCreator: "",
           }}
           customColumns={{
             roleName: {
@@ -153,9 +168,9 @@ const OrderHistory = () => {
 
       <Hidden smUp>
         <AppsPagination
-          rowsPerPage={10}
-          count={1000}
-          page={5}
+          rowsPerPage={rowsPerPage}
+          count={count}
+          page={page}
           onPageChange={onPageChange}
         />
       </Hidden>

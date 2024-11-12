@@ -1137,5 +1137,14 @@
   "table.orderHistoryList.orderDiscount": "Chiết khấu đơn hàng",
   "table.orderHistoryList.amountPaid": "Tiền thanh toán đơn hàng",
   "table.orderHistoryList.totalPayment": "Tổng tiền thanh toán",
-  "table.orderHistoryList.orderCreator": "Người tạo đơn"
+  "table.orderHistoryList.orderCreator": "Người tạo đơn",
+  "modal.orderHistoryDetail.title": "Chi tiết đơn hàng",
+  "modal.orderHistoryDetail.orderDate": "Ngày đặt",
+  "modal.orderHistoryDetail.grandTotal": "Tổng cộng",
+  "modal.orderHistoryDetail.orderDiscount": "Chiết khấu",
+  "table.orderHistoryDetail.product": "Sản phẩm",
+  "table.orderHistoryDetail.amount": "Số lượng",
+  "table.orderHistoryDetail.unit": "Đơn vị",
+  "table.orderHistoryDetail.unitPrice": "Đơn giá",
+  "table.orderHistoryDetail.totalPrice": "Thành tiền"
 }

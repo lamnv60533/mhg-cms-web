@@ -30,36 +30,68 @@ type HistoryHeaderProps = {
   ) => void
 };
 
-const optionMethod = [
+const orderTypeData = [
   {
-    label: "Chiết khấu trên tổng đơn hàng",
-    value: "DISCOUNT_ON_TOTAL_ORDER",
+    label: "Loại đơn hàng 1",
+    value: "type1",
+  },
+  {
+    label: "Loại đơn hàng 2",
+    value: "type2",
   },
 ];
+
+const orderStatusOption = [
+  {
+    label: "Đã hoàn thành",
+    value: "done",
+  },
+  {
+    label: "Chưa hoàn thành",
+    value: "undone",
+  },
+];
+
+const paymentStatusOption = [
+  {
+    label: "Đã thanh toán",
+    value: "paid",
+  },
+  {
+    label: "Chưa thanh toán",
+    value: "unpaid",
+  },
+];
+
+
 
 const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
   page,
   pageCount,
   handlePageChange,
-  // navigateUrl = ADD_USER,
   isExport = true,
-  isSearch = true,
   exportData,
-  createTitle = "superAdmin.user.create",
-  ...rest
 }) => {
   const { messages } = useIntl();
 
   const theme = useTheme();
-  const navigate = useNavigate();
   const matches = useMediaQuery(theme.breakpoints.up("sm"));
+
+  const handleFilter = () => {
+  };
 
   const onSubmit = (data: any) => {
 
   };
 
   const methods = useForm({
-
+    defaultValues: {
+      dateFrom: null,
+      dateTo: null,
+      orderType: orderTypeData[0].value,
+      orderStatus: orderStatusOption[0].value,
+      paymentStatus: paymentStatusOption[0].value,
+    },
   });
 
   return (
@@ -72,8 +104,7 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
         padding: {
           xs: "4px 10px",
           xl: "12px 10px",
-        },
-        ...rest,
+        }
       }}
       className="apps-header"
     >
@@ -83,9 +114,8 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
           flexDirection: "column",
           alignItems: "center",
           width: 1,
-          // paddingLeft: matches ? "30px" : "0",
-          // paddingRight: matches ? "30px" : "0",
-          padding: "0 30px",
+          paddingLeft: matches ? "30px" : "0",
+          paddingRight: matches ? "30px" : "0",
         }}
       >
         <FormProvider {...methods}>
@@ -93,7 +123,6 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
             component="form"
             onSubmit={methods.handleSubmit(onSubmit)}
             bgcolor={"#fff"}
-            // sx={{ display: "flex", width: "100%", justifyContent: "space-between" }}
             sx={{
               display: "grid",
               gridTemplateColumns: "repeat(5, 1fr)",
@@ -136,9 +165,8 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
               render={({ field, fieldState }) => (
                 <UISelect
                   fieldState={fieldState}
-                  options={optionMethod}
+                  options={orderTypeData}
                   label={`${messages["table.orderHistoryList.orderType"] as string}`}
-                  placeholder="Chọn nhiều giá trị"
                   {...field}
                 />
               )}
@@ -150,9 +178,8 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
               render={({ field, fieldState }) => (
                 <UISelect
                   fieldState={fieldState}
-                  options={optionMethod}
+                  options={orderStatusOption}
                   label={`${messages["table.orderHistoryList.orderStatus"] as string}`}
-                  placeholder="Chọn nhiều giá trị"
                   {...field}
                 />
               )}
@@ -164,9 +191,8 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
               render={({ field, fieldState }) => (
                 <UISelect
                   fieldState={fieldState}
-                  options={optionMethod}
+                  options={paymentStatusOption}
                   label={`${messages["table.orderHistoryList.paymentsStatus"] as string}`}
-                  placeholder="Chọn nhiều giá trị"
                   {...field}
                 />
               )}
@@ -190,6 +216,7 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
           )}
           <ButtonRound
             variant="contained"
+            onClick = {handleFilter}
             sx={{
               backgroundColor: "var(--bg-color4)",
               ".MuiButton-icon": {

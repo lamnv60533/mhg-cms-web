@@ -1,32 +1,30 @@
 import { Box, TableHead, TableRow, TableCell, TableBody, Table } from "@mui/material";
+import { Product } from "@csm/types/OrderHistory";
+import { useIntl } from "react-intl";
 
-const orderData = [
-    { name: "Sản phẩm 1", quantity: 1, unit: "Gói", price: 20000, total: 20000 },
-    { name: "Sản phẩm 2", quantity: 2, unit: "Gói", price: 30000, total: 60000 }
-];
-
-const DetailTable = () => {
+const DetailTable = ({ products }: { products: Product[] }) => {
+    const { messages } = useIntl();
 
     return (
-        <Box sx={{ width: "100%" }}>
-            <Table sx={{ minWidth: 650 }}>
+        <Box sx={{ height: "170px", overflowY: "auto", px: "10px" }}>
+            <Table sx={{ minWidth: "object-fit" }}>
                 <TableHead>
-                    <TableRow sx={{ "& .MuiTableCell-root": { borderBottom: "none", fontSize: "14px" } }}>
-                        <TableCell align="center">Sản phẩm</TableCell>
-                        <TableCell align="center">Số lượng</TableCell>
-                        <TableCell align="center">Đơn vị</TableCell>
-                        <TableCell align="center">Đơn giá</TableCell>
-                        <TableCell align="center">Thành tiền</TableCell>
+                    <TableRow sx={{ "& .MuiTableCell-root": { borderBottom: "none", fontSize: "14px", position: "sticky", top: 0, backgroundColor: "white" } }}>
+                        <TableCell align="left">{messages["table.orderHistoryDetail.product"] as string}</TableCell>
+                        <TableCell align="center">{messages["table.orderHistoryDetail.amount"] as string}</TableCell>
+                        <TableCell align="left">{messages["table.orderHistoryDetail.unit"] as string}</TableCell>
+                        <TableCell align="right">{messages["table.orderHistoryDetail.unitPrice"] as string}</TableCell>
+                        <TableCell align="right">{messages["table.orderHistoryDetail.totalPrice"] as string}</TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody sx={{ "& .MuiTableCell-root": { borderBottom: "none", fontSize: "14px" } }}>
-                    {orderData.map((item, index) => (
+                    {products.map((item, index) => (
                         <TableRow key={index}>
-                            <TableCell align="center">{item.name}</TableCell>
-                            <TableCell align="center">{item.quantity}</TableCell>
-                            <TableCell align="center">{item.unit}</TableCell>
-                            <TableCell align="center">{item.price.toLocaleString()}</TableCell>
-                            <TableCell align="center">{item.total.toLocaleString()}</TableCell>
+                            <TableCell align="left">{item?.productName || ""}</TableCell>
+                            <TableCell align="center">{item?.quantity || ""}</TableCell>
+                            <TableCell align="left">{item?.unit || ""}</TableCell>
+                            <TableCell align="right">{item?.unitPrice.toLocaleString() || ""}</TableCell>
+                            <TableCell align="right">{item?.totalPrice.toLocaleString() || ""}</TableCell>
                         </TableRow>
                     ))}
                 </TableBody>
