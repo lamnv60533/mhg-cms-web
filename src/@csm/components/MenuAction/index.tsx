@@ -23,6 +23,7 @@ interface MenuActionProps {
   isStop?: boolean;
   showRemove?: boolean;
   permittedRole?: string[] | string;
+  showEdit?: boolean;
 }
 
 const StyledMenu = styled((props: MenuProps) => (
@@ -75,7 +76,8 @@ const MenuAction = ({
   onStop,
   permittedRole,
   options,
-  isStop = true
+  isStop = true,
+  showEdit = true,
 }: MenuActionProps) => {
   const { user } = useAuthUser();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -125,55 +127,61 @@ const MenuAction = ({
         open={open}
         onClose={handleClose}
       >
-        {...options ?? []}
-        {...hasPermission
-          ? [
+        {options ?? []}
+        {hasPermission && (
+          <>
+            {
+              showEdit && (
+                <MenuItem
+                  sx={{
+                    color: "#328EB2"
+                  }}
+                  onClick={() => {
+                    handleAction(onEdit);
+                  }}
+                  disableRipple
+                >
+                  <img src={EditIcon} alt="" />
+                  Chỉnh sửa
+                </MenuItem>
+              )
+            }
+
+            {showRemove && (
               <MenuItem
                 sx={{
-                  color: "#328EB2"
+                  color: "#E84646"
                 }}
                 onClick={() => {
-                  handleAction(onEdit);
+                  handleAction(onDelete);
                 }}
                 disableRipple
               >
-                <img src={EditIcon} alt="" />
-                Chỉnh sửa
-              </MenuItem>,
-              showRemove && (
-                <MenuItem
-                  sx={{
-                    color: "#E84646"
-                  }}
-                  onClick={() => {
-                    handleAction(onDelete);
-                  }}
-                  disableRipple
-                >
-                  <img src={TrashIcon} alt="" />
-                  Xóa
-                </MenuItem>
-              ),
-              isStop && (
-                <MenuItem
-                  sx={{
-                    color: "#777D7F"
-                  }}
-                  onClick={() => {
-                    handleAction(() => onStop(mapStatus[status]?.oposite));
-                  }}
-                  disableRipple
-                >
-                  {status == Status.active ? (
-                    <img src={StopIcon} alt="" />
-                  ) : (
-                    <RestartAlt />
-                  )}
-                  {mapStatus[mapStatus[status]?.oposite]?.text}
-                </MenuItem>
-              )
-            ]
-          : []}
+                <img src={TrashIcon} alt="" />
+                Xóa
+              </MenuItem>
+            )}
+
+            {isStop && (
+              <MenuItem
+                sx={{
+                  color: "#777D7F"
+                }}
+                onClick={() => {
+                  handleAction(() => onStop(mapStatus[status]?.oposite));
+                }}
+                disableRipple
+              >
+                {status === Status.active ? (
+                  <img src={StopIcon} alt="" />
+                ) : (
+                  <RestartAlt />
+                )}
+                {mapStatus[mapStatus[status]?.oposite]?.text}
+              </MenuItem>
+            )}
+          </>
+        )}
       </StyledMenu>
     </Box>
   );
