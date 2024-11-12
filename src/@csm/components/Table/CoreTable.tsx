@@ -19,6 +19,7 @@ import { useAuthUser } from "@crema/hooks/AuthHooks";
 import { Status } from "@csm/constants/AppEnums";
 import {
   Box,
+  MenuItem,
   styled,
   Table,
   TableBody,
@@ -30,6 +31,7 @@ import {
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { TbCaretUpDownFilled } from "react-icons/tb";
 import MenuAction from "../MenuAction";
+import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 
 type CustomColumn<T> = Partial<
   ColumnDef<T, any> & { width?: string; isNumber?: boolean }
@@ -92,9 +94,12 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
   isStop?: boolean;
   showRemove?: boolean;
   loading?: boolean;
+  isViewDetail?: boolean;
+  showEdit?: boolean;
   handleEdit?: (item: T, index?: number) => void;
   handleRemove?: (item: T) => void;
   handleStop?: (item: T, index?: number) => void;
+  onViewDetail?: (item: T) => void;
 }) {
   const {
     tableName,
@@ -108,7 +113,10 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
     permittedRole,
     handleEdit,
     handleRemove,
-    handleStop
+    handleStop,
+    showEdit,
+    onViewDetail,
+    isViewDetail = false,
   } = props;
   const [sorting, setSorting] = React.useState<SortingState>([]);
 
@@ -164,8 +172,8 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
                           asc: <FaChevronUp />,
                           desc: <FaChevronDown />
                         }[header.column.getIsSorted() as string]) ?? (
-                        <TbCaretUpDownFilled />
-                      )}
+                          <TbCaretUpDownFilled />
+                        )}
                     </Box>
                   </Box>
                 </TableCell>
@@ -184,10 +192,23 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
                     style={undefined}
                     isStop={isStop}
                     showRemove={showRemove}
+                    showEdit={showEdit}
                     status={row.original.status as Status}
                     onEdit={() => handleEdit(row.original, index)}
                     onDelete={() => handleRemove(row.original)}
                     onStop={() => handleStop(row.original, index)}
+                    options={
+                      isViewDetail ? [
+                        <MenuItem
+                          sx={{ color: "#0A8A30" }}
+                          onClick={() => onViewDetail && onViewDetail(row.original)}
+                          disableRipple
+                        >
+                          <VisibilityOutlinedIcon sx={{ marginRight: 2 }} />
+                          Xem chi tiết
+                        </MenuItem>
+                      ] : []
+                    }
                   ></MenuAction>
                 </StyledTableCell>
               )}

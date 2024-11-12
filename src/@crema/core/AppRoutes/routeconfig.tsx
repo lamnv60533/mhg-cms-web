@@ -6,7 +6,8 @@ import {
   Lightning,
   ListDashes,
   Swatches,
-  User
+  User,
+  Notebook,
 } from "@phosphor-icons/react";
 import { BsDatabaseDash } from "react-icons/bs";
 import { GrUserAdmin } from "react-icons/gr";
@@ -290,49 +291,51 @@ const routesConfig = [
       //     },
       //   ],
       // },
-    ]
-  }
-  // {
-  //   id: "",
-  //   title: "",
-  //   messageId: "Giao dịch",
-  //   icon: <HomeOutlined />,
-  //   type: "group",
-  //   url: "/",
-  //   children: [
-  //     {
-  //       id: "",
-  //       title: "",
-  //       messageId: "Lịch sử đơn hàng",
-  //       icon: <Notebook />,
-  //       type: "item",
-  //       url: "/",
-  //     },
-  //     {
-  //       id: "",
-  //       title: "",
-  //       messageId: "Lịch sử tích điểm",
-  //       icon: <Notebook />,
-  //       type: "item",
-  //       url: "/",
-  //     },
-  //     {
-  //       id: "",
-  //       title: "",
-  //       messageId: "Lịch sử đổi quà",
-  //       icon: <Notebook />,
-  //       type: "item",
-  //       url: "/",
-  //     },
-  //     {
-  //       id: "",
-  //       title: "",
-  //       messageId: "Thông tin Ranking",
-  //       icon: <Notebook />,
-  //       type: "item",
-  //       url: "/",
-  //     }
-  //   ],
-  // },
+    ],
+  },
+  {
+    id: "trading",
+    title: "Trading",
+    messageId: "Giao dịch",
+    icon: <Notebook />,
+    type: "group",
+    permittedRole: [RoutePermittedRole.MasterUser],
+    url: "/",
+    children: [
+      {
+        id: "order-history",
+        title: "Order History",
+        messageId: "sidebar.orderHistory",
+        icon: <Notebook />,
+        type: "item",
+        permittedRole: [RoutePermittedRole.MasterUser],
+        url: "/order-history",
+      },
+      //   {
+      //     id: "",
+      //     title: "",
+      //     messageId: "Lịch sử tích điểm",
+      //     icon: <Notebook />,
+      //     type: "item",
+      //     url: "/",
+      //   },
+      //   {
+      //     id: "",
+      //     title: "",
+      //     messageId: "Lịch sử đổi quà",
+      //     icon: <Notebook />,
+      //     type: "item",
+      //     url: "/",
+      //   },
+      //   {
+      //     id: "",
+      //     title: "",
+      //     messageId: "Thông tin Ranking",
+      //     icon: <Notebook />,
+      //     type: "item",
+      //     url: "/",
+      //   }
+    ],
+  },
 ];
 export default routesConfig;
