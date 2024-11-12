@@ -6,10 +6,11 @@ import AppTableContainer from "@crema/components/AppTableContainer";
 import { IndustryTableType } from "@crema/types/models/setting/Industry";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
-import { Hidden, Link } from "@mui/material";
+import { Hidden, Link, Box } from "@mui/material";
 import { useIntl } from "react-intl";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
 import { useMemo } from "react";
+import CustomTable from "@csm/components/CustomTable/CustomTable";
 
 interface SubCategory {
   id: number;
@@ -40,6 +41,7 @@ const IndustryPage = () => {
     url: "/category",
     mapData: (item) => {
       return {
+        id: item.id,
         name: item.name,
         level: "1",
         code: item.async_id,
@@ -53,7 +55,7 @@ const IndustryPage = () => {
 
   const formattedData = useMemo(() => {
     const formattedDataArray = [];
-  
+
     categoryData.forEach((category) => {
       formattedDataArray.push({
         name: category.name,
@@ -63,7 +65,7 @@ const IndustryPage = () => {
         parent: "",
         note: ""
       });
-  
+
       category.suCategory.forEach((sub) => {
         formattedDataArray.push({
           name: sub.name,
@@ -75,9 +77,48 @@ const IndustryPage = () => {
         });
       });
     });
-  
+
     return formattedDataArray;
   }, [categoryData]);
+
+  const getSubCategories = (categoryId: number) => {
+    return categoryData.filter((cate) => cate.id === categoryId)[0];
+  };
+
+  const customColumns = {
+    name: {
+      cell: (info) => (
+        <Link
+          sx={{
+            textDecoration: "none"
+          }}
+        >
+          {info.getValue()}
+        </Link>
+      )
+    },
+    suCategory: {
+      cell: (info) => {
+        const categoryId = info.row.original.id;
+        const subCategoryData = getSubCategories(categoryId);
+
+        return (
+          <table>
+            <tbody>
+              {subCategoryData?.suCategory.map((subCategory) => (
+                <tr key={subCategory.id}>
+                  <td>{subCategory.name}</td>
+                  <td>2</td>
+                  <td>{subCategory.async_id}</td>
+                  <td>{info.row.original.name}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        );
+      }
+    }
+  };
 
   return (
     <AppsContainer title={messages["settings.industry.title"] as string}>
@@ -87,7 +128,7 @@ const IndustryPage = () => {
           onPageChange={(_, value: number) => {
             page.value = value;
           }}
-          listLength={formattedData?.length}
+          listLength={categoryData?.length}
           totalProducts={total}
           page={0}
         />
@@ -99,32 +140,7 @@ const IndustryPage = () => {
         }}
       >
         <AppTableContainer>
-          <CoreTable
-            loading={loading}
-            tableName="industry"
-            tableData={formattedData}
-            customColumns={{
-              name: {
-                cell: (info) => (
-                  <Link
-                    sx={{
-                      textDecoration: "none"
-                    }}
-                  >
-                    {info.getValue()}
-                  </Link>
-                )
-              }
-            }}
-            defaultValue={{
-              name: "",
-              level: "",
-              code: "",
-              value: "",
-              parent: "",
-              note: ""
-            }}
-          />
+          <CustomTable />
         </AppTableContainer>
       </AppsContent>
 
