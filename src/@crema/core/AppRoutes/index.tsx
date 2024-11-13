@@ -7,6 +7,7 @@ import { campaignConfig } from "./CampaignRoutes";
 import { dashBoardConfigs } from "./DashboardsRoutes";
 import { errorPagesConfigs } from "./ErrorPagesRoutes";
 import { notifyConfigs } from "./NotificationRoutes.tsx";
+import { orderHistoryConfigs } from "./OrderHistoryRoutes.tsx"
 import { pointsPagesConfigs } from "./PointsRoutes";
 import { productsConfigs } from "./ProductRoutes";
 import { settingPagesConfigs } from "./SettingRoutes";
@@ -28,10 +29,11 @@ const authorizedStructure = (loginUrl: string) => {
       ...campaignConfig,
       ...pointsPagesConfigs,
       ...notifyConfigs,
+      ...orderHistoryConfigs,
       ...bannerConfig
-    ]
-  };
-};
+    ],
+  }
+}
 
 const publicStructure = (initialUrl: string) => {
   return {
