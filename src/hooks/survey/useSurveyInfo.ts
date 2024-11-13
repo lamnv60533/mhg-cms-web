@@ -17,7 +17,8 @@ export const useSurveyInfo = ({
         created_at: item.created_at || "",
         question_ids: item.question_ids || [],
         typeSurvey: item.kind_surveyId || {},
-        kind_survey: item.kind_survey || {}
+        kind_survey: item.kind_survey || {},
+        kind: item.kind_survey.name
       };
     },
     permittedRole

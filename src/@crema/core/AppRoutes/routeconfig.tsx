@@ -1,6 +1,7 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import {
   Cube,
+  GearSix,
   Leaf,
   Lightning,
   ListDashes,
@@ -64,33 +65,33 @@ const routesConfig = [
             url: "/admin/role"
           }
         ]
-      }
-      // {
-      //   id: "settings",
-      //   title: "Settings",
-      //   messageId: "sidebar.setting",
-      //   icon: <GearSix />,
-      //   type: "collapse",
-      //   url: "/bank-info",
-      //   children: [
-      //     {
-      //       id: "bank-info",
-      //       title: "Bank Info",
-      //       messageId: "sidebar.setting.bank",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/bank-info/",
-      //     },
-      //     {
-      //       id: "widgets",
-      //       title: "Widgets",
-      //       messageId: "sidebar.setting.industry",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/industry",
-      //     },
-      //   ],
-      // },
+      },
+      {
+        id: "settings",
+        title: "Settings",
+        messageId: "sidebar.setting",
+        icon: <GearSix />,
+        type: "collapse",
+        url: "/bank-info",
+        children: [
+          {
+            id: "bank-info",
+            title: "Bank Info",
+            messageId: "sidebar.setting.bank",
+            type: "item",
+            permittedRole: [RoutePermittedRole.Bank],
+            url: "/bank-info/",
+          },
+          {
+            id: "widgets",
+            title: "Widgets",
+            messageId: "sidebar.setting.industry",
+            type: "item",
+            permittedRole: [RoutePermittedRole.Bank],
+            url: "/industry",
+          },
+        ],
+      },
     ]
   },
 
