@@ -14,6 +14,8 @@ type Props = {
   note?: ReactNode;
   defaultSrc?: string;
   isSlide?: boolean;
+  isCrop?: boolean;
+  aspectRatio?: number;
   onChanged?: (file?: Blob | Blob[]) => void;
 };
 const ImageUpload = ({
@@ -21,6 +23,8 @@ const ImageUpload = ({
   defaultSrc,
   onChanged,
   isSlide,
+  isCrop,
+  aspectRatio,
   ...rest
 }: Props & SxProps) => {
   const selectedImage = useSignal<string>(defaultSrc ?? defaultIcon);
@@ -41,9 +45,13 @@ const ImageUpload = ({
   const handleImageChange = (event) => {
     const file = event.target.files[0];
     if (file) {
-      if (isSlide) {
+      if (isCrop) {
         openCrop.value = true;
         imageCrop.value = URL.createObjectURL(file);
+        return;
+      }
+      if (isSlide) {
+        images.value = [...images.value, URL.createObjectURL(file)];
         return;
       }
       selectedImage.value = URL.createObjectURL(file);
@@ -62,14 +70,29 @@ const ImageUpload = ({
   };
 
   const onCrop = (file: Blob | string) => {
-    images.value = [
-      ...images.value,
-      typeof file === "string" ? file : URL.createObjectURL(file)
-    ];
-    imageIndex.value = images.value.length - 1;
-    onChanged?.(
-      images.value.map((item) => new Blob([item], { type: "image/png" }))
-    );
+    if (isSlide) {
+      images.value = [
+        ...images.value,
+        typeof file === "string" ? file : URL.createObjectURL(file)
+      ];
+      imageIndex.value = images.value.length - 1;
+      onChanged?.(
+        images.value.map((item) =>
+          typeof item === "string"
+            ? new Blob([item], { type: "image/png" })
+            : item
+        )
+      );
+    } else {
+      selectedImage.value =
+        typeof file === "string" ? file : URL.createObjectURL(file);
+
+      onChanged?.(
+        typeof file === "string"
+          ? new Blob([file], { type: "image/png" })
+          : file
+      );
+    }
   };
 
   useEffect(() => {
@@ -156,7 +179,12 @@ const ImageUpload = ({
         </Box>
       )}
       {openCrop.value && (
-        <ImageCrop isOpen={openCrop} imgSrc={imageCrop.value} onCrop={onCrop} />
+        <ImageCrop
+          isOpen={openCrop}
+          imgSrc={imageCrop.value}
+          onCrop={onCrop}
+          aspectRatio={aspectRatio}
+        />
       )}
     </Box>
   );

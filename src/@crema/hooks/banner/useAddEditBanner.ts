@@ -9,20 +9,25 @@ import { Status } from "@csm/constants/AppEnums.ts";
 import { useEffect } from "react";
 import { getDataApi } from "@crema/hooks/APIHooks.tsx";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
-import { BannerList } from "@csm/types/UserApp.ts";
+import { BannerForm } from "@csm/types/UserApp.ts";
 
 export const useAddEditBanner = () => {
   const methods = useForm({
     defaultValues: {
       name: "",
-      categories: [] as CategoryAssign[],
+      screen_name: "",
+      sub_categories: [] as CategoryAssign[],
       url: "",
-      status: Status.active
+      status: Status.active,
+      start_date: "",
+      end_date: ""
     }
   });
   const infoViewActionsContext = useInfoViewActionsContext();
   const collapsedGroups = useSignal({});
-  const selectedSubCategories = methods.watch("categories") as CategoryAssign[];
+  const selectedSubCategories = methods.watch(
+    "sub_categories"
+  ) as CategoryAssign[];
   const subCategories = useSignal<CategoryAssign[]>();
 
   const handleToggleGroup = (group) => {
@@ -40,15 +45,7 @@ export const useAddEditBanner = () => {
 
   const handleSelectAll = (
     groupOptions: CategoryAssign[],
-    field: ControllerRenderProps<
-      {
-        name: string;
-        categories: CategoryAssign[];
-        url: string;
-        status: Status;
-      },
-      "categories"
-    >
+    field: ControllerRenderProps<BannerForm, "sub_categories">
   ) => {
     let newSelectedItems: CategoryAssign[];
     const allSelected = isGroupSelected(groupOptions);
@@ -74,7 +71,7 @@ export const useAddEditBanner = () => {
     console.log(files);
   };
 
-  const onSubmit = (data: BannerList) => {
+  const onSubmit = (data: BannerForm) => {
     console.log("=>(useAddEditBanner.ts:79) data", data);
   };
 

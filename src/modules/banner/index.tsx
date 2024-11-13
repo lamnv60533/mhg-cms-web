@@ -15,20 +15,17 @@ import React from "react";
 import { useBanner } from "@crema/hooks/banner/useBanner.ts";
 import { useSignal } from "@preact/signals-react";
 import AddEditBanner from "@csm/containers/banner/addEditBanner.tsx";
-import { subCategories } from "@csm/constants/AppInterfaces.ts";
 
 const Banner = () => {
   const { messages } = useIntl();
   const navigate = useNavigate();
   const {
-    users,
-    userCount,
+    bannerCount,
     page,
-    rawUsers,
     banners,
     loading,
-    handleRemove,
-    handleUpdateStatus,
+    // handleRemove,
+    // handleUpdateStatus,
     handleSearch,
     onPageChange
   } = useBanner({
@@ -45,7 +42,7 @@ const Banner = () => {
     >
       <AdminHeader
         page={page.value}
-        pageCount={userCount}
+        pageCount={bannerCount}
         handlePageChange={onPageChange}
         createTitle={null}
         handleSearch={(event) => handleSearch(event.target.value)}
@@ -72,7 +69,7 @@ const Banner = () => {
         <CoreTable
           loading={loading}
           tableName="bannerList"
-          tableData={banners.value}
+          tableData={banners}
           permittedRole={RoutePermittedRoleWrite.Image}
           isOrderAction
           // handleEdit={(_, index) =>
@@ -87,12 +84,13 @@ const Banner = () => {
           // }}
           defaultValue={{
             name: "",
-            kindFile: "",
-            size: "",
-            categories: [],
+            categories: "",
             url: "",
             status: Status.unknown,
-            created_at: ""
+            images: "",
+            created_at: "",
+            kindFile: "",
+            size: ""
           }}
           customColumns={{
             name: {
@@ -113,17 +111,6 @@ const Banner = () => {
                 const value = mapStatus[info.getValue() as Status];
                 return <BadgeCustom color={value?.color} value={value?.text} />;
               }
-            },
-            categories: {
-              cell: (info) => {
-                return (
-                  <Box>
-                    {(info.getValue() as subCategories[])
-                      .map((item) => item.name)
-                      .join(", ")}
-                  </Box>
-                );
-              }
             }
           }}
         />
@@ -132,7 +119,7 @@ const Banner = () => {
       <Hidden smUp>
         <AppsPagination
           rowsPerPage={10}
-          count={userCount}
+          count={bannerCount}
           page={page.value}
           onPageChange={onPageChange}
         />

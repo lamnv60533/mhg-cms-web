@@ -9,10 +9,12 @@ import { canvasPreview } from "@csm/components/ImageCrop/canvasPreview.ts";
 const ImageCrop = ({
   isOpen,
   imgSrc,
-  onCrop
+  onCrop,
+  aspectRatio
 }: {
   isOpen: Signal<boolean>;
   imgSrc: string;
+  aspectRatio?: number;
   onCrop?: (image: Blob | string) => void;
 }) => {
   const crop = useSignal<Crop>();
@@ -105,6 +107,7 @@ const ImageCrop = ({
         <Box position="relative" height="calc(100% - 60px)" overflow="auto">
           <ReactCrop
             crop={crop.value}
+            aspect={aspectRatio}
             onChange={(_, percentCrop) => (crop.value = percentCrop)}
             onComplete={(c) => {
               completedCrop.value = c;

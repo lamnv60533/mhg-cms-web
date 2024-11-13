@@ -235,11 +235,41 @@ export type UserInfoType = {
 
 export type BannerList = {
   name: string;
-  categories: subCategories[] | CategoryAssign[];
+  categories: string;
   url: string;
   status: Status;
-  images?: string[];
+  images?: string;
   created_at?: string;
   kindFile?: string;
   size?: string;
+};
+
+export type BannerForm = {
+  id?: string;
+  name: string;
+  screen_name: string;
+  sub_categories: CategoryAssign[];
+  url: string;
+  status: Status;
+  images?: string;
+  created_at?: string;
+  start_date: string;
+  end_date: string;
+};
+
+export type BannerType = {
+  id?: string;
+  name?: string;
+  screen_name?: string;
+  link_url?: string;
+  descriptions?: string;
+  start_date?: string;
+  end_date?: string;
+  created_at?: string;
+  updated_at?: string;
+  modify_at?: string;
+  modify_by?: string;
+  scheduled_at?: string;
+  status?: string;
+  sub_categories?: subCategories[];
 };

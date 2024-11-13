@@ -20,6 +20,7 @@ import { useAddEditBanner } from "@crema/hooks/banner/useAddEditBanner.ts";
 import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
 import uploadIcon from "/assets/images/Image.svg";
 import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
+import UIDatePicker from "@csm/components/DatePicker";
 
 const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
   const {
@@ -85,7 +86,19 @@ const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
                 )}
               />
               <Controller
-                name="categories"
+                name="screen_name"
+                control={methods.control}
+                render={({ field, fieldState }) => (
+                  <UIInput
+                    field={field}
+                    fieldState={fieldState}
+                    label={`${messages["banner.add.screenName"].toString()} `}
+                    placeholder={messages["banner.add.screenName"].toString()}
+                  />
+                )}
+              />
+              <Controller
+                name="sub_categories"
                 control={methods.control}
                 render={({ field }) => (
                   <Stack gap="8px">
@@ -218,6 +231,26 @@ const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
                 )}
               />
               <Controller
+                name="start_date"
+                control={methods.control}
+                render={({ field }) => (
+                  <Stack>
+                    <IntlMessages id="banner.add.startDate" />
+                    <UIDatePicker field={field} value={field.value} />
+                  </Stack>
+                )}
+              />
+              <Controller
+                name="end_date"
+                control={methods.control}
+                render={({ field }) => (
+                  <Stack>
+                    <IntlMessages id="banner.add.endDate" />
+                    <UIDatePicker field={field} value={field.value} />
+                  </Stack>
+                )}
+              />
+              <Controller
                 name="status"
                 control={methods.control}
                 rules={{
@@ -246,7 +279,8 @@ const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
               <ImageUpload
                 width="100%"
                 defaultSrc={uploadIcon}
-                isSlide
+                isCrop
+                aspectRatio={16 / 9}
                 onChanged={handleFileChanged}
               />
               <Box display={"flex"} gap={2} justifyContent="space-between">
