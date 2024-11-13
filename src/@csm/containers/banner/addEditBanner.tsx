@@ -1,42 +1,28 @@
-import { Box, Modal, Checkbox, ListSubheader, Stack } from "@mui/material";
+import { Box, Modal, Stack } from "@mui/material";
 import { Signal } from "@preact/signals-react";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import { FormProvider, Controller } from "react-hook-form";
 import { Status, mapStatus } from "@csm/constants/AppEnums.ts";
-import { CategoryAssign } from "@csm/constants/AppInterfaces.ts";
 import UIInput from "@csm/form-components/UIInput";
 import { useIntl } from "react-intl";
 import UISelect from "@csm/form-components/UISelect";
-import Autocomplete from "@mui/material/Autocomplete";
-import TextField from "@mui/material/TextField";
-import {
-  ExpandMore,
-  ExpandLess,
-  CheckBoxOutlineBlank,
-  CheckBox
-} from "@mui/icons-material";
 import React from "react";
 import { useAddEditBanner } from "@crema/hooks/banner/useAddEditBanner.ts";
 import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
 import uploadIcon from "/assets/images/Image.svg";
 import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
 import UIDatePicker from "@csm/components/DatePicker";
+import { SubCategorySelect } from "@csm/components/SubCategorySelect";
 
 const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
   const {
     methods,
-    collapsedGroups,
     selectedSubCategories,
     subCategories,
     onSubmit,
-    handleToggleGroup,
-    isGroupSelected,
-    handleSelectAll,
     handleFileChanged
-  } = useAddEditBanner();
+  } = useAddEditBanner(isOpen);
   const { messages } = useIntl();
-  const icon = <CheckBoxOutlineBlank fontSize="small" />;
-  const checkedIcon = <CheckBox fontSize="small" />;
 
   return (
     <Modal
@@ -103,123 +89,16 @@ const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
                 render={({ field }) => (
                   <Stack gap="8px">
                     <IntlMessages id="table.productList.subCategory" />
-                    <Autocomplete
-                      {...field}
-                      multiple
+                    <SubCategorySelect
                       options={subCategories.value}
-                      disableCloseOnSelect
-                      getOptionLabel={(option) => option.label}
-                      groupBy={(option) => option.group}
-                      isOptionEqualToValue={(option, value) =>
-                        option?.value === value?.value
-                      }
                       value={selectedSubCategories}
-                      onChange={(_, newValue) => {
-                        field.onChange(newValue);
-                      }}
-                      ListboxProps={{
-                        style: {
-                          maxHeight: 200,
-                          overflow: "auto",
-                          padding: "0"
-                        }
-                      }}
-                      renderOption={(props, option, { selected }) => {
-                        const { key, ...rest } = props;
-                        return (
-                          <li
-                            {...rest}
-                            key={`label${option.value}`}
-                            style={{ paddingLeft: "70px", cursor: "pointer" }}
-                          >
-                            <Checkbox
-                              icon={icon}
-                              checkedIcon={checkedIcon}
-                              style={{ marginRight: 8 }}
-                              value={option.value}
-                              checked={selected}
-                            />
-                            {option.label}
-                          </li>
-                        );
-                      }}
-                      renderInput={(params) => (
-                        <TextField
-                          {...params}
-                          variant="outlined"
-                          placeholder={
-                            messages[
-                              "superAdmin.user.addRole.placeholder"
-                            ] as string
-                          }
-                        />
-                      )}
-                      renderGroup={(params) => {
-                        const { group, children } = params;
-                        const isCollapsed =
-                          collapsedGroups.value[group] || false;
-                        const groupOptions: CategoryAssign[] =
-                          subCategories.value.filter(
-                            (option) => option.group === group
-                          );
-
-                        return [
-                          <ListSubheader
-                            key={`header-${group}`}
-                            onClick={() => {
-                              handleToggleGroup(group);
-                            }}
-                            style={{
-                              cursor: "pointer",
-                              display: "flex",
-                              alignItems: "center",
-                              fontWeight: "bold"
-                            }}
-                          >
-                            {isCollapsed ? (
-                              <ExpandMore
-                                style={{ marginRight: 8 }}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleToggleGroup(group);
-                                }}
-                              />
-                            ) : (
-                              <ExpandLess
-                                style={{ marginRight: 8 }}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleToggleGroup(group);
-                                }}
-                              />
-                            )}
-                            <Checkbox
-                              checked={isGroupSelected(groupOptions)}
-                              indeterminate={
-                                !isGroupSelected(groupOptions) &&
-                                groupOptions?.filter((option) =>
-                                  selectedSubCategories?.some(
-                                    (item) => item.value === option.value
-                                  )
-                                )?.length > 0
-                              }
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleSelectAll(groupOptions, field);
-                              }}
-                              style={{ marginRight: 8 }}
-                            />
-                            {group}
-                          </ListSubheader>,
-                          !isCollapsed && children
-                        ];
-                      }}
+                      onChanged={field.onChange}
                     />
                   </Stack>
                 )}
               />
               <Controller
-                name="url"
+                name="link_url"
                 control={methods.control}
                 render={({ field, fieldState }) => (
                   <UIInput

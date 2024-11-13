@@ -1,78 +1,78 @@
-import { useSignal } from "@preact/signals-react";
-import { useForm, ControllerRenderProps } from "react-hook-form";
+import { useSignal, Signal } from "@preact/signals-react";
+import { useForm } from "react-hook-form";
 import {
   CategoryAssign,
   BaseListResponse,
-  subCategories
+  subCategories,
+  BaseResponse
 } from "@csm/constants/AppInterfaces.ts";
 import { Status } from "@csm/constants/AppEnums.ts";
 import { useEffect } from "react";
-import { getDataApi } from "@crema/hooks/APIHooks.tsx";
+import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
-import { BannerForm } from "@csm/types/UserApp.ts";
+import { BannerForm, UserDataType } from "@csm/types/UserApp.ts";
+import { handleUploadImage } from "../../../utils/helper";
+import userInfo from "@crema/components/AppLayout/components/UserInfo";
 
-export const useAddEditBanner = () => {
+export const useAddEditBanner = (isOpen: Signal<boolean>) => {
   const methods = useForm({
     defaultValues: {
       name: "",
       screen_name: "",
       sub_categories: [] as CategoryAssign[],
-      url: "",
+      link_url: "",
       status: Status.active,
       start_date: "",
-      end_date: ""
+      end_date: "",
+      imageLink: ""
     }
   });
   const infoViewActionsContext = useInfoViewActionsContext();
-  const collapsedGroups = useSignal({});
   const selectedSubCategories = methods.watch(
     "sub_categories"
   ) as CategoryAssign[];
   const subCategories = useSignal<CategoryAssign[]>();
+  const imageFile = useSignal<Blob>();
+  const isEdit = useSignal<boolean>(false);
+  const item = useSignal<BannerForm>();
 
-  const handleToggleGroup = (group) => {
-    collapsedGroups.value = {
-      ...collapsedGroups.value,
-      [group]: !collapsedGroups.value[group]
-    };
+  const handleFileChanged = (file: Blob) => {
+    if (!file) return;
+    imageFile.value = file;
   };
 
-  const isGroupSelected = (groupOptions: CategoryAssign[]) => {
-    return groupOptions.every((option) =>
-      selectedSubCategories.some((item) => item.value === option.value)
-    );
-  };
-
-  const handleSelectAll = (
-    groupOptions: CategoryAssign[],
-    field: ControllerRenderProps<BannerForm, "sub_categories">
-  ) => {
-    let newSelectedItems: CategoryAssign[];
-    const allSelected = isGroupSelected(groupOptions);
-
-    if (allSelected) {
-      newSelectedItems = selectedSubCategories.filter(
-        (item) => !groupOptions.some((option) => option.value === item.value)
-      );
-    } else {
-      newSelectedItems = [
-        ...selectedSubCategories,
-        ...groupOptions.filter(
-          (option) =>
-            !selectedSubCategories.some((item) => item.value === option.value)
-        )
-      ];
-    }
-    // methods.setValue("categories", newSelectedItems);
-    field.onChange(newSelectedItems);
-  };
-
-  const handleFileChanged = (files: Blob[]) => {
-    console.log(files);
-  };
-
-  const onSubmit = (data: BannerForm) => {
+  const onSubmit = async (data: BannerForm) => {
     console.log("=>(useAddEditBanner.ts:79) data", data);
+    if (imageFile.value) {
+      // TBD upload to imgur sever waiting BE
+      const imageRes = (await handleUploadImage(
+        imageFile.value,
+        infoViewActionsContext
+      )) as BaseResponse<{
+        url: string;
+      }>;
+      // TBD mock link image
+      methods.setValue(
+        "imageLink",
+        imageRes?.data?.url ??
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s"
+      );
+    }
+
+    await postDataApi<BaseResponse<UserDataType>>(
+      "/banner",
+      infoViewActionsContext,
+      {
+        id: isEdit.value ? item.value?.id : null,
+        created_at: new Date().toJSON(),
+        created_by: userInfo.displayName,
+        imageLink: methods.getValues().imageLink,
+        subCategories: methods
+          .getValues()
+          .sub_categories.map((item) => ({ id: item.value }))
+      }
+    );
+    isOpen.value = false;
   };
 
   useEffect(() => {
@@ -94,13 +94,9 @@ export const useAddEditBanner = () => {
 
   return {
     methods,
-    collapsedGroups,
     selectedSubCategories,
     subCategories,
     onSubmit,
-    handleToggleGroup,
-    isGroupSelected,
-    handleSelectAll,
     handleFileChanged
   };
 };

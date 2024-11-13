@@ -296,7 +296,7 @@ const routesConfig = [
         messageId: "sidebar.banner",
         type: "item",
         url: "/banner",
-        permittedRole: [RoutePermittedRole.Image],
+        permittedRole: [RoutePermittedRole.Banner],
         icon: <FolderOpen />
       }
     ]

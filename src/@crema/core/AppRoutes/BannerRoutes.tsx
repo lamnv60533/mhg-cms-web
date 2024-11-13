@@ -5,7 +5,7 @@ const Banner = React.lazy(() => import("../../../modules/banner/index"));
 
 export const bannerConfig = [
   {
-    permittedRole: RoutePermittedRole.Image,
+    permittedRole: RoutePermittedRole.Banner,
     path: "/banner",
     element: <Banner />
   }

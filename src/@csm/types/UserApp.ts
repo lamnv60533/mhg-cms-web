@@ -249,12 +249,13 @@ export type BannerForm = {
   name: string;
   screen_name: string;
   sub_categories: CategoryAssign[];
-  url: string;
+  link_url: string;
   status: Status;
   images?: string;
   created_at?: string;
   start_date: string;
   end_date: string;
+  imageLink: string;
 };
 
 export type BannerType = {

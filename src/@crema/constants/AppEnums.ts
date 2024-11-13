@@ -113,7 +113,8 @@ export enum RoutePermittedRole {
   Tenant = "tenant-read",
   Training = "training-read",
   Unit = "unit-read",
-  Users = "users-read"
+  Users = "users-read",
+  Banner = "banner"
 }
 
 export enum RoutePermittedRoleWrite {
