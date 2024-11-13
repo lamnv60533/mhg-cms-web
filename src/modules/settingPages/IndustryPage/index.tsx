@@ -5,12 +5,11 @@ import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
 import { IndustryTableType } from "@crema/types/models/setting/Industry";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
-import CoreTable from "@csm/components/Table/CoreTable";
 import { Hidden, Link, Box } from "@mui/material";
 import { useIntl } from "react-intl";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
 import { useMemo } from "react";
-import CustomTable from "@csm/components/CustomTable/CustomTable";
+import TableNested from "../components/TableNested";
 
 interface SubCategory {
   id: number;
@@ -53,73 +52,6 @@ const IndustryPage = () => {
     }
   });
 
-  const formattedData = useMemo(() => {
-    const formattedDataArray = [];
-
-    categoryData.forEach((category) => {
-      formattedDataArray.push({
-        name: category.name,
-        level: "1",
-        code: category.code,
-        value: category.name,
-        parent: "",
-        note: ""
-      });
-
-      category.suCategory.forEach((sub) => {
-        formattedDataArray.push({
-          name: sub.name,
-          level: "2",
-          code: sub.async_id,
-          value: sub.name,
-          parent: category.name,
-          note: ""
-        });
-      });
-    });
-
-    return formattedDataArray;
-  }, [categoryData]);
-
-  const getSubCategories = (categoryId: number) => {
-    return categoryData.filter((cate) => cate.id === categoryId)[0];
-  };
-
-  const customColumns = {
-    name: {
-      cell: (info) => (
-        <Link
-          sx={{
-            textDecoration: "none"
-          }}
-        >
-          {info.getValue()}
-        </Link>
-      )
-    },
-    suCategory: {
-      cell: (info) => {
-        const categoryId = info.row.original.id;
-        const subCategoryData = getSubCategories(categoryId);
-
-        return (
-          <table>
-            <tbody>
-              {subCategoryData?.suCategory.map((subCategory) => (
-                <tr key={subCategory.id}>
-                  <td>{subCategory.name}</td>
-                  <td>2</td>
-                  <td>{subCategory.async_id}</td>
-                  <td>{info.row.original.name}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        );
-      }
-    }
-  };
-
   return (
     <AppsContainer title={messages["settings.industry.title"] as string}>
       <AppsHeader>
@@ -140,7 +72,7 @@ const IndustryPage = () => {
         }}
       >
         <AppTableContainer>
-          <CustomTable />
+          <TableNested dataTable={categoryData}/>
         </AppTableContainer>
       </AppsContent>
 

@@ -173,7 +173,6 @@ const BankInfoCreate = ({ isEdit }: { isEdit: boolean }) => {
               <UIInput
                 field={field}
                 fieldState={fieldState}
-                isAsterisk
                 label={`${messages["settings.bank.note"] as string}`}
                 placeholder={messages["settings.bank.note"] as string}
               />
