@@ -1,20 +1,19 @@
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
 import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
+import { useBanner } from "@crema/hooks/banner/useBanner.ts";
 import AdminHeader from "@csm/components/AdminHeader";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
+import ButtonAdd from "@csm/components/Button/ButtonAdd.tsx";
 import Container from "@csm/components/Container";
 import CoreTable from "@csm/components/Table/CoreTable.tsx";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
-import { Hidden } from "@mui/material";
-import { useIntl } from "react-intl";
-import ButtonAdd from "@csm/components/Button/ButtonAdd.tsx";
-import React from "react";
-import { useBanner } from "@crema/hooks/banner/useBanner.ts";
-import { useSignal } from "@preact/signals-react";
 import AddEditBanner from "@csm/containers/banner/addEditBanner.tsx";
-import { BannerType } from "@csm/types/UserApp.ts";
 import BannerCellColumn from "@csm/containers/banner/BannerCellColumn.tsx";
+import { BannerType } from "@csm/types/UserApp.ts";
+import { Hidden } from "@mui/material";
+import { useSignal } from "@preact/signals-react";
+import { useIntl } from "react-intl";
 
 const Banner = () => {
   const { messages } = useIntl();
@@ -90,7 +89,7 @@ const Banner = () => {
             image_extension: "",
             image_size: "",
             categories: "",
-            link_url: "",
+            screen_name: "",
             status: Status.unknown,
             created_at: ""
           }}

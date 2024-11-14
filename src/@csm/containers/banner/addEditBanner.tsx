@@ -1,20 +1,19 @@
-import { Box, Modal, Stack } from "@mui/material";
-import { Signal } from "@preact/signals-react";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
-import { FormProvider, Controller } from "react-hook-form";
-import { Status, mapStatus } from "@csm/constants/AppEnums.ts";
-import UIInput from "@csm/form-components/UIInput";
-import { useIntl } from "react-intl";
-import UISelect from "@csm/form-components/UISelect";
-import React from "react";
 import { useAddEditBanner } from "@crema/hooks/banner/useAddEditBanner.ts";
-import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
-import uploadIcon from "/assets/images/Image.svg";
 import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
 import UIDatePicker from "@csm/components/DatePicker";
-import { BannerType } from "@csm/types/UserApp.ts";
 import { MultiSelect } from "@csm/components/MultiSelect";
+import { Status, mapStatus } from "@csm/constants/AppEnums.ts";
+import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
+import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
+import { BannerType } from "@csm/types/UserApp.ts";
+import { Box, Modal, Stack } from "@mui/material";
+import { Signal } from "@preact/signals-react";
 import { isEmpty } from "lodash";
+import { Controller, FormProvider } from "react-hook-form";
+import { useIntl } from "react-intl";
+import uploadIcon from "/assets/images/Image.svg";
 
 const AddEditBanner = ({
   isOpen,
@@ -183,7 +182,6 @@ const AddEditBanner = ({
                       : methods.getValues().image_url
                   }
                   isCrop
-                  aspectRatio={16 / 9}
                   onChanged={handleFileChanged}
                 />
               </Stack>

@@ -1,14 +1,14 @@
-import React, { ReactNode, useMemo, useEffect } from "react";
-import { Box, Button } from "@mui/material";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import ImageCrop from "@csm/components/ImageCrop";
+import ImageSlider from "@csm/components/ImageSlider";
+import { Box, Button } from "@mui/material";
+import { SxProps } from "@mui/system";
+import { useSignal } from "@preact/signals-react";
+import { cloneDeep, isEmpty, isNull } from "lodash";
+import { ReactNode, useEffect, useMemo } from "react";
+import "react-image-crop/dist/ReactCrop.css";
 import defaultIcon from "/assets/images/Profile.svg";
 import uploadIcon from "/assets/images/UploadSimple.svg";
-import { isNull, isEmpty, cloneDeep } from "lodash";
-import { SxProps } from "@mui/system";
-import ImageSlider from "@csm/components/ImageSlider";
-import { useSignal } from "@preact/signals-react";
-import "react-image-crop/dist/ReactCrop.css";
-import ImageCrop from "@csm/components/ImageCrop";
 
 type Props = {
   note?: ReactNode;
@@ -148,6 +148,7 @@ const ImageUpload = ({
           type="file"
           accept="image/*"
           hidden
+          key={`${openCrop.value}`}
           onChange={handleImageChange}
         />
       </Button>

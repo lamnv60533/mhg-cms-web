@@ -1165,5 +1165,6 @@
   "table.bannerList.categories": "Ngành hàng con",
   "table.bannerList.link_url": "Đường link URL",
   "table.bannerList.status": "Tình trạng",
-  "table.bannerList.created_at": "Ngày tạo"
+  "table.bannerList.created_at": "Ngày tạo",
+  "table.bannerList.screen_name": "Màn hình"
 }

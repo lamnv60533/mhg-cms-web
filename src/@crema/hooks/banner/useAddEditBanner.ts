@@ -1,20 +1,20 @@
-import { useSignal, Signal } from "@preact/signals-react";
-import { useForm } from "react-hook-form";
-import {
-  CategoryAssign,
-  BaseListResponse,
-  subCategories,
-  BaseResponse,
-  Customer
-} from "@csm/constants/AppInterfaces.ts";
-import { Status } from "@csm/constants/AppEnums.ts";
-import { useEffect } from "react";
-import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
-import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
-import { UserDataType, BannerType } from "@csm/types/UserApp.ts";
 import userInfo from "@crema/components/AppLayout/components/UserInfo";
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
+import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
+import { Status } from "@csm/constants/AppEnums.ts";
+import {
+  BaseListResponse,
+  BaseResponse,
+  CategoryAssign,
+  Customer,
+  subCategories
+} from "@csm/constants/AppInterfaces.ts";
+import { BannerType, UserDataType } from "@csm/types/UserApp.ts";
+import { Signal, useSignal } from "@preact/signals-react";
 import dayjs from "dayjs";
-import { handleUploadImage } from "../../../utils/helper";
+import { useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { getFileSize, handleUploadImage } from "../../../utils/helper";
 
 export const useAddEditBanner = (
   isOpen: Signal<boolean>,
@@ -65,7 +65,7 @@ export const useAddEditBanner = (
           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s"
       );
     }
-
+    console.log("asdas", getFileSize(imageFile.value?.size ?? 0));
     await postDataApi<BaseResponse<UserDataType>>(
       "/banner",
       infoViewActionsContext,
@@ -77,7 +77,9 @@ export const useAddEditBanner = (
         image_url: methods.getValues()?.image_url,
         sub_categories: selectedSubCategories.map((item) => ({
           id: Number(item.value)
-        }))
+        })),
+        image_size: imageFile.value.size,
+        image_extension: imageFile.value?.type
       }
     );
     isOpen.value = false;

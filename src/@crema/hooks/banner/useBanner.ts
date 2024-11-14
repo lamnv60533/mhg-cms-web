@@ -1,8 +1,9 @@
-import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
-import { BannerType, BannerList } from "@csm/types/UserApp.ts";
-import { useSignal } from "@preact/signals-react";
-import { Status } from "@csm/constants/AppEnums.ts";
+import { getFileSize } from "@crema/helpers/Common";
 import { getFormattedDate } from "@crema/helpers/DateHelper.ts";
+import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
+import { Status } from "@csm/constants/AppEnums.ts";
+import { BannerList, BannerType } from "@csm/types/UserApp.ts";
+import { useSignal } from "@preact/signals-react";
 
 export const useBanner = ({
   permittedRole
@@ -26,9 +27,9 @@ export const useBanner = ({
         id: item.id,
         name: item.name,
         image_extension: item.image_extension,
-        image_size: item.image_size,
+        image_size: getFileSize(Number(item.image_size) ?? 0),
         categories: item.sub_categories.map((item) => item.name).join(", "),
-        link_url: item.link_url,
+        screen_name: item.screen_name,
         status: item.status as Status,
         image_url: item.image_url,
         created_at: getFormattedDate(item.created_at, "DD/MM/YYYY")

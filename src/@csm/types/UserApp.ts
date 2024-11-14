@@ -1,9 +1,9 @@
-import {
-  NotificationMasterItem,
-  subCategories,
-  Customer
-} from "@csm/constants/AppInterfaces.ts";
 import { Status } from "@csm/constants/AppEnums.ts";
+import {
+  Customer,
+  NotificationMasterItem,
+  subCategories
+} from "@csm/constants/AppInterfaces.ts";
 
 export type BrandDataType = {
   id: number;
@@ -237,12 +237,13 @@ export type BannerList = {
   id?: string;
   name: string;
   categories: string;
-  link_url: string;
+  link_url?: string;
   status: Status;
   image_url?: string;
   created_at?: string;
   image_extension?: string;
   image_size?: string;
+  screen_name?: string;
 };
 
 export type BannerType = {

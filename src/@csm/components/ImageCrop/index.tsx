@@ -1,10 +1,10 @@
-import { Modal, Box } from "@mui/material";
-import { Signal, useSignal } from "@preact/signals-react";
-import React, { useRef, useEffect } from "react";
-import ReactCrop, { Crop, PixelCrop } from "react-image-crop";
-import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
 import { canvasPreview } from "@csm/components/ImageCrop/canvasPreview.ts";
+import { Box, Modal } from "@mui/material";
+import { Signal, useSignal } from "@preact/signals-react";
+import { useEffect, useRef } from "react";
+import ReactCrop, { Crop, PixelCrop } from "react-image-crop";
 
 const ImageCrop = ({
   isOpen,
@@ -17,7 +17,22 @@ const ImageCrop = ({
   aspectRatio?: number;
   onCrop?: (image: Blob | string) => void;
 }) => {
+  //Default crop width height percent with aspect ratio
+
   const crop = useSignal<Crop>();
+  useEffect(() => {
+    setTimeout(() => {
+      crop.value = {
+        x: 0,
+        y: 0,
+        width: imgRef.current?.width ?? 100,
+        height: imgRef.current?.height ?? 100,
+        unit: imgRef.current ? "px" : "%"
+      };
+    });
+  }, []);
+  //percent to pixel crop
+
   const completedCrop = useSignal<PixelCrop>();
   const imgRef = useRef<HTMLImageElement>(null);
   const previewCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -93,18 +108,22 @@ const ImageCrop = ({
       <Box
         sx={{
           position: "absolute",
-          width: "75%",
-          height: "75%",
           top: "50%",
           left: "50%",
           transform: "translate(-50%, -50%)",
           overflowY: "auto",
           bgcolor: "background.paper",
           boxShadow: 24,
-          borderRadius: "10px"
+          borderRadius: "10px",
+          maxHeight: "80vh"
         }}
       >
-        <Box position="relative" height="calc(100% - 60px)" overflow="auto">
+        <Box
+          p={3}
+          position="relative"
+          height="calc(100% - 60px)"
+          overflow="auto"
+        >
           <ReactCrop
             crop={crop.value}
             aspect={aspectRatio}
@@ -112,12 +131,17 @@ const ImageCrop = ({
             onComplete={(c) => {
               completedCrop.value = c;
             }}
-            style={{
-              width: "100%",
-              minHeight: "300px"
-            }}
           >
-            <img alt="Crop me" src={imgSrc} ref={imgRef} />
+            <img
+              alt="Crop me"
+              style={{
+                objectFit: "contain",
+                width: "100%",
+                height: "100%"
+              }}
+              src={imgSrc}
+              ref={imgRef}
+            />
           </ReactCrop>
           {!!completedCrop && (
             <canvas
