@@ -1,7 +1,7 @@
 import {
   NotificationMasterItem,
   subCategories,
-  CategoryAssign
+  Customer
 } from "@csm/constants/AppInterfaces.ts";
 import { Status } from "@csm/constants/AppEnums.ts";
 
@@ -234,28 +234,15 @@ export type UserInfoType = {
 };
 
 export type BannerList = {
-  name: string;
-  categories: string;
-  url: string;
-  status: Status;
-  images?: string;
-  created_at?: string;
-  kindFile?: string;
-  size?: string;
-};
-
-export type BannerForm = {
   id?: string;
   name: string;
-  screen_name: string;
-  sub_categories: CategoryAssign[];
+  categories: string;
   link_url: string;
   status: Status;
-  images?: string;
+  image_url?: string;
   created_at?: string;
-  start_date: string;
-  end_date: string;
-  imageLink: string;
+  image_extension?: string;
+  image_size?: string;
 };
 
 export type BannerType = {
@@ -272,5 +259,8 @@ export type BannerType = {
   modify_by?: string;
   scheduled_at?: string;
   status?: string;
-  sub_categories?: subCategories[];
+  image_url?: string;
+  image_extension?: string;
+  image_size?: string;
+  sub_categories?: subCategories[] | Customer[];
 };

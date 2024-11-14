@@ -7,31 +7,33 @@ import Container from "@csm/components/Container";
 import CoreTable from "@csm/components/Table/CoreTable.tsx";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { Hidden } from "@mui/material";
-import Box from "@mui/material/Box";
 import { useIntl } from "react-intl";
-import { useNavigate } from "react-router-dom";
 import ButtonAdd from "@csm/components/Button/ButtonAdd.tsx";
 import React from "react";
 import { useBanner } from "@crema/hooks/banner/useBanner.ts";
 import { useSignal } from "@preact/signals-react";
 import AddEditBanner from "@csm/containers/banner/addEditBanner.tsx";
+import { BannerType } from "@csm/types/UserApp.ts";
+import BannerCellColumn from "@csm/containers/banner/BannerCellColumn.tsx";
 
 const Banner = () => {
   const { messages } = useIntl();
-  const navigate = useNavigate();
   const {
     bannerCount,
     page,
+    rawBanner,
     banners,
     loading,
-    // handleRemove,
-    // handleUpdateStatus,
+    getData,
+    handleRemove,
+    handleUpdateStatus,
     handleSearch,
     onPageChange
   } = useBanner({
-    permittedRole: [RoutePermittedRoleWrite.Image]
+    permittedRole: [RoutePermittedRoleWrite.Banner]
   });
   const isOpen = useSignal<boolean>(false);
+  const item = useSignal<BannerType>();
 
   return (
     <Container
@@ -46,14 +48,14 @@ const Banner = () => {
         handlePageChange={onPageChange}
         createTitle={null}
         handleSearch={(event) => handleSearch(event.target.value)}
-        permittedRole={[RoutePermittedRoleWrite.Image]}
+        permittedRole={[RoutePermittedRoleWrite.Banner]}
         isExport={false}
         addButton={
           <ButtonAdd
             style={{
               marginLeft: "10px"
             }}
-            permittedRole={RoutePermittedRoleWrite.Image}
+            permittedRole={RoutePermittedRoleWrite.Banner}
             onClick={() => (isOpen.value = true)}
             title={messages["banner.addImage"].toString()}
           />
@@ -70,40 +72,31 @@ const Banner = () => {
           loading={loading}
           tableName="bannerList"
           tableData={banners}
-          permittedRole={RoutePermittedRoleWrite.Image}
+          permittedRole={RoutePermittedRoleWrite.Banner}
           isOrderAction
-          // handleEdit={(_, index) =>
-          //   navigate(EDIT_USER, { state: { item: rawUsers[index] } })
-          // }
-          // handleRemove={(item) => handleRemove(item.id)}
-          // handleStop={(item, index) => {
-          //   return handleUpdateStatus(
-          //     rawUsers[index],
-          //     mapStatus[item.status].oposite
-          //   );
-          // }}
+          handleEdit={(_, index) => {
+            item.value = rawBanner[index];
+            isOpen.value = true;
+          }}
+          handleRemove={(item) => handleRemove(item.id)}
+          handleStop={(item, index) => {
+            return handleUpdateStatus(
+              rawBanner[index],
+              mapStatus[item.status].oposite
+            );
+          }}
           defaultValue={{
             name: "",
+            image_extension: "",
+            image_size: "",
             categories: "",
-            url: "",
+            link_url: "",
             status: Status.unknown,
-            images: "",
-            created_at: "",
-            kindFile: "",
-            size: ""
+            created_at: ""
           }}
           customColumns={{
             name: {
-              cell: (info) => (
-                <Box
-                  sx={{
-                    color: "primary.main",
-                    display: "inline-block"
-                  }}
-                >
-                  {info.getValue()}
-                </Box>
-              ), // Capitalize first letter of the column name
+              cell: (info) => <BannerCellColumn data={info.row.original} />,
               enableSorting: false
             },
             status: {
@@ -124,7 +117,7 @@ const Banner = () => {
           onPageChange={onPageChange}
         />
       </Hidden>
-      <AddEditBanner isOpen={isOpen} />
+      <AddEditBanner isOpen={isOpen} getData={getData} item={item} />
     </Container>
   );
 };

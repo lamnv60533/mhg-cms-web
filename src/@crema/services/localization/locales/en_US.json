@@ -1170,10 +1170,10 @@
   "banner.add.startDate": "Start date",
   "banner.add.endDate": "End date",
   "table.bannerList.name": "File name",
-  "table.bannerList.kindFile": "Kind name",
-  "table.bannerList.size": "Size",
+  "table.bannerList.image_extension": "Kind name",
+  "table.bannerList.image_size": "Size",
   "table.bannerList.categories": "Subcategory",
-  "table.bannerList.url": "Link URL",
+  "table.bannerList.link_url": "Link URL",
   "table.bannerList.status": "Status",
   "table.bannerList.created_at": "Created Date"
 }

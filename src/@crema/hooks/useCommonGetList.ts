@@ -135,7 +135,7 @@ const useCommonGetList = <T, D = T>({
   const data: D[] = useMemo(
     () =>
       mapData
-        ? apiData.data.result?.map(mapData)
+        ? apiData.data.items?.map(mapData)
         : (apiData.data.items as unknown as D[]),
     [apiData.data]
   );

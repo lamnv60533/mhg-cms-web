@@ -12,22 +12,33 @@ import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
 import uploadIcon from "/assets/images/Image.svg";
 import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
 import UIDatePicker from "@csm/components/DatePicker";
-import { SubCategorySelect } from "@csm/components/SubCategorySelect";
+import { BannerType } from "@csm/types/UserApp.ts";
+import { MultiSelect } from "@csm/components/MultiSelect";
+import { isEmpty } from "lodash";
 
-const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
+const AddEditBanner = ({
+  isOpen,
+  getData,
+  item
+}: {
+  isOpen: Signal<boolean>;
+  getData: () => void;
+  item: Signal<BannerType>;
+}) => {
   const {
     methods,
     selectedSubCategories,
     subCategories,
+    handleClose,
     onSubmit,
     handleFileChanged
-  } = useAddEditBanner(isOpen);
+  } = useAddEditBanner(isOpen, getData, item);
   const { messages } = useIntl();
 
   return (
     <Modal
       open={isOpen.value}
-      onClose={() => (isOpen.value = false)}
+      onClose={handleClose}
       aria-labelledby="modal-title"
       aria-describedby="modal-description"
     >
@@ -39,6 +50,7 @@ const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
           transform: "translate(-50%, -50%)",
           width: 472,
           maxHeight: "80vh",
+          height: "100%",
           overflowY: "auto",
           bgcolor: "background.paper",
           boxShadow: 24,
@@ -53,120 +65,136 @@ const AddEditBanner = ({ isOpen }: { isOpen: Signal<boolean> }) => {
         >
           <IntlMessages id="banner.add.imageHeader" />
         </Box>
-        <Box p="24px">
+        <Box height="calc(100% - 55px)">
           <FormProvider {...methods}>
             <form
               onSubmit={methods.handleSubmit(onSubmit)}
-              style={{ display: "flex", flexDirection: "column", gap: 15 }}
+              style={{ height: "100%" }}
             >
-              <Controller
-                name="name"
-                control={methods.control}
-                render={({ field, fieldState }) => (
-                  <UIInput
-                    field={field}
-                    fieldState={fieldState}
-                    label={`${messages["banner.add.fileName"].toString()} `}
-                    placeholder={messages["banner.add.fileName"].toString()}
-                  />
-                )}
-              />
-              <Controller
-                name="screen_name"
-                control={methods.control}
-                render={({ field, fieldState }) => (
-                  <UIInput
-                    field={field}
-                    fieldState={fieldState}
-                    label={`${messages["banner.add.screenName"].toString()} `}
-                    placeholder={messages["banner.add.screenName"].toString()}
-                  />
-                )}
-              />
-              <Controller
-                name="sub_categories"
-                control={methods.control}
-                render={({ field }) => (
-                  <Stack gap="8px">
-                    <IntlMessages id="table.productList.subCategory" />
-                    <SubCategorySelect
-                      options={subCategories.value}
-                      value={selectedSubCategories}
-                      onChanged={field.onChange}
+              <Stack
+                flexDirection="column"
+                gap={4}
+                height="calc(100% - 70px)"
+                p="15px 24px"
+                overflow="auto"
+              >
+                <Controller
+                  name="name"
+                  control={methods.control}
+                  render={({ field, fieldState }) => (
+                    <UIInput
+                      field={field}
+                      fieldState={fieldState}
+                      label={`${messages["banner.add.fileName"].toString()} `}
+                      placeholder={messages["banner.add.fileName"].toString()}
                     />
-                  </Stack>
-                )}
-              />
-              <Controller
-                name="link_url"
-                control={methods.control}
-                render={({ field, fieldState }) => (
-                  <UIInput
-                    field={field}
-                    fieldState={fieldState}
-                    label={`${messages["banner.add.URL"].toString()} `}
-                    placeholder="https://"
-                  />
-                )}
-              />
-              <Controller
-                name="start_date"
-                control={methods.control}
-                render={({ field }) => (
-                  <Stack>
-                    <IntlMessages id="banner.add.startDate" />
-                    <UIDatePicker field={field} value={field.value} />
-                  </Stack>
-                )}
-              />
-              <Controller
-                name="end_date"
-                control={methods.control}
-                render={({ field }) => (
-                  <Stack>
-                    <IntlMessages id="banner.add.endDate" />
-                    <UIDatePicker field={field} value={field.value} />
-                  </Stack>
-                )}
-              />
-              <Controller
-                name="status"
-                control={methods.control}
-                rules={{
-                  required: `${messages["superAdmin.user.add.status"] as string} ${messages["superAdmin.user.add.required"] as string}`
-                }}
-                render={({ field, fieldState }) => (
-                  <UISelect
-                    {...field}
-                    fieldState={fieldState}
-                    isAsterisk={true}
-                    options={[
-                      {
-                        value: Status.active,
-                        label: messages["common.active"].toString()
-                      },
-                      {
-                        value: Status.inactive,
-                        label: messages["common.inactive"].toString()
-                      }
-                    ]}
-                    label={`${messages["settings.bank.status"].toString()}`}
-                    renderValue={(value) => mapStatus[value as Status].text}
-                  />
-                )}
-              />
-              <ImageUpload
-                width="100%"
-                defaultSrc={uploadIcon}
-                isCrop
-                aspectRatio={16 / 9}
-                onChanged={handleFileChanged}
-              />
-              <Box display={"flex"} gap={2} justifyContent="space-between">
-                <ButtonRound
-                  customVariant="secondary"
-                  onClick={() => (isOpen.value = false)}
-                >
+                  )}
+                />
+                <Controller
+                  name="screen_name"
+                  control={methods.control}
+                  render={({ field, fieldState }) => (
+                    <UIInput
+                      field={field}
+                      fieldState={fieldState}
+                      label={`${messages["banner.add.screenName"].toString()} `}
+                      placeholder={messages["banner.add.screenName"].toString()}
+                    />
+                  )}
+                />
+                <Controller
+                  name="sub_categories"
+                  control={methods.control}
+                  render={({ field }) => (
+                    <Stack gap="8px">
+                      <IntlMessages id="table.productList.subCategory" />
+                      <MultiSelect
+                        options={subCategories.value}
+                        value={selectedSubCategories}
+                        onChanged={field.onChange}
+                      />
+                    </Stack>
+                  )}
+                />
+                <Controller
+                  name="link_url"
+                  control={methods.control}
+                  render={({ field, fieldState }) => (
+                    <UIInput
+                      field={field}
+                      fieldState={fieldState}
+                      label={`${messages["banner.add.URL"].toString()} `}
+                      placeholder="https://"
+                    />
+                  )}
+                />
+                <Controller
+                  name="start_date"
+                  control={methods.control}
+                  render={({ field }) => (
+                    <Stack>
+                      <IntlMessages id="banner.add.startDate" />
+                      <UIDatePicker field={field} value={field.value} />
+                    </Stack>
+                  )}
+                />
+                <Controller
+                  name="end_date"
+                  control={methods.control}
+                  render={({ field }) => (
+                    <Stack>
+                      <IntlMessages id="banner.add.endDate" />
+                      <UIDatePicker field={field} value={field.value} />
+                    </Stack>
+                  )}
+                />
+                <Controller
+                  name="status"
+                  control={methods.control}
+                  rules={{
+                    required: `${messages["superAdmin.user.add.status"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                  }}
+                  render={({ field, fieldState }) => (
+                    <UISelect
+                      {...field}
+                      fieldState={fieldState}
+                      isAsterisk={true}
+                      boxProps={{ overflow: "initial" }}
+                      options={[
+                        {
+                          value: Status.active,
+                          label: messages["common.active"].toString()
+                        },
+                        {
+                          value: Status.inactive,
+                          label: messages["common.inactive"].toString()
+                        }
+                      ]}
+                      label={`${messages["settings.bank.status"].toString()}`}
+                      renderValue={(value) => mapStatus[value as Status].text}
+                    />
+                  )}
+                />
+                <ImageUpload
+                  width="100%"
+                  defaultSrc={
+                    isEmpty(methods.getValues().image_url)
+                      ? uploadIcon
+                      : methods.getValues().image_url
+                  }
+                  isCrop
+                  aspectRatio={16 / 9}
+                  onChanged={handleFileChanged}
+                />
+              </Stack>
+
+              <Box
+                display={"flex"}
+                gap={2}
+                justifyContent="space-between"
+                p="15px 24px"
+              >
+                <ButtonRound customVariant="secondary" onClick={handleClose}>
                   <IntlMessages id="common.cancel" />
                 </ButtonRound>
                 <ButtonRound

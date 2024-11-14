@@ -7,7 +7,7 @@ import {
   ListDashes,
   Swatches,
   User,
-  Notebook,
+  Notebook
 } from "@phosphor-icons/react";
 import { BsDatabaseDash } from "react-icons/bs";
 import { GrUserAdmin } from "react-icons/gr";
@@ -240,7 +240,7 @@ const routesConfig = [
             url: "/gifts"
           }
         ]
-      },
+      }
       // {
       //   id: "ranking",
       //   title: "Ranking",
@@ -291,7 +291,7 @@ const routesConfig = [
       //     },
       //   ],
       // },
-    ],
+    ]
   },
   {
     id: "trading",
@@ -309,8 +309,8 @@ const routesConfig = [
         icon: <Notebook />,
         type: "item",
         permittedRole: [RoutePermittedRole.MasterUser],
-        url: "/order-history",
-      },
+        url: "/order-history"
+      }
       //   {
       //     id: "",
       //     title: "",
@@ -335,17 +335,17 @@ const routesConfig = [
       //     type: "item",
       //     url: "/",
       //   }
-    ],
+    ]
   },
-      {
-        id: "banner",
-        title: "Banner",
-        messageId: "sidebar.banner",
-        type: "item",
-        url: "/banner",
-        permittedRole: [RoutePermittedRole.Banner],
-        icon: <FolderOpen />
-      }
+  {
+    id: "banner",
+    title: "Banner",
+    messageId: "sidebar.banner",
+    type: "item",
+    url: "/banner",
+    permittedRole: [RoutePermittedRole.Banner],
+    icon: <FolderOpen />
+  }
   // {
   //   id: "",
   //   title: "",

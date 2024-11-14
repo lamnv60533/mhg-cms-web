@@ -13,23 +13,25 @@ export const useBanner = ({
   const {
     loading,
     data: banners,
+    rawData: rawBanner,
     total: bannerCount,
     page,
     handleRemove,
-    handleUpdateStatus
+    handleUpdateStatus,
+    getData
   } = useCommonGetList<BannerType, BannerList>({
     url: "/banner",
     mapData: (item) => {
       return {
         id: item.id,
         name: item.name,
+        image_extension: item.image_extension,
+        image_size: item.image_size,
         categories: item.sub_categories.map((item) => item.name).join(", "),
-        url: item.screen_name,
+        link_url: item.link_url,
         status: item.status as Status,
-        images: item.link_url,
-        created_at: getFormattedDate(item.created_at, "DD/MM/YYYY"),
-        kindFile: "Hình ảnh",
-        size: ""
+        image_url: item.image_url,
+        created_at: getFormattedDate(item.created_at, "DD/MM/YYYY")
       };
     },
     permittedRole
@@ -47,7 +49,9 @@ export const useBanner = ({
     loading,
     banners,
     bannerCount,
+    rawBanner,
     page,
+    getData,
     handleRemove,
     handleUpdateStatus,
     handleSearch,
