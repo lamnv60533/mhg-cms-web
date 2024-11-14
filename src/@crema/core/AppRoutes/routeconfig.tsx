@@ -311,14 +311,15 @@ const routesConfig = [
         permittedRole: [RoutePermittedRole.MasterUser],
         url: "/order-history",
       },
-      //   {
-      //     id: "",
-      //     title: "",
-      //     messageId: "Lịch sử tích điểm",
-      //     icon: <Notebook />,
-      //     type: "item",
-      //     url: "/",
-      //   },
+      {
+        id: "point-history",
+        title: "Point History",
+        messageId: "points-histories",
+        icon: <Notebook />,
+        type: "item",
+        permittedRole: [RoutePermittedRole.MasterUser],
+        url: "/point-history",
+      },
       //   {
       //     id: "",
       //     title: "",

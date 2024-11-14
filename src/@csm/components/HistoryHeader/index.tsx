@@ -1,14 +1,13 @@
-import React from "react";
+import React, { ReactNode } from "react";
 import { Box, BoxProps, Hidden, useMediaQuery, useTheme } from "@mui/material";
 import AppsPagination from "@crema/components/AppsPagination";
 import { useIntl } from "react-intl";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import ExportTableToExcel from "@crema/components/ExportExcel";
 import { Controller, FormProvider, useForm } from "react-hook-form";
-import UIDatePicker from "@csm/form-components/UIDatePicker";
-import UISelect from "@csm/form-components/UISelect";
 
 type HistoryHeaderProps = {
+  children: ReactNode;
   page: number;
   pageCount: number;
   isExport?: boolean;
@@ -25,40 +24,8 @@ type HistoryHeaderProps = {
   ) => void
 };
 
-const orderTypeData = [
-  {
-    label: "Loại đơn hàng 1",
-    value: "type1",
-  },
-  {
-    label: "Loại đơn hàng 2",
-    value: "type2",
-  },
-];
-
-const orderStatusOption = [
-  {
-    label: "Đã hoàn thành",
-    value: "done",
-  },
-  {
-    label: "Chưa hoàn thành",
-    value: "undone",
-  },
-];
-
-const paymentStatusOption = [
-  {
-    label: "Đã thanh toán",
-    value: "paid",
-  },
-  {
-    label: "Chưa thanh toán",
-    value: "unpaid",
-  },
-];
-
 const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
+  children,
   page,
   pageCount,
   handlePageChange,
@@ -66,27 +33,12 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
   exportData,
   ...rest
 }) => {
-  const { messages } = useIntl();
 
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.up("sm"));
 
   const handleFilter = () => {
   };
-
-  const onSubmit = (data: any) => {
-
-  };
-
-  const methods = useForm({
-    defaultValues: {
-      dateFrom: null,
-      dateTo: null,
-      orderType: orderTypeData[0].value,
-      orderStatus: orderStatusOption[0].value,
-      paymentStatus: paymentStatusOption[0].value,
-    },
-  });
 
   return (
     <Box
@@ -112,87 +64,7 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
           paddingRight: matches ? "30px" : "0",
         }}
       >
-        <FormProvider {...methods}>
-          <Box
-            component="form"
-            onSubmit={methods.handleSubmit(onSubmit)}
-            bgcolor={"#fff"}
-            sx={{
-              display: "grid",
-              gridTemplateColumns: "repeat(5, 1fr)",
-              gap: 5,
-              width: "100%",
-              justifyContent: "space-between",
-            }}
-            gap={5}
-          >
-            <Controller
-              name="dateFrom"
-              rules={{ required: "Trường này bắt buộc chọn" }}
-              control={methods.control}
-              render={({ field, fieldState }) => (
-                <UIDatePicker
-                  label={`${messages["notify.from"] as string}`}
-                  fieldState={fieldState}
-                  field={field}
-                  format="DD/MM/YYYY"
-                />
-              )}
-            />
-            <Controller
-              name="dateTo"
-              rules={{ required: "Trường này bắt buộc chọn" }}
-              control={methods.control}
-              render={({ field, fieldState }) => (
-                <UIDatePicker
-                  label={`${messages["notify.to"] as string}`}
-                  fieldState={fieldState}
-                  field={field}
-                  format="DD/MM/YYYY"
-                />
-              )}
-            />
-            <Controller
-              name="orderType"
-              rules={{ required: "Trường này bắt buộc chọn" }}
-              control={methods.control}
-              render={({ field, fieldState }) => (
-                <UISelect
-                  fieldState={fieldState}
-                  options={orderTypeData}
-                  label={`${messages["table.orderHistoryList.orderType"] as string}`}
-                  {...field}
-                />
-              )}
-            />
-            <Controller
-              name="orderStatus"
-              rules={{ required: "Trường này bắt buộc chọn" }}
-              control={methods.control}
-              render={({ field, fieldState }) => (
-                <UISelect
-                  fieldState={fieldState}
-                  options={orderStatusOption}
-                  label={`${messages["table.orderHistoryList.orderStatus"] as string}`}
-                  {...field}
-                />
-              )}
-            />
-            <Controller
-              name="paymentStatus"
-              rules={{ required: "Trường này bắt buộc chọn" }}
-              control={methods.control}
-              render={({ field, fieldState }) => (
-                <UISelect
-                  fieldState={fieldState}
-                  options={paymentStatusOption}
-                  label={`${messages["table.orderHistoryList.paymentsStatus"] as string}`}
-                  {...field}
-                />
-              )}
-            />
-          </Box>
-        </FormProvider>
+        {children}
         <Box
           sx={{
             display: "flex",
@@ -210,7 +82,7 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
           )}
           <ButtonRound
             variant="contained"
-            onClick = {handleFilter}
+            onClick={handleFilter}
             sx={{
               backgroundColor: "var(--bg-color4)",
               ".MuiButton-icon": {

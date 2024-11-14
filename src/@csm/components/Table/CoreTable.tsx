@@ -216,7 +216,8 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
                 return (
                   <StyledTableCell
                     sx={{
-                      padding: "8px"
+                      paddingX: "8px",
+                      paddingY: "16px"
                     }}
                     key={cell.id}
                   >

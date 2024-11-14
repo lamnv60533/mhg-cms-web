@@ -13,6 +13,7 @@ import { productsConfigs } from "./ProductRoutes";
 import { settingPagesConfigs } from "./SettingRoutes";
 import { surveyPagesConfigs } from "./SurveyRoutes";
 import { trainingConfigs } from "./TrainingRoutes";
+import { pointHistoryConfigs } from "./PointHistoryRoutes.tsx";
 
 const authorizedStructure = (loginUrl: string) => {
   return {
@@ -29,6 +30,7 @@ const authorizedStructure = (loginUrl: string) => {
       ...pointsPagesConfigs,
       ...notifyConfigs,
       ...orderHistoryConfigs,
+      ...pointHistoryConfigs
     ],
   }
 }

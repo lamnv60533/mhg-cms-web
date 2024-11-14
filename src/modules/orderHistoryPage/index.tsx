@@ -4,13 +4,13 @@ import Container from "@csm/components/Container";
 import HistoryHeader from "@csm/components/HistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Hidden } from "@mui/material";
-import Box from "@mui/material/Box";
 import { useState } from "react";
 import { useIntl } from "react-intl";
 import DetailModal from "./OrderHistoryDetail/DetailModal";
 import { OrderHistoryDataType } from "@csm/types/OrderHistory";
 import { useOrderHistoryList } from "@crema/hooks/orderHistory/userOrderHistoryList";
 import { RoutePermittedRoleExport, RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
+import OrderHistoryHeader from "@csm/components/HistoryHeader/OrderHistoryHeader";
 
 const OrderHistory = () => {
   const { messages } = useIntl();
@@ -68,7 +68,9 @@ const OrderHistory = () => {
             [messages["table.orderHistoryList.orderCreator"].toString()]: order.orderCreator,
           })),
         }}
-      />
+      >
+        <OrderHistoryHeader/>
+      </HistoryHeader>
 
       <AppTableContainer>
         <CoreTable
