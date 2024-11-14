@@ -5,15 +5,15 @@ const BadgeCustom = ({
   color,
   value,
   ...props
-}: { color: string; value?: ReactNode } & BoxProps) => {
+}: { color: string; value?: ReactNode} & BoxProps) => {
   return (
     <Box
       sx={{
         whiteSpace: "nowrap",
         color: color,
-        backgroundColor: color + "30",
+        backgroundColor:  color + "30",
         padding: "3px 6px",
-        borderRadius: 2,
+        borderRadius: 2,  
         fontSize: 14,
         display: "inline-block",
         ...props,

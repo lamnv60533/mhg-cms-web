@@ -23,7 +23,12 @@ export const settingPagesConfigs = [
   {
     permittedRole: RoutePermittedRoleWrite.Bank,
     path: "/bank-info/create",
-    element: <BankInfoCreate />
+    element: <BankInfoCreate isEdit={false}/>
+  },
+  {
+    permittedRole: RoutePermittedRoleWrite.Bank,
+    path: "/bank-info/edit",
+    element: <BankInfoCreate isEdit={true}/>
   },
   {
     permittedRole: RoutePermittedRoleWrite.SubCategory,

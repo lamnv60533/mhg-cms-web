@@ -1,3 +1,5 @@
+import { SubCategory } from "@csm/constants/AppInterfaces"
+
 export type IndustryTableType = {
   name: string,
   level: string,
@@ -5,4 +7,5 @@ export type IndustryTableType = {
   value: string,
   parent: string,
   note: string,
+  suCategory?: SubCategory[]
 }
