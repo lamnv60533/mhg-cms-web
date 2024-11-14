@@ -114,7 +114,8 @@ export enum RoutePermittedRole {
   Training = "training-read",
   Unit = "unit-read",
   Users = "users-read",
-  OrdersHistories = "orders-histories-read"
+  OrdersHistories = "orders-histories-read",
+  Banner = "banner-read"
 }
 
 export enum RoutePermittedRoleWrite {
@@ -146,7 +147,8 @@ export enum RoutePermittedRoleWrite {
   Training = "training-write",
   Unit = "unit-write",
   Users = "users-write",
-  OrdersHistories = "orders-histories-write"
+  OrdersHistories = "orders-histories-write",
+  Banner = "banner-write",
 }
 
 export enum RoutePermittedRoleExport {
@@ -178,7 +180,8 @@ export enum RoutePermittedRoleExport {
   Training = "training-export",
   Unit = "unit-export",
   Users = "users-export",
-  OrdersHistories = "orders-histories-export"
+  OrdersHistories = "orders-histories-export",
+  Banner = "banner-export",
 }
 
 export enum TrainingType {

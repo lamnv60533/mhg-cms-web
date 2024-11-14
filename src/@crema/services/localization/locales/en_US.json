@@ -1160,5 +1160,20 @@
   "table.orderHistoryDetail.unit": "Unit",
   "table.orderHistoryDetail.unitPrice": "Unit Price",
   "table.orderHistoryDetail.totalPrice": "Total Price",
-  "banner": "Banner"
+  "banner": "Banner",
+  "sidebar.banner": "Banner",
+  "banner.addImage": "Add image",
+  "banner.add.imageHeader": "Image information",
+  "banner.add.fileName": "File name",
+  "banner.add.screenName": "Screen name",
+  "banner.add.URL": "URL",
+  "banner.add.startDate": "Start date",
+  "banner.add.endDate": "End date",
+  "table.bannerList.name": "File name",
+  "table.bannerList.image_extension": "Kind name",
+  "table.bannerList.image_size": "Size",
+  "table.bannerList.categories": "Subcategory",
+  "table.bannerList.link_url": "Link URL",
+  "table.bannerList.status": "Status",
+  "table.bannerList.created_at": "Created Date"
 }

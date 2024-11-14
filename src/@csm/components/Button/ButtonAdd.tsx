@@ -9,10 +9,12 @@ import ButtonRound from "./ButtonRound";
 const ButtonAdd = ({
   permittedRole,
   onClick,
+  title,
   ...props
 }: {
   permittedRole?: string | string[];
   onClick: () => void;
+  title?: string;
 } & ButtonProps) => {
   const { user } = useAuthUser();
   const { messages } = useIntl();
@@ -34,7 +36,7 @@ const ButtonAdd = ({
         }}
       />
       <Typography lineHeight={1}>
-        {messages["common.addNew"] as string}
+        {title ?? (messages["common.addNew"] as string)}
       </Typography>
     </ButtonRound>
   );
