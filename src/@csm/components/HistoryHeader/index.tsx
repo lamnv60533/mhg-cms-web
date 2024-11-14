@@ -1,29 +1,24 @@
 import React from "react";
-import { Box, BoxProps, Hidden, Typography, useMediaQuery, useTheme } from "@mui/material";
-import IntlMessages from "@crema/helpers/IntlMessages.tsx";
-import { ADD_USER } from "@csm/constants/AppConstant.ts";
+import { Box, BoxProps, Hidden, useMediaQuery, useTheme } from "@mui/material";
 import AppsPagination from "@crema/components/AppsPagination";
-import { useNavigate } from "react-router-dom";
 import { useIntl } from "react-intl";
-import plusIcon from "/assets/images/Plus.svg";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import ExportTableToExcel from "@crema/components/ExportExcel";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import UIDatePicker from "@csm/form-components/UIDatePicker";
 import UISelect from "@csm/form-components/UISelect";
-import ButtonAdd from "../Button/ButtonAdd";
 
 type HistoryHeaderProps = {
   page: number;
   pageCount: number;
-  // navigateUrl?: string;vn
-  createTitle?: string;
   isExport?: boolean;
+  createTitle?: string;
   exportData?: {
     name: string;
     tableData: { [x: string]: string }[];
   };
-  isSearch?: boolean;
+  permittedRole?: string[] | string;
+
   handlePageChange?: (
     event: React.MouseEvent<HTMLButtonElement> | null,
     page: number,
@@ -63,14 +58,13 @@ const paymentStatusOption = [
   },
 ];
 
-
-
 const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
   page,
   pageCount,
   handlePageChange,
   isExport = true,
   exportData,
+  ...rest
 }) => {
   const { messages } = useIntl();
 
@@ -104,9 +98,9 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
         padding: {
           xs: "4px 10px",
           xl: "12px 10px",
-        }
+        },
+        ...rest
       }}
-      className="apps-header"
     >
       <Box
         sx={{

@@ -9,74 +9,30 @@ import { useState } from "react";
 import { useIntl } from "react-intl";
 import DetailModal from "./OrderHistoryDetail/DetailModal";
 import { OrderHistoryDataType } from "@csm/types/OrderHistory";
-
-const orderHistoryData: OrderHistoryDataType[] = [
-  {
-    serialNumber: "003",
-    orderDate: "2024-11-04",
-    transactionCode: "TX123458",
-    orderCode: "ORD78912",
-    customerCode: "CUST003",
-    customerName: "Lê Minh C",
-    customerPhone: "0912345678",
-    deliveryAddress: "Số 789, Đường LMN, Quận 5, TP.HCM",
-    orderType: "Online",
-    orderStatus: "Đang xử lý",
-    paymentStatus: "Đã thanh toán",
-    totalOrderAmount: "80,000 VND", 
-    orderDiscount: "100,000 VND",   
-    amountPaid: "80,000 VND",
-    totalPayment: "20,000 VND",
-    orderCreator: "Admin",
-    products: [
-      { productName: "Sản phẩm 1", quantity: 1, unit: "Gói", unitPrice: "20,000 VND", totalPrice: "20,000 VND" },
-      { productName: "Sản phẩm 2", quantity: 2, unit: "Gói", unitPrice: "30,000 VND", totalPrice: "60,000 VND" },
-    ],
-  },
-  {
-    serialNumber: "004",
-    orderDate: "2024-11-03",
-    transactionCode: "TX123459",
-    orderCode: "ORD78913",
-    customerCode: "CUST004",
-    customerName: "Phan Thanh D",
-    customerPhone: "0909876543",
-    deliveryAddress: "Số 321, Đường PQR, Quận 7, TP.HCM",
-    orderType: "In-store",
-    orderStatus: "Đã giao",
-    paymentStatus: "Chưa thanh toán",
-    totalOrderAmount: "850,000 VND", 
-    orderDiscount: "120,000 VND",     
-    amountPaid: "730,000 VND",
-    totalPayment: "730,000 VND",
-    orderCreator: "Admin",
-    products: [
-      { productName: "Sản phẩm A", quantity: 3, unit: "Hộp", unitPrice: "50,000 VND", totalPrice: "150,000 VND" },
-      { productName: "Sản phẩm B", quantity: 1, unit: "Cái", unitPrice: "200,000 VND", totalPrice: "200,000 VND" },
-      { productName: "Sản phẩm C", quantity: 5, unit: "Chai", unitPrice: "30,000 VND", totalPrice: "150,000 VND" },
-      { productName: "Sản phẩm D", quantity: 2, unit: "Cái", unitPrice: "100,000 VND", totalPrice: "200,000 VND" },
-      { productName: "Sản phẩm E", quantity: 4, unit: "Gói", unitPrice: "25,000 VND", totalPrice: "100,000 VND" },
-      { productName: "Sản phẩm F", quantity: 3, unit: "Cái", unitPrice: "50,000 VND", totalPrice: "150,000 VND" },
-    ],
-  },
-];
-
-
-const onPageChange = () => {
-
-};
+import { useOrderHistoryList } from "@crema/hooks/orderHistory/userOrderHistoryList";
+import { RoutePermittedRoleExport, RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 
 const OrderHistory = () => {
-  const [rowsPerPage, setRowsPerPage] = useState(1)
-  const [count, setCount] = useState(1)
-  const [page, setPage] = useState(1)
   const { messages } = useIntl();
   const [open, setOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<OrderHistoryDataType | null>(null);
 
+  const {
+    loading,
+    orderHistories,
+    orderHistoriesCount,
+    page,
+    onPageChange
+  } = useOrderHistoryList({
+    permittedRole: [
+      RoutePermittedRoleExport.MasterUser, 
+      RoutePermittedRoleWrite.MasterUser
+    ]
+  });
+
+
   const handleViewDetail = (item: OrderHistoryDataType) => {
     setSelectedItem(item);
-    console.log("item: " + item.products[0].productName)
     setOpen(true);
   };
 
@@ -88,12 +44,12 @@ const OrderHistory = () => {
       }}
     >
       <HistoryHeader
-        page={page}
-        pageCount={count}
+        page={page.value}
+        pageCount={orderHistoriesCount}
         handlePageChange={onPageChange}
         exportData={{
           name: `${messages["export.name.list"].toString()} ${messages["sidebar.orderHistory"].toString()}`,
-          tableData: orderHistoryData.map((order) => ({
+          tableData: orderHistories.map((order) => ({
             [messages["table.orderHistoryList.serialNumber"].toString()]: order.serialNumber,
             [messages["table.orderHistoryList.orderDate"].toString()]: order.orderDate,
             [messages["table.orderHistoryList.transactionCode"].toString()]: order.transactionCode,
@@ -116,9 +72,9 @@ const OrderHistory = () => {
 
       <AppTableContainer>
         <CoreTable
-          // loading={loading}
+          loading={loading}
           tableName="orderHistoryList"
-          tableData={orderHistoryData}
+          tableData={orderHistories}
           isStop={false}
           showRemove={false}
           isViewDetail={true}
@@ -143,20 +99,6 @@ const OrderHistory = () => {
             totalPayment: "",
             orderCreator: "",
           }}
-          customColumns={{
-            roleName: {
-              cell: (info) => (
-                <Box
-                  sx={{
-                    color: "primary.main",
-                    display: "inline-block",
-                  }}
-                >
-                  {info.getValue()}
-                </Box>
-              ),
-            },
-          }}
         />
       </AppTableContainer>
 
@@ -168,9 +110,9 @@ const OrderHistory = () => {
 
       <Hidden smUp>
         <AppsPagination
-          rowsPerPage={rowsPerPage}
-          count={count}
-          page={page}
+          rowsPerPage={10}
+          count={orderHistoriesCount}
+          page={page.value}
           onPageChange={onPageChange}
         />
       </Hidden>
