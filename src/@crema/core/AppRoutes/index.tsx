@@ -14,6 +14,7 @@ import { settingPagesConfigs } from "./SettingRoutes";
 import { surveyPagesConfigs } from "./SurveyRoutes";
 import { trainingConfigs } from "./TrainingRoutes";
 import { pointHistoryConfigs } from "./PointHistoryRoutes.tsx";
+import { bannerConfig } from "@crema/core/AppRoutes/BannerRoutes.tsx";
 
 const authorizedStructure = (loginUrl: string) => {
   return {
@@ -30,7 +31,8 @@ const authorizedStructure = (loginUrl: string) => {
       ...pointsPagesConfigs,
       ...notifyConfigs,
       ...orderHistoryConfigs,
-      ...pointHistoryConfigs
+      ...pointHistoryConfigs,
+      ...bannerConfig
     ],
   }
 }

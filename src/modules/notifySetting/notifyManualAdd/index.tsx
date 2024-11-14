@@ -24,7 +24,7 @@ const NotifyManualAdd = () => {
   const { methods, handleBack, onSubmit } = useNotifyManualAdd();
   const { fields, append } = useFieldArray({
     control: methods.control,
-    name: "scheduleSendNotify",
+    name: "scheduleSendNotify"
   });
   const { messages } = useIntl();
   const title = methods.watch("title");
@@ -40,7 +40,7 @@ const NotifyManualAdd = () => {
             color: "var(--text-color5)",
             mb: { xs: 4, sm: 4, xl: 6 },
             fontSize: 20,
-            fontWeight: Fonts.BOLD,
+            fontWeight: Fonts.BOLD
           }}
         >
           <IntlMessages id="notify.manual.addNew" onBack={handleBack} />
@@ -103,16 +103,16 @@ const NotifyManualAdd = () => {
                         options={[
                           {
                             value: "1",
-                            label: messages["training.online"] as string,
+                            label: messages["training.online"] as string
                           },
                           {
                             value: "2",
-                            label: messages["training.online"] as string,
+                            label: messages["training.online"] as string
                           },
                           {
                             value: "3",
-                            label: messages["training.online"] as string,
-                          },
+                            label: messages["training.online"] as string
+                          }
                         ]}
                         label={messages["notify.areaApply"] as string}
                       />
@@ -130,16 +130,16 @@ const NotifyManualAdd = () => {
                         options={[
                           {
                             value: "1",
-                            label: messages["training.online"] as string,
+                            label: messages["training.online"] as string
                           },
                           {
                             value: "2",
-                            label: messages["training.online"] as string,
+                            label: messages["training.online"] as string
                           },
                           {
                             value: "3",
-                            label: messages["training.online"] as string,
-                          },
+                            label: messages["training.online"] as string
+                          }
                         ]}
                         label={
                           messages["table.productList.subCategory"] as string
@@ -159,14 +159,14 @@ const NotifyManualAdd = () => {
                           {...field}
                           inputProps={{
                             "aria-label": "description",
-                            style: { minHeight: "50px" },
+                            style: { minHeight: "50px" }
                           }}
                           placeholder={
                             messages["notify.summaryContent"] as string
                           }
                           sx={{
                             pt: "6px",
-                            width: "100%",
+                            width: "100%"
                           }}
                         />
                       </Stack>
@@ -184,14 +184,14 @@ const NotifyManualAdd = () => {
                           {...field}
                           inputProps={{
                             "aria-label": "description",
-                            style: { minHeight: "50px" },
+                            style: { minHeight: "50px" }
                           }}
                           placeholder={
                             messages["notify.notifyContent"] as string
                           }
                           sx={{
                             pt: "6px",
-                            width: "100%",
+                            width: "100%"
                           }}
                         />
                       </Stack>
@@ -206,7 +206,7 @@ const NotifyManualAdd = () => {
                         <ImageUpload
                           defaultSrc={uploadIcon}
                           onChanged={(file) => {
-                            let _src = URL.createObjectURL(file);
+                            let _src = URL.createObjectURL(file as Blob);
                             if (_src === uploadIcon) {
                               _src = mahaiIcon;
                             }
@@ -239,12 +239,12 @@ const NotifyManualAdd = () => {
                         options={[
                           {
                             value: Status.active,
-                            label: messages["common.active"] as string,
+                            label: messages["common.active"] as string
                           },
                           {
                             value: Status.inactive,
-                            label: messages["common.inactive"] as string,
-                          },
+                            label: messages["common.inactive"] as string
+                          }
                         ]}
                         label={messages["common.status"] as string}
                       />
@@ -300,8 +300,8 @@ const NotifyManualAdd = () => {
                                     sx={{
                                       pt: "6px",
                                       "& div": {
-                                        height: "40px",
-                                      },
+                                        height: "40px"
+                                      }
                                     }}
                                     views={["hours", "minutes"]}
                                   />
@@ -316,11 +316,11 @@ const NotifyManualAdd = () => {
                         sx={{
                           p: 0,
                           ":hover": {
-                            backgroundColor: "initial",
+                            backgroundColor: "initial"
                           },
                           alignSelf: "start",
                           marginTop: "32px",
-                          color: "var(--bg-color4)",
+                          color: "var(--bg-color4)"
                         }}
                         onClick={() =>
                           append({ dateSend: null, timeSend: null })
@@ -355,7 +355,7 @@ const NotifyManualAdd = () => {
           </Box>
           <Stack
             sx={{
-              backgroundImage: "url(/assets/images/notifyBg.svg)",
+              backgroundImage: "url(/assets/images/notifyBg.svg)"
             }}
             mt="20px"
             height="289px"
@@ -372,7 +372,7 @@ const NotifyManualAdd = () => {
               alignItems="start"
               spacing="20px"
               sx={{
-                opacity: 0.8,
+                opacity: 0.8
               }}
             >
               <Stack
@@ -399,7 +399,7 @@ const NotifyManualAdd = () => {
               <p
                 style={{
                   fontSize: "15px",
-                  fontWeight: "500",
+                  fontWeight: "500"
                 }}
               >
                 {title}
@@ -411,7 +411,7 @@ const NotifyManualAdd = () => {
                   alt="icon"
                   style={{
                     width: "40px",
-                    height: "27px",
+                    height: "27px"
                   }}
                 />
               </Stack>

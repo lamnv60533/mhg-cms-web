@@ -2,12 +2,13 @@ import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import {
   Cube,
   GearSix,
+  FolderOpen,
   Leaf,
   Lightning,
   ListDashes,
   Swatches,
   User,
-  Notebook,
+  Notebook
 } from "@phosphor-icons/react";
 import { BsDatabaseDash } from "react-icons/bs";
 import { GrUserAdmin } from "react-icons/gr";
@@ -291,7 +292,7 @@ const routesConfig = [
       //     },
       //   ],
       // },
-    ],
+    ]
   },
   {
     id: "trading",
@@ -336,7 +337,16 @@ const routesConfig = [
       //     type: "item",
       //     url: "/",
       //   }
-    ],
+    ]
   },
+  {
+    id: "banner",
+    title: "Banner",
+    messageId: "sidebar.banner",
+    type: "item",
+    url: "/banner",
+    permittedRole: [RoutePermittedRole.Banner],
+    icon: <FolderOpen />
+  }
 ];
 export default routesConfig;
