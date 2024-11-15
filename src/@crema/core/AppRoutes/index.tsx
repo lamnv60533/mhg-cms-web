@@ -13,7 +13,10 @@ import { productsConfigs } from "./ProductRoutes";
 import { settingPagesConfigs } from "./SettingRoutes";
 import { surveyPagesConfigs } from "./SurveyRoutes";
 import { trainingConfigs } from "./TrainingRoutes";
+import { pointHistoryConfigs } from "./PointHistoryRoutes.tsx";
 import { bannerConfig } from "@crema/core/AppRoutes/BannerRoutes.tsx";
+import { giftHistoryConfigs } from "./GiftHistoryRoutes.tsx";
+import { rankingHistoryConfigs } from "./RankingHistoryRoutes.tsx";
 
 const authorizedStructure = (loginUrl: string) => {
   return {
@@ -30,7 +33,11 @@ const authorizedStructure = (loginUrl: string) => {
       ...pointsPagesConfigs,
       ...notifyConfigs,
       ...orderHistoryConfigs,
-      ...bannerConfig
+      ...pointHistoryConfigs,
+      ...bannerConfig,
+      ...orderHistoryConfigs,
+      ...giftHistoryConfigs,
+      ...rankingHistoryConfigs
     ],
   }
 }

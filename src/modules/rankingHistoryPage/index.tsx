@@ -1,0 +1,84 @@
+import AppTableContainer from "@crema/components/AppTableContainer";
+import { RoutePermittedRoleExport, RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
+import { useRankingHistoryList } from "@crema/hooks/rankingHistory/useRankingHistoryList";
+import Container from "@csm/components/Container";
+import HistoryHeader from "@csm/components/HistoryHeader";
+import RankingHistoryHeader from "@csm/components/HistoryHeader/RankingHistoryHeader";
+import CoreTable from "@csm/components/Table/CoreTable";
+import { useIntl } from "react-intl";
+
+const RankingHistoryPage = () => {
+    const { messages } = useIntl();
+
+    const {
+        loading,
+        rankingHistories,
+        rankingHistoriesCount,
+        page,
+        onPageChange
+    } = useRankingHistoryList({
+        permittedRole: [
+            RoutePermittedRoleExport.MasterUser,
+            RoutePermittedRoleWrite.MasterUser
+        ]
+    });
+
+    return (
+        <Container
+            title={messages["sidebar.rankingHistories"] as string}
+            titleStyle={{
+                fontSize: 20,
+            }}>
+            <HistoryHeader
+                page={page.value}
+                pageCount={rankingHistoriesCount}
+                handlePageChange={onPageChange}
+                exportData={{
+                    name: `${messages["export.name.list"].toString()} ${messages["sidebar.rankingHistories"].toString()}`,
+                    tableData: rankingHistories.map((rankingHistory) => ({
+                        [messages["table.rankingHistoryList.serialNumber"].toString()]: rankingHistory.serialNumber,
+                        [messages["table.rankingHistoryList.customerCode"].toString()]: rankingHistory.customerCode,
+                        [messages["table.rankingHistoryList.customerName"].toString()]: rankingHistory.customerName,
+                        [messages["table.rankingHistoryList.discountPercentage"].toString()]: rankingHistory.discountPercentage.toString(),
+                        [messages["table.rankingHistoryList.downgradeMonths"].toString()]: rankingHistory.downgradeMonths.toString(),
+                        [messages["table.rankingHistoryList.downgradeReason"].toString()]: rankingHistory.downgradeReason,
+                        [messages["table.rankingHistoryList.downgradeTime"].toString()]: rankingHistory.downgradeTime,
+                        [messages["table.rankingHistoryList.lastOrderDate"].toString()]: rankingHistory.lastOrderDate,
+                        [messages["table.rankingHistoryList.rankingType"].toString()]: rankingHistory.rankingType,
+                        [messages["table.rankingHistoryList.recognitionDate"].toString()]: rankingHistory.recognitionDate,
+                        [messages["table.rankingHistoryList.salesAtRecognition"].toString()]: rankingHistory.salesAtRecognition.toString(),
+                        [messages["table.rankingHistoryList.salesCalculation"].toString()]: rankingHistory.salesCalculation.toString(),
+                        [messages["table.rankingHistoryList.status"].toString()]: rankingHistory.status
+                    })),
+                }}
+            >
+                <RankingHistoryHeader />
+            </HistoryHeader>
+            <AppTableContainer>
+                <CoreTable
+                    loading={loading}
+                    tableName="rankingHistoryList"
+                    tableData={rankingHistories}
+                    isOrderAction={false}
+                    defaultValue={{
+                        serialNumber: "",
+                        customerCode: "",
+                        customerName: "",
+                        rankingType: "",
+                        salesCalculation: 0,
+                        discountPercentage: 0,
+                        recognitionDate: "",
+                        salesAtRecognition: 0,
+                        lastOrderDate: "",
+                        downgradeMonths: 0,
+                        downgradeTime: "",
+                        downgradeReason: "",
+                        status: ""
+                    }}
+                />
+            </AppTableContainer>
+        </Container>
+    );
+}
+
+export default RankingHistoryPage
