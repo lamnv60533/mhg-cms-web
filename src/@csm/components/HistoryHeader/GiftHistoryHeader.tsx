@@ -4,39 +4,6 @@ import { Controller, FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import UIDatePicker from "@csm/form-components/UIDatePicker";
 
-const orderTypeData = [
-    {
-      label: "Loại đơn hàng 1",
-      value: "type1",
-    },
-    {
-      label: "Loại đơn hàng 2",
-      value: "type2",
-    },
-  ];
-  
-  const orderStatusOption = [
-    {
-      label: "Đã hoàn thành",
-      value: "done",
-    },
-    {
-      label: "Chưa hoàn thành",
-      value: "undone",
-    },
-  ];
-  
-  const paymentStatusOption = [
-    {
-      label: "Đã thanh toán",
-      value: "paid",
-    },
-    {
-      label: "Chưa thanh toán",
-      value: "unpaid",
-    },
-  ];
-
 const GiftHistoryHeader = () => {
     const { messages } = useIntl();
 
@@ -47,10 +14,7 @@ const GiftHistoryHeader = () => {
     const methods = useForm({
         defaultValues: {
           dateFrom: null,
-          dateTo: null,
-          orderType: orderTypeData[0].value,
-          orderStatus: orderStatusOption[0].value,
-          paymentStatus: paymentStatusOption[0].value,
+          dateTo: null
         },
       });
     

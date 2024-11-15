@@ -4,36 +4,29 @@ import { Controller, FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import UIDatePicker from "@csm/form-components/UIDatePicker";
 
-const orderTypeData = [
+const pointRedemptionTypeOption = [
     {
-      label: "Loại đơn hàng 1",
-      value: "type1",
+      label: "Points",
+      value: "points",
     },
     {
-      label: "Loại đơn hàng 2",
-      value: "type2",
-    },
-  ];
-  
-  const orderStatusOption = [
-    {
-      label: "Đã hoàn thành",
-      value: "done",
-    },
-    {
-      label: "Chưa hoàn thành",
-      value: "undone",
+      label: "Cash",
+      value: "cash",
     },
   ];
   
-  const paymentStatusOption = [
+  const subCategoryOption = [
     {
-      label: "Đã thanh toán",
-      value: "paid",
+      label: "Retail",
+      value: "retail",
     },
     {
-      label: "Chưa thanh toán",
-      value: "unpaid",
+      label: "E-commerce",
+      value: "ecommerce",
+    },
+    {
+      label: "Telecom",
+      value: "telecom",
     },
   ];
 
@@ -48,9 +41,8 @@ const PointHistoryHeader = () => {
         defaultValues: {
           dateFrom: null,
           dateTo: null,
-          orderType: orderTypeData[0].value,
-          orderStatus: orderStatusOption[0].value,
-          paymentStatus: paymentStatusOption[0].value,
+          pointRedemptionType: pointRedemptionTypeOption[0].value,
+          subCategory: subCategoryOption[0].value,
         },
       });
     
@@ -97,27 +89,27 @@ const PointHistoryHeader = () => {
               )}
             />
             <Controller
-              name="orderType"
+              name="pointRedemptionType"
               rules={{ required: "Trường này bắt buộc chọn" }}
               control={methods.control}
               render={({ field, fieldState }) => (
                 <UISelect
                   fieldState={fieldState}
-                  options={orderTypeData}
-                  label={`${messages["table.orderHistoryList.orderType"] as string}`}
+                  options={pointRedemptionTypeOption}
+                  label={`${messages["table.pointHistoryList.accumulationType"] as string}`}
                   {...field}
                 />
               )}
             />
             <Controller
-              name="orderStatus"
+              name="subCategory"
               rules={{ required: "Trường này bắt buộc chọn" }}
               control={methods.control}
               render={({ field, fieldState }) => (
                 <UISelect
                   fieldState={fieldState}
-                  options={orderStatusOption}
-                  label={`${messages["table.orderHistoryList.orderStatus"] as string}`}
+                  options={subCategoryOption}
+                  label={`${messages["table.pointHistoryList.subIndustry"] as string}`}
                   {...field}
                 />
               )}

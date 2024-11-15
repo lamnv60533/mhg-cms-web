@@ -4,36 +4,30 @@ import { Controller, FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import UIDatePicker from "@csm/form-components/UIDatePicker";
 
-const orderTypeData = [
-    {
-      label: "Loại đơn hàng 1",
-      value: "type1",
-    },
-    {
-      label: "Loại đơn hàng 2",
-      value: "type2",
-    },
-  ];
+const rankingTypeOption = [
+  {
+    label: "Gold",
+    value: "gold",
+  },
+  {
+    label: "Silver",
+    value: "silver",
+  },
+  {
+    label: "Bronze",
+    value: "bronze",
+  },
+];
+
   
-  const orderStatusOption = [
+  const rankingStatusOption = [
     {
-      label: "Đã hoàn thành",
-      value: "done",
+      label: "Đang sử dụng",
+      value: "active",
     },
     {
-      label: "Chưa hoàn thành",
-      value: "undone",
-    },
-  ];
-  
-  const paymentStatusOption = [
-    {
-      label: "Đã thanh toán",
-      value: "paid",
-    },
-    {
-      label: "Chưa thanh toán",
-      value: "unpaid",
+      label: "Ngưng sử dụng",
+      value: "inactive",
     },
   ];
 
@@ -48,9 +42,8 @@ const RankingHistoryHeader = () => {
         defaultValues: {
           dateFrom: null,
           dateTo: null,
-          orderType: orderTypeData[0].value,
-          orderStatus: orderStatusOption[0].value,
-          paymentStatus: paymentStatusOption[0].value,
+          rankingType: rankingTypeOption[0].value,
+          rankingStatus: rankingStatusOption[0].value,
         },
       });
     
@@ -97,27 +90,27 @@ const RankingHistoryHeader = () => {
               )}
             />
             <Controller
-              name="orderType"
+              name="rankingType"
               rules={{ required: "Trường này bắt buộc chọn" }}
               control={methods.control}
               render={({ field, fieldState }) => (
                 <UISelect
                   fieldState={fieldState}
-                  options={orderTypeData}
-                  label={`${messages["table.orderHistoryList.orderType"] as string}`}
+                  options={rankingTypeOption}
+                  label={`${messages["table.rankingHistoryList.rankingType"] as string}`}
                   {...field}
                 />
               )}
             />
             <Controller
-              name="orderStatus"
+              name="rankingStatus"
               rules={{ required: "Trường này bắt buộc chọn" }}
               control={methods.control}
               render={({ field, fieldState }) => (
                 <UISelect
                   fieldState={fieldState}
-                  options={orderStatusOption}
-                  label={`${messages["table.orderHistoryList.orderStatus"] as string}`}
+                  options={rankingStatusOption}
+                  label={`${messages["table.rankingHistoryList.status"] as string}`}
                   {...field}
                 />
               )}
