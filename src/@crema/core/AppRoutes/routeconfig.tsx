@@ -8,7 +8,8 @@ import {
   ListDashes,
   Swatches,
   User,
-  Notebook
+  Notebook,
+  Medal
 } from "@phosphor-icons/react";
 import { BsDatabaseDash } from "react-icons/bs";
 import { GrUserAdmin } from "react-icons/gr";
@@ -242,31 +243,31 @@ const routesConfig = [
           }
         ]
       },
-      // {
-      //   id: "ranking",
-      //   title: "Ranking",
-      //   messageId: "Cài đặt Ranking",
-      //   type: "collapse",
-      //   icon: <Medal />,
-      //   children: [
-      //     {
-      //       id: "ranking-classify",
-      //       title: "Ranking Classify",
-      //       messageId: "Phân loại Ranking",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/",
-      //     },
-      //     {
-      //       id: "charter-settings",
-      //       title: "Charter Settings",
-      //       messageId: "Cài đặt điều lệ",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/",
-      //     },
-      //   ],
-      // },
+      {
+        id: "ranking",
+        title: "Ranking",
+        messageId: "sidebar.rankingSetting",
+        type: "collapse",
+        icon: <Medal />,
+        children: [
+          {
+            id: "ranking-classify",
+            title: "Ranking Classify",
+            messageId: "sidebar.rankingClassification",
+            type: "item",
+            permittedRole: [RoutePermittedRole.MasterUser],
+            url: "/ranking-classify",
+          },
+          {
+            id: "charter-settings",
+            title: "Charter Settings",
+            messageId: "sidebar.rankingCharterSetting",
+            type: "item",
+            permittedRole: [RoutePermittedRole.MasterUser],
+            url: "/",
+          },
+        ],
+      },
       // {
       //   id: "notification",
       //   title: "Notification",

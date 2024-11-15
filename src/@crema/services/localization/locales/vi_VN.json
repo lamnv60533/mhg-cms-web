@@ -1204,5 +1204,17 @@
   "sidebar.rankingHistories": "Thông tin ranking",
   "table.rankingHistoryList.salesAtRecognition": "Doanh số tại thời điểm ghi nhận",
   "table.rankingHistoryList.salesCalculation": "Doanh số tính hạng",
-  "sidebar.fileManage": "Quản lý tập tin"
+  "sidebar.fileManage": "Quản lý tập tin",
+  "sidebar.rankingSetting": "Cài đặt Ranking",
+  "sidebar.rankingClassification": "Phân loại Ranking",
+  "sidebar.rankingCharterSetting": "Cài đặt điều lệ",
+  "table.ranking.name": "Tên loại Ranking",
+  "table.ranking.desc": "Diễn giải",
+  "table.ranking.revenueFrom": "Doanh số từ",
+  "table.ranking.revenueTo": "Doanh số đến",
+  "table.ranking.discount": "% Chiết khấu",
+  "table.ranking.relagatedRevenue": "Doanh số xuống hạng",
+  "table.ranking.status": "Trạng thái",
+  "ranking.create.title": "Tạo mới loại Ranking",
+  "ranking.edit.title": "Chỉnh sửa loại Ranking"
 }
