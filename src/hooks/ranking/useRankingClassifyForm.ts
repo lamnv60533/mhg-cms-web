@@ -24,7 +24,7 @@ export const useRankingClassifyForm = ({
         revenue_from: data.revenueFrom,
         revenue_to: data.revenueTo,
         discount: data.discount,
-        relagated_revenue: data.relagatedRevenue,
+        relagated_revenue: Number(data.relagatedRevenue),
         status: data.status
       });
       navigate("/ranking-classify");
