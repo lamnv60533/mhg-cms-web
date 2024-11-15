@@ -68,7 +68,7 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
         }}
       >
         {children}
-        <CardTableHeader onSearch={null} onPageChange={handlePageChange} listLength={1} totalProducts={1} page={page} isDisplaySearch={false}
+        <CardTableHeader onSearch={null} onPageChange={handlePageChange} listLength={10} totalProducts={pageCount} page={page} isDisplaySearch={false}
           trailingButton={
             <>
               {isExport && (
