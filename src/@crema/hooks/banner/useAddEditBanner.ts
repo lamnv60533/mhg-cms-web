@@ -14,7 +14,7 @@ import { Signal, useSignal } from "@preact/signals-react";
 import dayjs from "dayjs";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { getFileSize, handleUploadImage } from "../../../utils/helper";
+import { handleUploadImage } from "../../../utils/helper";
 
 export const useAddEditBanner = (
   isOpen: Signal<boolean>,
@@ -65,21 +65,20 @@ export const useAddEditBanner = (
           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s"
       );
     }
-    console.log("asdas", getFileSize(imageFile.value?.size ?? 0));
+
     await postDataApi<BaseResponse<UserDataType>>(
       "/banner",
       infoViewActionsContext,
       {
         id: item ? item.value?.id : undefined,
         ...data,
-        created_at: new Date().toJSON(),
         created_by: userInfo.displayName,
-        image_url: methods.getValues()?.image_url,
+        image_url: methods.getValues()?.image_url ?? data.image_url,
         sub_categories: selectedSubCategories.map((item) => ({
           id: Number(item.value)
         })),
-        image_size: imageFile.value.size,
-        image_extension: imageFile.value?.type
+        image_size: imageFile.value?.size ?? data.image_size,
+        image_extension: imageFile.value?.type ?? data.image_extension
       }
     );
     isOpen.value = false;
