@@ -241,7 +241,7 @@ const routesConfig = [
             url: "/gifts"
           }
         ]
-      }
+      },
       // {
       //   id: "ranking",
       //   title: "Ranking",
@@ -292,6 +292,25 @@ const routesConfig = [
       //     },
       //   ],
       // },
+      {
+        id: "points",
+        title: "Points",
+        messageId: "sidebar.fileManage",
+        icon: <FolderOpen />,
+        permittedRole: [RoutePermittedRole.Banner],
+        type: "collapse",
+        url: "",
+        children: [
+          {
+            id: "banner",
+            title: "Banner",
+            messageId: "sidebar.banner",
+            type: "item",
+            permittedRole: [RoutePermittedRole.Banner],
+            url: "/banner"
+          },
+        ]
+      }
     ]
   },
   {
@@ -321,32 +340,23 @@ const routesConfig = [
         permittedRole: [RoutePermittedRole.MasterUser],
         url: "/point-history",
       },
-      //   {
-      //     id: "",
-      //     title: "",
-      //     messageId: "Lịch sử đổi quà",
-      //     icon: <Notebook />,
-      //     type: "item",
-      //     url: "/",
-      //   },
-      //   {
-      //     id: "",
-      //     title: "",
-      //     messageId: "Thông tin Ranking",
-      //     icon: <Notebook />,
-      //     type: "item",
-      //     url: "/",
-      //   }
+        {
+          id: "gift-history",
+          title: "Gift History",
+          messageId: "sidebar.giftHistories",
+          icon: <Notebook />,
+          type: "item",
+          url: "/gift-history",
+        },
+        {
+          id: "ranking-history",
+          title: "Ranking History",
+          messageId: "Thông tin Ranking",
+          icon: <Notebook />,
+          type: "item",
+          url: "/ranking-history",
+        }
     ]
-  },
-  {
-    id: "banner",
-    title: "Banner",
-    messageId: "sidebar.banner",
-    type: "item",
-    url: "/banner",
-    permittedRole: [RoutePermittedRole.Banner],
-    icon: <FolderOpen />
   }
 ];
 export default routesConfig;

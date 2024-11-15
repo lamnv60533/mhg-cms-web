@@ -25,7 +25,7 @@ const PointHistoryPage = () => {
 
     return (
         <Container
-            title={messages["points-histories"] as string}
+            title={messages["sidebar.pointHistories"] as string}
             titleStyle={{
                 fontSize: 20,
             }}
@@ -34,6 +34,22 @@ const PointHistoryPage = () => {
                 page={page.value}
                 pageCount={pointHistoriesCount}
                 handlePageChange={onPageChange}
+                exportData={{
+                    name: `${messages["export.name.list"].toString()} ${messages["sidebar.pointHistories"].toString()}`,
+                    tableData: pointHistories.map((pointHistory) => ({
+                        [messages["table.pointHistoryList.serialNumber"].toString()]: pointHistory.serialNumber.toString(),
+                        [messages["table.pointHistoryList.accumulationType"].toString()]: pointHistory.accumulationType,
+                        [messages["table.pointHistoryList.documentNumber"].toString()]: pointHistory.documentNumber.toString(),
+                        [messages["table.pointHistoryList.recognitionDate"].toString()]: pointHistory.recognitionDate,
+                        [messages["table.pointHistoryList.subIndustry"].toString()]: pointHistory.subIndustry,
+                        [messages["table.pointHistoryList.customerCode"].toString()]: pointHistory.customerCode,
+                        [messages["table.pointHistoryList.customerName"].toString()]: pointHistory.customerName,
+                        [messages["table.pointHistoryList.convertedValue"].toString()]: pointHistory.convertedValue.toString(),
+                        [messages["table.pointHistoryList.convertedPoints"].toString()]: pointHistory.convertedPoints.toString(),
+                        [messages["table.pointHistoryList.recognizedValue"].toString()]: pointHistory.recognizedValue.toString(),
+                        [messages["table.pointHistoryList.recognizedPoints"].toString()]: pointHistory.recognizedPoints.toString()
+                    })),
+                }}
             >
                 <PointHistoryHeader />
             </HistoryHeader>

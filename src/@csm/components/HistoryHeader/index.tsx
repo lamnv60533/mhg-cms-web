@@ -5,6 +5,8 @@ import { useIntl } from "react-intl";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import ExportTableToExcel from "@crema/components/ExportExcel";
 import { Controller, FormProvider, useForm } from "react-hook-form";
+import CardHeaderWithSearch from "../CardHeaderWithSearch";
+import CardTableHeader from "../CardHeaderWithSearch";
 
 type HistoryHeaderProps = {
   children: ReactNode;
@@ -58,55 +60,43 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
         sx={{
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
-          width: 1,
+          alignItems: "left",
+          width: "100%",
           paddingLeft: matches ? "30px" : "0",
           paddingRight: matches ? "30px" : "0",
+          rowGap: 5
         }}
       >
         {children}
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            ml: "auto",
-            mt: "15px"
-          }}
-        >
-          {isExport && (
-            <ExportTableToExcel
-              name={exportData?.name}
-              tableData={exportData?.tableData}
-            />
-          )}
-          <ButtonRound
-            variant="contained"
-            onClick={handleFilter}
-            sx={{
-              backgroundColor: "var(--bg-color4)",
-              ".MuiButton-icon": {
-                marginRight: matches ? "8px" : "0",
-                marginLeft: matches ? "-4px" : "0",
-              },
-              padding: "10px 30px",
-              borderRadius: "30px",
-              ml: "10px",
-            }}
-          >
-            {matches ? "Lọc dữ liệu" : ""}
-          </ButtonRound>
-          <Hidden smDown>
-            <AppsPagination
-              rowsPerPage={10}
-              page={page}
-              count={pageCount}
-              onPageChange={handlePageChange}
-            />
-          </Hidden>
-        </Box>
+        <CardTableHeader onSearch={null} onPageChange={handlePageChange} listLength={1} totalProducts={1} page={page} isDisplaySearch={false}
+          trailingButton={
+            <>
+              {isExport && (
+                <ExportTableToExcel
+                  name={exportData?.name}
+                  tableData={exportData?.tableData}
+                />
+              )}
+              <ButtonRound
+                variant="contained"
+                onClick={handleFilter}
+                sx={{
+                  backgroundColor: "var(--bg-color4)",
+                  ".MuiButton-icon": {
+                    marginRight: matches ? "8px" : "0",
+                    marginLeft: matches ? "-4px" : "0",
+                  },
+                  padding: "10px 30px",
+                  borderRadius: "30px",
+                  ml: "10px",
+                }}
+              >
+                {matches ? "Lọc dữ liệu" : ""}
+              </ButtonRound>
+            </>
+          } />
       </Box>
-    </Box>
+    </Box >
   );
 };
 
