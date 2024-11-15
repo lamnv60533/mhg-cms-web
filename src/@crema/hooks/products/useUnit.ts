@@ -1,7 +1,11 @@
 import { UnitItem } from "@csm/constants/AppInterfaces";
 import useCommonGetList from "../useCommonGetList";
 
-const useUnit = () => {
+const useUnit = ({
+  permittedRole
+}: {
+  permittedRole?: string[] | string;
+} = {}) => {
   return useCommonGetList<UnitItem>({
     url: "/unit",
     mapData: (item: UnitItem) => {
@@ -9,9 +13,10 @@ const useUnit = () => {
         id: item.id,
         name: item.name,
         code: item.code,
-        description: item.description,
+        description: item.description
       };
     },
+    permittedRole
   });
 };
 

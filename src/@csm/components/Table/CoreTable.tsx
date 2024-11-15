@@ -14,9 +14,12 @@ import {
 import ListEmptyResult from "@crema/components/AppList/ListEmptyResult";
 import TableHeader from "@crema/components/AppTable/TableHeader";
 import IntlMessages from "@crema/helpers/IntlMessages";
+import { checkPermission } from "@crema/helpers/RouteHelper";
+import { useAuthUser } from "@crema/hooks/AuthHooks";
 import { Status } from "@csm/constants/AppEnums";
 import {
   Box,
+  MenuItem,
   styled,
   Table,
   TableBody,
@@ -28,6 +31,7 @@ import {
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { TbCaretUpDownFilled } from "react-icons/tb";
 import MenuAction from "../MenuAction";
+import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 
 type CustomColumn<T> = Partial<
   ColumnDef<T, any> & { width?: string; isNumber?: boolean }
@@ -85,13 +89,17 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
   customColumns?: {
     [key: string]: CustomColumn<T>;
   };
+  permittedRole?: string[] | string;
   isOrderAction?: boolean;
   isStop?: boolean;
   showRemove?: boolean;
   loading?: boolean;
+  isViewDetail?: boolean;
+  showEdit?: boolean;
   handleEdit?: (item: T, index?: number) => void;
   handleRemove?: (item: T) => void;
   handleStop?: (item: T, index?: number) => void;
+  onViewDetail?: (item: T) => void;
 }) {
   const {
     tableName,
@@ -102,11 +110,17 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
     loading,
     isStop = true,
     showRemove,
+    permittedRole,
     handleEdit,
     handleRemove,
-    handleStop
+    handleStop,
+    showEdit,
+    onViewDetail,
+    isViewDetail = false,
   } = props;
   const [sorting, setSorting] = React.useState<SortingState>([]);
+
+  const { user } = useAuthUser();
 
   const columns: ColumnDef<T, any>[] = useMemo(() => {
     return createColumnsFromType(tableName, defaultValue, customColumns);
@@ -122,12 +136,20 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel()
   });
+
+  const hasPermission = useMemo(
+    () => checkPermission(permittedRole, user?.role),
+    [permittedRole, user?.role]
+  );
+
   return tableData.length && !loading ? (
     <Table sx={{ width: "100%" }} stickyHeader className="table">
       <TableHead>
         {table.getHeaderGroups().map((headerGroup) => (
           <TableHeader key={headerGroup.id}>
-            {isOrderAction && <TableCell align="center">...</TableCell>}
+            {isOrderAction && hasPermission && (
+              <TableCell align="center">...</TableCell>
+            )}
             {headerGroup.headers.map((header) => {
               return (
                 <TableCell
@@ -150,8 +172,8 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
                           asc: <FaChevronUp />,
                           desc: <FaChevronDown />
                         }[header.column.getIsSorted() as string]) ?? (
-                        <TbCaretUpDownFilled />
-                      )}
+                          <TbCaretUpDownFilled />
+                        )}
                     </Box>
                   </Box>
                 </TableCell>
@@ -164,16 +186,29 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
         {table.getRowModel().rows.map((row, index) => {
           return (
             <TableRow key={row.id}>
-              {isOrderAction && (
+              {isOrderAction && hasPermission && (
                 <StyledTableCell align="right" width="40px">
                   <MenuAction
                     style={undefined}
                     isStop={isStop}
                     showRemove={showRemove}
+                    showEdit={showEdit}
                     status={row.original.status as Status}
                     onEdit={() => handleEdit(row.original, index)}
                     onDelete={() => handleRemove(row.original)}
                     onStop={() => handleStop(row.original, index)}
+                    options={
+                      isViewDetail ? [
+                        <MenuItem
+                          sx={{ color: "#0A8A30" }}
+                          onClick={() => onViewDetail && onViewDetail(row.original)}
+                          disableRipple
+                        >
+                          <VisibilityOutlinedIcon sx={{ marginRight: 2 }} />
+                          Xem chi tiết
+                        </MenuItem>
+                      ] : []
+                    }
                   ></MenuAction>
                 </StyledTableCell>
               )}

@@ -1,4 +1,6 @@
+import { Status } from "@csm/constants/AppEnums.ts";
 import {
+  Customer,
   NotificationMasterItem,
   subCategories
 } from "@csm/constants/AppInterfaces.ts";
@@ -229,4 +231,37 @@ export type UserInfoType = {
   passwordConfirm: string;
   status: string;
   is_force_password_change?: boolean;
+};
+
+export type BannerList = {
+  id?: string;
+  name: string;
+  categories: string;
+  link_url?: string;
+  status: Status;
+  image_url?: string;
+  created_at?: string;
+  image_extension?: string;
+  image_size?: string;
+  screen_name?: string;
+};
+
+export type BannerType = {
+  id?: string;
+  name?: string;
+  screen_name?: string;
+  link_url?: string;
+  descriptions?: string;
+  start_date?: string;
+  end_date?: string;
+  created_at?: string;
+  updated_at?: string;
+  modify_at?: string;
+  modify_by?: string;
+  scheduled_at?: string;
+  status?: string;
+  image_url?: string;
+  image_extension?: string;
+  image_size?: string;
+  sub_categories?: subCategories[] | Customer[];
 };

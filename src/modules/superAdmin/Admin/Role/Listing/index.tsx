@@ -1,14 +1,17 @@
-import React from "react";
-import { useIntl } from "react-intl";
-import { Hidden } from "@mui/material";
 import AppsPagination from "@crema/components/AppsPagination";
-import Box from "@mui/material/Box";
-import Container from "@csm/components/Container";
+import AppTableContainer from "@crema/components/AppTableContainer";
+import {
+  RoutePermittedRoleExport,
+  RoutePermittedRoleWrite
+} from "@crema/constants/AppEnums";
+import { useRoleList } from "@crema/hooks/superAdmin/useRoleList.ts";
 import AdminHeader from "@csm/components/AdminHeader";
+import Container from "@csm/components/Container";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { ADD_ROLE, EDIT_ROLE } from "@csm/constants/AppConstant.ts";
-import { useRoleList } from "@crema/hooks/superAdmin/useRoleList.ts";
-import AppTableContainer from "@crema/components/AppTableContainer";
+import { Hidden } from "@mui/material";
+import Box from "@mui/material/Box";
+import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 
 const Roles = () => {
@@ -24,7 +27,9 @@ const Roles = () => {
     handleRemove,
     handleSearch,
     onPageChange
-  } = useRoleList();
+  } = useRoleList({
+    permittedRole: [RoutePermittedRoleWrite.Role]
+  });
 
   return (
     <Container
@@ -40,6 +45,10 @@ const Roles = () => {
         createTitle={null}
         handleSearch={(event) => handleSearch(event.target.value)}
         navigateUrl={ADD_ROLE}
+        permittedRole={[
+          RoutePermittedRoleExport.Role,
+          RoutePermittedRoleWrite.Role
+        ]}
         exportData={{
           name: `${messages["export.name.list"].toString()} ${messages["sidebar.admin.roles"].toString()}`,
           tableData: roles.map((role) => ({
@@ -60,6 +69,7 @@ const Roles = () => {
           tableData={roles}
           isStop={false}
           isOrderAction
+          permittedRole={RoutePermittedRoleWrite.Role}
           handleRemove={(item) => handleRemove(item.id)}
           handleEdit={(_, index) =>
             navigate(EDIT_ROLE, { state: { item: rawData[index] } })

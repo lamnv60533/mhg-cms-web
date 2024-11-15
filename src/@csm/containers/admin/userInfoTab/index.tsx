@@ -120,7 +120,7 @@ export const UserInfo = ({
                 <UIInput
                   field={{ ...field, type: "password" }}
                   fieldState={fieldState}
-                  isAsterisk={isEdit ? false : true}
+                  isAsterisk={!isEdit}
                   label={`${messages["superAdmin.user.add.password"] as string}`}
                   placeholder={
                     messages["superAdmin.user.add.password"] as string
@@ -147,7 +147,7 @@ export const UserInfo = ({
                 <UIInput
                   field={{ ...field, type: "password" }}
                   fieldState={fieldState}
-                  isAsterisk={isEdit ? false : true}
+                  isAsterisk={!isEdit}
                   label={`${messages["superAdmin.user.add.passwordConfirm"] as string}`}
                   placeholder={
                     messages["superAdmin.user.add.passwordConfirm"] as string
@@ -167,6 +167,7 @@ export const UserInfo = ({
                 <UISelect
                   {...field}
                   fieldState={fieldState}
+                  isAsterisk={true}
                   options={[
                     {
                       value: Status.active,

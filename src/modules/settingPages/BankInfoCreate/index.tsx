@@ -1,34 +1,63 @@
 import { Fonts } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import ButtonRound from "@csm/components/Button/ButtonRound";
-import SelectionSearch from "@csm/components/Selection/SelectionSearch";
 import { Box } from "@mui/material";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
-import { useNavigate } from "react-router-dom";
-import UIInput from "../../../@csm/form-components/UIInput";
-import UISelect from "../../../@csm/form-components/UISelect";
-import { bankList } from "../../../utils/constant";
+import { useLocation, useNavigate } from "react-router-dom";
+import { optionStatus } from "../../../utils/constant";
+import { Status } from "@csm/constants/AppEnums";
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import { postDataApi } from "@crema/hooks/APIHooks";
+import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
+import { stringToNumber } from "../../../utils/helper";
 
-const BankInfoCreate = () => {
+const BankInfoCreate = ({ isEdit }: { isEdit: boolean }) => {
   const { messages } = useIntl();
+  const location = useLocation();
   const navigate = useNavigate();
+  const { bankProp } = location.state || {};
+  const infoViewActionsContext = useInfoViewActionsContext();
   const methods = useForm({
-    defaultValues: {
-      bank: "",
-      accountNumber: "",
-      accountName: "",
-      status: "",
-      note: "",
-    },
+    defaultValues: isEdit
+      ? { ...bankProp }
+      : {
+          bank: "",
+          accountNumber: "",
+          accountName: "",
+          status: Status.active,
+          note: ""
+        }
   });
 
   const handleBack = () => {
     navigate(-1);
   };
 
-  const onSubmit = (data) => {
-    console.log(data);
+  const onSubmit = async (data: {
+    id?: string;
+    bank: string;
+    accountNumber: string;
+    accountName: string;
+    status: string;
+    note: string;
+  }) => {
+    try {
+      await postDataApi("bank", infoViewActionsContext, {
+        id: isEdit ? data?.id : undefined,
+        bank: data.bank,
+        account_number: +data.accountNumber,
+        account_name: data.accountName,
+        name: data.accountName,
+        status: data.status,
+        descriptions: data.note,
+        logo_url: ""
+      });
+      navigate("/bank-info");
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (
@@ -40,10 +69,13 @@ const BankInfoCreate = () => {
             color: "#191B1C",
             mb: { xs: 4, sm: 4, xl: 6 },
             fontSize: 20,
-            fontWeight: Fonts.BOLD,
+            fontWeight: Fonts.BOLD
           }}
         >
-          <IntlMessages id="settings.bank.create" onBack={handleBack} />
+          <IntlMessages
+            id={`settings.bank.${isEdit ? "edit" : "create"}`}
+            onBack={handleBack}
+          />
         </Box>
         <Box display={"flex"} gap={2}>
           <ButtonRound onClick={handleBack} customVariant="secondary">
@@ -70,22 +102,31 @@ const BankInfoCreate = () => {
         >
           <Controller
             name="bank"
-            rules={{ required: "Vui lòng chọn ngân hàng" }}
+            rules={{ required: "Vui lòng nhập tên ngân hàng" }}
             control={methods.control}
             render={({ field, fieldState }) => (
-              <SelectionSearch
-                isAsterisk={true}
+              <UIInput
                 field={field}
+                isAsterisk
                 fieldState={fieldState}
-                label={`${messages["settings.bank.bank"]}`}
+                label={`${messages["settings.bank.bank"] as string}`}
                 placeholder={messages["settings.bank.bank"] as string}
-                options={bankList}
               />
             )}
           />
           <Controller
             name="accountNumber"
-            rules={{ required: "Vui lòng nhập số tài khoản" }}
+            rules={{
+              required: "Vui lòng nhập số tài khoản",
+              maxLength: {
+                value: 10,
+                message: "Số tài khoản không được vượt quá 10 ký tự"
+              },
+              pattern: {
+                value: /^[0-9]*$/,
+                message: "Số tài khoản không hợp lệ"
+              }
+            }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
@@ -113,21 +154,15 @@ const BankInfoCreate = () => {
           />
           <Controller
             name="status"
+            rules={{ required: "Trường này bắt buộc chọn" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UISelect
-                name="status"
-                options={[
-                  {
-                    value: "active",
-                    label: "Đang hoạt động",
-                  },
-                  {
-                    value: "inactive",
-                    label: "Ngưng sử dụng",
-                  },
-                ]}
-                label={`${messages["settings.bank.status"] as string}`}
+                fieldState={fieldState}
+                name="method"
+                options={optionStatus}
+                label={`${messages["points.form.status"] as string}`}
+                {...field}
               />
             )}
           />
@@ -138,7 +173,6 @@ const BankInfoCreate = () => {
               <UIInput
                 field={field}
                 fieldState={fieldState}
-                isAsterisk
                 label={`${messages["settings.bank.note"] as string}`}
                 placeholder={messages["settings.bank.note"] as string}
               />

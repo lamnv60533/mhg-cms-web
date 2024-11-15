@@ -1,13 +1,14 @@
 import { defaultTheme } from "@crema/constants/defaultConfig";
+import { checkPermission } from "@crema/helpers/RouteHelper";
+import { useAuthUser } from "@crema/hooks/AuthHooks";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { RestartAlt } from "@mui/icons-material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { Box } from "@mui/material";
+import { Box, MenuItem } from "@mui/material";
 import Button from "@mui/material/Button";
 import Menu, { MenuProps } from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
 import { alpha, styled } from "@mui/material/styles";
-import { CSSProperties, useState } from "react";
+import { CSSProperties, useMemo, useState } from "react";
 import EditIcon from "/src/assets/icon/edit.svg";
 import StopIcon from "/src/assets/icon/page_stop.svg";
 import TrashIcon from "/src/assets/icon/trash.svg";
@@ -21,6 +22,8 @@ interface MenuActionProps {
   options?: React.ReactNode[];
   isStop?: boolean;
   showRemove?: boolean;
+  permittedRole?: string[] | string;
+  showEdit?: boolean;
 }
 
 const StyledMenu = styled((props: MenuProps) => (
@@ -28,11 +31,11 @@ const StyledMenu = styled((props: MenuProps) => (
     elevation={0}
     anchorOrigin={{
       vertical: "bottom",
-      horizontal: "right",
+      horizontal: "right"
     }}
     transformOrigin={{
       vertical: "top",
-      horizontal: "left",
+      horizontal: "left"
     }}
     {...props}
   />
@@ -45,23 +48,23 @@ const StyledMenu = styled((props: MenuProps) => (
     boxShadow:
       "rgb(255, 255, 255) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px",
     "& .MuiMenu-list": {
-      padding: "4px 0",
+      padding: "4px 0"
     },
     "& .MuiMenuItem-root": {
       "& img": {
-        marginRight: "8px",
+        marginRight: "8px"
       },
       "&:active": {
         backgroundColor: alpha(
           theme.palette.primary.main,
           theme.palette.action.selectedOpacity
-        ),
-      },
+        )
+      }
     },
     ...theme.applyStyles("dark", {
-      color: theme.palette.grey[300],
-    }),
-  },
+      color: theme.palette.grey[300]
+    })
+  }
 }));
 
 const MenuAction = ({
@@ -71,9 +74,12 @@ const MenuAction = ({
   onEdit,
   onDelete,
   onStop,
+  permittedRole,
   options,
   isStop = true,
+  showEdit = true,
 }: MenuActionProps) => {
+  const { user } = useAuthUser();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -86,7 +92,13 @@ const MenuAction = ({
     setAnchorEl(null);
     action();
   };
+  const hasPermission: boolean = useMemo(() => {
+    return checkPermission(permittedRole, user?.role);
+  }, [permittedRole, user?.role]);
 
+  if (!hasPermission && !options) {
+    return null;
+  }
   return (
     <Box>
       <Button
@@ -95,70 +107,80 @@ const MenuAction = ({
           minWidth: "40px",
           height: "40px",
           borderRadius: "50%",
-          ...style,
+          ...style
         }}
         onClick={handleClick}
       >
         <MoreVertIcon
           sx={{
             color: open ? "#fff" : defaultTheme.theme.palette.primary,
-            fontSize: "20px",
+            fontSize: "20px"
           }}
         />
       </Button>
       <StyledMenu
         id="demo-customized-menu"
         MenuListProps={{
-          "aria-labelledby": "demo-customized-button",
+          "aria-labelledby": "demo-customized-button"
         }}
         anchorEl={anchorEl}
         open={open}
         onClose={handleClose}
       >
-        {...options ?? []}
-        <MenuItem
-          sx={{
-            color: "#328EB2",
-          }}
-          onClick={() => {
-            handleAction(onEdit);
-          }}
-          disableRipple
-        >
-          <img src={EditIcon} alt="" />
-          Chỉnh sửa
-        </MenuItem>
-        {showRemove && (
-          <MenuItem
-            sx={{
-              color: "#E84646",
-            }}
-            onClick={() => {
-              handleAction(onDelete);
-            }}
-            disableRipple
-          >
-            <img src={TrashIcon} alt="" />
-            Xóa
-          </MenuItem>
-        )}
-        {isStop && (
-          <MenuItem
-            sx={{
-              color: "#777D7F",
-            }}
-            onClick={() => {
-              handleAction(() => onStop(mapStatus[status]?.oposite));
-            }}
-            disableRipple
-          >
-            {status == Status.active ? (
-              <img src={StopIcon} alt="" />
-            ) : (
-              <RestartAlt />
+        {options ?? []}
+        {hasPermission && (
+          <>
+            {
+              showEdit && (
+                <MenuItem
+                  sx={{
+                    color: "#328EB2"
+                  }}
+                  onClick={() => {
+                    handleAction(onEdit);
+                  }}
+                  disableRipple
+                >
+                  <img src={EditIcon} alt="" />
+                  Chỉnh sửa
+                </MenuItem>
+              )
+            }
+
+            {showRemove && (
+              <MenuItem
+                sx={{
+                  color: "#E84646"
+                }}
+                onClick={() => {
+                  handleAction(onDelete);
+                }}
+                disableRipple
+              >
+                <img src={TrashIcon} alt="" />
+                Xóa
+              </MenuItem>
             )}
-            {mapStatus[mapStatus[status]?.oposite]?.text}
-          </MenuItem>
+
+            {isStop && (
+              <MenuItem
+                sx={{
+                  color: "#777D7F"
+                }}
+                onClick={() => {
+                  handleAction(() => onStop(mapStatus[status]?.oposite));
+                }}
+                disableRipple
+              >
+                {status === Status.active ? (
+                  <img src={StopIcon} alt="" />
+                ) : (
+                  <RestartAlt />
+                )}
+                {mapStatus[mapStatus[status]?.oposite]?.text}
+              </MenuItem>
+            )}
+          </>
         )}
       </StyledMenu>
     </Box>

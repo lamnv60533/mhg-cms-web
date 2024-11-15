@@ -9,7 +9,6 @@ import orange from "@mui/material/colors/orange";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import React from "react";
-import { useNavigate } from "react-router-dom";
 
 type UserInfoProps = {
   color?: string;
@@ -18,7 +17,6 @@ type UserInfoProps = {
 const UserInfo: React.FC<UserInfoProps> = ({ color = "text.secondary" }) => {
   const { logout } = useAuthMethod();
   const { user } = useAuthUser();
-  const navigate = useNavigate();
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 

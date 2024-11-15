@@ -1,17 +1,20 @@
 // src/modules/settingPages/components/UISelect/index.tsx
 import { textLight } from "@crema/constants/defaultConfig";
-import { Box } from "@mui/material";
+import { Box, BoxProps } from "@mui/material";
 import MenuItem from "@mui/material/MenuItem";
 import Select, { SelectProps } from "@mui/material/Select";
 import { forwardRef } from "react";
 import { FieldError } from "react-hook-form";
 import { Label } from "../UI.styles";
+
 interface UISelectProps {
   name: string;
   label: string;
   options: { value: string | number; label: string }[];
   fieldState?: { error?: FieldError };
   defaultValueName?: string;
+  isAsterisk?: boolean;
+  boxProps?: BoxProps;
 }
 
 const UISelect = forwardRef(
@@ -22,13 +25,20 @@ const UISelect = forwardRef(
       options,
       defaultValueName,
       fieldState,
+      isAsterisk = false,
+      boxProps,
       ...field
     }: UISelectProps & SelectProps,
     ref
   ) => {
     return (
-      <Box maxWidth="100%" overflow="hidden" pb={2}>
-        <Label id={`${name}-label`}>{label}</Label>
+      <Box maxWidth="100%" overflow="hidden" pb={2} {...boxProps}>
+        <Label id={`${name}-label`}>
+          {label}
+          {isAsterisk && (
+            <span style={{ color: "var(--text-color4)" }}> (*)</span>
+          )}
+        </Label>
         <Select
           ref={ref}
           labelId={`${name}-label`}

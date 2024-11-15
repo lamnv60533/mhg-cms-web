@@ -31,24 +31,36 @@ export const useRoleAdd = (isEdit: boolean) => {
       role_list: isEdit ? item.role_list : []
     }
   });
+  const roleList = methods.watch("role_list");
 
   const handleBack = () => {
     navigate(-1);
   };
 
   const onSubmit = async (data: RoleDataType) => {
+    const roleList =
+      rawRoleList.value.length > data.role_list.length
+        ? rawRoleList.value
+        : data.role_list;
+
     data = {
       ...data,
       id: isEdit ? item.id : undefined,
       created_at: new Date().toJSON(),
       created_by: userInfo.displayName,
-      role_list: data.role_list.map((dashboardItem) => {
+      role_list: roleList.map((item) => {
+        const roleItem = data.role_list.find(
+          (roleItem) => roleItem.path === item.path
+        );
+
         return {
-          path: dashboardItem?.path,
+          path: item?.path,
           permission: {
-            read: dashboardItem.permission.read,
-            write: dashboardItem.permission.write,
-            export: dashboardItem.permission.export
+            read: roleItem ? roleItem.permission.read : item.permission.read,
+            write: roleItem ? roleItem.permission.write : item.permission.write,
+            export: roleItem
+              ? roleItem.permission.export
+              : item.permission.export
           }
         };
       })
@@ -73,6 +85,21 @@ export const useRoleAdd = (isEdit: boolean) => {
     ),
     []
   );
+
+  useEffect(() => {
+    rawRoleList.value = rawRoleList.value.map((item) => {
+      const roleItem = roleList.find((roleItem) => roleItem.path === item.path);
+
+      return {
+        ...item,
+        permission: {
+          read: roleItem ? roleItem.permission.read : item.permission.read,
+          write: roleItem ? roleItem.permission.write : item.permission.write,
+          export: roleItem ? roleItem.permission.export : item.permission.export
+        }
+      };
+    });
+  }, [JSON.stringify(roleList)]);
 
   useEffect(() => {
     if (isEdit) return;

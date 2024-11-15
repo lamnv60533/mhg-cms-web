@@ -1,11 +1,14 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import {
   Cube,
+  GearSix,
+  FolderOpen,
   Leaf,
   Lightning,
   ListDashes,
   Swatches,
-  User
+  User,
+  Notebook
 } from "@phosphor-icons/react";
 import { BsDatabaseDash } from "react-icons/bs";
 import { GrUserAdmin } from "react-icons/gr";
@@ -35,7 +38,7 @@ const routesConfig = [
     title: "Senior Admin",
     messageId: "sidebar.superAdmin",
     type: "group",
-    permittedRole: [RoutePermittedRole.Admin],
+    permittedRole: [RoutePermittedRole.MasterUser, RoutePermittedRole.Role],
     icon: <GrUserAdmin />,
     children: [
       {
@@ -43,7 +46,7 @@ const routesConfig = [
         title: "Admin",
         messageId: "sidebar.admin",
         type: "collapse",
-        permittedRole: [RoutePermittedRole.Admin],
+        permittedRole: [RoutePermittedRole.MasterUser, RoutePermittedRole.Role],
         icon: <User />,
         children: [
           {
@@ -51,7 +54,7 @@ const routesConfig = [
             title: "User",
             messageId: "sidebar.admin.user",
             type: "item",
-            permittedRole: [RoutePermittedRole.Admin],
+            permittedRole: [RoutePermittedRole.MasterUser],
             url: "/admin/user"
           },
           {
@@ -59,37 +62,37 @@ const routesConfig = [
             title: "Role",
             messageId: "sidebar.admin.role",
             type: "item",
-            permittedRole: [RoutePermittedRole.Admin],
+            permittedRole: [RoutePermittedRole.Role],
             url: "/admin/role"
           }
         ]
-      }
-      // {
-      //   id: "settings",
-      //   title: "Settings",
-      //   messageId: "sidebar.setting",
-      //   icon: <GearSix />,
-      //   type: "collapse",
-      //   url: "/bank-info",
-      //   children: [
-      //     {
-      //       id: "bank-info",
-      //       title: "Bank Info",
-      //       messageId: "sidebar.setting.bank",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/bank-info/",
-      //     },
-      //     {
-      //       id: "widgets",
-      //       title: "Widgets",
-      //       messageId: "sidebar.setting.industry",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/industry",
-      //     },
-      //   ],
-      // },
+      },
+      {
+        id: "settings",
+        title: "Settings",
+        messageId: "sidebar.setting",
+        icon: <GearSix />,
+        type: "collapse",
+        url: "/bank-info",
+        children: [
+          {
+            id: "bank-info",
+            title: "Bank Info",
+            messageId: "sidebar.setting.bank",
+            type: "item",
+            permittedRole: [RoutePermittedRole.Bank],
+            url: "/bank-info/",
+          },
+          {
+            id: "widgets",
+            title: "Widgets",
+            messageId: "sidebar.setting.industry",
+            type: "item",
+            permittedRole: [RoutePermittedRole.Bank],
+            url: "/industry",
+          },
+        ],
+      },
     ]
   },
 
@@ -98,7 +101,15 @@ const routesConfig = [
     title: "Dữ liệu nền",
     messageId: "sidebar.data",
     icon: <BsDatabaseDash />,
-    permittedRole: [RoutePermittedRole.Products],
+    permittedRole: [
+      RoutePermittedRole.Products,
+      RoutePermittedRole.Training,
+      RoutePermittedRole.Surveys,
+      RoutePermittedRole.Campaign,
+      RoutePermittedRole.PointsMaster,
+      RoutePermittedRole.GiftRedemption,
+      RoutePermittedRole.Unit
+    ],
     type: "group",
     url: "/data",
     children: [
@@ -108,7 +119,7 @@ const routesConfig = [
         messageId: "sidebar.data.products",
         icon: <Cube />,
         type: "collapse",
-        permittedRole: [RoutePermittedRole.Products],
+        permittedRole: [RoutePermittedRole.Products, RoutePermittedRole.Unit],
         url: "/products",
         children: [
           {
@@ -124,7 +135,7 @@ const routesConfig = [
             title: "Đơn vị tính",
             messageId: "sidebar.data.unitsInfo",
             type: "item",
-            permittedRole: [RoutePermittedRole.Products],
+            permittedRole: [RoutePermittedRole.Unit],
             url: "/products/unit"
           }
           // {
@@ -168,7 +179,10 @@ const routesConfig = [
         messageId: "sidebar.survey",
         icon: <ListDashes />,
         type: "collapse",
-        permittedRole: [RoutePermittedRole.Surveys],
+        permittedRole: [
+          RoutePermittedRole.Surveys,
+          RoutePermittedRole.KindSurvey
+        ],
         url: "",
         children: [
           {
@@ -176,7 +190,7 @@ const routesConfig = [
             title: "Loại khảo sát",
             messageId: "sidebar.survey.type",
             type: "item",
-            permittedRole: [RoutePermittedRole.Surveys],
+            permittedRole: [RoutePermittedRole.KindSurvey],
             url: "/survey-type"
           },
           {
@@ -279,48 +293,59 @@ const routesConfig = [
       //   ],
       // },
     ]
+  },
+  {
+    id: "trading",
+    title: "Trading",
+    messageId: "Giao dịch",
+    icon: <Notebook />,
+    type: "group",
+    permittedRole: [RoutePermittedRole.MasterUser],
+    url: "/",
+    children: [
+      {
+        id: "order-history",
+        title: "Order History",
+        messageId: "sidebar.orderHistory",
+        icon: <Notebook />,
+        type: "item",
+        permittedRole: [RoutePermittedRole.MasterUser],
+        url: "/order-history"
+      }
+      //   {
+      //     id: "",
+      //     title: "",
+      //     messageId: "Lịch sử tích điểm",
+      //     icon: <Notebook />,
+      //     type: "item",
+      //     url: "/",
+      //   },
+      //   {
+      //     id: "",
+      //     title: "",
+      //     messageId: "Lịch sử đổi quà",
+      //     icon: <Notebook />,
+      //     type: "item",
+      //     url: "/",
+      //   },
+      //   {
+      //     id: "",
+      //     title: "",
+      //     messageId: "Thông tin Ranking",
+      //     icon: <Notebook />,
+      //     type: "item",
+      //     url: "/",
+      //   }
+    ]
+  },
+  {
+    id: "banner",
+    title: "Banner",
+    messageId: "sidebar.banner",
+    type: "item",
+    url: "/banner",
+    permittedRole: [RoutePermittedRole.Banner],
+    icon: <FolderOpen />
   }
-  // {
-  //   id: "",
-  //   title: "",
-  //   messageId: "Giao dịch",
-  //   icon: <HomeOutlined />,
-  //   type: "group",
-  //   url: "/",
-  //   children: [
-  //     {
-  //       id: "",
-  //       title: "",
-  //       messageId: "Lịch sử đơn hàng",
-  //       icon: <Notebook />,
-  //       type: "item",
-  //       url: "/",
-  //     },
-  //     {
-  //       id: "",
-  //       title: "",
-  //       messageId: "Lịch sử tích điểm",
-  //       icon: <Notebook />,
-  //       type: "item",
-  //       url: "/",
-  //     },
-  //     {
-  //       id: "",
-  //       title: "",
-  //       messageId: "Lịch sử đổi quà",
-  //       icon: <Notebook />,
-  //       type: "item",
-  //       url: "/",
-  //     },
-  //     {
-  //       id: "",
-  //       title: "",
-  //       messageId: "Thông tin Ranking",
-  //       icon: <Notebook />,
-  //       type: "item",
-  //       url: "/",
-  //     }
-  //   ],
-  // },
 ];
 export default routesConfig;

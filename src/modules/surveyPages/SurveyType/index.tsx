@@ -3,15 +3,15 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
+import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
-import ButtonRound from "@csm/components/Button/ButtonRound";
+import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { SurveyTable } from "@csm/types/survey/SurveyType";
-import { Hidden, Link, Typography } from "@mui/material";
+import { Hidden, Link } from "@mui/material";
 import dayjs from "dayjs";
-import { BsPlusLg } from "react-icons/bs";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import { useSurveyType } from "../../../hooks/survey/useSurveyType";
@@ -27,7 +27,9 @@ const SurveyType = () => {
     handleSearch,
     handleRemove,
     handleUpdateStatus
-  } = useSurveyType();
+  } = useSurveyType({
+    permittedRole: [RoutePermittedRoleWrite.KindSurvey]
+  });
 
   return (
     <AppsContainer title={messages["survey.type.title"] as string}>
@@ -41,17 +43,10 @@ const SurveyType = () => {
           totalProducts={total}
           page={0}
           trailingButton={
-            <ButtonRound onClick={() => navigate("/survey-type/create")}>
-              <BsPlusLg
-                style={{
-                  marginRight: 5,
-                  marginTop: 3
-                }}
-              />
-              <Typography lineHeight={1}>
-                {messages["common.addNew"] as string}
-              </Typography>
-            </ButtonRound>
+            <ButtonAdd
+              permittedRole={[RoutePermittedRoleWrite.KindSurvey]}
+              onClick={() => navigate("/survey-type/create")}
+            />
           }
         />
       </AppsHeader>
@@ -67,6 +62,7 @@ const SurveyType = () => {
             tableName="survey"
             tableData={Array.isArray(data) ? data : []}
             isOrderAction
+            permittedRole={[RoutePermittedRoleWrite.KindSurvey]}
             handleEdit={(item: SurveyTable) => {
               navigate(`/survey-type/edit/`, { state: { surveyProp: item } });
             }}

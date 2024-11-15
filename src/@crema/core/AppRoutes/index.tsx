@@ -7,11 +7,13 @@ import { campaignConfig } from "./CampaignRoutes";
 import { dashBoardConfigs } from "./DashboardsRoutes";
 import { errorPagesConfigs } from "./ErrorPagesRoutes";
 import { notifyConfigs } from "./NotificationRoutes.tsx";
+import { orderHistoryConfigs } from "./OrderHistoryRoutes.tsx"
 import { pointsPagesConfigs } from "./PointsRoutes";
 import { productsConfigs } from "./ProductRoutes";
 import { settingPagesConfigs } from "./SettingRoutes";
 import { surveyPagesConfigs } from "./SurveyRoutes";
 import { trainingConfigs } from "./TrainingRoutes";
+import { bannerConfig } from "@crema/core/AppRoutes/BannerRoutes.tsx";
 
 const authorizedStructure = (loginUrl: string) => {
   return {
@@ -26,10 +28,12 @@ const authorizedStructure = (loginUrl: string) => {
       ...surveyPagesConfigs,
       ...campaignConfig,
       ...pointsPagesConfigs,
-      ...notifyConfigs
-    ]
-  };
-};
+      ...notifyConfigs,
+      ...orderHistoryConfigs,
+      ...bannerConfig
+    ],
+  }
+}
 
 const publicStructure = (initialUrl: string) => {
   return {

@@ -8,7 +8,7 @@ import {
   APIErrorProps,
   APIErrorResProps
 } from "@crema/types/models/APIDataProps";
-import axios, { AxiosResponse } from "axios";
+import axios, { AxiosResponse, CancelToken } from "axios";
 import _ from "lodash";
 import { useEffect, useRef, useState } from "react";
 
@@ -17,12 +17,13 @@ export const useGetDataApi = <T,>(
   initialData?: T,
   params?: any,
   initialCall?: boolean,
-  callbackFun?: (data: T) => void
+  callbackFun?: (data: T) => void,
+  cts?: CancelToken
 ) => {
   if (initialCall === undefined) {
     initialCall = true;
   }
-  const { fetchError } = useInfoViewActionsContext();
+  const { fetchError, fetchSuccess } = useInfoViewActionsContext();
   const [initialUrl, setInitialUrl] = useState<string>(url);
   const [allowApiCall, setAllowApiCall] = useState<boolean>(initialCall);
   const [loading, setLoading] = useState<boolean>(initialCall);
@@ -57,7 +58,7 @@ export const useGetDataApi = <T,>(
         };
       }
       jwtAxios
-        .get(initialUrl, { params: sanitizeData(params) })
+        .get(initialUrl, { params: sanitizeData(params), cancelToken: cts })
         .then((data: AxiosResponse) => {
           console.log(
             initialUrl,
@@ -96,7 +97,7 @@ export const useGetDataApi = <T,>(
           setLoading(false);
         });
     };
-    if (allowApiCall && !resStateRef.current) fetchData();
+    if (allowApiCall && (!resStateRef.current || cts)) fetchData();
     return () => {
       didCancelRef.current = true;
     };

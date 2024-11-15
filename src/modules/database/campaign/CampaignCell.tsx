@@ -1,3 +1,4 @@
+import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import { mediaSliderConfig } from "@crema/constants/defaultConfig";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import MediaSliderContainer from "@csm/components/Container/MediaSliderContainer";
@@ -135,6 +136,7 @@ const CampaignCell = ({
                 onEdit={function (): void {
                   navigate(`/campaign/edit`, { state: { selectedProd: item } });
                 }}
+                permittedRole={RoutePermittedRoleWrite.Campaign}
                 status={item.status}
                 onDelete={() => onDelete(item.id)}
                 onStop={(value) =>
