@@ -11,6 +11,7 @@ type CardTableHeaderProps = {
   totalProducts: number;
   page: number;
   trailingButton?: React.ReactNode;
+  isDisplaySearch?: boolean
 };
 
 const CardTableHeader: React.FC<CardTableHeaderProps> = ({
@@ -20,6 +21,7 @@ const CardTableHeader: React.FC<CardTableHeaderProps> = ({
   totalProducts,
   onPageChange,
   trailingButton,
+  isDisplaySearch = true,
 }) => {
   const { messages } = useIntl();
   return (
@@ -30,14 +32,16 @@ const CardTableHeader: React.FC<CardTableHeaderProps> = ({
         alignItems: "center",
       }}
     >
-      <Box sx={{ mr: 3 }}>
-        <AppSearchBar
-          placeholder={messages["common.search"] as string}
-          onChange={(
-            e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
-          ) => onSearch(e.target.value)}
-        />
-      </Box>
+      {isDisplaySearch && (
+        <Box sx={{ mr: 3 }}>
+          <AppSearchBar
+            placeholder={messages["common.search"] as string}
+            onChange={(
+              e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
+            ) => onSearch(e.target.value)}
+          />
+        </Box>
+      )}
 
       <Box
         component="span"
@@ -68,7 +72,7 @@ const CardTableHeader: React.FC<CardTableHeaderProps> = ({
           ) : null}
         </Hidden>
       </Box>
-    </Box>
+    </Box >
   );
 };
 
