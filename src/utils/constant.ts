@@ -48,6 +48,13 @@ export const defaultRankingClassifyType = {
   status: Status.active
 };
 
+export const defaultRankingCharterType = {
+  name: "",
+  desc: "",
+  month: "",
+  status: Status.active
+};
+
 export const questionDefault = [
   {
     name: "",

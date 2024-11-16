@@ -249,13 +249,16 @@ const routesConfig = [
         messageId: "sidebar.rankingSetting",
         type: "collapse",
         icon: <Medal />,
+        permittedRole: [
+          RoutePermittedRole.RankingClassify,
+        ],
         children: [
           {
             id: "ranking-classify",
             title: "Ranking Classify",
             messageId: "sidebar.rankingClassification",
             type: "item",
-            permittedRole: [RoutePermittedRole.MasterUser],
+            permittedRole: [RoutePermittedRole.RankingClassify],
             url: "/ranking-classify",
           },
           {
@@ -263,8 +266,8 @@ const routesConfig = [
             title: "Charter Settings",
             messageId: "sidebar.rankingCharterSetting",
             type: "item",
-            permittedRole: [RoutePermittedRole.MasterUser],
-            url: "/",
+            permittedRole: [RoutePermittedRole.RankingClassify],
+            url: "/charter",
           },
         ],
       },

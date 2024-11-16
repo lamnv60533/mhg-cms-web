@@ -1,14 +1,10 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { postDataApi } from "@crema/hooks/APIHooks";
+import { RankingClassifyType } from "@csm/types/Ranking";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-import { defaultRankingClassifyType } from "../../utils/constant";
-import { RankingClassifyType } from "@csm/types/Ranking";
 
-export const useRankingClassifyForm = ({
-  isEdit = false,
-  defaultValues = defaultRankingClassifyType
-}) => {
+export const useRankingClassifyForm = ({ isEdit = false, defaultValues }) => {
   const navigate = useNavigate();
   const methods = useForm({ defaultValues });
   const infoViewActionsContext = useInfoViewActionsContext();

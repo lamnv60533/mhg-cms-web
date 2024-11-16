@@ -1216,5 +1216,11 @@
   "table.ranking.relagatedRevenue": "Doanh số xuống hạng",
   "table.ranking.status": "Trạng thái",
   "ranking.create.title": "Tạo mới loại Ranking",
-  "ranking.edit.title": "Chỉnh sửa loại Ranking"
+  "ranking.edit.title": "Chỉnh sửa loại Ranking",
+  "table.charter.name": "Tên điều lệ",
+  "table.charter.desc": "Mô tả điều lệ",
+  "table.charter.month": "Số tháng duy trì",
+  "table.charter.status": "Trạng thái",
+  "charter.create.title": "Tạo mới điều lệ",
+  "charter.edit.title": "Chỉnh sửa điều lệ"
 }

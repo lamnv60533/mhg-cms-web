@@ -10,17 +10,17 @@ const AddEditRankingClassify = React.lazy(
 
 export const rankingConfigs = [
   {
-    permittedRole: RoutePermittedRole.MasterUser,
+    permittedRole: RoutePermittedRole.RankingClassify,
     path: "/ranking-classify",
     element: <RankingClassify/>,
   },
   {
-    permittedRole: RoutePermittedRole.MasterUser,
+    permittedRole: RoutePermittedRole.RankingClassify,
     path: "/ranking-classify/add",
     element: <AddEditRankingClassify isEdit={false}/>,
   },
   {
-    permittedRole: RoutePermittedRole.MasterUser,
+    permittedRole: RoutePermittedRole.RankingClassify,
     path: "/ranking-classify/edit",
     element: <AddEditRankingClassify isEdit/>,
   },

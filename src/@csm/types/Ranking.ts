@@ -19,3 +19,22 @@ export type RankingClassifyType = {
     relagatedRevenue?: number;
     status?: string;
   };
+
+  export type RankingClassifyRequest = {
+    id?: string;
+    name?: string;
+    descriptions?: string;
+    revenue_from?: string;
+    revenue_to?: string;
+    discount?: string;
+    relagated_revenue?: number;
+    status?: string;
+  };
+
+  export type CharterTableType = {
+    id?: string;
+    name: string;
+    desc: string;
+    month: string;
+    status: string;
+  }
