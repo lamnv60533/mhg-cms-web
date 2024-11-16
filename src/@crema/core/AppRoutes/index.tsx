@@ -17,6 +17,8 @@ import { pointHistoryConfigs } from "./PointHistoryRoutes.tsx";
 import { bannerConfig } from "@crema/core/AppRoutes/BannerRoutes.tsx";
 import { giftHistoryConfigs } from "./GiftHistoryRoutes.tsx";
 import { rankingHistoryConfigs } from "./RankingHistoryRoutes.tsx";
+import { rankingConfigs } from "./RankingRoutes.tsx";
+import { charterConfigs } from "./CharterRoutes.tsx";
 
 const authorizedStructure = (loginUrl: string) => {
   return {
@@ -37,7 +39,9 @@ const authorizedStructure = (loginUrl: string) => {
       ...bannerConfig,
       ...orderHistoryConfigs,
       ...giftHistoryConfigs,
-      ...rankingHistoryConfigs
+      ...rankingHistoryConfigs,
+      ...rankingConfigs,
+      ...charterConfigs,
     ],
   }
 }
