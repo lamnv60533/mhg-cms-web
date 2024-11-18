@@ -26,7 +26,7 @@ export interface RoleAssignForm {
 }
 
 export interface CustomerCategoryAssignForm {
-  customerIds: Customer[];
+  customerIds: SelectedOption[];
   categories: CategoryAssign[];
 }
 export interface CategoryAssign {
@@ -34,7 +34,7 @@ export interface CategoryAssign {
   label: string;
   value: number;
 }
-export interface Customer {
+export interface SelectedOption {
   label: string;
   value: string;
 }
