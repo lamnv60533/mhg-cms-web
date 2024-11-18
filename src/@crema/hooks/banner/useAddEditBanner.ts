@@ -2,7 +2,7 @@ import userInfo from "@crema/components/AppLayout/components/UserInfo";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
 import { postDataApi } from "@crema/hooks/APIHooks.tsx";
 import { Status } from "@csm/constants/AppEnums.ts";
-import { BaseResponse, SelectedOption } from "@csm/constants/AppInterfaces.ts";
+import { BaseResponse } from "@csm/constants/AppInterfaces.ts";
 import { BannerType, UserDataType } from "@csm/types/UserApp.ts";
 import { Signal, useSignal } from "@preact/signals-react";
 import dayjs from "dayjs";
@@ -19,7 +19,7 @@ export const useAddEditBanner = (
     defaultValues: {
       name: "",
       screen_name: "",
-      sub_categories: [] as SelectedOption[],
+      sub_categories: [],
       link_url: "",
       status: Status.active,
       start_date: dayjs().toJSON(),
