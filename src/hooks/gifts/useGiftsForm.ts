@@ -30,9 +30,10 @@ export const useGiftsForm = ({ defaultValues = defaultGifts, isEdit }) => {
         redemption_quantity: stringToNumber(data.numberConvert),
         redemption_points: stringToNumber(data.pointConvert),
         status: data.status,
-        unit: { id: data.unitId },
+        unit: { id: Number(data.unitId) },
         products: { id: data.productsId }
       };
+
       await postDataApi(
         "gift-redemption",
         infoViewActionsContext,

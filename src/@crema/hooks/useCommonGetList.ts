@@ -1,7 +1,7 @@
 import { dialogRef } from "@crema/components/AppConfirmDialog";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { checkPermission } from "@crema/helpers/RouteHelper";
-import { PER_PAGE } from "@csm/constants/AppConstant";
+import { PER_PAGE, PER_PAGE_ALL } from "@csm/constants/AppConstant";
 import { Status } from "@csm/constants/AppEnums";
 import { BaseListResponse } from "@csm/constants/AppInterfaces";
 import { batch, useSignal } from "@preact/signals-react";
@@ -16,12 +16,14 @@ const useCommonGetList = <T, D = T>({
   url,
   mapData,
   additionalParams = {},
-  permittedRole
+  permittedRole,
+  isGetAll
 }: {
   url: string;
   mapData?: (item: T) => D;
   additionalParams?: Record<string, any>;
   permittedRole?: string[] | string;
+  isGetAll?: boolean;
 }) => {
   const cancelToken = useRef<CancelTokenSource>();
   const { messages } = useIntl();
@@ -41,7 +43,7 @@ const useCommonGetList = <T, D = T>({
     cancelToken.current = axios.CancelToken.source();
     setQueryParams({
       page: page.value + 1,
-      perPage: PER_PAGE,
+      perPage: isGetAll ? PER_PAGE_ALL : PER_PAGE,
       name: name.value,
       category_id: category.value >= 0 ? category.value : undefined,
       ...additionalParams
