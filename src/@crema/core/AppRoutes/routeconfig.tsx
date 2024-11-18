@@ -1,14 +1,15 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import {
   Cube,
-  GearSix,
   FolderOpen,
+  GearSix,
   Leaf,
   Lightning,
   ListDashes,
+  Medal,
+  Notebook,
   Swatches,
-  User,
-  Notebook
+  User
 } from "@phosphor-icons/react";
 import { BsDatabaseDash } from "react-icons/bs";
 import { GrUserAdmin } from "react-icons/gr";
@@ -74,6 +75,7 @@ const routesConfig = [
         icon: <GearSix />,
         type: "collapse",
         url: "/bank-info",
+        permittedRole: [RoutePermittedRole.Bank, RoutePermittedRole.Category],
         children: [
           {
             id: "bank-info",
@@ -81,18 +83,18 @@ const routesConfig = [
             messageId: "sidebar.setting.bank",
             type: "item",
             permittedRole: [RoutePermittedRole.Bank],
-            url: "/bank-info/",
+            url: "/bank-info/"
           },
           {
             id: "widgets",
             title: "Widgets",
             messageId: "sidebar.setting.industry",
             type: "item",
-            permittedRole: [RoutePermittedRole.Bank],
-            url: "/industry",
-          },
-        ],
-      },
+            permittedRole: [RoutePermittedRole.Category],
+            url: "/industry"
+          }
+        ]
+      }
     ]
   },
 
@@ -242,31 +244,32 @@ const routesConfig = [
           }
         ]
       },
-      // {
-      //   id: "ranking",
-      //   title: "Ranking",
-      //   messageId: "Cài đặt Ranking",
-      //   type: "collapse",
-      //   icon: <Medal />,
-      //   children: [
-      //     {
-      //       id: "ranking-classify",
-      //       title: "Ranking Classify",
-      //       messageId: "Phân loại Ranking",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/",
-      //     },
-      //     {
-      //       id: "charter-settings",
-      //       title: "Charter Settings",
-      //       messageId: "Cài đặt điều lệ",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/",
-      //     },
-      //   ],
-      // },
+      {
+        id: "ranking",
+        title: "Ranking",
+        messageId: "sidebar.rankingSetting",
+        type: "collapse",
+        icon: <Medal />,
+        permittedRole: [RoutePermittedRole.RankingClassify],
+        children: [
+          {
+            id: "ranking-classify",
+            title: "Ranking Classify",
+            messageId: "sidebar.rankingClassification",
+            type: "item",
+            permittedRole: [RoutePermittedRole.RankingClassify],
+            url: "/ranking-classify"
+          },
+          {
+            id: "charter-settings",
+            title: "Charter Settings",
+            messageId: "sidebar.rankingCharterSetting",
+            type: "item",
+            permittedRole: [RoutePermittedRole.RankingClassify],
+            url: "/charter"
+          }
+        ]
+      },
       // {
       //   id: "notification",
       //   title: "Notification",
@@ -308,7 +311,7 @@ const routesConfig = [
             type: "item",
             permittedRole: [RoutePermittedRole.Banner],
             url: "/banner"
-          },
+          }
         ]
       }
     ]
@@ -329,7 +332,7 @@ const routesConfig = [
         icon: <Notebook />,
         type: "item",
         permittedRole: [RoutePermittedRole.MasterUser],
-        url: "/order-history",
+        url: "/order-history"
       },
       {
         id: "point-history",
@@ -338,24 +341,24 @@ const routesConfig = [
         icon: <Notebook />,
         type: "item",
         permittedRole: [RoutePermittedRole.MasterUser],
-        url: "/point-history",
+        url: "/point-history"
       },
-        {
-          id: "gift-history",
-          title: "Gift History",
-          messageId: "sidebar.giftHistories",
-          icon: <Notebook />,
-          type: "item",
-          url: "/gift-history",
-        },
-        {
-          id: "ranking-history",
-          title: "Ranking History",
-          messageId: "Thông tin Ranking",
-          icon: <Notebook />,
-          type: "item",
-          url: "/ranking-history",
-        }
+      {
+        id: "gift-history",
+        title: "Gift History",
+        messageId: "sidebar.giftHistories",
+        icon: <Notebook />,
+        type: "item",
+        url: "/gift-history"
+      },
+      {
+        id: "ranking-history",
+        title: "Ranking History",
+        messageId: "Thông tin Ranking",
+        icon: <Notebook />,
+        type: "item",
+        url: "/ranking-history"
+      }
     ]
   }
 ];

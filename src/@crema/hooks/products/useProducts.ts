@@ -3,9 +3,11 @@ import { ProductItem } from "@csm/constants/AppInterfaces";
 import useCommonGetList from "../useCommonGetList";
 
 const useProducts = ({
-  permittedRole
+  permittedRole,
+  isGetAll
 }: {
   permittedRole?: string[] | string;
+  isGetAll?: boolean;
 } = {}) => {
   const { data: orderData, ...props } = useCommonGetList<
     ProductItem,
@@ -30,7 +32,8 @@ const useProducts = ({
         stockNumber: item.quantity_instock.formatWithCommas()
       };
     },
-    permittedRole
+    permittedRole,
+    isGetAll
   });
 
   return {

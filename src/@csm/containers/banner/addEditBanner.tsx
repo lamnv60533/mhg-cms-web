@@ -1,8 +1,8 @@
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import { useAddEditBanner } from "@crema/hooks/banner/useAddEditBanner.ts";
+import { subCategories } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
 import UIDatePicker from "@csm/components/DatePicker";
-import { MultiSelect } from "@csm/components/MultiSelect";
 import { Status, mapStatus } from "@csm/constants/AppEnums.ts";
 import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
 import UIInput from "@csm/form-components/UIInput";
@@ -24,14 +24,8 @@ const AddEditBanner = ({
   getData: () => void;
   item: Signal<BannerType>;
 }) => {
-  const {
-    methods,
-    selectedSubCategories,
-    subCategories,
-    handleClose,
-    onSubmit,
-    handleFileChanged
-  } = useAddEditBanner(isOpen, getData, item);
+  const { methods, handleClose, onSubmit, handleFileChanged } =
+    useAddEditBanner(isOpen, getData, item);
   const { messages } = useIntl();
 
   return (
@@ -73,7 +67,6 @@ const AddEditBanner = ({
               <Stack
                 flexDirection="column"
                 gap={4}
-                height="calc(100% - 70px)"
                 p="15px 24px"
                 overflow="auto"
               >
@@ -103,18 +96,23 @@ const AddEditBanner = ({
                 />
                 <Controller
                   name="sub_categories"
+                  rules={{ required: "Ngành hàng con không được để trống" }}
                   control={methods.control}
-                  render={({ field }) => (
-                    <Stack gap="8px">
-                      <IntlMessages id="table.productList.subCategory" />
-                      <MultiSelect
-                        options={subCategories.value}
-                        value={selectedSubCategories}
-                        onChanged={field.onChange}
-                      />
-                    </Stack>
+                  render={({ field, fieldState }) => (
+                    <UISelect
+                      fieldState={fieldState}
+                      name="sub_categories"
+                      options={subCategories.value.map((item) => ({
+                        value: item.id,
+                        label: item.name
+                      }))}
+                      label={messages["common.subCategory"] as string}
+                      multiple
+                      {...field}
+                    />
                   )}
                 />
+
                 <Controller
                   name="link_url"
                   control={methods.control}

@@ -38,6 +38,23 @@ export const defaultSurveyType = {
   note: ""
 };
 
+export const defaultRankingClassifyType = {
+  name: "",
+  desc: "",
+  revenueFrom: "",
+  revenueTo: "",
+  discount: "",
+  relagatedRevenue: 0,
+  status: Status.active
+};
+
+export const defaultRankingCharterType = {
+  name: "",
+  desc: "",
+  month: "",
+  status: Status.active
+};
+
 export const questionDefault = [
   {
     name: "",
