@@ -70,7 +70,7 @@ const AddUser = ({ isEdit }: { isEdit: boolean }) => {
                   flexDirection: "row",
                   minHeight: "450px",
                   height: "100%",
-                  flex: 1,
+                  flex: 1,  
                   display: "flex",
                   p: 5,
                   justifyContent: "center",

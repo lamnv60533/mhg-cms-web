@@ -4,6 +4,7 @@ import { UserDataType } from "@csm/types/UserApp";
 import { signal } from "@preact/signals-react";
 import { useCallback } from "react";
 import { getDataApi } from "./APIHooks";
+import { useNavigate } from "react-router-dom";
 
 interface SubCategory {
   id: number;
@@ -26,6 +27,7 @@ export const subCategories = signal<SubCategory[]>([]);
 export const categories = signal<Category[]>([]);
 export const userInformation = signal<UserDataType>();
 const useInitMasterData = () => {
+  const navigate = useNavigate();
   const infoViewActionsContext = useInfoViewActionsContext();
   const afterLoginProcess = useCallback(async (payload?: { email: string }) => {
     const email = payload?.email ?? localStorage.getItem("email");
@@ -58,11 +60,11 @@ const useInitMasterData = () => {
     subCategories.value = subCategoriesRes.data.items;
     categories.value = categoriesRes.data.items;
     userInformation.value = userInformationRes.data?.items?.[0];
+
     return {
       userInfo: userInformation.value
     };
   }, []);
-
   return { afterLoginProcess };
 };
 

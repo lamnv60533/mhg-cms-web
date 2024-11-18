@@ -12,13 +12,18 @@ import ReactCodeInput from "react-code-input";
 import { useIntl } from "react-intl";
 import * as yup from "yup";
 import AuthWrapper from "../AuthWrapper";
+import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 
 const ResetPassword = () => {
   const infoViewActionsContext = useInfoViewActionsContext();
 
+  const { updateUserInfo } = useJWTAuthActions();
+
   const [pin, setPin] = useState("");
 
   const { messages } = useIntl();
+  
+  const { resetPassword } = useJWTAuthActions();
 
   const validationSchema = yup.object({
     newPassword: yup
