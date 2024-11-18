@@ -22,7 +22,9 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
     defaultValues,
     isEdit
   });
-  const { data: productsData, loading: loadingProduct } = useProducts();
+  const { data: productsData, loading: loadingProduct } = useProducts({
+    isGetAll: true
+  });
   const { setValue } = methods;
 
   const optionProduct = useMemo(
@@ -31,6 +33,7 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
         title: item?.name || "",
         value: item?.id || ""
       })),
+
     [productsData]
   );
 
@@ -44,7 +47,6 @@ const GiftsCreate = ({ isEdit }: { isEdit: boolean }) => {
     },
     [productsData, setValue]
   );
-
 
   return loadingProduct ? (
     <AppLoader />

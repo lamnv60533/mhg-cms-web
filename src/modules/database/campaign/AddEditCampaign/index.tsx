@@ -73,7 +73,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
             id: data.surveyId
           }
         : undefined,
-      subCategoryId: data.sub_categories.map((item) => ({
+      sub_categories: data.sub_categories.map((item) => ({
         id: item
       })),
       pointAmount: data.point_amount

@@ -1,14 +1,8 @@
 import userInfo from "@crema/components/AppLayout/components/UserInfo";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
-import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
+import { postDataApi } from "@crema/hooks/APIHooks.tsx";
 import { Status } from "@csm/constants/AppEnums.ts";
-import {
-  BaseListResponse,
-  BaseResponse,
-  CategoryAssign,
-  Customer,
-  subCategories
-} from "@csm/constants/AppInterfaces.ts";
+import { BaseResponse } from "@csm/constants/AppInterfaces.ts";
 import { BannerType, UserDataType } from "@csm/types/UserApp.ts";
 import { Signal, useSignal } from "@preact/signals-react";
 import dayjs from "dayjs";
@@ -25,7 +19,7 @@ export const useAddEditBanner = (
     defaultValues: {
       name: "",
       screen_name: "",
-      sub_categories: [] as Customer[],
+      sub_categories: [],
       link_url: "",
       status: Status.active,
       start_date: dayjs().toJSON(),
@@ -34,8 +28,7 @@ export const useAddEditBanner = (
     }
   });
   const infoViewActionsContext = useInfoViewActionsContext();
-  const selectedSubCategories = methods.watch("sub_categories") as Customer[];
-  const subCategories = useSignal<Customer[]>();
+
   const imageFile = useSignal<Blob>();
 
   const handleFileChanged = (file: Blob) => {
@@ -74,7 +67,7 @@ export const useAddEditBanner = (
         ...data,
         created_by: userInfo.displayName,
         image_url: methods.getValues()?.image_url ?? data.image_url,
-        sub_categories: selectedSubCategories.map((item) => ({
+        sub_categories: data.sub_categories.map((item) => ({
           id: Number(item.value)
         })),
         image_size: imageFile.value?.size ?? data.image_size,
@@ -90,29 +83,11 @@ export const useAddEditBanner = (
   };
 
   useEffect(() => {
-    getDataApi<BaseListResponse<subCategories>>(
-      "sub-category",
-      infoViewActionsContext
-    ).then((res) => {
-      subCategories.value = (res.data.items as subCategories[]).map((item) => {
-        return {
-          label: `${item.async_id} ${item.name}`,
-          value: String(item.id)
-        };
-      });
-    });
-  }, []);
-
-  useEffect(() => {
     if (item) {
       methods.reset({
         name: item.value?.name ?? "",
         screen_name: item.value?.screen_name ?? "",
-        sub_categories:
-          item.value?.sub_categories.map((item) => ({
-            label: `${item.async_id} ${item.name}`,
-            value: item.id
-          })) ?? ([] as CategoryAssign[]),
+        sub_categories: item.value?.sub_categories.map((item) => item.id) ?? [],
         link_url: item.value?.link_url ?? "",
         status: (item.value?.status as Status) ?? Status.active,
         start_date: item.value?.start_date ?? dayjs().toJSON(),
@@ -124,8 +99,6 @@ export const useAddEditBanner = (
 
   return {
     methods,
-    selectedSubCategories,
-    subCategories,
     handleClose,
     onSubmit,
     handleFileChanged

@@ -7,3 +7,4 @@ export const EDIT_USER = "/admin/user/edit";
 export const ADD_NOTIFICATION_MANUAL = "/notification-manual/add";
 
 export const PER_PAGE = 10;
+export const PER_PAGE_ALL = 1000000;

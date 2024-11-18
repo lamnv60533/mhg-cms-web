@@ -1,9 +1,9 @@
 import { useAutocomplete } from "@mui/base/useAutocomplete";
 import { InputProps } from "@mui/material";
 import { Box } from "@mui/system";
+import { useState } from "react";
 import { FieldError } from "react-hook-form";
 import { Input, Label, Listbox } from "./selection.styles";
-import { useState } from "react";
 
 export default function SelectionSearch({
   label,
@@ -68,7 +68,13 @@ export default function SelectionSearch({
         </Box>
       )}
       {open && groupedOptions.length > 0 ? (
-        <Listbox {...getListboxProps()}>
+        <Listbox
+          style={{
+            marginTop: "5px",
+            maxHeight: "130px"
+          }}
+          {...getListboxProps()}
+        >
           {(groupedOptions as typeof options).map((option, index) => {
             const { ...optionProps } = getOptionProps({ option, index });
             return (
@@ -78,7 +84,7 @@ export default function SelectionSearch({
                 onClick={(e) => {
                   onClick &&
                     onClick({ value: option.value, title: option.title });
-                  setOpen(false); 
+                  setOpen(false);
                 }}
               >
                 {option.title}
