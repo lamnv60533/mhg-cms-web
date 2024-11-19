@@ -12,18 +12,24 @@ import ReactCodeInput from "react-code-input";
 import { useIntl } from "react-intl";
 import * as yup from "yup";
 import AuthWrapper from "../AuthWrapper";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 
 const ResetPassword = () => {
-  const infoViewActionsContext = useInfoViewActionsContext();
 
-  const { updateUserInfo } = useJWTAuthActions();
+  const location = useLocation();
+
+  const { email, oldPassword } = location.state || {};
+
+  const infoViewActionsContext = useInfoViewActionsContext();
 
   const [pin, setPin] = useState("");
 
   const { messages } = useIntl();
-  
+
   const { resetPassword } = useJWTAuthActions();
+
+  const navigate = useNavigate();
 
   const validationSchema = yup.object({
     newPassword: yup
@@ -53,12 +59,12 @@ const ResetPassword = () => {
         <Formik
           validateOnChange={true}
           initialValues={{
-            oldPassword: "",
             newPassword: "",
             confirmPassword: "",
           }}
           validationSchema={validationSchema}
-          onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
+          onSubmit={async (data, { setErrors, resetForm, setSubmitting }) => {
+            console.log(data)
             if (pin.length !== 6) {
               infoViewActionsContext.fetchError({
                 message: messages["validation.pinLength"] as string,
@@ -71,8 +77,14 @@ const ResetPassword = () => {
               });
             } else {
               setSubmitting(true);
+              await resetPassword({
+                email: email,
+                oldPassword: oldPassword,
+                newPassword: data.newPassword,
+              });
               resetForm();
               setSubmitting(false);
+              navigate("/login")
             }
           }}
         >

@@ -29,7 +29,6 @@ const UIDatePicker = ({
       <DatePicker
         {...field}
         sx={{
-          pt: "6px",
           width: "100%",
           "& div": {
             height: "40px",

@@ -219,11 +219,10 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     try {
       await apiConfig.put("users/password", { email, newPassword, oldPassword });
       infoViewActionsContext.fetchSuccess();
-      navigate("/login")
     }
     catch (error) {
       infoViewActionsContext.fetchError({
-        message: "Đã có lỗi xảy ra"
+        message: "Đã có lỗi xảy ra, vui lòng thử lại sau"
       });
       navigate("/login")
     }
