@@ -63,8 +63,7 @@ const ResetPassword = () => {
             confirmPassword: "",
           }}
           validationSchema={validationSchema}
-          onSubmit={async (data, { setErrors, resetForm, setSubmitting }) => {
-            console.log(data)
+          onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
             if (pin.length !== 6) {
               infoViewActionsContext.fetchError({
                 message: messages["validation.pinLength"] as string,
@@ -77,7 +76,7 @@ const ResetPassword = () => {
               });
             } else {
               setSubmitting(true);
-              await resetPassword({
+              resetPassword({
                 email: email,
                 oldPassword: oldPassword,
                 newPassword: data.newPassword,
