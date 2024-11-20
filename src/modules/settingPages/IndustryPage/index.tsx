@@ -41,13 +41,13 @@ const IndustryPage = () => {
     mapData: (item) => {
       return {
         id: item.id,
-        name: item.name,
+        name: item?.name || "",
         level: "1",
-        code: item.async_id,
-        value: item.name,
+        code: item?.async_id || "",
+        value: item?.name || "",
         parent: "",
         note: "",
-        suCategory: item.sub_category
+        suCategory: item?.sub_category || []
       };
     }
   });
@@ -72,7 +72,7 @@ const IndustryPage = () => {
         }}
       >
         <AppTableContainer>
-          <TableNested dataTable={categoryData}/>
+          <TableNested loading={loading} dataTable={categoryData}/>
         </AppTableContainer>
       </AppsContent>
 

@@ -1,21 +1,17 @@
-import * as React from "react";
-import IconButton from "@mui/material/IconButton";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
-import { useIntl } from "react-intl";
+import ListEmptyResult from "@crema/components/AppList/ListEmptyResult";
 import {
   Box,
+  Paper,
   styled,
   Table,
   TableBody,
   TableCell,
-  TableHead,
-  TableRow,
-  Typography,
   TableContainer,
-  Paper,
-  Collapse
+  TableHead,
+  TableRow
 } from "@mui/material";
+import * as React from "react";
+import { useIntl } from "react-intl";
 
 const StyledTableHead = styled(TableCell)(() => ({
   fontSize: 14,
@@ -115,26 +111,42 @@ function Row(props: { row }) {
   );
 }
 
-export default function TableNested({ dataTable }) {
+export default function TableNested({ dataTable, loading }) {
   const { formatMessage } = useIntl();
   return (
     <TableContainer component={Paper}>
       <Table aria-label="collapsible table">
         <TableHead>
           <TableRow>
-            <StyledTableHead>{formatMessage({ id: "table.industry.name" })}</StyledTableHead>
-            <StyledTableHead>{formatMessage({ id: "table.industry.level" })}</StyledTableHead>
-            <StyledTableHead>{formatMessage({ id: "table.industry.code" })}</StyledTableHead>
-            <StyledTableHead>{formatMessage({ id: "table.industry.value" })}</StyledTableHead>
-            <StyledTableHead>{formatMessage({ id: "table.industry.parent" })}</StyledTableHead>
-            <StyledTableHead>{formatMessage({ id: "table.industry.note" })}</StyledTableHead>
+            <StyledTableHead>
+              {formatMessage({ id: "table.industry.name" })}
+            </StyledTableHead>
+            <StyledTableHead>
+              {formatMessage({ id: "table.industry.level" })}
+            </StyledTableHead>
+            <StyledTableHead>
+              {formatMessage({ id: "table.industry.code" })}
+            </StyledTableHead>
+            <StyledTableHead>
+              {formatMessage({ id: "table.industry.value" })}
+            </StyledTableHead>
+            <StyledTableHead>
+              {formatMessage({ id: "table.industry.parent" })}
+            </StyledTableHead>
+            <StyledTableHead>
+              {formatMessage({ id: "table.industry.note" })}
+            </StyledTableHead>
           </TableRow>
         </TableHead>
-        <TableBody>
-          {dataTable.map((row) => (
-            <Row key={row.id} row={row} />
-          ))}
-        </TableBody>
+        {loading ? (
+          <ListEmptyResult loading={loading} />
+        ) : (
+          <TableBody>
+            {dataTable.map((row) => (
+              <Row key={row.id} row={row} />
+            ))}
+          </TableBody>
+        )}
       </Table>
     </TableContainer>
   );
