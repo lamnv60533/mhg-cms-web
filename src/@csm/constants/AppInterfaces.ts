@@ -73,6 +73,7 @@ export interface TrainingItem {
   link_URL?: string;
   sub_categories?: SubCategory[];
   subsidiary_bank?: string[];
+  tag?: string[];
 }
 
 export interface ProductItem {

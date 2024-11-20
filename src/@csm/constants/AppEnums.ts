@@ -109,3 +109,9 @@ export enum ScreenNameMap {
   "tenant" = "tenant",
   banner = "banner"
 }
+
+export const TagTraining = [
+  { value: "Lao", label: "Lao" },
+  { value: "VietNam", label: "VietNam" },
+  { value: "China", label: "China" }
+]

@@ -1,6 +1,5 @@
 import ListEmptyResult from "@crema/components/AppList/ListEmptyResult";
 import {
-  Box,
   Paper,
   styled,
   Table,
@@ -40,7 +39,6 @@ const StyledTableBody = styled(TableCell)(() => ({
 
 function Row(props: { row }) {
   const { row } = props;
-  const { formatMessage } = useIntl();
 
   return (
     <React.Fragment>
@@ -54,59 +52,26 @@ function Row(props: { row }) {
         <StyledTableBody>{row.parent}</StyledTableBody>
         <StyledTableBody>{row.note}</StyledTableBody>
       </TableRow>
-      <TableRow>
-        {row.suCategory.length > 0 && (
-          <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={6}>
-            <Box sx={{ margin: 1 }}>
-              <Table size="small" aria-label="purchases">
-                <TableHead>
-                  <TableRow>
-                    <TableCell sx={{ fontWeight: "600" }}>
-                      {formatMessage({ id: "table.industry.name" })}
-                    </TableCell>
-                    <TableCell sx={{ fontWeight: "600" }}>
-                      {formatMessage({ id: "table.industry.level" })}
-                    </TableCell>
-                    <TableCell sx={{ fontWeight: "600" }}>
-                      {formatMessage({ id: "table.industry.code" })}
-                    </TableCell>
-                    <TableCell sx={{ fontWeight: "600" }}>
-                      {formatMessage({ id: "table.industry.value" })}
-                    </TableCell>
-                    <TableCell sx={{ fontWeight: "600" }}>
-                      {formatMessage({ id: "table.industry.parent" })}
-                    </TableCell>
-                    <TableCell sx={{ fontWeight: "600" }}>
-                      {formatMessage({ id: "table.industry.note" })}
-                    </TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {row.suCategory.map((sub, index) => (
-                    <TableRow
-                      key={sub.id}
-                      sx={{
-                        "&:last-child td, &:last-child th": {
-                          borderBottom: "none"
-                        }
-                      }}
-                    >
-                      <TableCell component="th" scope="row">
-                        {sub?.name || ""}
-                      </TableCell>
-                      <TableCell>2</TableCell>
-                      <TableCell>{sub?.async_id || ""}</TableCell>
-                      <TableCell>{sub?.name || ""}</TableCell>
-                      <TableCell>{row?.name || ""}</TableCell>
-                      <TableCell>{sub?.note || ""}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </Box>
-          </TableCell>
-        )}
-      </TableRow>
+      {row.suCategory.length > 0 &&
+        row.suCategory.map((sub, index) => (
+          <TableRow
+            key={sub.id}
+            sx={{
+              borderBottom:
+                index + 1 === row.suCategory.length &&
+                "2px solid rgba(224, 224, 224, 1)"
+            }}
+          >
+            <StyledTableBody component="th" scope="row">
+              {sub?.name || ""}
+            </StyledTableBody>
+            <StyledTableBody>2</StyledTableBody>
+            <StyledTableBody>{sub?.async_id || ""}</StyledTableBody>
+            <StyledTableBody>{sub?.name || ""}</StyledTableBody>
+            <StyledTableBody>{row?.name || ""}</StyledTableBody>
+            <StyledTableBody>{sub?.note || ""}</StyledTableBody>
+          </TableRow>
+        ))}
     </React.Fragment>
   );
 }

@@ -8,7 +8,7 @@ import IntlMessages from "@crema/helpers/IntlMessages";
 import useTrainingAddEdit from "@crema/hooks/training/useTrainingAddEdit";
 import { subCategories } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
-import { mapStatus, Status } from "@csm/constants/AppEnums";
+import { mapStatus, Status, TagTraining } from "@csm/constants/AppEnums";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
 import FormContainer from "@csm/form-components/FormContainer";
 import { Label } from "@csm/form-components/UI.styles";
@@ -38,7 +38,8 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
       target: selectedProd?.target,
       object_train: selectedProd?.object_train,
       content: selectedProd?.content,
-      id: selectedProd?.id
+      id: selectedProd?.id,
+      tag: selectedProd?.tag ?? []
     }
   });
 
@@ -256,6 +257,20 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                       fieldState={fieldState}
                       label={messages["training.youtubeURL"] as string}
                       placeholder={messages["training.youtubeURL"] as string}
+                    />
+                  )}
+                />
+                <Controller
+                  name="tag"
+                  control={control}
+                  render={({ field, fieldState }) => (
+                    <UISelect
+                      fieldState={fieldState}
+                      name="tag"
+                      options={TagTraining}
+                      multiple
+                      label={messages["training.tag"].toString()}
+                      {...field}
                     />
                   )}
                 />

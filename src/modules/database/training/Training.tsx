@@ -14,16 +14,19 @@ import { useState } from "react";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import TrainingCellItem from "./TrainingCellItem";
+import TagFilter from "@csm/components/TagFilter";
 
 const Training = () => {
   const navigate = useNavigate();
   const { messages } = useIntl();
   const [selectedItem, setSelectedItem] = useState(-1);
+  const [tagSelect, setTagSelect] = useState("");
   const {
     loading,
     data,
     total,
     page,
+    tag,
     category,
     handleRemove,
     handleUpdateStatus,
@@ -39,6 +42,14 @@ const Training = () => {
       page.value = 0;
     });
     setSelectedItem(item);
+  };
+
+  const handleButtonClickTag = (item: string) => {
+    batch(() => {
+      tag.value= item
+      page.value = 0;
+    });
+    setTagSelect(item);
   };
 
   return (
@@ -64,6 +75,10 @@ const Training = () => {
             <CategoryFilter
               selectedItem={selectedItem}
               handleButtonClick={handleButtonClick}
+            />
+            <TagFilter
+              selectedItem={tagSelect}
+              handleButtonClick={handleButtonClickTag}
             />
           </Box>
         </AppsHeader>
