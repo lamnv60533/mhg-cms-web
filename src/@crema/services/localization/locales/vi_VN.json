@@ -310,6 +310,7 @@
   "common.unlockItForMe": "Mở khóa cho tôi",
   "common.subject": "Chủ đề",
   "common.writeContent": "Viết nội dung...",
+  "common.required": "Bắt buộc",
   "validation.emailFormat": "Email hoặc số điện thoại bạn nhập không đúng định dạng!",
   "validation.emailRequired": "Vui lòng nhập địa chỉ email hoặc số điện thoại!",
   "validation.passwordRequired": "Vui lòng nhập mật khẩu!",

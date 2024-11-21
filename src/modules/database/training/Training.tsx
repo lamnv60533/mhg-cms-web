@@ -7,6 +7,7 @@ import useCommonGetList from "@crema/hooks/useCommonGetList";
 import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CategoryFilter from "@csm/components/CategoryFilter";
+import TagFilter from "@csm/components/TagFilter";
 import { TrainingItem } from "@csm/constants/AppInterfaces";
 import { Box } from "@mui/material";
 import { batch } from "@preact/signals-react";
@@ -14,7 +15,6 @@ import { useState } from "react";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import TrainingCellItem from "./TrainingCellItem";
-import TagFilter from "@csm/components/TagFilter";
 
 const Training = () => {
   const navigate = useNavigate();
@@ -46,12 +46,11 @@ const Training = () => {
 
   const handleButtonClickTag = (item: string) => {
     batch(() => {
-      tag.value= item
+      tag.value = item;
       page.value = 0;
     });
     setTagSelect(item);
   };
-
   return (
     <AppAnimate animation="transition.slideUpIn" delay={200}>
       <AppsContainer title={messages["sidebar.data.training"] as string}>
