@@ -19,6 +19,7 @@ import { giftHistoryConfigs } from "./GiftHistoryRoutes.tsx";
 import { rankingHistoryConfigs } from "./RankingHistoryRoutes.tsx";
 import { rankingConfigs } from "./RankingRoutes.tsx";
 import { charterConfigs } from "./CharterRoutes.tsx";
+import { customerConfig } from "./CustomerRoutes.tsx";
 
 const authorizedStructure = (loginUrl: string) => {
   return {
@@ -42,6 +43,7 @@ const authorizedStructure = (loginUrl: string) => {
       ...rankingHistoryConfigs,
       ...rankingConfigs,
       ...charterConfigs,
+      ...customerConfig
     ],
   }
 }
