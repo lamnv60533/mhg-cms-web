@@ -18,109 +18,139 @@ export type OrderHistoryDataType = {
   products?: Product[];
 };
 
-export type Product = {
+interface Product {
   productName: string;
   quantity: number;
   unit: string;
-  unitPrice: string;
-  totalPrice: string;
-};
+  unitPrice: number; 
+  totalPrice: number;
+}
 
-export const FAKE_ORDER_DATA: OrderHistoryDataType[] = [
-  {
-    serialNumber: "003",
-    orderDate: "2024-11-04",
-    transactionCode: "TX123458",
-    orderCode: "ORD78912",
-    customerCode: "CUST003",
-    customerName: "Lê Minh C",
-    customerPhone: "0912345678",
-    deliveryAddress: "Số 789, Đường LMN, Quận 5, TP.HCM",
-    orderType: "Online",
-    orderStatus: "Đang xử lý",
-    paymentStatus: "Đã thanh toán",
-    totalOrderAmount: "80,000 VND",
-    orderDiscount: "100,000 VND",
-    amountPaid: "80,000 VND",
-    totalPayment: "20,000 VND",
-    orderCreator: "Admin",
-    products: [
-      {
-        productName: "Sản phẩm 1",
-        quantity: 1,
-        unit: "Gói",
-        unitPrice: "20,000 VND",
-        totalPrice: "20,000 VND"
-      },
-      {
-        productName: "Sản phẩm 2",
-        quantity: 2,
-        unit: "Gói",
-        unitPrice: "30,000 VND",
-        totalPrice: "60,000 VND"
-      }
-    ]
-  },
-  {
-    serialNumber: "004",
-    orderDate: "2024-11-03",
-    transactionCode: "TX123459",
-    orderCode: "ORD78913",
-    customerCode: "CUST004",
-    customerName: "Phan Thanh D",
-    customerPhone: "0909876543",
-    deliveryAddress: "Số 321, Đường PQR, Quận 7, TP.HCM",
-    orderType: "In-store",
-    orderStatus: "Đã giao",
-    paymentStatus: "Chưa thanh toán",
-    totalOrderAmount: "850,000 VND",
-    orderDiscount: "120,000 VND",
-    amountPaid: "730,000 VND",
-    totalPayment: "730,000 VND",
-    orderCreator: "Admin",
-    products: [
-      {
-        productName: "Sản phẩm A",
-        quantity: 3,
-        unit: "Hộp",
-        unitPrice: "50,000 VND",
-        totalPrice: "150,000 VND"
-      },
-      {
-        productName: "Sản phẩm B",
-        quantity: 1,
-        unit: "Cái",
-        unitPrice: "200,000 VND",
-        totalPrice: "200,000 VND"
-      },
-      {
-        productName: "Sản phẩm C",
-        quantity: 5,
-        unit: "Chai",
-        unitPrice: "30,000 VND",
-        totalPrice: "150,000 VND"
-      },
-      {
-        productName: "Sản phẩm D",
-        quantity: 2,
-        unit: "Cái",
-        unitPrice: "100,000 VND",
-        totalPrice: "200,000 VND"
-      },
-      {
-        productName: "Sản phẩm E",
-        quantity: 4,
-        unit: "Gói",
-        unitPrice: "25,000 VND",
-        totalPrice: "100,000 VND"
-      },
-      {
-        productName: "Sản phẩm F",
-        quantity: 3,
-        unit: "Cái",
-        unitPrice: "50,000 VND",
-        totalPrice: "150,000 VND"
-      }
-    ]
-  }
-];
+export interface SaleOrderDataType {
+  id: string;
+  account_id: string;
+  account_name: string;
+  amount_summary: number;
+  async_id: string;
+  billing_account: string | null;
+  billing_account_id: string | null;
+  billing_address: string;
+  billing_contact: string | null;
+  billing_country: string;
+  billing_district: string;
+  billing_province: string;
+  billing_street: string;
+  billing_ward: string;
+  book_date: string;
+  created_by: string | null;
+  created_date: string | null;
+  currency_type: string;
+  deadline_date: string | null;
+  delivery_date: string | null;
+  delivery_status: string;
+  description: string;
+  exchange_rate: number | null;
+  form_layout_id: string | null;
+  form_layout_id_text: string | null;
+  invoiced_amount: number;
+  is_contract_partner: boolean;
+  is_invoiced: boolean;
+  is_parent_sale_order: boolean;
+  is_public: boolean | null;
+  is_use_currency: boolean;
+  modified_by: string | null;
+  modified_date: string | null;
+  organization_unit_id: string | null;
+  organization_unit_name: string | null;
+  owner_id: number;
+  owner_id_text: string | null;
+  pay_status: string;
+  phone: string;
+  recorded_sale_organization_unit_id: string | null;
+  recorded_sale_organization_unit_name: string | null;
+  recorded_sale_users_id: string | null;
+  recorded_sale_users_name: string | null;
+  sale_order_amount: number;
+  sale_order_date: string;
+  sale_order_name: string;
+  sale_order_no: string;
+  sale_order_process_cost: number;
+  shipping_amount_summary: number;
+  shipping_contact_name: string;
+  shipping_country: string;
+  shipping_district: string;
+  shipping_province: string;
+  shipping_street: string;
+  shipping_ward: string;
+  sign_date: string;
+  status: string;
+  total_summary: number;
+  to_currency_summary: number;
+  to_currency_summary_oc: number;
+  un_invoiced_amount: number | null;
+  un_subcrible: string | null;
+  customersId: string;
+  due_date: string | null; // ISO datetime string
+  sale_order_type: string | null;
+  revenue_status: string | null;
+  total_receipted_amount: number | null;
+  tax_summary: number | null;
+  owner_name: string | null;
+  sale_order_product_mappings: SaleOrderProductMappingDataType[];
+}
+
+export interface SaleOrderDataTypeInterface {
+  orderDate: string;
+  transactionCode: string;
+  orderCode: string;
+  customerCode: string;
+  customerName: string;
+  customerPhone: string;
+  deliveryAddress: string;
+  orderType: string;
+  orderStatus: string;
+  paymentStatus: string;
+  totalOrderAmount: number;
+  orderDiscount: number;
+  amountPaid: number;
+  totalPayment: number;
+  orderCreator: string;
+  products?: Product[];
+}
+
+export interface SaleOrderProductMappingDataType {
+  tax: number | null;
+  unit: string | null;
+  price: number;
+  ratio: number | null;
+  total: number;
+  amount: number;
+  tax_oc: number | null;
+  async_id: string;
+  auto_add: boolean | null;
+  discount: number | null;
+  total_oc: number | null;
+  created_by: string | null;
+  product_id: number;
+  sort_order: number | null;
+  usage_unit: string | null;
+  description: string;
+  discount_oc: number | null;
+  expire_date: string | null;
+  modified_by: string | null;
+  to_currency: number;
+  created_date: string | null;
+  exist_amount: number | null;
+  product_code: string;
+  product_name: string;
+  modified_date: string | null;
+  product_image: string;
+  category_price: string | null;
+  to_currency_oc: number;
+  price_after_tax: number | null;
+  shipping_amount: number;
+  discount_percent: number | null;
+  usage_unit_price: number | null;
+  usage_unit_amount: number | null;
+  is_discount_directly: boolean | null;
+}

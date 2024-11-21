@@ -7,7 +7,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import { Form, Formik } from "formik";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ReactCodeInput from "react-code-input";
 import { useIntl } from "react-intl";
 import * as yup from "yup";
@@ -39,6 +39,16 @@ const ResetPassword = () => {
       .string()
       .required(String(messages["validation.reTypePassword"])),
   });
+
+  useEffect(() => {
+    if (!email || !oldPassword) {
+      navigate("/signin");
+    }
+  }, [email, oldPassword, navigate]);
+
+  if (!email || !oldPassword) {
+    return null;
+  }
 
   return (
     <AuthWrapper>

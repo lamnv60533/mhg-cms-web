@@ -224,7 +224,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       infoViewActionsContext.fetchError({
         message: "Đã có lỗi xảy ra, vui lòng thử lại sau"
       });
-      navigate("/login")
+      navigate("/signin")
     }
   }
 

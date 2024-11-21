@@ -3,19 +3,19 @@ import AppTableContainer from "@crema/components/AppTableContainer";
 import Container from "@csm/components/Container";
 import HistoryHeader from "@csm/components/HistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
-import { Hidden } from "@mui/material";
+import { Hidden, Typography } from "@mui/material";
 import { useState } from "react";
 import { useIntl } from "react-intl";
 import DetailModal from "./OrderHistoryDetail/DetailModal";
-import { OrderHistoryDataType } from "@csm/types/OrderHistory";
-import { useOrderHistoryList } from "@crema/hooks/orderHistory/userOrderHistoryList";
+import { SaleOrderDataTypeInterface } from "@csm/types/OrderHistory";
+import { useOrderHistoryList } from "@crema/hooks/orderHistory/useOrderHistoryList";
 import { RoutePermittedRoleExport, RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import OrderHistoryHeader from "@csm/components/HistoryHeader/OrderHistoryHeader";
 
 const OrderHistory = () => {
   const { messages } = useIntl();
   const [open, setOpen] = useState(false);
-  const [selectedItem, setSelectedItem] = useState<OrderHistoryDataType | null>(null);
+  const [selectedItem, setSelectedItem] = useState<SaleOrderDataTypeInterface | null>(null);
 
   const {
     loading,
@@ -25,13 +25,13 @@ const OrderHistory = () => {
     onPageChange
   } = useOrderHistoryList({
     permittedRole: [
-      RoutePermittedRoleExport.MasterUser, 
+      RoutePermittedRoleExport.MasterUser,
       RoutePermittedRoleWrite.MasterUser
     ]
   });
 
 
-  const handleViewDetail = (item: OrderHistoryDataType) => {
+  const handleViewDetail = (item: SaleOrderDataTypeInterface) => {
     setSelectedItem(item);
     setOpen(true);
   };
@@ -50,7 +50,6 @@ const OrderHistory = () => {
         exportData={{
           name: `${messages["export.name.list"].toString()} ${messages["sidebar.orderHistory"].toString()}`,
           tableData: orderHistories.map((order) => ({
-            [messages["table.orderHistoryList.serialNumber"].toString()]: order.serialNumber,
             [messages["table.orderHistoryList.orderDate"].toString()]: order.orderDate,
             [messages["table.orderHistoryList.transactionCode"].toString()]: order.transactionCode,
             [messages["table.orderHistoryList.orderCode"].toString()]: order.orderCode,
@@ -61,15 +60,15 @@ const OrderHistory = () => {
             [messages["table.orderHistoryList.orderType"].toString()]: order.orderType,
             [messages["table.orderHistoryList.orderStatus"].toString()]: order.orderStatus,
             [messages["table.orderHistoryList.paymentStatus"].toString()]: order.paymentStatus,
-            [messages["table.orderHistoryList.totalOrderAmount"].toString()]: order.totalOrderAmount,
-            [messages["table.orderHistoryList.orderDiscount"].toString()]: order.orderDiscount,
-            [messages["table.orderHistoryList.amountPaid"].toString()]: order.amountPaid,
-            [messages["table.orderHistoryList.totalPayment"].toString()]: order.totalPayment,
+            [messages["table.orderHistoryList.totalOrderAmount"].toString()]: order.totalOrderAmount.toString(),
+            [messages["table.orderHistoryList.orderDiscount"].toString()]: order.orderDiscount.toString(),
+            [messages["table.orderHistoryList.amountPaid"].toString()]: order.amountPaid.toString(),
+            [messages["table.orderHistoryList.totalPayment"].toString()]: order.totalPayment.toString(),
             [messages["table.orderHistoryList.orderCreator"].toString()]: order.orderCreator,
           })),
         }}
       >
-        <OrderHistoryHeader/>
+        <OrderHistoryHeader />
       </HistoryHeader>
 
       <AppTableContainer>
@@ -84,7 +83,6 @@ const OrderHistory = () => {
           isOrderAction
           onViewDetail={(item) => { handleViewDetail(item) }}
           defaultValue={{
-            serialNumber: "",
             orderDate: "",
             transactionCode: "",
             orderCode: "",
@@ -95,11 +93,13 @@ const OrderHistory = () => {
             orderType: "",
             orderStatus: "",
             paymentStatus: "",
-            totalOrderAmount: "",
-            orderDiscount: "",
-            amountPaid: "",
-            totalPayment: "",
+            totalOrderAmount: 0,
+            orderDiscount: 0,
+            amountPaid: 0,
+            totalPayment: 0,
             orderCreator: "",
+          }}
+          customColumns={{
           }}
         />
       </AppTableContainer>

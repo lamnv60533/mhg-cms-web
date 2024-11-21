@@ -3,7 +3,7 @@ import ButtonRound from "@csm/components/Button/ButtonRound";
 import { Box, Modal, Typography } from "@mui/material";
 import DetailTable from "./DetailTable";
 import { MapPinLine, PhoneCall } from "@phosphor-icons/react";
-import { OrderHistoryDataType } from "@csm/types/OrderHistory";
+import { SaleOrderDataTypeInterface } from "@csm/types/OrderHistory";
 import { useIntl } from "react-intl";
 
 const DetailModal = ({
@@ -11,11 +11,12 @@ const DetailModal = ({
   open,
   handleClose,
 }: {
-  orderHistoryDataItem?: OrderHistoryDataType;
+  orderHistoryDataItem?: SaleOrderDataTypeInterface;
   open: boolean;
   handleClose: () => void;
 }) => {
   const { messages } = useIntl();
+  console.log(orderHistoryDataItem)
 
   return (
     <Modal
