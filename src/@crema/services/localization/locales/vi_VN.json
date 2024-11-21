@@ -863,7 +863,7 @@
   "table.notifyList.order": "STT",
   "table.notifyList.title": "Tiêu đề thông báo",
   "table.notifyList.content": "Nội dung tóm tắt thông báo",
-  "table.notifyList.childCategory": "Ngành hàng con",
+  "table.notifyList.sub_categories": "Ngành hàng con",
   "table.notifyList.childCategoryApply": "Ngành hàng con áp dụng",
   "table.notifyList.province": "Tình/ TP",
   "table.notifyList.district": "Quận/ Huyện",
@@ -1222,5 +1222,6 @@
   "table.charter.month": "Số tháng duy trì",
   "table.charter.status": "Trạng thái",
   "charter.create.title": "Tạo mới điều lệ",
-  "charter.edit.title": "Chỉnh sửa điều lệ"
+  "charter.edit.title": "Chỉnh sửa điều lệ",
+  "notify.add.type": "Loại thông báo"
 }

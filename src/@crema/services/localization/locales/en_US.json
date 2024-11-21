@@ -886,7 +886,7 @@
   "table.notifyList.order": "Index",
   "table.notifyList.title": "Title",
   "table.notifyList.content": "Content",
-  "table.notifyList.childCategory": "Child Category",
+  "table.notifyList.sub_categories": "SubCategories",
   "table.notifyList.childCategoryApply": "Child Category Apply",
   "table.notifyList.province": "Province",
   "table.notifyList.district": "District",
@@ -1226,5 +1226,7 @@
   "table.ranking.relagatedRevenue": "Relegated Revenue",
   "table.ranking.status": "Status",
   "ranking.create.title": "Create New Ranking Type",
-  "ranking.edit.title": "Edit Ranking Type"
+  "ranking.edit.title": "Edit Ranking Type",
+  "notify.add.type": "Notification Type"
+
 }

@@ -1,49 +1,53 @@
-import { useGetDataApi } from "@crema/hooks/APIHooks.tsx";
-import { useEffect, useState } from "react";
-import { NotifyManualDataType } from "@csm/types/NotifySetting.ts";
+import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
+import { NotifyDataType, NotifyDataTypeInterface } from "@csm/types/UserApp.ts";
+import { getFormattedDate } from "@crema/helpers/DateHelper.ts";
+import { isNull } from "lodash";
 
-type NotifyType = {
-  notifyCount: number;
-  notifies: NotifyManualDataType[];
-};
-
-export const useNotifyManual = () => {
-  const [
-    {
-      apiData: { notifies, notifyCount },
+export const useNotifyManual = ({
+  permittedRole
+}: {
+  permittedRole?: string[] | string;
+} = {}) => {
+  const {
+    loading,
+    data: notifications,
+    total: notifyCount,
+    page,
+    rawData,
+    handleRemove,
+    handleUpdateStatus
+  } = useCommonGetList<NotifyDataType, NotifyDataTypeInterface>({
+    url: "/notification-master",
+    mapData: (item) => {
+      return {
+        id: item.id,
+        title: item.title,
+        content: item.content,
+        sub_categories: item.sub_categories
+          ?.map((item) => item.name)
+          .join(", "),
+        province: item.location?.province?.join(", "),
+        district: item.location?.district?.join(", "),
+        ward: item.location?.ward?.join(", "),
+        timeSend: `${isNull(item.start_date) ? "" : `${item.start_time} ${getFormattedDate(item.start_date, "DD/MM/YYYY")}`}\n${isNull(item.end_date) ? "" : `${item.end_time} ${getFormattedDate(item.end_date, "DD/MM/YYYY")}`}`,
+        status: item.status
+      };
     },
-    { setQueryParams },
-  ] = useGetDataApi<NotifyType>(
-    "/api/notify",
-    {
-      notifies: [],
-      notifyCount: 0,
-    } as NotifyType,
-    {},
-    false,
-  );
-  const [page, setPage] = useState(0);
-  const [search, setSearchQuery] = useState("");
+    permittedRole
+  });
 
   const onPageChange = (event: any, value: number) => {
-    setPage(value);
+    page.value = value;
   };
-
-  const onSearchCustomer = (e: any) => {
-    setSearchQuery(e.target.value);
-    console.log("onSearchCustomer: ", e.target.value);
-    setPage(0);
-  };
-
-  useEffect(() => {
-    setQueryParams({ search, page });
-  }, [search, page]);
 
   return {
-    notifies,
+    loading,
+    notifications,
     notifyCount,
     page,
+    rawData,
     onPageChange,
-    onSearchCustomer,
+    handleRemove,
+    handleUpdateStatus
   };
 };

@@ -109,3 +109,11 @@ export enum ScreenNameMap {
   "tenant" = "tenant",
   banner = "banner"
 }
+
+export enum NotificationType {
+  all = "all",
+  promotion = "promotion",
+  training = "training",
+  survey = "survey",
+  system = "system"
+}

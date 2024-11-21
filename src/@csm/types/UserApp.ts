@@ -265,3 +265,52 @@ export type BannerType = {
   image_size?: string;
   sub_categories?: subCategories[] | Customer[];
 };
+
+type Location = {
+  ward: string[];
+  district: string[];
+  province: string[];
+};
+
+export type NotifyDataType = {
+  id: number;
+  title: string;
+  location: Location;
+  type: string;
+  start_date: string;
+  end_date: string;
+  start_time: string;
+  end_time: string;
+  content: string;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+  destination_url: string;
+  imageId: number;
+  sub_categories?: subCategories[] | Customer[];
+};
+
+export type NotifyDataTypeInterface = {
+  id?: number;
+  title: string;
+  content: string;
+  province: string;
+  district: string;
+  ward: string;
+  timeSend: string;
+  status: string;
+  sub_categories?: string;
+};
+
+export type ProvinceType = {
+  country_code: number;
+  id: number;
+  name: string;
+  name_en: string;
+  region_type: number;
+  place_address: string;
+  postal_code: string;
+  location_code: string;
+  parent_placeName: string;
+  grand_placeName: string;
+};
