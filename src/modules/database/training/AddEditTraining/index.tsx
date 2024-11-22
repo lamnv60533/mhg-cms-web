@@ -172,7 +172,7 @@ export const AddEditTraining = ({ isAddNew }: { isAddNew: boolean }) => {
                 />
                 <Controller
                   name="sub_categories"
-                  rules={{ required: "Ngành hàng con không được để trống" }}
+                  rules={{ required: "Thương hiệu không được để trống" }}
                   control={control}
                   render={({ field, fieldState }) => (
                     <UISelect
