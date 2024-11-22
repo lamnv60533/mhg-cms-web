@@ -12,13 +12,24 @@ import ReactCodeInput from "react-code-input";
 import { useIntl } from "react-intl";
 import * as yup from "yup";
 import AuthWrapper from "../AuthWrapper";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 
 const ResetPassword = () => {
+
+  const location = useLocation();
+
+  const { email, oldPassword } = location.state || {};
+
   const infoViewActionsContext = useInfoViewActionsContext();
 
   const [pin, setPin] = useState("");
 
   const { messages } = useIntl();
+
+  const { resetPassword } = useJWTAuthActions();
+
+  const navigate = useNavigate();
 
   const validationSchema = yup.object({
     newPassword: yup
@@ -48,7 +59,6 @@ const ResetPassword = () => {
         <Formik
           validateOnChange={true}
           initialValues={{
-            oldPassword: "",
             newPassword: "",
             confirmPassword: "",
           }}
@@ -66,8 +76,14 @@ const ResetPassword = () => {
               });
             } else {
               setSubmitting(true);
+              resetPassword({
+                email: email,
+                oldPassword: oldPassword,
+                newPassword: data.newPassword,
+              });
               resetForm();
               setSubmitting(false);
+              navigate("/login")
             }
           }}
         >

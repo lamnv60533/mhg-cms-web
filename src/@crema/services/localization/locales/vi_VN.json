@@ -923,6 +923,7 @@
   "table.screenDataList.view": "View",
   "table.screenDataList.edit": "Edit",
   "table.screenDataList.export": "Export",
+  "table.screenDataList.delete": "Delete",
   "table.roleList.roleName": "Tên vai trò",
   "table.roleList.roleDescription": "Mô tả vai trò",
   "table.roleList.creationDate": "Ngày tạo",

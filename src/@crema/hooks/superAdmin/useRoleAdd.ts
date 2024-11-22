@@ -58,6 +58,9 @@ export const useRoleAdd = (isEdit: boolean) => {
           permission: {
             read: roleItem ? roleItem.permission.read : item.permission.read,
             write: roleItem ? roleItem.permission.write : item.permission.write,
+            delete: roleItem
+              ? roleItem.permission.delete
+              : item.permission.delete,
             export: roleItem
               ? roleItem.permission.export
               : item.permission.export
@@ -95,6 +98,9 @@ export const useRoleAdd = (isEdit: boolean) => {
         permission: {
           read: roleItem ? roleItem.permission.read : item.permission.read,
           write: roleItem ? roleItem.permission.write : item.permission.write,
+          delete: roleItem
+            ? roleItem.permission.delete
+            : item.permission.delete,
           export: roleItem ? roleItem.permission.export : item.permission.export
         }
       };
