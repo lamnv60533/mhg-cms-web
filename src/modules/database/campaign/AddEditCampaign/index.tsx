@@ -13,7 +13,8 @@ import FormContainer from "@csm/form-components/FormContainer";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
 import moment from "moment";
-import { Controller, useForm } from "react-hook-form";
+import { useEffect } from "react";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { stringToNumber } from "../../../../utils/helper";
 import PreviewCampaign from "../PreviewCampaign";
@@ -32,10 +33,10 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
     surveyFull,
     addEditCampaign
   } = useAddEditCampaign();
-  const { control, getValues, handleSubmit } = useForm<CampaignItem>({
+  const { control, getValues, handleSubmit, setValue } = useForm<CampaignItem>({
     defaultValues: {
       time: selectedProd?.start_date
-        ? moment(selectedProd?.start_date).format("hh:mm")
+        ? moment(selectedProd?.start_date).format("HH:mm")
         : "07:00",
       name: selectedProd?.name,
       status: selectedProd?.status ?? Status.active,
@@ -56,9 +57,25 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
       scheduled_at: (selectedProd?.scheduled_at
         ? moment(selectedProd?.scheduled_at)
         : moment()
-      ).format("YYYY-MM-DD HH:mm")
+      ).format("YYYY-MM-DDTHH:mm")
     }
   });
+
+  const start_date = useWatch({ control, name: "start_date" });
+  const time = useWatch({ control, name: "time" });
+  const scheduled_at = useWatch({ control, name: "scheduled_at" });
+
+  useEffect(() => {
+    const startDateTime = moment(`${start_date}T${time}`);
+    const scheduledAtTime = moment(scheduled_at);
+
+    if (scheduledAtTime.isAfter(startDateTime)) {
+      const newScheduledAt = startDateTime
+        .subtract(1, "hour")
+        .format("YYYY-MM-DDTHH:mm");
+      setValue("scheduled_at", newScheduledAt);
+    }
+  }, [start_date, time, scheduled_at, setValue]);
 
   const onSubmit = async (data) => {
     addEditCampaign({
@@ -261,7 +278,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                             return (
                               selected?.name ??
                               selectedProd?.training?.name ??
-                              "Chọn khóa đào tạo"
+                              "Chọn đào tạo"
                             );
                           }}
                           {...field}
@@ -271,11 +288,13 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                     <Controller
                       name="surveyId"
                       control={control}
-                      rules={{ required: "Khảo sát không được để trống" }}
+                      rules={{
+                        required: "Thông tin khảo sát không được để trống"
+                      }}
                       render={({ field, fieldState }) => (
                         <UISelect
                           displayEmpty
-                          placeholder="Chọn khảo sát"
+                          placeholder="Chọn thông tin khảo sát"
                           name="surveyId"
                           options={survey.map((item) => ({
                             value: item.id,
@@ -289,7 +308,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                             return (
                               selected?.name ??
                               selectedProd?.survey?.name ??
-                              "Chọn khảo sát"
+                              "Chọn thông tin khảo sát"
                             );
                           }}
                           fieldState={fieldState}
@@ -316,7 +335,11 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                       control={control}
                       render={({ field, fieldState }) => (
                         <UIInput
-                          field={{ ...field, type: "datetime-local" }}
+                          field={{
+                            ...field,
+                            type: "datetime-local",
+                            max: `${getValues("start_date")}T${getValues("time")}`
+                          }}
                           fieldState={fieldState}
                           label={
                             messages["campaign.notificationTime"] as string

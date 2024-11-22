@@ -1008,8 +1008,8 @@
   "campaign.time": "Vào lúc",
   "campaign.start": "Ngày bắt đầu",
   "campaign.end": "Ngày kết thúc",
-  "campaign.training": "Khóa đào tạo",
-  "campaign.survey": "Khảo sát",
+  "campaign.training": "Đào tạo",
+  "campaign.survey": "Thông tin khảo sát",
   "campaign.notificationTime": "Thời điểm gửi thông báo",
   "campaign.point": "Điểm chiến dịch",
   "table.points.title": "Tiêu đề",
@@ -1244,5 +1244,6 @@
   "table.customer.district": "Quận/Huyện",
   "table.customer.ward": "Phường/Xã",
   "table.customer.street": "Đường Phố",
-  "table.customer.address": "Địa chỉ"
+  "table.customer.address": "Địa chỉ",
+  "error.imageSize": "Kích thước hình ảnh không được vượt quá 50Kb"
 }
