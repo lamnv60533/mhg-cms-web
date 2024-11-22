@@ -96,7 +96,7 @@ const AddEditBanner = ({
                 />
                 <Controller
                   name="sub_categories"
-                  rules={{ required: "Ngành hàng con không được để trống" }}
+                  rules={{ required: "Thương hiệu không được để trống" }}
                   control={methods.control}
                   render={({ field, fieldState }) => (
                     <UISelect

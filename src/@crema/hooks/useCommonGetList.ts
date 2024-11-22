@@ -30,6 +30,7 @@ const useCommonGetList = <T, D = T>({
   const page = useSignal(0);
   const name = useSignal<string>(undefined);
   const category = useSignal<number>(undefined);
+  const tag = useSignal<string>(undefined);
   const infoViewActionsContext = useInfoViewActionsContext();
 
   const { user } = useAuthUser();
@@ -46,6 +47,7 @@ const useCommonGetList = <T, D = T>({
       perPage: isGetAll ? PER_PAGE_ALL : PER_PAGE,
       name: name.value,
       category_id: category.value >= 0 ? category.value : undefined,
+      tag: tag.value || undefined,
       ...additionalParams
     });
   }, [
@@ -60,6 +62,7 @@ const useCommonGetList = <T, D = T>({
   }, [
     page.value,
     category.value,
+    tag.value,
     name.value,
     JSON.stringify(additionalParams)
   ]);
@@ -150,6 +153,7 @@ const useCommonGetList = <T, D = T>({
     initialUrl,
     loading,
     category,
+    tag,
     handleSearch,
     getData,
     handleUpdateStatus,

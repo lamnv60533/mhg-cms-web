@@ -2,6 +2,7 @@ import AddIcon from "@mui/icons-material/Add";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import { Box, FormControlLabel, FormGroup, Switch } from "@mui/material";
+import { useIntl } from "react-intl";
 
 interface SurveyFooterProps {
   onDelete: () => void;
@@ -18,7 +19,7 @@ const SurveyFooter = ({
   onAddQuestion,
   onRequired
 }: SurveyFooterProps) => {
-
+  const { messages } = useIntl();
   return (
     <Box
       sx={{
@@ -59,7 +60,7 @@ const SurveyFooter = ({
           name="isRequired"
           control={<Switch checked={isRequired} />}
           labelPlacement="start"
-          label="Required"
+          label={messages["common.required"] as string}
           sx={{
             color: "#9F9A9A",
             "& .MuiFormControlLabel-label": {
