@@ -1,11 +1,7 @@
 import React, { ReactNode } from "react";
 import { Box, BoxProps, Hidden, useMediaQuery, useTheme } from "@mui/material";
-import AppsPagination from "@crema/components/AppsPagination";
-import { useIntl } from "react-intl";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import ExportTableToExcel from "@crema/components/ExportExcel";
-import { Controller, FormProvider, useForm } from "react-hook-form";
-import CardHeaderWithSearch from "../CardHeaderWithSearch";
 import CardTableHeader from "../CardHeaderWithSearch";
 
 type HistoryHeaderProps = {
@@ -51,7 +47,7 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
         borderBottom: (theme) => `1px solid ${theme.palette.divider}`,
         padding: {
           xs: "4px 10px",
-          xl: "12px 10px",
+          xl: "14px 10px",
         },
         ...rest
       }}
