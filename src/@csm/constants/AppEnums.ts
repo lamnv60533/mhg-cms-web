@@ -111,7 +111,7 @@ export enum ScreenNameMap {
 }
 
 export const TagTraining = [
-  { value: "Lao", label: "Lao" },
-  { value: "VietNam", label: "VietNam" },
-  { value: "China", label: "China" }
+  { value: "product", label: "Sản phẩm" },
+  { value: "progress", label: "Quy trình" },
+  { value: "prepare", label: "Cách chế biến" }
 ]
