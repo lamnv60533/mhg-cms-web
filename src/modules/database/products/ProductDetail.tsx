@@ -39,7 +39,6 @@ const ProductDetail = () => {
   const handleImageChange = (event) => {
     const file = event.target.files[0];
     if (file) {
-      console.log(file.size, maxSizeImage);
       if (file.size <= maxSizeImage) {
         tempImageList.value = [
           ...tempImageList.value,
