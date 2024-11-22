@@ -202,7 +202,6 @@ const AddEditBanner = ({
                               : methods.getValues().image_url
                           }
                           isCrop
-                          aspectRatio={16 / 9}
                           onChanged={(file: Blob) => {
                             handleFileChanged(file);
                             field.onChange(URL.createObjectURL(file));
