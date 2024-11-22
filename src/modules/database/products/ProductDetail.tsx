@@ -21,9 +21,12 @@ import "slick-carousel/slick/slick.css";
 import DescDetail from "./components/DescDetail";
 import InfoDetail from "./components/InfoDetail";
 import uploadIcon from "/assets/images/UploadSimple.svg";
+import { maxSizeImage } from "../../../utils/constant";
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 
 const ProductDetail = () => {
   const { messages } = useIntl();
+  const { fetchError } = useInfoViewActionsContext();
   const navigator = useNavigate();
   const {
     data: productProd,
@@ -36,14 +39,21 @@ const ProductDetail = () => {
   const handleImageChange = (event) => {
     const file = event.target.files[0];
     if (file) {
-      tempImageList.value = [
-        ...tempImageList.value,
-        {
-          images: URL.createObjectURL(file),
-          blobs: file,
-        },
-      ];
-      imageIndex.value = tempImageList.value.length;
+      console.log(file.size, maxSizeImage);
+      if (file.size <= maxSizeImage) {
+        tempImageList.value = [
+          ...tempImageList.value,
+          {
+            images: URL.createObjectURL(file),
+            blobs: file,
+          },
+        ];
+        imageIndex.value = tempImageList.value.length;
+      } else {
+        fetchError({
+          message: messages["error.imageSize"] as string,
+        })
+      }
     }
   };
 
@@ -172,7 +182,7 @@ const ProductDetail = () => {
                   color: "var(--bg-color4)",
                   borderRadius: "160px",
                 }}
-                disabled={tempImageList.value.length >= 4}
+                disabled={tempImageList.value.length >= 10}
                 startIcon={<img src={uploadIcon} alt="upload icon" />}
               >
                 <IntlMessages id="superAdmin.user.add.imageUpload" />

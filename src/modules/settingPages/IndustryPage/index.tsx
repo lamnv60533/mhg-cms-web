@@ -3,12 +3,11 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
+import useCommonGetList from "@crema/hooks/useCommonGetList";
 import { IndustryTableType } from "@crema/types/models/setting/Industry";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
-import { Hidden, Link, Box } from "@mui/material";
+import { Hidden } from "@mui/material";
 import { useIntl } from "react-intl";
-import useCommonGetList from "@crema/hooks/useCommonGetList";
-import { useMemo } from "react";
 import TableNested from "../components/TableNested";
 
 interface SubCategory {
@@ -41,13 +40,13 @@ const IndustryPage = () => {
     mapData: (item) => {
       return {
         id: item.id,
-        name: item.name,
+        name: item?.name || "",
         level: "1",
-        code: item.async_id,
-        value: item.name,
+        code: item?.async_id || "",
+        value: item?.name || "",
         parent: "",
         note: "",
-        suCategory: item.sub_category
+        suCategory: item?.sub_category || []
       };
     }
   });
@@ -72,7 +71,7 @@ const IndustryPage = () => {
         }}
       >
         <AppTableContainer>
-          <TableNested dataTable={categoryData}/>
+          <TableNested loading={loading} dataTable={categoryData} />
         </AppTableContainer>
       </AppsContent>
 
