@@ -24,7 +24,7 @@ export const UserInfo = ({
 
   return (
     <Stack spacing="50px" direction="row" sx={{ p: "20px" }}>
-      <ImageUpload onChanged={onChanged} defaultSrc={avatar} />
+      <ImageUpload onChanged={onChanged} isCrop defaultSrc={avatar} />
       <Box flex={1}>
         <AppGridContainer>
           <Grid item xs={4}>

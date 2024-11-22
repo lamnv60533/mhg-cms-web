@@ -11,8 +11,6 @@ import roleAssignIcon from "/assets/images/puzzlePiece.svg";
 import roleAssignIconSelect from "/assets/images/puzzlePiece-select.svg";
 import customerAssignIcon from "/assets/images/manageAccounts.svg";
 import customerAssignIconSelect from "/assets/images/manageAccounts-select.svg";
-import notifyIcon from "/assets/images/notification.svg";
-import notifyIconSelect from "/assets/images/notification-select.svg";
 import React, { useCallback } from "react";
 
 function a11yProps(index: number) {
@@ -120,17 +118,17 @@ export const AdminTab = ({ value, setValue }: AdminTabProps) => {
           }
           {...a11yProps(2)}
         />
-        <Tab
-          iconPosition="start"
-          icon={
-            <img
-              src={getImageSrc(4, notifyIcon, notifyIconSelect)}
-              alt="notifyIcon icon"
-            />
-          }
-          label={messages["superAdmin.user.add.notifySetting"] as string}
-          {...a11yProps(2)}
-        />
+        {/*<Tab*/}
+        {/*  iconPosition="start"*/}
+        {/*  icon={*/}
+        {/*    <img*/}
+        {/*      src={getImageSrc(4, notifyIcon, notifyIconSelect)}*/}
+        {/*      alt="notifyIcon icon"*/}
+        {/*    />*/}
+        {/*  }*/}
+        {/*  label={messages["superAdmin.user.add.notifySetting"] as string}*/}
+        {/*  {...a11yProps(2)}*/}
+        {/*/>*/}
       </Tabs>
     </Box>
   );
