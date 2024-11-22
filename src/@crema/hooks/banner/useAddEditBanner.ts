@@ -68,7 +68,7 @@ export const useAddEditBanner = (
         created_by: userInfo.displayName,
         image_url: methods.getValues()?.image_url ?? data.image_url,
         sub_categories: data.sub_categories.map((item) => ({
-          id: Number(item.value)
+          id: item
         })),
         image_size: imageFile.value?.size ?? data.image_size,
         image_extension: imageFile.value?.type ?? data.image_extension

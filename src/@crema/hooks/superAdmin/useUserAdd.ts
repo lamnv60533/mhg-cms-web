@@ -278,8 +278,8 @@ export const useUserAdd = (isEdit: boolean) => {
       subCategories.value = (res[1].data.items as subCategories[])
         .map((item) => {
           return {
-            group: `${item.category.async_id} ${item.category.name}`,
-            label: `${item.async_id} ${item.name}`,
+            group: `${item.category.async_id} - ${item.category.name}`,
+            label: `${item.async_id} - ${item.name}`,
             value: item.id
           };
         })
