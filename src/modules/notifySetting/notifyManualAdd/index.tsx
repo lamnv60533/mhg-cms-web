@@ -1,31 +1,29 @@
-import React from "react";
-import { Box, Stack } from "@mui/material";
+import AppGridContainer from "@crema/components/AppGridContainer";
 import { Fonts } from "@crema/constants/AppEnums.ts";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
-import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
-import { FormProvider, Controller, useFieldArray } from "react-hook-form";
 import { useNotifyManualAdd } from "@crema/hooks/notifySetting/useNotifyManualAdd.ts";
-import UIInput from "@csm/form-components/UIInput";
-import { useIntl } from "react-intl";
-import UISelect from "@csm/form-components/UISelect";
-import TextField from "@mui/material/TextField";
-import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
-import uploadIcon from "/assets/images/Image.svg";
-import {
-  Status,
-  mapStatus,
-  NotificationType
-} from "@csm/constants/AppEnums.ts";
+import { subCategories } from "@crema/hooks/useInit";
+import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
 import UIDatePicker from "@csm/components/DatePicker";
-import { TimePicker } from "@mui/x-date-pickers";
-import IconButton from "@mui/material/IconButton";
-import { FaPlus } from "react-icons/fa6";
-import mahaiIcon from "/assets/images/mahaiIcon.svg";
-import AppGridContainer from "@crema/components/AppGridContainer";
+import {
+  mapStatus,
+  NotificationType,
+  Status
+} from "@csm/constants/AppEnums.ts";
+import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
+import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
+import { Box, Stack } from "@mui/material";
 import Grid from "@mui/material/Grid";
-import { subCategories } from "@crema/hooks/useInit.ts";
-import { FaMinus } from "react-icons/fa";
+import IconButton from "@mui/material/IconButton";
+import TextField from "@mui/material/TextField";
+import { TimePicker } from "@mui/x-date-pickers";
 import dayjs from "dayjs";
+import { Controller, FormProvider, useFieldArray } from "react-hook-form";
+import { FaMinus, FaPlus } from "react-icons/fa6";
+import { useIntl } from "react-intl";
+import uploadIcon from "/assets/images/Image.svg";
+import mahaiIcon from "/assets/images/mahaiIcon.svg";
 
 const NotifyManualAdd = () => {
   const {
@@ -315,7 +313,7 @@ const NotifyManualAdd = () => {
                           width="100%"
                           onChanged={(file) => {
                             imageFile.value = file as Blob;
-                            let _src = URL.createObjectURL(file as Blob);
+                            let _src = URL.createObjectURL(file);
                             if (_src === uploadIcon) {
                               _src = mahaiIcon;
                             }
