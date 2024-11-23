@@ -80,7 +80,7 @@ const NotifyManualAdd = () => {
         <Grid
           item
           xs={12}
-          md={5.8}
+          md={7.8}
           bgcolor="var(--bg-color5)"
           borderRadius="16px"
           sx={{
@@ -90,11 +90,17 @@ const NotifyManualAdd = () => {
           <FormProvider {...methods}>
             <form onSubmit={methods.handleSubmit(onSubmit)}>
               <Stack
+                width="100%"
                 flexDirection="row"
                 gap={5}
                 sx={{ p: "32px 20px", flexFlow: "wrap" }}
               >
-                <Stack spacing="20px" flex={1}>
+                <Stack
+                  minWidth={"50%"}
+                  maxWidth="calc(100% - 500px)"
+                  spacing="20px"
+                  flex={1}
+                >
                   <Controller
                     name="title"
                     control={methods.control}
@@ -387,7 +393,7 @@ const NotifyManualAdd = () => {
                               name={`scheduleSendNotify.${i}.start_date`}
                               control={methods.control}
                               render={({ field }) => (
-                                <Stack flex={1} minWidth="75px">
+                                <Stack flex={1} minWidth="130px">
                                   <IntlMessages id={"notify.dateSend"} />
 
                                   <UIDatePicker
@@ -401,12 +407,14 @@ const NotifyManualAdd = () => {
                               name={`scheduleSendNotify.${i}.start_time`}
                               control={methods.control}
                               render={({ field }) => (
-                                <Stack flex={1} minWidth="75px">
+                                <Stack flex={1} minWidth="130px">
                                   <IntlMessages id={"notify.timeSend"} />
 
                                   <TimePicker
                                     {...field}
                                     sx={{
+                                      minWidth: "140px",
+                                      display: "inline-block",
                                       pt: "6px",
                                       "& div": {
                                         height: "40px"
@@ -453,7 +461,7 @@ const NotifyManualAdd = () => {
         <Grid
           item
           xs={12}
-          md={5.8}
+          md={4}
           height="fit-content"
           pb="20px"
           pr="32px"
@@ -476,11 +484,11 @@ const NotifyManualAdd = () => {
             height="289px"
             alignItems="center"
             justifyContent="center"
+            p={2}
           >
             <Stack
               bgcolor="var(--bg-color5)"
-              maxWidth="468px"
-              height="191px"
+              height="fit-content"
               borderRadius="10px"
               py="10px"
               px="21px"

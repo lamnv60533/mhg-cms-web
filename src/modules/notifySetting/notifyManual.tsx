@@ -1,14 +1,15 @@
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
+import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
+import { useNotifyManual } from "@crema/hooks/notifySetting/useNotifyManual.ts";
 import AdminHeader from "@csm/components/AdminHeader";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import Container from "@csm/components/Container";
 import CoreTable from "@csm/components/Table/CoreTable.tsx";
+import { ADD_NOTIFICATION_MANUAL } from "@csm/constants/AppConstant.ts";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { Hidden } from "@mui/material";
 import { useIntl } from "react-intl";
-import { useNotifyManual } from "@crema/hooks/notifySetting/useNotifyManual.ts";
-import { ADD_NOTIFICATION_MANUAL } from "@csm/constants/AppConstant.ts";
 import { useNavigate } from "react-router-dom";
 
 const NotifyManual = () => {
@@ -51,6 +52,7 @@ const NotifyManual = () => {
           loading={loading}
           tableData={notifications}
           isOrderAction
+          permittedRole={[RoutePermittedRoleWrite.NotificationMaster]}
           handleEdit={(_, index) => {
             navigate(ADD_NOTIFICATION_MANUAL, {
               state: { item: rawData[index] }
