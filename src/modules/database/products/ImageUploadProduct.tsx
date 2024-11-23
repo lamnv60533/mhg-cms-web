@@ -47,7 +47,6 @@ const ImageUploadProduct = ({
 
   const onCrop = (file: any) => {
     if (file) {
-      console.log(file.size, maxSizeImage);
       if (file.size <= maxSizeImage) {
         tempImageList.value = [
           ...tempImageList.value,
@@ -59,7 +58,7 @@ const ImageUploadProduct = ({
         imageIndex.value = tempImageList.value.length;
       } else {
         fetchError({
-          message: messages["error.imageSize"] as string
+          message: `${messages["error.imageSize"].toString()} ${maxSizeImage/1024}KB`
         });
       }
     }
