@@ -1227,5 +1227,7 @@
   "table.ranking.relagatedRevenue": "Relegated Revenue",
   "table.ranking.status": "Status",
   "ranking.create.title": "Create New Ranking Type",
-  "ranking.edit.title": "Edit Ranking Type"
+  "ranking.edit.title": "Edit Ranking Type",
+  "banner.home": "Home",
+  "banner.training": "Training"
 }

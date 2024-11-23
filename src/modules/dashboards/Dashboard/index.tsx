@@ -42,12 +42,12 @@ const Dashboard = () => {
                         display="flex"
                         alignSelf="center"
                         sx={{
-                          backgroundColor: "white",
+                          backgroundColor: "white"
                         }}
                       >
                         <BarChartRounded
                           style={{
-                            width: "20px",
+                            width: "20px"
                           }}
                           color="inherit"
                         />
@@ -63,7 +63,7 @@ const Dashboard = () => {
                         style={{
                           width: "20px",
                           height: "20px",
-                          alignSelf: "center",
+                          alignSelf: "center"
                         }}
                         color="white"
                       />
@@ -78,7 +78,7 @@ const Dashboard = () => {
                         style={{
                           width: "20px",
                           height: "20px",
-                          alignSelf: "center",
+                          alignSelf: "center"
                         }}
                         color="white"
                       />
@@ -93,7 +93,7 @@ const Dashboard = () => {
                         style={{
                           width: "20px",
                           height: "20px",
-                          alignSelf: "center",
+                          alignSelf: "center"
                         }}
                         color="white"
                       />
@@ -112,7 +112,7 @@ const Dashboard = () => {
                   data={[
                     { name: "Chiến dịch đào tạo A", value: 400 },
                     { name: "Chiến dịch đào tạo B", value: 300 },
-                    { name: "Chiến dịch đào tạo C", value: 300 },
+                    { name: "Chiến dịch đào tạo C", value: 300 }
                   ]}
                 />
               </ContainerBox>
@@ -123,7 +123,7 @@ const Dashboard = () => {
                   data={[
                     { name: "Chiến dịch khảo sát A", value: 1 },
                     { name: "Chiến dịch khảo sát B", value: 2 },
-                    { name: "Chiến dịch khảo sát C", value: 3 },
+                    { name: "Chiến dịch khảo sát C", value: 3 }
                   ]}
                   color="#F68D2B"
                 />
@@ -160,7 +160,7 @@ const Dashboard = () => {
               </ContainerBox>
             </Grid>
             <Grid item xs={12} lg={6}>
-              <ContainerBox showFilter={false} title="Độ phủ ngành hàng con">
+              <ContainerBox showFilter={false} title="Độ phủ Thương hiệu">
                 <MyStackedBarChart />
               </ContainerBox>
             </Grid>

@@ -73,8 +73,12 @@ const AddEditBanner = ({
                 <Controller
                   name="name"
                   control={methods.control}
+                  rules={{
+                    required: `${messages["banner.add.fileName"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                  }}
                   render={({ field, fieldState }) => (
                     <UIInput
+                      isAsterisk={true}
                       field={field}
                       fieldState={fieldState}
                       label={`${messages["banner.add.fileName"].toString()} `}
@@ -84,20 +88,35 @@ const AddEditBanner = ({
                 />
                 <Controller
                   name="screen_name"
+                  rules={{
+                    required: `${messages["banner.add.screenName"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                  }}
                   control={methods.control}
                   render={({ field, fieldState }) => (
-                    <UIInput
-                      field={field}
+                    <UISelect
                       fieldState={fieldState}
+                      name="screen_name"
+                      options={[
+                        {
+                          value: "home",
+                          label: messages["banner.home"].toString()
+                        },
+                        {
+                          value: "training",
+                          label: messages["banner.training"].toString()
+                        }
+                      ]}
                       label={`${messages["banner.add.screenName"].toString()} `}
-                      placeholder={messages["banner.add.screenName"].toString()}
+                      {...field}
                     />
                   )}
                 />
                 <Controller
                   name="sub_categories"
-                  rules={{ required: "Ngành hàng con không được để trống" }}
                   control={methods.control}
+                  rules={{
+                    required: `${messages["common.subCategory"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                  }}
                   render={({ field, fieldState }) => (
                     <UISelect
                       fieldState={fieldState}
@@ -172,15 +191,41 @@ const AddEditBanner = ({
                     />
                   )}
                 />
-                <ImageUpload
-                  width="100%"
-                  defaultSrc={
-                    isEmpty(methods.getValues().image_url)
-                      ? uploadIcon
-                      : methods.getValues().image_url
-                  }
-                  isCrop
-                  onChanged={handleFileChanged}
+                <Controller
+                  name="image_url"
+                  control={methods.control}
+                  rules={{
+                    required: `${messages["notify.image"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                  }}
+                  render={({ field, fieldState }) => {
+                    return (
+                      <>
+                        <ImageUpload
+                          width="100%"
+                          defaultSrc={
+                            isEmpty(field.value)
+                              ? uploadIcon
+                              : methods.getValues().image_url
+                          }
+                          isCrop
+                          onChanged={(file: Blob) => {
+                            handleFileChanged(file);
+                            field.onChange(URL.createObjectURL(file));
+                          }}
+                        />
+                        {fieldState.error?.ref?.name === "image_url" && (
+                          <span
+                            style={{
+                              fontSize: "12px",
+                              color: "red"
+                            }}
+                          >
+                            {fieldState.error?.message}
+                          </span>
+                        )}
+                      </>
+                    );
+                  }}
                 />
               </Stack>
 

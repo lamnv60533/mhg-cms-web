@@ -204,6 +204,7 @@ const NotifyManualAdd = () => {
                       control={methods.control}
                       render={({ field }) => (
                         <ImageUpload
+                          isCrop
                           defaultSrc={uploadIcon}
                           onChanged={(file) => {
                             let _src = URL.createObjectURL(file as Blob);

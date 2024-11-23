@@ -1,4 +1,3 @@
-import { authRole } from "@crema/constants/AppConst";
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import { RouteObject } from "react-router";
 import { Navigate } from "react-router-dom";
@@ -22,7 +21,7 @@ const generateRoutes = (structure: any) => {
     anonymousStructure = {},
     authorizedStructure = {},
     publicStructure = {},
-    userRole = authRole.User
+    userRole = {}
   } = structure || {};
 
   const dynamicRoutes: RouteObject[] = [];

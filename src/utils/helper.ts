@@ -1,4 +1,3 @@
-import { clientId } from "@crema/constants/AppConst";
 import { InfoViewActions } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { uploadDataApi } from "@crema/hooks/APIHooks";
 import dayjs from "dayjs";
@@ -18,22 +17,27 @@ export const getThumbnailImg = (url: string) => {
 
 interface ImageData {
   url?: string;
-  thumbUrl?: string;
   title?: string;
 }
 
 export const handleUploadImage = async (
   imageFile: Blob,
-  viewContext: InfoViewActions
+  viewContext: InfoViewActions,
+  imageName?: string
 ) => {
   const formData = new FormData();
-  formData.append("image", imageFile);
+  formData.append("file", imageFile);
 
   try {
-    // TBD Upload to mock sever waiting BE
-    return await uploadDataApi<{
+    const data = await uploadDataApi<{
       data: ImageData;
-    }>(`https://api.imgbb.com/1/upload?key=${clientId}`, viewContext, formData);
+    }>(`utility/upload`, viewContext, formData);
+    return {
+      data: {
+        url: data?.data?.url,
+        title: imageName ?? data?.data?.url?.split("/")?.pop()?.split(".")?.[0]
+      }
+    };
   } catch (error) {
     return { data: {} } as {
       data: ImageData;
