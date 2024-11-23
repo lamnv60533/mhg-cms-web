@@ -32,7 +32,7 @@ const ImageUpload = ({
   const openCrop = useSignal<boolean>(false);
   const imageCrop = useSignal<string>();
   const { fetchError } = useInfoViewActionsContext();
-  const { messages } = useIntl();
+  const { messages, formatMessage } = useIntl();
   const isRemove = useMemo(() => {
     if (defaultSrc) {
       return selectedImage.value !== defaultSrc;
@@ -73,7 +73,7 @@ const ImageUpload = ({
       onChanged?.(file);
     } else {
       fetchError({
-        message: messages["error.imageSize"] as string
+        message: formatMessage({ id: 'error.imageSize' }, { value: `${maxSizeImage/1024}KB` })
       });
     }
 

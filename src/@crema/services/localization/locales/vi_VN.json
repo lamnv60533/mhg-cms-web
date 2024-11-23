@@ -1247,7 +1247,7 @@
   "table.customer.ward": "Phường/Xã",
   "table.customer.street": "Đường Phố",
   "table.customer.address": "Địa chỉ",
-  "error.imageSize": "Kích thước hình ảnh không được vượt quá",
+  "error.imageSize": "Kích thước hình ảnh không được vượt quá {value}",
   "banner.home": "Màn hình chính",
   "banner.training": "Màn hình đào tạo",
   "notify.add.type": "Loại thông báo"
