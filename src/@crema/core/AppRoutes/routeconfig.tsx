@@ -10,6 +10,7 @@ import {
   Notebook,
   Swatches,
   User,
+  Bell,
   UsersThree
 } from "@phosphor-icons/react";
 import { BsDatabaseDash } from "react-icons/bs";
@@ -280,31 +281,31 @@ const routesConfig = [
           }
         ]
       },
-      // {
-      //   id: "notification",
-      //   title: "Notification",
-      //   messageId: "sidebar.notifySetting",
-      //   type: "collapse",
-      //   icon: <img src={Bell} alt="" />,
-      //   children: [
-      //     {
-      //       id: "notification-manual",
-      //       title: "Notification Manual",
-      //       messageId: "sidebar.notifyManual",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/notification-manual",
-      //     },
-      //     {
-      //       id: "notification-history",
-      //       title: "Notification History",
-      //       messageId: "sidebar.notifyHistory",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/notification-history",
-      //     },
-      //   ],
-      // },
+      {
+        id: "notification",
+        title: "Notification",
+        messageId: "sidebar.notifySetting",
+        type: "collapse",
+        icon: <Bell />,
+        children: [
+          {
+            id: "notification-manual",
+            title: "Notification Manual",
+            messageId: "sidebar.notifyManual",
+            type: "item",
+            permittedRole: [RoutePermittedRole.NotificationMaster],
+            url: "/notification-manual"
+          },
+          {
+            id: "notification-history",
+            title: "Notification History",
+            messageId: "sidebar.notifyHistory",
+            type: "item",
+            permittedRole: [RoutePermittedRole.NotificationMaster],
+            url: "/notification-history"
+          }
+        ]
+      },
       {
         id: "points",
         title: "Points",
