@@ -82,17 +82,16 @@ const Campaign = () => {
         {loading ? (
           <AppLoader />
         ) : (
+          //
           <Box
             sx={{
-              flex: 1,
-              overflow: "overlay",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+              gap: 10,
               paddingY: 8,
-              paddingX: 8,
-              display: "flex",
-              flexWrap: "wrap",
-
-              gap: 10
+              paddingX: 8
             }}
+            overflow="overlay"
           >
             {data?.map((item) => (
               <CampaignCell

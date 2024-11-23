@@ -3,6 +3,7 @@ import { mediaSliderConfig } from "@crema/constants/defaultConfig";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import MediaSliderContainer from "@csm/components/Container/MediaSliderContainer";
 import MenuAction from "@csm/components/MenuAction";
+import AutoScaleText from "@csm/components/ScaleText/AutoScaleText";
 import { Status, mapStatus } from "@csm/constants/AppEnums";
 import { CampaignItem } from "@csm/constants/AppInterfaces";
 import { Box, MenuItem, Typography } from "@mui/material";
@@ -17,7 +18,6 @@ import dbIcon from "../../../assets/icon/db.png";
 import logo from "../../../assets/icon/mahai_logo.png";
 import { getThumbnailImg } from "../../../utils/helper";
 import PreviewModal from "./PreviewCampaign/PreviewModal";
-
 const CampaignCell = ({
   item,
   onDelete,
@@ -32,8 +32,9 @@ const CampaignCell = ({
   return (
     <>
       <Box
-        width={345}
-        height={"fit-content"}
+        maxWidth={345}
+        minWidth={310}
+        height={461}
         borderRadius={"10px"}
         overflow="hidden"
         boxShadow={
@@ -54,7 +55,7 @@ const CampaignCell = ({
                   <ReactPlayer
                     key={"video" + index}
                     controls={false}
-                    width={345}
+                    width={"100%"}
                     height={246}
                     light={
                       item?.training?.link_thumbnail ?? getThumbnailImg(url)
@@ -70,8 +71,8 @@ const CampaignCell = ({
             component="img"
             src={logo}
             sx={{
-              width: 345,
-              height: 263
+              width: "100%",
+              height: 266
             }}
           ></Box>
         )}
@@ -79,7 +80,7 @@ const CampaignCell = ({
           <Typography fontSize={20} fontWeight={600}>
             {item.name}
           </Typography>
-          <Typography paddingY={2} fontSize={15}>
+          <Typography paddingY={2} minHeight={"61px"} fontSize={15}>
             {item.descriptions}
           </Typography>
           <Box display="flex" alignItems="center" gap={2}>
@@ -119,18 +120,22 @@ const CampaignCell = ({
             <BadgeCustom
               p={2.5}
               width="fit-content"
+              mr={2}
               color={mapStatus[item.status]?.color}
               value={mapStatus[item.status].text}
             />
-            <Box display="flex" alignItems="center" gap={2}>
+            <Box display="flex" alignItems="center" gap={1}>
               <BadgeCustom
-                p={2.5}
                 backgroundColor="#FFF2C5"
-                width="fit-content"
+                width="100px"
                 color={"#C27133"}
+                height="36px"
+                p={2.5}
                 value={
                   <Box
+                    height="100%"
                     display="flex"
+                    justifyContent={"center"}
                     alignItems="center"
                     fontSize={12}
                     fontWeight="medium"
@@ -143,7 +148,9 @@ const CampaignCell = ({
                       component={"img"}
                       src={dbIcon}
                     />
-                    {` ${item.point_amount ?? 0} điểm`}
+                    <AutoScaleText defaultFontSize={12}>
+                      {`${item.point_amount ?? 0} điểm`}
+                    </AutoScaleText>
                   </Box>
                 }
               />
