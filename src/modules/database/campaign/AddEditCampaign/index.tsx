@@ -3,10 +3,12 @@ import { Box, Card, Slide } from "@mui/material";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import AppLoader from "@crema/components/AppLoader";
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import useAddEditCampaign from "@crema/hooks/campaign/useAddEditCampaign";
 import { subCategories } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
+import SelectionSearch from "@csm/components/Selection/SelectionSearch";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { CampaignItem } from "@csm/constants/AppInterfaces";
 import FormContainer from "@csm/form-components/FormContainer";
@@ -25,6 +27,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
   const { selectedProd }: { selectedProd?: CampaignItem } =
     location.state || {}; // Access passed data
   const navigate = useNavigate();
+  const infoViewActionsContext = useInfoViewActionsContext();
   const {
     loading,
     survey,
@@ -33,33 +36,34 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
     surveyFull,
     addEditCampaign
   } = useAddEditCampaign();
-  const { control, getValues, handleSubmit, setValue } = useForm<CampaignItem>({
-    defaultValues: {
-      time: selectedProd?.start_date
-        ? moment(selectedProd?.start_date).format("HH:mm")
-        : "07:00",
-      name: selectedProd?.name,
-      status: selectedProd?.status ?? Status.active,
-      start_date: (selectedProd?.start_date
-        ? moment(selectedProd?.start_date)
-        : moment()
-      ).format("YYYY-MM-DD"),
-      end_date: (selectedProd?.end_date
-        ? moment(selectedProd?.end_date)
-        : moment().add(1, "month")
-      ).format("YYYY-MM-DD"),
-      sub_categories: selectedProd?.subCategory.map((item) => item.id) ?? [],
-      descriptions: selectedProd?.descriptions,
-      id: selectedProd?.id,
-      trainingId: selectedProd?.trainingId,
-      surveyId: selectedProd?.surveyId,
-      point_amount: selectedProd?.point_amount ?? 0,
-      scheduled_at: (selectedProd?.scheduled_at
-        ? moment(selectedProd?.scheduled_at)
-        : moment()
-      ).format("YYYY-MM-DDTHH:mm")
-    }
-  });
+  const { control, getValues, handleSubmit, setValue, setError } =
+    useForm<CampaignItem>({
+      defaultValues: {
+        time: selectedProd?.start_date
+          ? moment(selectedProd?.start_date).format("HH:mm")
+          : "07:00",
+        name: selectedProd?.name,
+        status: selectedProd?.status ?? Status.active,
+        start_date: (selectedProd?.start_date
+          ? moment(selectedProd?.start_date)
+          : moment()
+        ).format("YYYY-MM-DD"),
+        end_date: (selectedProd?.end_date
+          ? moment(selectedProd?.end_date)
+          : moment().add(1, "month")
+        ).format("YYYY-MM-DD"),
+        sub_categories: selectedProd?.subCategory.map((item) => item.id) ?? [],
+        descriptions: selectedProd?.descriptions,
+        id: selectedProd?.id,
+        trainingId: selectedProd?.trainingId as string | undefined,
+        surveyId: selectedProd?.surveyId,
+        point_amount: selectedProd?.point_amount ?? 0,
+        scheduled_at: (selectedProd?.scheduled_at
+          ? moment(selectedProd?.scheduled_at)
+          : moment()
+        ).format("YYYY-MM-DDTHH:mm")
+      }
+    });
 
   const start_date = useWatch({ control, name: "start_date" });
   const time = useWatch({ control, name: "time" });
@@ -78,18 +82,38 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
   }, [start_date, time, scheduled_at, setValue]);
 
   const onSubmit = async (data) => {
+    let isError = false;
+    if (
+      data.trainingId &&
+      !training.some((item) => item.id === data.trainingId)
+    ) {
+      setError("trainingId", {
+        type: "manual",
+        message: "Khóa đào tạo không tồn tại"
+      });
+      isError = true;
+    }
+    if (data.surveyId && !survey.some((item) => item.id === data.surveyId)) {
+      setError("surveyId", {
+        type: "manual",
+        message: "Thông tin khảo sát không tồn tại"
+      });
+      isError = true;
+    }
+    if (isError) return;
+
     addEditCampaign({
       ...data,
       trainingId: data.trainingId
         ? {
             id: data.trainingId
           }
-        : undefined,
+        : null,
       surveyId: data.surveyId
         ? {
             id: data.surveyId
           }
-        : undefined,
+        : null,
       sub_categories: data.sub_categories.map((item) => ({
         id: item
       })),
@@ -261,61 +285,44 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                       name="trainingId"
                       control={control}
                       render={({ field, fieldState }) => (
-                        <UISelect
-                          displayEmpty
-                          placeholder="Chọn khóa đào tạo"
+                        <SelectionSearch
                           fieldState={fieldState}
-                          name="trainingId"
+                          label={messages["campaign.training"].toString()}
+                          placeholder={"Chọn khóa đào tạo"}
                           options={training.map((item) => ({
                             value: item.id,
-                            label: item.name
+                            title: item.name
                           }))}
-                          label={messages["campaign.training"].toString()}
-                          renderValue={(value) => {
-                            const selected = training.find(
-                              (item) => item.id === value
-                            );
-                            return (
-                              selected?.name ??
-                              selectedProd?.training?.name ??
-                              "Chọn đào tạo"
-                            );
+                          field={field}
+                          onClick={({ value }) => {
+                            field.onChange(value);
                           }}
-                          {...field}
                         />
                       )}
                     />
                     <Controller
                       name="surveyId"
-                      control={control}
                       rules={{
                         required: "Thông tin khảo sát không được để trống"
                       }}
+                      control={control}
                       render={({ field, fieldState }) => (
-                        <UISelect
-                          displayEmpty
+                        <SelectionSearch
+                          fieldState={fieldState}
+                          label={messages["campaign.survey"].toString()}
                           placeholder="Chọn thông tin khảo sát"
-                          name="surveyId"
                           options={survey.map((item) => ({
                             value: item.id,
-                            label: item.name
+                            title: item.name
                           }))}
-                          label={messages["campaign.survey"].toString()}
-                          renderValue={(value) => {
-                            const selected = survey.find(
-                              (item) => item.id === value
-                            );
-                            return (
-                              selected?.name ??
-                              selectedProd?.survey?.name ??
-                              "Chọn thông tin khảo sát"
-                            );
+                          field={field}
+                          onClick={({ value }) => {
+                            field.onChange(value);
                           }}
-                          fieldState={fieldState}
-                          {...field}
                         />
                       )}
                     />
+
                     <Controller
                       name="point_amount"
                       control={control}

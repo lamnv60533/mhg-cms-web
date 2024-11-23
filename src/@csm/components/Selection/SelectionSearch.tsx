@@ -21,7 +21,7 @@ export default function SelectionSearch({
     value: string | number;
   }[];
   field: Omit<InputProps, "ref" | "size" | "defaultValue"> & {
-    value?: string | number;
+    value?: string | number | { [key: string]: any };
   };
   fieldState?: { error?: FieldError };
   isAsterisk?: boolean;
