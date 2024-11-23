@@ -4,12 +4,14 @@ import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
 import { Status } from "@csm/constants/AppEnums.ts";
 import { BannerList, BannerType } from "@csm/types/UserApp.ts";
 import { useSignal } from "@preact/signals-react";
+import { useIntl } from "react-intl";
 
 export const useBanner = ({
   permittedRole
 }: {
   permittedRole?: string[] | string;
 } = {}) => {
+  const { messages } = useIntl();
   const screenName = useSignal<string>();
   const {
     loading,
@@ -32,7 +34,9 @@ export const useBanner = ({
         image_extension: item.image_extension,
         image_size: getFileSize(Number(item.image_size) ?? 0),
         categories: item.sub_categories.map((item) => item.name).join(", "),
-        screen_name: item.screen_name,
+        screen_name: ["training", "home"].includes(item.screen_name)
+          ? messages[`banner.${item.screen_name}`].toString()
+          : item.screen_name,
         status: item.status as Status,
         image_url: item.image_url,
         created_at: getFormattedDate(item.created_at, "DD/MM/YYYY")

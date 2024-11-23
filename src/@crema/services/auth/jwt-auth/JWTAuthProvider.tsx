@@ -3,6 +3,7 @@ import useInitMasterData from "@crema/hooks/useInit";
 import apiConfig, { setAuthToken } from "@crema/services/axios/ApiConfig";
 import { AuthUserType } from "@crema/types/models/AuthUser";
 import { UserDataType } from "@csm/types/UserApp";
+import { string } from "prop-types";
 import React, {
   createContext,
   ReactNode,
@@ -11,6 +12,7 @@ import React, {
   useEffect,
   useState
 } from "react";
+import { useNavigate } from "react-router-dom";
 
 interface JWTAuthContextProps {
   user: AuthUserType | null | undefined;
@@ -29,11 +31,18 @@ interface SignInProps {
   password: string;
 }
 
+interface ResetPasswordProps {
+  email: string;
+  newPassword: string;
+  oldPassword: string;
+}
+
 interface JWTAuthActionsProps {
   signUpUser: (data: SignUpProps) => void;
   signInUser: (data: SignInProps) => void;
   logout: () => void;
   updateUserInfo: (userInfo: UserDataType) => void;
+  resetPassword: (data: ResetPasswordProps) => void;
 }
 
 const JWTAuthContext = createContext<JWTAuthContextProps>({
@@ -42,10 +51,11 @@ const JWTAuthContext = createContext<JWTAuthContextProps>({
   isLoading: true
 });
 const JWTAuthActionsContext = createContext<JWTAuthActionsProps>({
-  signUpUser: () => {},
-  signInUser: () => {},
-  logout: () => {},
-  updateUserInfo: () => {}
+  signUpUser: () => { },
+  signInUser: () => { },
+  logout: () => { },
+  updateUserInfo: () => { },
+  resetPassword: () => { }
 });
 
 export const useJWTAuth = () => useContext(JWTAuthContext);
@@ -55,7 +65,6 @@ export const useJWTAuthActions = () => useContext(JWTAuthActionsContext);
 interface JWTAuthAuthProviderProps {
   children: ReactNode;
 }
-
 const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   children
 }) => {
@@ -65,9 +74,12 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     isLoading: true
   });
 
+  const navigate = useNavigate();
+
   const { afterLoginProcess } = useInitMasterData();
 
   const infoViewActionsContext = useInfoViewActionsContext();
+
 
   const setUserInfo = useCallback(
     (userInfo: UserDataType, accessToken: string) => {
@@ -167,8 +179,10 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         username: email,
         password
       });
+
       setAuthToken(accessToken, email);
       const { userInfo } = await afterLoginProcess({ email });
+
       setUserInfo(userInfo, accessToken);
       infoViewActionsContext.fetchSuccess();
     } catch (error) {
@@ -177,11 +191,42 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         isAuthenticated: false,
         isLoading: false
       });
-      infoViewActionsContext.fetchError({
-        message: "Đăng nhập thất bại"
-      });
+
+      if (error.message === "first login" && error.statusCode === 400) {
+        infoViewActionsContext.fetchError({
+          message: "Bạn cần thay đổi mật khẩu do lần đầu tiên đăng nhập"
+        })
+        navigate("/reset-password", { state: { email, password } })
+      }
+      else {
+        infoViewActionsContext.fetchError({
+          message: "Đăng nhập thất bại"
+        });
+      }
     }
   };
+
+  const resetPassword = async ({
+    email,
+    newPassword,
+    oldPassword
+  }: {
+    email: string;
+    newPassword: string;
+    oldPassword: string;
+  }) => {
+    infoViewActionsContext.fetchStart();
+    try {
+      await apiConfig.put("users/password", { email, newPassword, oldPassword });
+      infoViewActionsContext.fetchSuccess();
+    }
+    catch (error) {
+      infoViewActionsContext.fetchError({
+        message: "Đã có lỗi xảy ra, vui lòng thử lại sau"
+      });
+      navigate("/login")
+    }
+  }
 
   const signUpUser = async ({
     name,
@@ -278,7 +323,8 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
           signUpUser,
           signInUser,
           logout,
-          updateUserInfo
+          updateUserInfo,
+          resetPassword
         }}
       >
         {children}

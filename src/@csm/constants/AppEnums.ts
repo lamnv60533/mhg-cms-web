@@ -110,6 +110,12 @@ export enum ScreenNameMap {
   banner = "banner"
 }
 
+export const TagTraining = [
+  { value: "product", label: "Sản phẩm" },
+  { value: "progress", label: "Quy trình" },
+  { value: "prepare", label: "Cách chế biến" }
+]
+
 export enum NotificationType {
   all = "all",
   promotion = "promotion",

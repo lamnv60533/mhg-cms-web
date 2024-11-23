@@ -10,7 +10,8 @@ import {
   Notebook,
   Swatches,
   User,
-  Bell
+  Bell,
+  UsersThree
 } from "@phosphor-icons/react";
 import { BsDatabaseDash } from "react-icons/bs";
 import { GrUserAdmin } from "react-icons/gr";
@@ -167,6 +168,15 @@ const routesConfig = [
       //   type: "item",
       //   url: "/",
       // },
+      {
+        id: "customer",
+        title: "Customer",
+        messageId: "sidebar.data.customer",
+        icon: <UsersThree />,
+        permittedRole: [RoutePermittedRole.Customer],
+        type: "item",
+        url: "/customer"
+      },
       {
         id: "training",
         title: "Training",

@@ -15,6 +15,7 @@ interface UIInputProps {
   fieldState: { error?: FieldError };
   field: Omit<InputProps, "ref" | "size" | "defaultValue"> & {
     value?: string | number;
+    max?: string;
   };
   type?: string;
   isNumber?: boolean;

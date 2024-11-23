@@ -307,6 +307,7 @@ const NotifyManualAdd = () => {
                       control={methods.control}
                       render={({ field }) => (
                         <ImageUpload
+                          isCrop
                           defaultSrc={uploadIcon}
                           width="100%"
                           onChanged={(file) => {

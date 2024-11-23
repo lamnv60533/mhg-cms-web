@@ -950,6 +950,7 @@
   "table.screenDataList.view": "View",
   "table.screenDataList.edit": "Edit",
   "table.screenDataList.export": "Export",
+  "table.screenDataList.delete": "Delete",
   "table.roleList.roleName": "Role name",
   "table.roleList.roleDescription": "Role description",
   "table.roleList.creator": "Creator",
@@ -1227,6 +1228,8 @@
   "table.ranking.status": "Status",
   "ranking.create.title": "Create New Ranking Type",
   "ranking.edit.title": "Edit Ranking Type",
+  "banner.home": "Home",
+  "banner.training": "Training",
   "notify.add.type": "Notification Type"
 
 }

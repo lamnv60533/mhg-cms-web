@@ -22,7 +22,7 @@ export const authRouteConfig = [
     element: <ForgotPassword />,
   },
   {
-    path: "/reset-password",
+    path: "/reset-password",  
     element: <ResetPasswordAws />,
   },
 ];

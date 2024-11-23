@@ -219,6 +219,7 @@ export type RoleList = {
     read: boolean;
     write: boolean;
     export: boolean;
+    delete: boolean;
   };
 };
 
