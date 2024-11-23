@@ -1,17 +1,17 @@
-import { useEffect, useCallback } from "react";
-import { useMediaQuery, useTheme } from "@mui/material";
-import { useNavigate, useLocation } from "react-router-dom";
-import { useForm } from "react-hook-form";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
-import { RoleList, RoleDataType } from "@csm/types/UserApp.ts";
 import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
-import { BaseResponse } from "@csm/constants/AppInterfaces.ts";
-import { useSignal } from "@preact/signals-react";
-import { debounce, isEmpty } from "lodash";
-import userInfo from "@crema/components/AppLayout/components/UserInfo";
 import { ROLE } from "@csm/constants/AppConstant.ts";
 import { ScreenNameMap } from "@csm/constants/AppEnums.ts";
+import { BaseResponse } from "@csm/constants/AppInterfaces.ts";
+import { RoleDataType, RoleList } from "@csm/types/UserApp.ts";
+import { useMediaQuery, useTheme } from "@mui/material";
+import { useSignal } from "@preact/signals-react";
+import { debounce, isEmpty } from "lodash";
+import { useCallback, useEffect } from "react";
+import { useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useAuthUser } from "../AuthHooks";
 
 export const useRoleAdd = (isEdit: boolean) => {
   const theme = useTheme();
@@ -23,6 +23,7 @@ export const useRoleAdd = (isEdit: boolean) => {
   const location = useLocation();
   const { item }: { item: RoleDataType } = location?.state ?? {};
   const rawRoleList = useSignal<RoleList[]>(isEdit ? item.role_list : []);
+  const { user } = useAuthUser();
 
   const methods = useForm({
     defaultValues: {
@@ -47,7 +48,7 @@ export const useRoleAdd = (isEdit: boolean) => {
       ...data,
       id: isEdit ? item.id : undefined,
       created_at: new Date().toJSON(),
-      created_by: userInfo.displayName,
+      created_by: user?.displayName ?? "",
       role_list: roleList.map((item) => {
         const roleItem = data.role_list.find(
           (roleItem) => roleItem.path === item.path

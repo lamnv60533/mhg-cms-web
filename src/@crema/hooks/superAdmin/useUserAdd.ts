@@ -60,7 +60,7 @@ export const useUserAdd = (isEdit: boolean) => {
         : ([] as RoleAssign[]),
       customers: isEdit
         ? {
-            label: `${state?.item?.customer?.account_number} ${state?.item?.customer?.account_name}`,
+            label: `${state?.item?.customer?.account_number} - ${state?.item?.customer?.account_name}`,
             value: state?.item?.customer?.id
           }
         : null,
@@ -297,7 +297,7 @@ export const useUserAdd = (isEdit: boolean) => {
       );
       customers.value = res[0].data.items.map((item) => {
         return {
-          label: `${item.account_number} ${item.account_name}`,
+          label: `${item.account_number} - ${item.account_name}`,
           value: item.id
         };
       });
