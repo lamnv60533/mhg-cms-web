@@ -39,14 +39,20 @@ const ImageUploadProduct = ({
   const imageIndex = useSignal<number>(0);
   // Handle file upload
   const handleImageChange = (event) => {
+    // console.log("event", event);
     const file = event.target.files[0];
+    console.log("file", file);
     openCrop.value = true;
     imageCrop.value = URL.createObjectURL(file);
     return;
   };
 
-  const onCrop = (file: any) => {
-    if (file) {
+  const onCrop = (blob) => {
+    if (blob) {
+      const file = new File([blob], new Date().getTime().toString(), {
+        type: blob.type
+      });
+
       if (file.size <= maxSizeImage) {
         tempImageList.value = [
           ...tempImageList.value,

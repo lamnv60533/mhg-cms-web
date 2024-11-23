@@ -1,5 +1,6 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
 import {
+  Bell,
   Cube,
   FolderOpen,
   GearSix,
@@ -111,7 +112,12 @@ const routesConfig = [
       RoutePermittedRole.Campaign,
       RoutePermittedRole.PointsMaster,
       RoutePermittedRole.GiftRedemption,
-      RoutePermittedRole.Unit
+      RoutePermittedRole.Unit,
+      RoutePermittedRole.Banner,
+      RoutePermittedRole.NotificationMaster,
+      RoutePermittedRole.RankingClassify,
+      RoutePermittedRole.Customer,
+      RoutePermittedRole.KindSurvey
     ],
     type: "group",
     url: "/data",
@@ -141,32 +147,8 @@ const routesConfig = [
             permittedRole: [RoutePermittedRole.Unit],
             url: "/products/unit"
           }
-          // {
-          //   id: "product-stock",
-          //   title: "Thông tin tồn kho",
-          //   messageId: "sidebar.data.productStock",
-          //   type: "item",
-          //   permittedRole: [RoutePermittedRole.User, RoutePermittedRole.Admin],
-          //   url: "/products/product-stock"
-          // }
-          // {
-          //   id: "product-price",
-          //   title: "Thông tin giá",
-          //   messageId: "sidebar.data.productPriceInfo",
-          //   type: "item",
-          //   permittedRole: [RoutePermittedRole.User],
-          //   url: "/products/price",
-          // },
         ]
       },
-      // {
-      //   id: "",
-      //   title: "",
-      //   messageId: "dashboard.clients",
-      //   icon: <UsersThree />,
-      //   type: "item",
-      //   url: "/",
-      // },
       {
         id: "customer",
         title: "Customer",
@@ -280,31 +262,32 @@ const routesConfig = [
           }
         ]
       },
-      // {
-      //   id: "notification",
-      //   title: "Notification",
-      //   messageId: "sidebar.notifySetting",
-      //   type: "collapse",
-      //   icon: <img src={Bell} alt="" />,
-      //   children: [
-      //     {
-      //       id: "notification-manual",
-      //       title: "Notification Manual",
-      //       messageId: "sidebar.notifyManual",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/notification-manual",
-      //     },
-      //     {
-      //       id: "notification-history",
-      //       title: "Notification History",
-      //       messageId: "sidebar.notifyHistory",
-      //       type: "item",
-      //       permittedRole: [RoutePermittedRole.User],
-      //       url: "/notification-history",
-      //     },
-      //   ],
-      // },
+      {
+        id: "notification",
+        title: "Notification",
+        messageId: "sidebar.notifySetting",
+        type: "collapse",
+        icon: <Bell />,
+        permittedRole: [RoutePermittedRole.NotificationMaster],
+        children: [
+          {
+            id: "notification-manual",
+            title: "Notification Manual",
+            messageId: "sidebar.notifyManual",
+            type: "item",
+            permittedRole: [RoutePermittedRole.NotificationMaster],
+            url: "/notification-manual"
+          },
+          {
+            id: "notification-history",
+            title: "Notification History",
+            messageId: "sidebar.notifyHistory",
+            type: "item",
+            permittedRole: [RoutePermittedRole.NotificationMaster],
+            url: "/notification-history"
+          }
+        ]
+      },
       {
         id: "points",
         title: "Points",
@@ -332,7 +315,12 @@ const routesConfig = [
     messageId: "Giao dịch",
     icon: <Notebook />,
     type: "group",
-    permittedRole: [RoutePermittedRole.MasterUser],
+    permittedRole: [
+      RoutePermittedRole.OrdersHistories,
+      RoutePermittedRole.PointsHistories,
+      RoutePermittedRole.RankingMaster,
+      RoutePermittedRole.GiftRedemption
+    ],
     url: "/",
     children: [
       {
@@ -341,7 +329,7 @@ const routesConfig = [
         messageId: "sidebar.orderHistory",
         icon: <Notebook />,
         type: "item",
-        permittedRole: [RoutePermittedRole.MasterUser],
+        permittedRole: [RoutePermittedRole.OrdersHistories],
         url: "/order-history"
       },
       {
@@ -350,7 +338,7 @@ const routesConfig = [
         messageId: "points-histories",
         icon: <Notebook />,
         type: "item",
-        permittedRole: [RoutePermittedRole.MasterUser],
+        permittedRole: [RoutePermittedRole.PointsHistories],
         url: "/point-history"
       },
       {
@@ -358,6 +346,8 @@ const routesConfig = [
         title: "Gift History",
         messageId: "sidebar.giftHistories",
         icon: <Notebook />,
+        permittedRole: [RoutePermittedRole.GiftRedemption],
+
         type: "item",
         url: "/gift-history"
       },
@@ -365,6 +355,7 @@ const routesConfig = [
         id: "ranking-history",
         title: "Ranking History",
         messageId: "Thông tin Ranking",
+        permittedRole: [RoutePermittedRole.RankingMaster],
         icon: <Notebook />,
         type: "item",
         url: "/ranking-history"

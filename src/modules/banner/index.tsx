@@ -26,7 +26,7 @@ const Banner = () => {
     getData,
     handleRemove,
     handleUpdateStatus,
-    handleSearch,
+    screenName,
     onPageChange
   } = useBanner({
     permittedRole: [RoutePermittedRoleWrite.Banner]
@@ -46,7 +46,7 @@ const Banner = () => {
         pageCount={bannerCount}
         handlePageChange={onPageChange}
         createTitle={null}
-        handleSearch={(event) => handleSearch(event.target.value)}
+        handleSearch={(event) => (screenName.value = event.target.value)}
         permittedRole={[RoutePermittedRoleWrite.Banner]}
         isExport={false}
         addButton={

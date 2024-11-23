@@ -1,5 +1,6 @@
 import React from "react";
-export const useDebounce = (value: string, delay: number) => {
+
+export const useDebounce = (value: string | string[], delay: number) => {
   const [debouncedValue, setDebouncedValue] = React.useState(value);
 
   React.useEffect(() => {
