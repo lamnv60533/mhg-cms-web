@@ -88,6 +88,9 @@ const AddEditBanner = ({
                 />
                 <Controller
                   name="screen_name"
+                  rules={{
+                    required: `${messages["banner.add.screenName"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                  }}
                   control={methods.control}
                   render={({ field, fieldState }) => (
                     <UISelect
@@ -111,6 +114,9 @@ const AddEditBanner = ({
                 <Controller
                   name="sub_categories"
                   control={methods.control}
+                  rules={{
+                    required: `${messages["common.subCategory"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                  }}
                   render={({ field, fieldState }) => (
                     <UISelect
                       fieldState={fieldState}
