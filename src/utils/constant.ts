@@ -105,4 +105,4 @@ export const defaultGifts = {
   status: Status.active
 };
 
-export const maxSizeImage = 50 * 1024; // 50KB
+export const maxSizeImage = 300 * 1024; // 300KB
