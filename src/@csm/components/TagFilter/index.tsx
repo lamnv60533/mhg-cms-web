@@ -6,7 +6,7 @@ const TagFilter = ({
   handleButtonClick
 }: {
   categoriesList?: { id: string | number; name: string }[];
-  selectedItem: number | string;
+  selectedItem: string[];
   handleButtonClick: (id: string | number) => void;
 }) => {
   return (
@@ -19,11 +19,11 @@ const TagFilter = ({
         paddingY: 1
       }}
     >
-      {[{ value: "", label: "Tất cả tag" }, ...TagTraining].map((item) => (
+      {TagTraining.map((item) => (
         <Button
           key={item.value}
           variant={"contained"}
-          color={selectedItem === item.value ? "primary" : "inherit"}
+          color={selectedItem.includes(item.value) ? "primary" : "inherit"}
           onClick={() => handleButtonClick(item.value)}
           sx={{
             boxShadow: "none",

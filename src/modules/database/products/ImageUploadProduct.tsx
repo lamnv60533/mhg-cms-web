@@ -64,7 +64,7 @@ const ImageUploadProduct = ({
         imageIndex.value = tempImageList.value.length;
       } else {
         fetchError({
-          message: messages["error.imageSize"] as string
+          message: formatMessage({ id: 'error.imageSize' }, { value: `${maxSizeImage/1024}KB` })
         });
       }
     }
@@ -74,7 +74,7 @@ const ImageUploadProduct = ({
     selectedImage.value =
       !isNull(defaultSrc) && !isEmpty(defaultSrc) ? defaultSrc : defaultIcon;
   }, [defaultSrc]);
-  const { messages } = useIntl();
+  const { messages, formatMessage } = useIntl();
   return (
     <Box width={342} flexDirection="column" display="flex" alignItems="center">
       <ImageSlider
