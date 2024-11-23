@@ -11,6 +11,7 @@ import { useCallback, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { handleUploadImage, stringToNumber } from "../../../utils/helper";
 import { getDataApi, postDataApi } from "../APIHooks";
+import { useAuthUser } from "../AuthHooks";
 
 const useProductDetail = () => {
   const navigate = useNavigate();
@@ -23,6 +24,7 @@ const useProductDetail = () => {
   }>({
     processedData: {}
   });
+  const { user } = useAuthUser();
   const tempImageList = useSignal<
     { images?: string; blobs?: Blob; url?: string; title?: string }[]
   >([]);
@@ -95,7 +97,7 @@ const useProductDetail = () => {
       ).map((item) => ({
         image_url: item.data?.url,
         name_image: item.data?.title,
-        created_by: "admin"
+        created_by: user?.displayName ?? ""
       }));
 
       const requestData: ProductItem = {
