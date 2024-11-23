@@ -115,3 +115,11 @@ export const TagTraining = [
   { value: "progress", label: "Quy trình" },
   { value: "prepare", label: "Cách chế biến" }
 ]
+
+export enum NotificationType {
+  all = "all",
+  promotion = "promotion",
+  training = "training",
+  survey = "survey",
+  system = "system"
+}

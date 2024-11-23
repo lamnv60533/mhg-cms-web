@@ -1,28 +1,41 @@
-import React from "react";
-import { Box, Stack } from "@mui/material";
+import AppGridContainer from "@crema/components/AppGridContainer";
 import { Fonts } from "@crema/constants/AppEnums.ts";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
-import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
-import { FormProvider, Controller, useFieldArray } from "react-hook-form";
 import { useNotifyManualAdd } from "@crema/hooks/notifySetting/useNotifyManualAdd.ts";
-import UIInput from "@csm/form-components/UIInput";
-import { useIntl } from "react-intl";
-import UISelect from "@csm/form-components/UISelect";
-import TextField from "@mui/material/TextField";
-import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
-import uploadIcon from "/assets/images/Image.svg";
-import { Status } from "@csm/constants/AppEnums.ts";
+import { subCategories } from "@crema/hooks/useInit";
+import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
 import UIDatePicker from "@csm/components/DatePicker";
-import { TimePicker } from "@mui/x-date-pickers";
-import IconButton from "@mui/material/IconButton";
-import { FaPlus } from "react-icons/fa6";
-import mahaiIcon from "/assets/images/mahaiIcon.svg";
-import AppGridContainer from "@crema/components/AppGridContainer";
+import {
+  mapStatus,
+  NotificationType,
+  Status
+} from "@csm/constants/AppEnums.ts";
+import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
+import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
+import { Box, Stack } from "@mui/material";
 import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import TextField from "@mui/material/TextField";
+import { TimePicker } from "@mui/x-date-pickers";
+import dayjs from "dayjs";
+import { Controller, FormProvider, useFieldArray } from "react-hook-form";
+import { FaMinus, FaPlus } from "react-icons/fa6";
+import { useIntl } from "react-intl";
+import uploadIcon from "/assets/images/Image.svg";
+import mahaiIcon from "/assets/images/mahaiIcon.svg";
 
 const NotifyManualAdd = () => {
-  const { methods, handleBack, onSubmit } = useNotifyManualAdd();
-  const { fields, append } = useFieldArray({
+  const {
+    methods,
+    provinces,
+    districts,
+    wards,
+    imageFile,
+    handleBack,
+    onSubmit
+  } = useNotifyManualAdd();
+  const { fields, append, remove } = useFieldArray({
     control: methods.control,
     name: "scheduleSendNotify"
   });
@@ -70,6 +83,9 @@ const NotifyManualAdd = () => {
           md={5.8}
           bgcolor="var(--bg-color5)"
           borderRadius="16px"
+          sx={{
+            paddingLeft: "0 !important"
+          }}
         >
           <FormProvider {...methods}>
             <form onSubmit={methods.handleSubmit(onSubmit)}>
@@ -92,58 +108,144 @@ const NotifyManualAdd = () => {
                     )}
                   />
                   <Controller
-                    name="areaApply"
+                    name="destination_url"
                     control={methods.control}
-                    render={({ field }) => (
-                      <UISelect
-                        multiple
-                        {...field}
-                        name="sendStatus"
-                        value={[]}
-                        options={[
-                          {
-                            value: "1",
-                            label: messages["training.online"] as string
-                          },
-                          {
-                            value: "2",
-                            label: messages["training.online"] as string
-                          },
-                          {
-                            value: "3",
-                            label: messages["training.online"] as string
-                          }
-                        ]}
-                        label={messages["notify.areaApply"] as string}
+                    render={({ field, fieldState }) => (
+                      <UIInput
+                        field={field}
+                        fieldState={fieldState}
+                        label={`${messages["banner.add.URL"] as string} `}
+                        placeholder={messages["banner.add.URL"] as string}
                       />
                     )}
                   />
                   <Controller
-                    name="categoryChild"
+                    name="type"
                     control={methods.control}
-                    render={({ field }) => (
+                    render={({ field, fieldState }) => (
                       <UISelect
-                        multiple
                         {...field}
-                        name="sendStatus"
-                        value={[]}
+                        fieldState={fieldState}
+                        isAsterisk={true}
+                        boxProps={{ overflow: "initial" }}
                         options={[
                           {
-                            value: "1",
-                            label: messages["training.online"] as string
+                            value: NotificationType.all,
+                            label: "All"
                           },
                           {
-                            value: "2",
-                            label: messages["training.online"] as string
+                            value: NotificationType.promotion,
+                            label: "Promotion"
                           },
                           {
-                            value: "3",
-                            label: messages["training.online"] as string
+                            value: NotificationType.training,
+                            label: "Training"
+                          },
+                          {
+                            value: NotificationType.survey,
+                            label: "Survey"
+                          },
+                          {
+                            value: NotificationType.system,
+                            label: "System"
                           }
                         ]}
-                        label={
-                          messages["table.productList.subCategory"] as string
+                        label={`${messages["notify.add.type"].toString()}`}
+                      />
+                    )}
+                  />
+                  <Controller
+                    name="location.province"
+                    control={methods.control}
+                    render={({ field, fieldState }) => (
+                      <UISelect
+                        fieldState={fieldState}
+                        displayEmpty
+                        name="location.province"
+                        options={provinces.value.map((item) => ({
+                          value: item.name,
+                          label: item.name
+                        }))}
+                        renderValue={(value: string[]) =>
+                          value && value.length
+                            ? value.join(", ")
+                            : "Chọn Tỉnh/TP"
                         }
+                        label={messages["notify.areaApply"] as string}
+                        multiple
+                        {...field}
+                      />
+                    )}
+                  />
+                  <Controller
+                    name="location.district"
+                    control={methods.control}
+                    render={({ field, fieldState }) => (
+                      <UISelect
+                        fieldState={fieldState}
+                        name="location.district"
+                        displayEmpty
+                        renderValue={(value: string[]) =>
+                          value && value.length
+                            ? value.join(", ")
+                            : "Chọn Quận/Huyện"
+                        }
+                        options={districts.value.map((item) => ({
+                          value: item.name,
+                          label: item.name
+                        }))}
+                        label={""}
+                        multiple
+                        {...field}
+                      />
+                    )}
+                  />
+                  <Controller
+                    name="location.ward"
+                    control={methods.control}
+                    render={({ field, fieldState }) => (
+                      <UISelect
+                        fieldState={fieldState}
+                        name="location.ward"
+                        displayEmpty
+                        renderValue={(value: string[]) =>
+                          value && value.length
+                            ? value.join(", ")
+                            : "Chọn Phường/Xã"
+                        }
+                        options={wards.value.map((item) => ({
+                          value: item.name,
+                          label: item.name
+                        }))}
+                        label={""}
+                        multiple
+                        {...field}
+                      />
+                    )}
+                  />
+                  <Controller
+                    name="sub_categories"
+                    control={methods.control}
+                    render={({ field, fieldState }) => (
+                      <UISelect
+                        fieldState={fieldState}
+                        name="sub_categories"
+                        displayEmpty
+                        renderValue={(value: number[]) => {
+                          const selected = subCategories.value.filter((item) =>
+                            value.includes(item.id)
+                          );
+                          return selected && selected.length
+                            ? selected.map((item) => item.name).join(", ")
+                            : "Chọn Ngành hàng con";
+                        }}
+                        options={subCategories.value.map((item) => ({
+                          value: item.id,
+                          label: item.name
+                        }))}
+                        label={messages["common.subCategory"] as string}
+                        multiple
+                        {...field}
                       />
                     )}
                   />
@@ -173,7 +275,7 @@ const NotifyManualAdd = () => {
                     )}
                   />
                   <Controller
-                    name="notifyContent"
+                    name="content"
                     control={methods.control}
                     render={({ field }) => (
                       <Stack>
@@ -205,9 +307,13 @@ const NotifyManualAdd = () => {
                       render={({ field }) => (
                         <ImageUpload
                           isCrop
-                          defaultSrc={uploadIcon}
+                          defaultSrc={
+                            methods.getValues().imageIcon ?? uploadIcon
+                          }
+                          width="100%"
                           onChanged={(file) => {
-                            let _src = URL.createObjectURL(file as Blob);
+                            imageFile.value = file as Blob;
+                            let _src = URL.createObjectURL(file);
                             if (_src === uploadIcon) {
                               _src = mahaiIcon;
                             }
@@ -232,22 +338,24 @@ const NotifyManualAdd = () => {
                   <Controller
                     name="status"
                     control={methods.control}
-                    render={({ field }) => (
+                    render={({ field, fieldState }) => (
                       <UISelect
                         {...field}
-                        name="status"
-                        value={[]}
+                        fieldState={fieldState}
+                        isAsterisk={true}
+                        boxProps={{ overflow: "initial" }}
                         options={[
                           {
                             value: Status.active,
-                            label: messages["common.active"] as string
+                            label: messages["common.active"].toString()
                           },
                           {
                             value: Status.inactive,
-                            label: messages["common.inactive"] as string
+                            label: messages["common.inactive"].toString()
                           }
                         ]}
-                        label={messages["common.status"] as string}
+                        label={`${messages["settings.bank.status"].toString()}`}
+                        renderValue={(value) => mapStatus[value as Status].text}
                       />
                     )}
                   />
@@ -276,7 +384,7 @@ const NotifyManualAdd = () => {
                             sx={{ flexWrap: "wrap" }}
                           >
                             <Controller
-                              name={`scheduleSendNotify.${i}.dateSend`}
+                              name={`scheduleSendNotify.${i}.start_date`}
                               control={methods.control}
                               render={({ field }) => (
                                 <Stack flex={1} minWidth="75px">
@@ -290,7 +398,7 @@ const NotifyManualAdd = () => {
                               )}
                             />
                             <Controller
-                              name={`scheduleSendNotify.${i}.timeSend`}
+                              name={`scheduleSendNotify.${i}.start_time`}
                               control={methods.control}
                               render={({ field }) => (
                                 <Stack flex={1} minWidth="75px">
@@ -309,26 +417,32 @@ const NotifyManualAdd = () => {
                                 </Stack>
                               )}
                             />
+                            <IconButton
+                              sx={{
+                                p: 0,
+                                ":hover": {
+                                  backgroundColor: "initial"
+                                },
+                                alignSelf: "start",
+                                marginTop: "32px",
+                                color: i ? "red" : "var(--bg-color4)"
+                              }}
+                              onClick={() => {
+                                if (i) {
+                                  remove(i);
+                                  return;
+                                }
+                                append({
+                                  start_date: dayjs().toJSON(),
+                                  start_time: dayjs()
+                                });
+                              }}
+                            >
+                              {i ? <FaMinus /> : <FaPlus />}
+                            </IconButton>
                           </Stack>
                         ))}
                       </Stack>
-
-                      <IconButton
-                        sx={{
-                          p: 0,
-                          ":hover": {
-                            backgroundColor: "initial"
-                          },
-                          alignSelf: "start",
-                          marginTop: "32px",
-                          color: "var(--bg-color4)"
-                        }}
-                        onClick={() =>
-                          append({ dateSend: null, timeSend: null })
-                        }
-                      >
-                        <FaPlus />
-                      </IconButton>
                     </Stack>
                   </Box>
                 </Box>
