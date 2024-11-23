@@ -104,3 +104,5 @@ export const defaultGifts = {
   subIndustry: "",
   status: Status.active
 };
+
+export const maxSizeImage = 300 * 1024; // 300KB

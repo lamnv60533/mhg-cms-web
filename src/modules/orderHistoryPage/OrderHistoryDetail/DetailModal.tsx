@@ -16,8 +16,6 @@ const DetailModal = ({
   handleClose: () => void;
 }) => {
   const { messages } = useIntl();
-  console.log(orderHistoryDataItem)
-
   return (
     <Modal
       open={open}
@@ -91,7 +89,7 @@ const DetailModal = ({
         </Box>
         {orderHistoryDataItem?.products && orderHistoryDataItem.products.length > 0 ? (
           <DetailTable products={orderHistoryDataItem.products} />
-        ): ""}
+        ) : ""}
         <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 2 }}>
           <Box
             sx={{

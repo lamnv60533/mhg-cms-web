@@ -1,17 +1,16 @@
 import { Fonts } from "@crema/constants/AppEnums";
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import IntlMessages from "@crema/helpers/IntlMessages";
+import { postDataApi } from "@crema/hooks/APIHooks";
 import ButtonRound from "@csm/components/Button/ButtonRound";
+import { Status } from "@csm/constants/AppEnums";
+import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
 import { Box } from "@mui/material";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useLocation, useNavigate } from "react-router-dom";
 import { optionStatus } from "../../../utils/constant";
-import { Status } from "@csm/constants/AppEnums";
-import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
-import { postDataApi } from "@crema/hooks/APIHooks";
-import UIInput from "@csm/form-components/UIInput";
-import UISelect from "@csm/form-components/UISelect";
-import { stringToNumber } from "../../../utils/helper";
 
 const BankInfoCreate = ({ isEdit }: { isEdit: boolean }) => {
   const { messages } = useIntl();
@@ -47,7 +46,7 @@ const BankInfoCreate = ({ isEdit }: { isEdit: boolean }) => {
       await postDataApi("bank", infoViewActionsContext, {
         id: isEdit ? data?.id : undefined,
         bank: data.bank,
-        account_number: +data.accountNumber,
+        account_number: data.accountNumber,
         account_name: data.accountName,
         name: data.accountName,
         status: data.status,
@@ -119,8 +118,8 @@ const BankInfoCreate = ({ isEdit }: { isEdit: boolean }) => {
             rules={{
               required: "Vui lòng nhập số tài khoản",
               maxLength: {
-                value: 10,
-                message: "Số tài khoản không được vượt quá 10 ký tự"
+                value: 15,
+                message: "Số tài khoản không được vượt quá 15 ký tự"
               },
               pattern: {
                 value: /^[0-9]*$/,

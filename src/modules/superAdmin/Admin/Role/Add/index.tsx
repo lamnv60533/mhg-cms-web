@@ -189,6 +189,11 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
                           <IntlMessages id="table.screenDataList.export" />
                         </Box>
                       </TableCell>
+                      <TableCell>
+                        <Box display="flex" justifyContent="space-between">
+                          <IntlMessages id="table.screenDataList.delete" />
+                        </Box>
+                      </TableCell>
                     </TableHeader>
                   </TableHead>
                   <TableBody>
@@ -256,6 +261,25 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
                         />
                         <Controller
                           name={`role_list.${index}.permission.export`}
+                          control={methods.control}
+                          render={({ field }) => (
+                            <StyledTableCell>
+                              <Box
+                                display="flex"
+                                justifyContent="space-between"
+                                fontSize={{ sm: "14px" }}
+                              >
+                                <CSMSwitch
+                                  {...label}
+                                  {...field}
+                                  checked={field.value}
+                                />
+                              </Box>
+                            </StyledTableCell>
+                          )}
+                        />
+                        <Controller
+                          name={`role_list.${index}.permission.delete`}
                           control={methods.control}
                           render={({ field }) => (
                             <StyledTableCell>

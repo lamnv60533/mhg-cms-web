@@ -109,3 +109,9 @@ export enum ScreenNameMap {
   "tenant" = "tenant",
   banner = "banner"
 }
+
+export const TagTraining = [
+  { value: "product", label: "Sản phẩm" },
+  { value: "progress", label: "Quy trình" },
+  { value: "prepare", label: "Cách chế biến" }
+]

@@ -18,7 +18,8 @@ export type OrderHistoryDataType = {
   products?: Product[];
 };
 
-interface Product {
+export interface Product {
+  productImage: string;
   productName: string;
   quantity: number;
   unit: string;
@@ -90,7 +91,7 @@ export interface SaleOrderDataType {
   un_invoiced_amount: number | null;
   un_subcrible: string | null;
   customersId: string;
-  due_date: string | null; // ISO datetime string
+  due_date: string | null; 
   sale_order_type: string | null;
   revenue_status: string | null;
   total_receipted_amount: number | null;
@@ -100,6 +101,7 @@ export interface SaleOrderDataType {
 }
 
 export interface SaleOrderDataTypeInterface {
+  serialNumber?: number;
   orderDate: string;
   transactionCode: string;
   orderCode: string;

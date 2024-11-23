@@ -1,4 +1,3 @@
-import userInfo from "@crema/components/AppLayout/components/UserInfo";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
 import { postDataApi } from "@crema/hooks/APIHooks.tsx";
 import { Status } from "@csm/constants/AppEnums.ts";
@@ -9,6 +8,7 @@ import dayjs from "dayjs";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { handleUploadImage } from "../../../utils/helper";
+import { useAuthUser } from "../AuthHooks";
 
 export const useAddEditBanner = (
   isOpen: Signal<boolean>,
@@ -27,6 +27,7 @@ export const useAddEditBanner = (
       image_url: ""
     }
   });
+  const { user } = useAuthUser();
   const infoViewActionsContext = useInfoViewActionsContext();
 
   const imageFile = useSignal<Blob>();
@@ -65,10 +66,10 @@ export const useAddEditBanner = (
       {
         id: item ? item.value?.id : undefined,
         ...data,
-        created_by: userInfo.displayName,
+        created_by: user?.displayName ?? "",
         image_url: methods.getValues()?.image_url ?? data.image_url,
         sub_categories: data.sub_categories.map((item) => ({
-          id: Number(item.value)
+          id: item
         })),
         image_size: imageFile.value?.size ?? data.image_size,
         image_extension: imageFile.value?.type ?? data.image_extension
