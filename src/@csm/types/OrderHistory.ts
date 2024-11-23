@@ -91,13 +91,14 @@ export interface SaleOrderDataType {
   un_invoiced_amount: number | null;
   un_subcrible: string | null;
   customersId: string;
-  due_date: string | null; 
+  due_date: string | null;
   sale_order_type: string | null;
   revenue_status: string | null;
   total_receipted_amount: number | null;
   tax_summary: number | null;
   owner_name: string | null;
   sale_order_product_mappings: SaleOrderProductMappingDataType[];
+  discount_summary: number | null;
 }
 
 export interface SaleOrderDataTypeInterface {

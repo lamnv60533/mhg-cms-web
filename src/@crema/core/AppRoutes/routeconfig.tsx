@@ -316,7 +316,7 @@ const routesConfig = [
     icon: <Notebook />,
     type: "group",
     permittedRole: [
-      RoutePermittedRole.OrdersHistories,
+      RoutePermittedRole.SaleOrders,
       RoutePermittedRole.PointsHistories,
       RoutePermittedRole.RankingMaster,
       RoutePermittedRole.GiftRedemption
@@ -329,7 +329,7 @@ const routesConfig = [
         messageId: "sidebar.orderHistory",
         icon: <Notebook />,
         type: "item",
-        permittedRole: [RoutePermittedRole.OrdersHistories],
+        permittedRole: [RoutePermittedRole.SaleOrders],
         url: "/order-history"
       },
       {

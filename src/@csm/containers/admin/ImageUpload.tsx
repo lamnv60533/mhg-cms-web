@@ -62,18 +62,27 @@ const ImageUpload = ({
       !isNull(defaultSrc) && !isEmpty(defaultSrc) ? defaultSrc : defaultIcon;
   };
 
-  const onCrop = (blob: Blob | string) => {
+  const onCrop = (blobRaw: Blob | string) => {
     selectedImage.value =
-      typeof blob === "string" ? blob : URL.createObjectURL(blob);
+      typeof blobRaw === "string" ? blobRaw : URL.createObjectURL(blobRaw);
+    const blob =
+      blobRaw === "string"
+        ? new Blob([blobRaw], { type: "image/png" })
+        : (blobRaw as Blob);
     const file = new File([blob], new Date().getTime().toString(), {
-      type: blob === "string" ? "image/png" : (blob as Blob).type
+      type: blob.type
     });
+    selectedImage.value =
+      typeof file === "string" ? file : URL.createObjectURL(file);
 
     if (file.size <= maxSizeImage) {
       onChanged?.(file);
     } else {
       fetchError({
-        message: formatMessage({ id: 'error.imageSize' }, { value: `${maxSizeImage/1024}KB` })
+        message: formatMessage(
+          { id: "error.imageSize" },
+          { value: `${maxSizeImage / 1024}KB` }
+        )
       });
     }
 
