@@ -70,7 +70,7 @@ const NotifyManual = () => {
             province: "",
             district: "",
             ward: "",
-            timeSend: "",
+            timeSend: [],
             status: ""
           }}
           customColumns={{
