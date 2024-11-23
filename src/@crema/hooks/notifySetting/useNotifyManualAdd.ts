@@ -11,9 +11,8 @@ import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/Inf
 import { ProvinceType, NotifyDataType } from "@csm/types/UserApp.ts";
 import { useDebounce } from "@crema/hooks/useDebounce.ts";
 import { flatten } from "lodash";
-import { NOTIFICATION_MANUAL } from "@csm/constants/AppConstant.ts";
-import { getFormattedDate } from "@crema/helpers/DateHelper.ts";
 import { handleUploadImage } from "../../../utils/helper";
+import { NOTIFICATION_MANUAL } from "@csm/constants/AppConstant.ts";
 
 export const useNotifyManualAdd = () => {
   const navigate = useNavigate();
@@ -31,9 +30,10 @@ export const useNotifyManualAdd = () => {
       },
       sub_categories: item?.sub_categories ?? [],
       summaryContent:
+        item?.summary_content ??
         "We wish you a lot of fun with your order!\n" +
-        "Were you satisfied? Feel free to leave us a review. \n" +
-        "Thank you 💖💖 ",
+          "Were you satisfied? Feel free to leave us a review. \n" +
+          "Thank you 💖💖 ",
       content:
         item?.content ??
         "We wish you a lot of fun with your order!\n" +
@@ -41,15 +41,16 @@ export const useNotifyManualAdd = () => {
           " Pls..........................................\n" +
           "Thank you 💖💖 ",
       status: item?.status ?? Status.active,
-      imageIcon: mahaiIcon,
+      imageIcon: item?.data ?? mahaiIcon,
       destination_url: item?.destination_url ?? "",
       type: item?.type ?? NotificationType.all,
-      scheduleSendNotify: [
+      scheduleSendNotify: item?.start_date?.map((item) => ({
+        start_date: dayjs(item).toJSON(),
+        start_time: dayjs(item)
+      })) ?? [
         {
-          start_date: dayjs(item?.start_date ?? new Date()).toJSON(),
-          start_time: item?.start_time
-            ? dayjs(item?.start_time, "HH:mm")
-            : dayjs()
+          start_date: dayjs(new Date()).toJSON(),
+          start_time: dayjs()
         }
       ]
     }
@@ -101,14 +102,19 @@ export const useNotifyManualAdd = () => {
       title: data.title,
       type: data.type,
       location: data.location,
-      start_date: data.scheduleSendNotify[0].start_date,
-      start_time: getFormattedDate(
-        data.scheduleSendNotify[0].start_time,
-        "HH:mm"
-      ),
+      start_date: data.scheduleSendNotify.map((item) => {
+        return dayjs(
+          `${dayjs(item.start_date).format("YYYY-MM-DD")} ${dayjs(item.start_time).format("HH:mm")}`
+        ).toDate();
+      }),
+      // start_time: getFormattedDate(
+      //   data.scheduleSendNotify[0].start_time,
+      //   "HH:mm"
+      // ),
       // end_date: "2024-11-20T15:09:24.527Z",
       // end_time: "string",
-      image: imageUrl,
+      summary_content: data.summaryContent,
+      data: imageUrl,
       content: data.content,
       status: data.status,
       createdAt: dayjs().toJSON(),

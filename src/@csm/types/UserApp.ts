@@ -278,16 +278,16 @@ export type NotifyDataType = {
   title: string;
   location: Location;
   type: string;
-  start_date: string;
-  end_date: string;
-  start_time: string;
-  end_time: string;
+  start_date: Date[];
+  end_date: Date[];
   content: string;
   status: string;
   createdAt: string;
   updatedAt: string;
   destination_url: string;
+  summary_content: string;
   imageId: number;
+  data: string;
   sub_categories?: subCategories[] | Customer[];
 };
 
@@ -298,7 +298,7 @@ export type NotifyDataTypeInterface = {
   province: string;
   district: string;
   ward: string;
-  timeSend: string;
+  timeSend: string[];
   status: string;
   sub_categories?: string;
 };

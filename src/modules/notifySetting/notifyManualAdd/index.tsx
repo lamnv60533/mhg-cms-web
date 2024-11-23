@@ -25,6 +25,7 @@ import AppGridContainer from "@crema/components/AppGridContainer";
 import Grid from "@mui/material/Grid";
 import { subCategories } from "@crema/hooks/useInit.ts";
 import { FaMinus } from "react-icons/fa";
+import dayjs from "dayjs";
 
 const NotifyManualAdd = () => {
   const {
@@ -308,7 +309,9 @@ const NotifyManualAdd = () => {
                       render={({ field }) => (
                         <ImageUpload
                           isCrop
-                          defaultSrc={uploadIcon}
+                          defaultSrc={
+                            methods.getValues().imageIcon ?? uploadIcon
+                          }
                           width="100%"
                           onChanged={(file) => {
                             imageFile.value = file as Blob;
@@ -431,7 +434,10 @@ const NotifyManualAdd = () => {
                                   remove(i);
                                   return;
                                 }
-                                append({ start_date: null, start_time: null });
+                                append({
+                                  start_date: dayjs().toJSON(),
+                                  start_time: dayjs()
+                                });
                               }}
                             >
                               {i ? <FaMinus /> : <FaPlus />}

@@ -1,7 +1,6 @@
 import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
 import { NotifyDataType, NotifyDataTypeInterface } from "@csm/types/UserApp.ts";
-import { getFormattedDate } from "@crema/helpers/DateHelper.ts";
-import { isNull } from "lodash";
+import dayjs from "dayjs";
 
 export const useNotifyManual = ({
   permittedRole
@@ -29,7 +28,10 @@ export const useNotifyManual = ({
         province: item.location?.province?.join(", "),
         district: item.location?.district?.join(", "),
         ward: item.location?.ward?.join(", "),
-        timeSend: `${isNull(item.start_date) ? "" : `${item.start_time} ${getFormattedDate(item.start_date, "DD/MM/YYYY")}`}\n${isNull(item.end_date) ? "" : `${item.end_time} ${getFormattedDate(item.end_date, "DD/MM/YYYY")}`}`,
+        timeSend: item?.start_date.map(
+          (item) =>
+            `${dayjs(item).format("hh:mm A")} ${dayjs(item).format("DD/MM/YYYY")}\n`
+        ),
         status: item.status
       };
     },
