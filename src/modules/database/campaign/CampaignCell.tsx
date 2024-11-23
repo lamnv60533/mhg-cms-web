@@ -8,11 +8,12 @@ import { CampaignItem } from "@csm/constants/AppInterfaces";
 import { Box, MenuItem, Typography } from "@mui/material";
 import moment from "moment";
 import { useState } from "react";
-import { BsCalendar2Check, BsClock, BsDatabase, BsEye } from "react-icons/bs";
+import { BsCalendar2Check, BsClock, BsEye } from "react-icons/bs";
 import { FormattedMessage } from "react-intl";
 import ReactPlayer from "react-player";
 import { useNavigate } from "react-router-dom";
 import Slider from "react-slick";
+import dbIcon from "../../../assets/icon/db.png";
 import logo from "../../../assets/icon/mahai_logo.png";
 import { getThumbnailImg } from "../../../utils/helper";
 import PreviewModal from "./PreviewCampaign/PreviewModal";
@@ -124,11 +125,25 @@ const CampaignCell = ({
             <Box display="flex" alignItems="center" gap={2}>
               <BadgeCustom
                 p={2.5}
+                backgroundColor="#FFF2C5"
                 width="fit-content"
-                color={"#FFC542"}
+                color={"#C27133"}
                 value={
-                  <Box fontSize={12}>
-                    <BsDatabase /> {`${item.point_amount ?? 0} điểm`}
+                  <Box
+                    display="flex"
+                    alignItems="center"
+                    fontSize={12}
+                    fontWeight="medium"
+                  >
+                    <Box
+                      width={14}
+                      height={14}
+                      marginTop={"1px"}
+                      marginRight={"7px"}
+                      component={"img"}
+                      src={dbIcon}
+                    />
+                    {` ${item.point_amount ?? 0} điểm`}
                   </Box>
                 }
               />
