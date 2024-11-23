@@ -15,10 +15,11 @@ const TagFilter = ({
         display: "flex",
         flexWrap: "wrap",
         gap: 5,
-        padding: 2.5
+        paddingX: 2.5,
+        paddingY: 1
       }}
     >
-      {[{ value: "", label: "Tất cả tag" },...TagTraining].map((item) => (
+      {[{ value: "", label: "Tất cả tag" }, ...TagTraining].map((item) => (
         <Button
           key={item.value}
           variant={"contained"}
@@ -30,7 +31,7 @@ const TagFilter = ({
               boxShadow: "none"
             },
             borderRadius: 30,
-
+            height: 25,
             flex: "0 1 auto",
             minWidth: 100
           }}

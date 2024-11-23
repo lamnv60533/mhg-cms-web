@@ -26,8 +26,9 @@ const TrainingCellItem = ({
 
   return (
     <Box
-      width={345}
-      height={"fit-content"}
+      minWidth={250}
+      maxWidth={345}
+      height={471}
       borderRadius={"10px"}
       overflow="hidden"
       boxShadow={
@@ -47,7 +48,7 @@ const TrainingCellItem = ({
               <ReactPlayer
                 key={"video" + index}
                 controls={false}
-                width={345}
+                width={"100%"}
                 height={246}
                 light={item.link_thumbnail ?? getThumbnailImg(url)}
                 url={url}
