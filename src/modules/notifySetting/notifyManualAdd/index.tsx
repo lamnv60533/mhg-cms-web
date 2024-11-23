@@ -108,7 +108,7 @@ const NotifyManualAdd = () => {
                       <UIInput
                         field={field}
                         fieldState={fieldState}
-                        label={`${messages["notify.title"] as string} `}
+                        label={`${messages["notify.title"]}`}
                         placeholder={messages["notify.title"] as string}
                       />
                     )}
