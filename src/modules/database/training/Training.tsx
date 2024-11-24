@@ -20,7 +20,7 @@ const Training = () => {
   const navigate = useNavigate();
   const { messages } = useIntl();
   const [selectedItem, setSelectedItem] = useState(-1);
-  const [tagSelect, setTagSelect] = useState("");
+  const [tagSelect, setTagSelect] = useState<string[]>([]);
   const {
     loading,
     data,
@@ -46,10 +46,14 @@ const Training = () => {
 
   const handleButtonClickTag = (item: string) => {
     batch(() => {
-      tag.value = item;
+      const newTags = tagSelect.includes(item)
+        ? tagSelect.filter((tag) => tag !== item)
+        : [...tagSelect, item];
+  
+      tag.value = newTags.join(",");
+      setTagSelect(newTags);
       page.value = 0;
     });
-    setTagSelect(item);
   };
   return (
     <AppAnimate animation="transition.slideUpIn" delay={200}>

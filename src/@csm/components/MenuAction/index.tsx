@@ -129,7 +129,7 @@ const MenuAction = ({
       >
         {options ?? []}
         {hasPermission && (
-          <>
+          <Box>
             {
               showEdit && (
                 <MenuItem
@@ -180,7 +180,7 @@ const MenuAction = ({
                 {mapStatus[mapStatus[status]?.oposite]?.text}
               </MenuItem>
             )}
-          </>
+          </Box>
         )}
       </StyledMenu>
     </Box>
