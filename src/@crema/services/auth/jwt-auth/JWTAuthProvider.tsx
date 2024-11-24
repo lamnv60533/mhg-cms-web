@@ -205,7 +205,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
           message: "Bạn cần thay đổi mật khẩu do lần đầu tiên đăng nhập"
         })
         localStorage.setItem("email", email);
-        navigate("/reset-password", {state: {isFirstLoginResetPassword: true}})
+        navigate("/reset-password", { state: { isFirstLoginResetPassword: true } })
       }
       else {
         infoViewActionsContext.fetchError({
@@ -222,7 +222,6 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     infoViewActionsContext.fetchStart();
     try {
       const email = localStorage.getItem("email")
-      localStorage.removeItem("email")
       const payload: any = {
         username: email,
         new_password: newPassword,
@@ -235,14 +234,22 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         payload.old_assword = oldPassword;
       }
       await apiConfig.put("users/password", payload);
+      localStorage.removeItem("email")
       infoViewActionsContext.showMessage({ message: "Bạn đã đổi mật khẩu thành công" });
       navigate("/signin");
     }
     catch (error) {
-      infoViewActionsContext.fetchError({
-        message: "Đã có lỗi xảy ra, vui lòng thử lại sau"
-      });
-      navigate("/signin");
+      if (error.response?.data?.message === "The username or password is incorrect" && error.response?.data?.statusCode === 400) {
+        infoViewActionsContext.fetchError({
+          message: "Mật khẩu không khớp"
+        })
+      }
+      else {
+        infoViewActionsContext.fetchError({
+          message: "Đã có lỗi xảy ra, vui lòng thử lại sau"
+        });
+        navigate("/signin");
+      }
     }
   }
 
@@ -264,9 +271,9 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     infoViewActionsContext.fetchStart();
     try {
       const res = await apiConfig.post("/users/verify-otp", { search: email, otp: otp });
-      localStorage.setItem("token", res.data.data.resetToken);
       localStorage.setItem("email", email);
-      infoViewActionsContext.fetchSuccess();
+      localStorage.setItem("token", res.data.data.resetToken)
+      infoViewActionsContext.showMessage({ message: "Xác minh email thành công" });
       navigate("/reset-password")
     }
     catch (error) {
