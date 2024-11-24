@@ -4,9 +4,11 @@ const Signup = React.lazy(() => import("../../../modules/auth/Signup"));
 const ForgotPassword = React.lazy(
   () => import("../../../modules/auth/ForgetPassword/ForgetPasswordJwtAuth")
 );
-
 const ResetPasswordAws = React.lazy(
   () => import("../../../modules/auth/ForgetPassword/ResetPassword")
+);
+const VerifyEmailPin = React.lazy(
+  () => import("../../../modules/auth/ForgetPassword/VerifyEmailPin")
 );
 export const authRouteConfig = [
   {
@@ -24,5 +26,9 @@ export const authRouteConfig = [
   {
     path: "/reset-password",  
     element: <ResetPasswordAws />,
+  },
+  {
+    path: "/verify-email",  
+    element: <VerifyEmailPin />,
   },
 ];

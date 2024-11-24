@@ -32,9 +32,13 @@ interface SignInProps {
 }
 
 interface ResetPasswordProps {
-  email: string;
   newPassword: string;
-  oldPassword: string;
+  oldPassword?: string;
+}
+
+interface OTPVerifyProps {
+  email: string;
+  otp: string;
 }
 
 interface JWTAuthActionsProps {
@@ -43,6 +47,8 @@ interface JWTAuthActionsProps {
   logout: () => void;
   updateUserInfo: (userInfo: UserDataType) => void;
   resetPassword: (data: ResetPasswordProps) => void;
+  getEmailOTP: (email: string) => void;
+  verifyOTP: (verifyOTPInfo: OTPVerifyProps) => void;
 }
 
 const JWTAuthContext = createContext<JWTAuthContextProps>({
@@ -55,7 +61,9 @@ const JWTAuthActionsContext = createContext<JWTAuthActionsProps>({
   signInUser: () => { },
   logout: () => { },
   updateUserInfo: () => { },
-  resetPassword: () => { }
+  resetPassword: () => { },
+  getEmailOTP: () => { },
+  verifyOTP: () => { }
 });
 
 export const useJWTAuth = () => useContext(JWTAuthContext);
@@ -192,11 +200,12 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         isLoading: false
       });
 
-      if (error.message === "first login" && error.statusCode === 400) {
+      if (error.response?.data?.message === "please change your password" && error.response?.data?.statusCode === 400) {
         infoViewActionsContext.fetchError({
           message: "Bạn cần thay đổi mật khẩu do lần đầu tiên đăng nhập"
         })
-        navigate("/reset-password", { state: { email, password } })
+        localStorage.setItem("email", email);
+        navigate("/reset-password", {state: {isFirstLoginResetPassword: true}})
       }
       else {
         infoViewActionsContext.fetchError({
@@ -207,24 +216,63 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   };
 
   const resetPassword = async ({
-    email,
     newPassword,
-    oldPassword
-  }: {
-    email: string;
-    newPassword: string;
-    oldPassword: string;
-  }) => {
+    oldPassword,
+  }: ResetPasswordProps) => {
     infoViewActionsContext.fetchStart();
     try {
-      await apiConfig.put("users/password", { email, newPassword, oldPassword });
-      infoViewActionsContext.fetchSuccess();
+      const email = localStorage.getItem("email")
+      localStorage.removeItem("email")
+      const payload: any = {
+        username: email,
+        new_password: newPassword,
+      };
+      const tempToken = localStorage.getItem("token")
+      if (tempToken) {
+        payload.token = tempToken;
+        localStorage.removeItem("token")
+      } else {
+        payload.old_assword = oldPassword;
+      }
+      await apiConfig.put("users/password", payload);
+      infoViewActionsContext.showMessage({ message: "Bạn đã đổi mật khẩu thành công" });
+      navigate("/signin");
     }
     catch (error) {
       infoViewActionsContext.fetchError({
         message: "Đã có lỗi xảy ra, vui lòng thử lại sau"
       });
-      navigate("/signin")
+      navigate("/signin");
+    }
+  }
+
+  const getEmailOTP = async (email: string) => {
+    infoViewActionsContext.fetchStart();
+    try {
+      await apiConfig.post("/users/otp", { search: email });
+      infoViewActionsContext.showMessage({ message: "Gửi email thành công" });
+      navigate("/verify-email", { state: { email: email } });
+    }
+    catch (error) {
+      infoViewActionsContext.fetchError({
+        message: "Đã có lỗi xảy ra, vui lòng thử lại sau"
+      });
+    }
+  }
+
+  const verifyOTP = async ({ email, otp }: OTPVerifyProps) => {
+    infoViewActionsContext.fetchStart();
+    try {
+      const res = await apiConfig.post("/users/verify-otp", { search: email, otp: otp });
+      localStorage.setItem("token", res.data.data.resetToken);
+      localStorage.setItem("email", email);
+      infoViewActionsContext.fetchSuccess();
+      navigate("/reset-password")
+    }
+    catch (error) {
+      infoViewActionsContext.fetchError({
+        message: "Mã OTP không hợp lệ, vui lòng thử lại."
+      });
     }
   }
 
@@ -324,7 +372,9 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
           signInUser,
           logout,
           updateUserInfo,
-          resetPassword
+          resetPassword,
+          getEmailOTP,
+          verifyOTP
         }}
       >
         {children}
