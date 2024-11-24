@@ -1,11 +1,10 @@
 import AppInfoView from "@crema/components/AppInfoView";
 import { Fonts } from "@crema/constants/AppEnums";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import { useIntl } from "react-intl";
 import AuthWrapper from "../AuthWrapper";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import ButtonRound from "@csm/components/Button/ButtonRound";
@@ -19,13 +18,13 @@ const ResetPassword = () => {
   const methods = useForm();
   const newPassword = methods.watch("newPassword");
   const location = useLocation();
-  const { isFirstLoginResetPassword } = location.state || {};
+  const { isFirstLoginResetPassword, email, token } = location.state || {};
 
   const onSubmit = (data: any) => {
     if (data.oldPassword) {
-      resetPassword({ newPassword: data.newPassword, oldPassword: data.oldPassword });
+      resetPassword({ email: email, newPassword: data.newPassword, oldPassword: data.oldPassword });
     } else {
-      resetPassword({ newPassword: data.newPassword });
+      resetPassword({email: email, newPassword: data.newPassword, token: token });
     }
   }
 

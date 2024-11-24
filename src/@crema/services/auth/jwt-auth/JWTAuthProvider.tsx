@@ -32,8 +32,10 @@ interface SignInProps {
 }
 
 interface ResetPasswordProps {
+  email: string;
   newPassword: string;
   oldPassword?: string;
+  token?: string;
 }
 
 interface OTPVerifyProps {
@@ -187,10 +189,8 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         username: email,
         password
       });
-
       setAuthToken(accessToken, email);
       const { userInfo } = await afterLoginProcess({ email });
-
       setUserInfo(userInfo, accessToken);
       infoViewActionsContext.fetchSuccess();
     } catch (error) {
@@ -204,8 +204,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         infoViewActionsContext.fetchError({
           message: "Bạn cần thay đổi mật khẩu do lần đầu tiên đăng nhập"
         })
-        localStorage.setItem("email", email);
-        navigate("/reset-password", { state: { isFirstLoginResetPassword: true } })
+        navigate("/reset-password", { state: { isFirstLoginResetPassword: true, email: email } })
       }
       else {
         infoViewActionsContext.fetchError({
@@ -216,25 +215,23 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   };
 
   const resetPassword = async ({
+    email,
     newPassword,
     oldPassword,
+    token,
   }: ResetPasswordProps) => {
     infoViewActionsContext.fetchStart();
     try {
-      const email = localStorage.getItem("email")
       const payload: any = {
         username: email,
         new_password: newPassword,
       };
-      const tempToken = localStorage.getItem("token")
-      if (tempToken) {
-        payload.token = tempToken;
-        localStorage.removeItem("token")
+      if (token) {
+        payload.token = token;
       } else {
         payload.old_assword = oldPassword;
       }
       await apiConfig.put("users/password", payload);
-      localStorage.removeItem("email")
       infoViewActionsContext.showMessage({ message: "Bạn đã đổi mật khẩu thành công" });
       navigate("/signin");
     }
@@ -271,10 +268,9 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     infoViewActionsContext.fetchStart();
     try {
       const res = await apiConfig.post("/users/verify-otp", { search: email, otp: otp });
-      localStorage.setItem("email", email);
-      localStorage.setItem("token", res.data.data.resetToken)
+      const token = res.data.data.resetToken
       infoViewActionsContext.showMessage({ message: "Xác minh email thành công" });
-      navigate("/reset-password")
+      navigate("/reset-password", { state: { email: email, token: token } })
     }
     catch (error) {
       infoViewActionsContext.fetchError({

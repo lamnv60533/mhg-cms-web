@@ -1,6 +1,5 @@
 import AppInfoView from "@crema/components/AppInfoView";
 import { Fonts } from "@crema/constants/AppEnums";
-import IntlMessages from "@crema/helpers/IntlMessages";
 import { Box, Typography } from "@mui/material";
 import AuthWrapper from "../AuthWrapper";
 import ReactCodeInput from "react-code-input";
