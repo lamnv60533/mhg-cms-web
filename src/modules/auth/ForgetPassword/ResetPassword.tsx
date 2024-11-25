@@ -24,7 +24,7 @@ const ResetPassword = () => {
     if (data.oldPassword) {
       resetPassword({ email: email, newPassword: data.newPassword, oldPassword: data.oldPassword });
     } else {
-      resetPassword({email: email, newPassword: data.newPassword, token: token });
+      resetPassword({ email: email, newPassword: data.newPassword, token: token });
     }
   }
 
@@ -55,7 +55,7 @@ const ResetPassword = () => {
                         label="Mật khẩu cũ"
                         placeholder=""
                         fieldState={fieldState}
-                        field={{ ...field, autoFocus: true }}
+                        field={{ ...field, autoFocus: isFirstLoginResetPassword }}
                         disabled={false}
                         isPassword={true}
                       />
@@ -75,7 +75,7 @@ const ResetPassword = () => {
                       label="Mật khẩu mới"
                       placeholder=""
                       fieldState={fieldState}
-                      field={{ ...field, autoFocus: true }}
+                      field={{ ...field, autoFocus: !isFirstLoginResetPassword }}
                       disabled={false}
                       isPassword={true}
                     />
@@ -98,7 +98,7 @@ const ResetPassword = () => {
                       label="Xác nhận mật khẩu"
                       placeholder=""
                       fieldState={fieldState}
-                      field={{ ...field, autoFocus: true }}
+                      field={{ ...field }}
                       disabled={false}
                       isPassword={true}
                     />
