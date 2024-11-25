@@ -268,9 +268,8 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     infoViewActionsContext.fetchStart();
     try {
       const res = await apiConfig.post("/users/verify-otp", { search: email, otp: otp });
-      const token = res.data.data.resetToken
       infoViewActionsContext.showMessage({ message: "Xác minh email thành công" });
-      navigate("/reset-password", { state: { email: email, token: token } })
+      navigate("/reset-password", { state: { email: email, token: res.data.data.resetToken } })
     }
     catch (error) {
       infoViewActionsContext.fetchError({
