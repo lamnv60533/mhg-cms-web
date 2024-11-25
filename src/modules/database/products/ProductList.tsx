@@ -100,8 +100,11 @@ const ProductList = () => {
               },
               status: {
                 cell: (info) => {
-                  const value = mapStatus[info.getValue() as Status];
-                  return <BadgeCustom color={value.color} value={value.text} />;
+                  const value =
+                    mapStatus[(info.getValue() ?? Status.unknown) as Status];
+                  return (
+                    <BadgeCustom color={value?.color} value={value?.text} />
+                  );
                 }
               },
               price: {
