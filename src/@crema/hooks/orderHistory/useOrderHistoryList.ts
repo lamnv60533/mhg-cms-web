@@ -10,7 +10,6 @@ export const useOrderHistoryList = ({
 }: {
   permittedRole?: string[] | string;
 } = {}) => {
-  const index = 0;
   const {
     loading,
     data: orderHistories,

@@ -10,13 +10,18 @@ import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import AuthWrapper from "../AuthWrapper";
 import ArrowRight from "/src/assets/login/Vector.svg";
+import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 
 const ForgetPasswordJwtAuth = () => {
   const { messages } = useIntl();
   const navigate = useNavigate();
+  const { getEmailOTP } = useJWTAuthActions();
 
-  const onSubmit = (data: any) => {};
-  const methods = useForm({});
+  const onSubmit = (data: any) => {
+    getEmailOTP(data.email)
+  };
+
+  const methods = useForm();
 
   const onGoToSignin = () => {
     navigate(`/signin`);
