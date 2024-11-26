@@ -24,10 +24,12 @@ import SurveyImg from "./SurveyImg";
 import SurveyInput from "./SurveyInput";
 import SurveyOther from "./SurveyOther";
 import SurveyRadio from "./SurveyRadio";
+import SurveySingleImage from "./SurveySingleImage";
 import AnswerIcon from "/src/assets/icon/answer_icon.svg";
 import CameraIcon from "/src/assets/icon/camera_icon.svg";
 import CheckBoxIcon from "/src/assets/icon/checkbox_icon.svg";
 import DragIcon from "/src/assets/icon/drag.svg";
+import PictureIcon from "/src/assets/icon/image.svg";
 import RadioIcon from "/src/assets/icon/radio_icon.svg";
 
 const optionSelect = [
@@ -46,7 +48,12 @@ const optionSelect = [
     label: "Trả lời ngắn",
     icon: AnswerIcon
   },
-  { value: QuestionEnum["GET_PICTURE"], label: "Chụp hình", icon: CameraIcon }
+  { value: QuestionEnum["GET_PICTURE"], label: "Chụp hình", icon: CameraIcon },
+  {
+    value: QuestionEnum["SINGLE_CHOICE_IMAGE"],
+    label: "Lựa chọn hình ảnh",
+    icon: PictureIcon
+  }
 ];
 
 const FormContainer = (props) => {
@@ -144,6 +151,15 @@ const FormContainer = (props) => {
                 id,
                 answerId
               )
+            }
+          />
+        );
+      case QuestionEnum["SINGLE_CHOICE_IMAGE"]:
+        return (
+          <SurveySingleImage
+            valueAnswer={valueAnswer}
+            onAnswer={(e: SelectChangeEvent<string>) =>
+              console.log(e)
             }
           />
         );
@@ -264,14 +280,14 @@ const FormContainer = (props) => {
                     <Box display="flex" justifyContent="space-between" gap={4}>
                       <SurveyInput
                         value={survey.videoUrl}
-                        placeholder="Nhập url video"
+                        placeholder="Link URL Video"
                         onChange={(
                           event: React.ChangeEvent<HTMLInputElement>
                         ) => handleChangeUrl(event, survey.id, "videoUrl")}
                       />
                       <SurveyInput
                         value={survey.thumbnailUrl}
-                        placeholder="Nhập url thumbnail video"
+                        placeholder="Link URL Thumbnail"
                         onChange={(
                           event: React.ChangeEvent<HTMLInputElement>
                         ) => handleChangeUrl(event, survey.id, "thumbnailUrl")}
