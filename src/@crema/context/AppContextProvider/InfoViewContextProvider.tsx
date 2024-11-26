@@ -12,6 +12,8 @@ import { useLocaleContext } from "./LocaleContextProvider";
 export type InfoViewData = {
   error: { title?: string; message: string };
   message: { title?: string; message: string };
+  info: { title?: string; message: string };
+  warning: { title?: string; message: string };
   loading: boolean;
 };
 
@@ -20,6 +22,8 @@ export type InfoViewActions = {
   fetchSuccess: () => void;
   fetchError: (error: { title?: string; message: string }) => void;
   showMessage: (message: { title?: string; message: string }) => void;
+  showInfo: (info: { title?: string; message: string }) => void;
+  showWarning: (warning: { title?: string; message: string }) => void;
   clearInfoView: () => void;
 };
 
@@ -27,16 +31,20 @@ export const ContextState: InfoViewData = {
   loading: false,
   error: { title: "", message: "" },
   message: { title: "", message: "" },
+  info: { title: "", message: "" },
+  warning: { title: "", message: "" }
 };
 
 const InfoViewContext = createContext<InfoViewData>(ContextState);
 
 const InfoViewActionsContext = createContext<InfoViewActions>({
-  fetchStart: () => {},
-  fetchSuccess: (message?: { title?: string; message: string }) => {},
-  fetchError: (error: { title?: string; message: string }) => {},
-  showMessage: (message: { title?: string; message: string }) => {},
-  clearInfoView: () => {},
+  fetchStart: () => { },
+  fetchSuccess: (message?: { title?: string; message: string }) => { },
+  fetchError: (error: { title?: string; message: string }) => { },
+  showMessage: (message: { title?: string; message: string }) => { },
+  showInfo: (info: { title?: string; message: string }) => { },
+  showWarning: (warning: { title?: string; message: string }) => { },
+  clearInfoView: () => { },
 });
 
 export const useInfoViewContext = () => useContext(InfoViewContext);
@@ -87,14 +95,42 @@ const InfoViewContextProvider: React.FC<InfoViewContextProviderProps> = (
     []
   );
 
+  const showInfo = useCallback(
+    (info: { title?: string; message: string }) => {
+      const title =
+        info.title !== undefined
+          ? info.title
+          : (messages["common.notifications"] as string);
+      dispatch({
+        type: InFoViewActions.SET_INFO,
+        payload: { title, message: info.message },
+      });
+    },
+    []
+  );
+
+  const showWarning = useCallback(
+    (warning: { title?: string; message: string }) => {
+      const title =
+        warning.title !== undefined
+          ? warning.title
+          : (messages["common.notifications"] as string);
+      dispatch({
+        type: InFoViewActions.SET_WARNING,
+        payload: { title, message: warning.message },
+      });
+    },
+    []
+  );
+
   const fetchError = useCallback(
     (error: {
       title?: string;
       message:
-        | string
-        | {
-            [key: string]: string;
-          };
+      | string
+      | {
+        [key: string]: string;
+      };
     }) => {
       const title =
         error.title !== undefined
@@ -128,7 +164,9 @@ const InfoViewContextProvider: React.FC<InfoViewContextProviderProps> = (
           fetchStart,
           fetchSuccess,
           fetchError,
+          showInfo,
           showMessage,
+          showWarning,
           clearInfoView,
         }}
       >
