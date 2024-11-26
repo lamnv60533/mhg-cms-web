@@ -21,6 +21,7 @@ import SurveyAnswer from "./SurveyAnswer";
 import SurveyCheckbox from "./SurveyCheckbox";
 import SurveyFooter from "./SurveyFooter";
 import SurveyImg from "./SurveyImg";
+import SurveyInput from "./SurveyInput";
 import SurveyOther from "./SurveyOther";
 import SurveyRadio from "./SurveyRadio";
 import AnswerIcon from "/src/assets/icon/answer_icon.svg";
@@ -61,7 +62,8 @@ const FormContainer = (props) => {
     handleDeleteAnswer,
     handleRequired,
     handleDeleteQuestion,
-    handleCopyQuestion
+    handleCopyQuestion,
+    handleChangeUrl
   } = props;
 
   const moveItem = useCallback(
@@ -259,6 +261,22 @@ const FormContainer = (props) => {
                         onOther={() => handleUpdateOtherAnswer(survey.id)}
                       />
                     )}
+                    <Box display="flex" justifyContent="space-between" gap={4}>
+                      <SurveyInput
+                        value={survey.videoUrl}
+                        placeholder="Nhập url video"
+                        onChange={(
+                          event: React.ChangeEvent<HTMLInputElement>
+                        ) => handleChangeUrl(event, survey.id, "videoUrl")}
+                      />
+                      <SurveyInput
+                        value={survey.thumbnailUrl}
+                        placeholder="Nhập url thumbnail video"
+                        onChange={(
+                          event: React.ChangeEvent<HTMLInputElement>
+                        ) => handleChangeUrl(event, survey.id, "thumbnailUrl")}
+                      />
+                    </Box>
                   </SurveyList>
                 ) : (
                   <Box

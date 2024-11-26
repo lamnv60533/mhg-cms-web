@@ -16,6 +16,8 @@ interface Survey {
   isOther?: boolean;
   answers: string[];
   isNew?: boolean;
+  videoUrl?: string;
+  thumbnailUrl?: string;
 }
 
 const answerTemplate = "";
@@ -26,7 +28,9 @@ const surveyTemplate: Omit<Survey, "id"> = {
   isRequired: true,
   isOther: false,
   answers: [answerTemplate],
-  isNew: true
+  isNew: true,
+  videoUrl: "",
+  thumbnailUrl: ""
 };
 
 const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
@@ -50,7 +54,9 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       ? question.answers.slice(0, -1)
       : question.answers,
     isRequired: question.required,
-    isOther: question.answers.includes("khác")
+    isOther: question.answers.includes("khác"),
+    videoUrl: question?.video_url,
+    thumbnailUrl: question?.video_thumnail_url
   }));
 
   const [surveyData, setSurveyData] = useState<Survey[]>(
@@ -159,6 +165,30 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
     }));
   };
 
+  const handleChangeUrl = (
+    event: React.ChangeEvent<HTMLInputElement>,
+    id: string,
+    type: string
+  ) => {
+    const { value } = event.target;
+    switch (type) {
+      case "videoUrl":
+        updateSurvey(id, (survey) => ({
+          ...survey,
+          videoUrl: value
+        }));
+        break;
+      case "thumbnailUrl":
+        updateSurvey(id, (survey) => ({
+          ...survey,
+          thumbnailUrl: value
+        }));
+        break;
+      default:
+        break;
+    }
+  };
+
   const handleSubmit = async (data) => {
     const formatSurvey = (survey) => {
       const answers = survey.answers.map((answer) => answer.toString());
@@ -172,7 +202,9 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
         answers: answers,
         required: survey.isRequired,
         correct_answers: [""],
-        point: 0
+        point: 0,
+        video_url: survey?.videoUrl || "",
+        video_thumnail_url: survey?.thumbnailUrl || ""
       };
     };
 
@@ -205,7 +237,8 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
     handleDeleteAnswer,
     handleRequired,
     handleDeleteQuestion,
-    handleCopyQuestion
+    handleCopyQuestion,
+    handleChangeUrl
   };
 };
 
