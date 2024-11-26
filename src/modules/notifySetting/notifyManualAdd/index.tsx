@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Stack } from "@mui/material";
+import { Box, Stack, Checkbox } from "@mui/material";
 import { Fonts } from "@crema/constants/AppEnums.ts";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
@@ -26,6 +26,7 @@ import Grid from "@mui/material/Grid";
 import { subCategories } from "@crema/hooks/useInit.ts";
 import { FaMinus } from "react-icons/fa";
 import dayjs from "dayjs";
+import FormControlLabel from "@mui/material/FormControlLabel";
 
 const NotifyManualAdd = () => {
   const {
@@ -45,6 +46,7 @@ const NotifyManualAdd = () => {
   const title = methods.watch("title");
   const summaryContent = methods.watch("summaryContent");
   const imageIcon = methods.watch("imageIcon");
+  const isStartNow = methods.watch("is_start_now");
 
   return (
     <Box>
@@ -376,7 +378,34 @@ const NotifyManualAdd = () => {
                     >
                       <IntlMessages id={"notify.scheduleSend"} />
                     </Box>
-                    <Stack flexDirection="row" gap="10px" px="20px" py="20px">
+                    <Box px="20px">
+                      <Controller
+                        name="is_start_now"
+                        control={methods.control}
+                        render={({ field }) => {
+                          return (
+                            <FormControlLabel
+                              control={
+                                <Checkbox {...field} checked={field.value} />
+                              }
+                              label={
+                                <p>
+                                  {messages["notify.add.sendNow"].toString()}
+                                </p>
+                              }
+                            />
+                          );
+                        }}
+                      />
+                    </Box>
+
+                    <Stack
+                      flexDirection="row"
+                      gap="10px"
+                      px="20px"
+                      pt="10px"
+                      pb="20px"
+                    >
                       <Stack spacing={5}>
                         {fields.map((field, i) => (
                           <Stack
@@ -388,6 +417,7 @@ const NotifyManualAdd = () => {
                             <Controller
                               name={`scheduleSendNotify.${i}.start_date`}
                               control={methods.control}
+                              disabled={isStartNow}
                               render={({ field }) => (
                                 <Stack flex={1} minWidth="75px">
                                   <IntlMessages id={"notify.dateSend"} />
@@ -402,12 +432,20 @@ const NotifyManualAdd = () => {
                             <Controller
                               name={`scheduleSendNotify.${i}.start_time`}
                               control={methods.control}
+                              disabled={isStartNow}
                               render={({ field }) => (
                                 <Stack flex={1} minWidth="75px">
                                   <IntlMessages id={"notify.timeSend"} />
 
                                   <TimePicker
                                     {...field}
+                                    minutesStep={15}
+                                    slotProps={{
+                                        field: {
+                                            readOnly: true
+
+                                        }
+                                    }}
                                     sx={{
                                       pt: "6px",
                                       "& div": {
@@ -429,6 +467,7 @@ const NotifyManualAdd = () => {
                                 marginTop: "32px",
                                 color: i ? "red" : "var(--bg-color4)"
                               }}
+                              disabled={isStartNow}
                               onClick={() => {
                                 if (i) {
                                   remove(i);

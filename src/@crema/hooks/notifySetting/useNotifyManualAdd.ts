@@ -44,13 +44,14 @@ export const useNotifyManualAdd = () => {
       imageIcon: item?.data ?? mahaiIcon,
       destination_url: item?.destination_url ?? "",
       type: item?.type ?? NotificationType.all,
+      is_start_now: item?.is_start_now ?? false,
       scheduleSendNotify: item?.start_date?.map((item) => ({
         start_date: dayjs(item).toJSON(),
         start_time: dayjs(item)
       })) ?? [
         {
           start_date: dayjs(new Date()).toJSON(),
-          start_time: dayjs()
+          start_time: null
         }
       ]
     }
@@ -113,6 +114,7 @@ export const useNotifyManualAdd = () => {
       // ),
       // end_date: "2024-11-20T15:09:24.527Z",
       // end_time: "string",
+      is_start_now: data.is_start_now ?? false,
       summary_content: data.summaryContent,
       data: imageUrl,
       content: data.content,
