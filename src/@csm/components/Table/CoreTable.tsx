@@ -31,7 +31,7 @@ import {
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { TbCaretUpDownFilled } from "react-icons/tb";
 import MenuAction from "../MenuAction";
-import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
+import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 
 type CustomColumn<T> = Partial<
   ColumnDef<T, any> & { width?: string; isNumber?: boolean }
@@ -90,6 +90,7 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
     [key: string]: CustomColumn<T>;
   };
   permittedRole?: string[] | string;
+  permittedDeleteRole?: string[] | string;
   isOrderAction?: boolean;
   isStop?: boolean;
   showRemove?: boolean;
@@ -111,12 +112,13 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
     isStop = true,
     showRemove,
     permittedRole,
+    permittedDeleteRole,
     handleEdit,
     handleRemove,
     handleStop,
     showEdit,
     onViewDetail,
-    isViewDetail = false,
+    isViewDetail = false
   } = props;
   const [sorting, setSorting] = React.useState<SortingState>([]);
 
@@ -140,6 +142,11 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
   const hasPermission = useMemo(
     () => checkPermission(permittedRole, user?.role),
     [permittedRole, user?.role]
+  );
+
+  const hasDeletePermission = useMemo(
+    () => checkPermission(permittedDeleteRole, user?.role),
+    [permittedDeleteRole, user?.role]
   );
 
   return tableData.length && !loading ? (
@@ -172,8 +179,8 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
                           asc: <FaChevronUp />,
                           desc: <FaChevronDown />
                         }[header.column.getIsSorted() as string]) ?? (
-                          <TbCaretUpDownFilled />
-                        )}
+                        <TbCaretUpDownFilled />
+                      )}
                     </Box>
                   </Box>
                 </TableCell>
@@ -191,23 +198,29 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
                   <MenuAction
                     style={undefined}
                     isStop={isStop}
-                    showRemove={showRemove}
+                    showRemove={!!(showRemove && hasDeletePermission)}
                     showEdit={showEdit}
                     status={row.original.status as Status}
                     onEdit={() => handleEdit(row.original, index)}
-                    onDelete={() => handleRemove(row.original)}
+                    onDelete={() =>
+                      hasDeletePermission && handleRemove(row.original)
+                    }
                     onStop={() => handleStop(row.original, index)}
                     options={
-                      isViewDetail ? [
-                        <MenuItem
-                          sx={{ color: "#0A8A30" }}
-                          onClick={() => onViewDetail && onViewDetail(row.original)}
-                          disableRipple
-                        >
-                          <VisibilityOutlinedIcon sx={{ marginRight: 2 }} />
-                          Xem chi tiết
-                        </MenuItem>
-                      ] : []
+                      isViewDetail
+                        ? [
+                            <MenuItem
+                              sx={{ color: "#0A8A30" }}
+                              onClick={() =>
+                                onViewDetail && onViewDetail(row.original)
+                              }
+                              disableRipple
+                            >
+                              <VisibilityOutlinedIcon sx={{ marginRight: 2 }} />
+                              Xem chi tiết
+                            </MenuItem>
+                          ]
+                        : []
                     }
                   ></MenuAction>
                 </StyledTableCell>

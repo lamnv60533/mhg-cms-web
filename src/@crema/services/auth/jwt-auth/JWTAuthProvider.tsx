@@ -110,6 +110,9 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         if (role.permission.export) {
           listRoleExport.push(`${role.path}-export`);
         }
+        if (role.permission.delete) {
+          listRoleExport.push(`${role.path}-delete`);
+        }
       });
       const roles = new Set(
         listRoleRead.concat(listRoleWrite).concat(listRoleExport)

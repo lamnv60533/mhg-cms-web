@@ -3,7 +3,10 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
-import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
+import {
+  RoutePermittedRoleWrite,
+  RoutePermittedRoleDelete
+} from "@crema/constants/AppEnums";
 import useUnit from "@crema/hooks/products/useUnit";
 import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
@@ -54,6 +57,8 @@ const ProductUnits = () => {
               description: ""
             }}
             permittedRole={RoutePermittedRoleWrite.Unit}
+            permittedDeleteRole={RoutePermittedRoleDelete.Unit}
+            showRemove
             isOrderAction
             isStop={false}
             handleEdit={(item) => {

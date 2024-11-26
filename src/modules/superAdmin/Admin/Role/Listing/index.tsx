@@ -2,7 +2,8 @@ import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
 import {
   RoutePermittedRoleExport,
-  RoutePermittedRoleWrite
+  RoutePermittedRoleWrite,
+  RoutePermittedRoleDelete
 } from "@crema/constants/AppEnums";
 import { useRoleList } from "@crema/hooks/superAdmin/useRoleList.ts";
 import AdminHeader from "@csm/components/AdminHeader";
@@ -28,7 +29,7 @@ const Roles = () => {
     handleSearch,
     onPageChange
   } = useRoleList({
-    permittedRole: [RoutePermittedRoleWrite.Role]
+    permittedRole: [RoutePermittedRoleWrite.Role, RoutePermittedRoleDelete.Role]
   });
 
   return (
@@ -70,6 +71,8 @@ const Roles = () => {
           isStop={false}
           isOrderAction
           permittedRole={RoutePermittedRoleWrite.Role}
+          permittedDeleteRole={RoutePermittedRoleDelete.Role}
+          showRemove
           handleRemove={(item) => handleRemove(item.id)}
           handleEdit={(_, index) =>
             navigate(EDIT_ROLE, { state: { item: rawData[index] } })

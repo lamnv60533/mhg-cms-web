@@ -2,7 +2,8 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
 import {
   RoutePermittedRoleExport,
-  RoutePermittedRoleWrite
+  RoutePermittedRoleWrite,
+  RoutePermittedRoleDelete
 } from "@crema/constants/AppEnums";
 import { useUserList } from "@crema/hooks/superAdmin/useUserList.ts";
 import AdminHeader from "@csm/components/AdminHeader";
@@ -49,7 +50,10 @@ const Users = () => {
         handlePageChange={onPageChange}
         createTitle={null}
         handleSearch={(event) => handleSearch(event.target.value)}
-        permittedRole={[RoutePermittedRoleExport.MasterUser, RoutePermittedRoleWrite.MasterUser]}
+        permittedRole={[
+          RoutePermittedRoleExport.MasterUser,
+          RoutePermittedRoleWrite.MasterUser
+        ]}
         exportData={{
           name: `${messages["export.name.list"].toString()} ${messages["sidebar.admin.users"].toString()}`,
           tableData: users.map((user) => ({
@@ -79,6 +83,8 @@ const Users = () => {
           tableName="userList"
           tableData={users}
           permittedRole={RoutePermittedRoleWrite.MasterUser}
+          permittedDeleteRole={RoutePermittedRoleDelete.MasterUser}
+          showRemove
           isOrderAction
           handleEdit={(_, index) =>
             navigate(EDIT_USER, { state: { item: rawUsers[index] } })
