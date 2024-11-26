@@ -116,7 +116,7 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
     handleEdit,
     handleRemove,
     handleStop,
-    showEdit,
+    showEdit = true,
     onViewDetail,
     isViewDetail = false
   } = props;
@@ -193,13 +193,13 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
         {table.getRowModel().rows.map((row, index) => {
           return (
             <TableRow key={row.id}>
-              {isOrderAction && hasPermission && (
+              {isOrderAction && (hasPermission || hasDeletePermission) && (
                 <StyledTableCell align="right" width="40px">
                   <MenuAction
                     style={undefined}
-                    isStop={isStop}
+                    isStop={!!(isStop && hasPermission)}
                     showRemove={!!(showRemove && hasDeletePermission)}
-                    showEdit={showEdit}
+                    showEdit={!!(showEdit && hasPermission)}
                     status={row.original.status as Status}
                     onEdit={() => handleEdit(row.original, index)}
                     onDelete={() =>
