@@ -1,4 +1,5 @@
 import { Status } from "@csm/constants/AppEnums";
+import { SubCategory } from "@csm/constants/AppInterfaces";
 
 export type GiftTable = {
   id?: string;
@@ -38,4 +39,5 @@ export type PointsTableRequest = {
   status: Status;
   subCategoryId: number;
   descriptions: string;
+  sub_category?: SubCategory[];
 };
