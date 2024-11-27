@@ -599,9 +599,10 @@
   "message.contactUpdated": "Đã cập nhật liên hệ thành công!",
   "message.labelUpdatedTo": "Đã cập nhật nhãn thành công!",
   "common.searchHere": "Tìm kiếm ở đây",
-
-  "common.notifications": "Thông báo",
-  "common.fail.notifications": "Thông báo lỗi",
+  "common.info.notifications": "Đây là thông báo thông tin",
+  "common.error.notifications": "Đây là thông báo lỗi",
+  "common.warning.notifications": "Đây là thông báo cảnh báo",
+  "common.success.notifications": "Đây là thông báo thành công",
   "scrumBoard.boardEdited": "Đã chỉnh sửa bảng thành công!",
   "scrumBoard.boardAdded": "Đã thêm bảng thành công!",
   "scrumBoard.listAdded": "Đã thêm danh sách thành công!",

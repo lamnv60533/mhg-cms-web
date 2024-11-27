@@ -86,7 +86,7 @@ const InfoViewContextProvider: React.FC<InfoViewContextProviderProps> = (
       const title =
         message.title !== undefined
           ? message.title
-          : (messages["common.notifications"] as string);
+          : (messages["common.success.notifications"] as string);
       dispatch({
         type: InFoViewActions.SET_MESSAGE,
         payload: { title, message: message.message },
@@ -100,7 +100,7 @@ const InfoViewContextProvider: React.FC<InfoViewContextProviderProps> = (
       const title =
         info.title !== undefined
           ? info.title
-          : (messages["common.notifications"] as string);
+          : (messages["common.info.notifications"] as string);
       dispatch({
         type: InFoViewActions.SET_INFO,
         payload: { title, message: info.message },
@@ -114,7 +114,7 @@ const InfoViewContextProvider: React.FC<InfoViewContextProviderProps> = (
       const title =
         warning.title !== undefined
           ? warning.title
-          : (messages["common.notifications"] as string);
+          : (messages["common.warning.notifications"] as string);
       dispatch({
         type: InFoViewActions.SET_WARNING,
         payload: { title, message: warning.message },
@@ -135,7 +135,7 @@ const InfoViewContextProvider: React.FC<InfoViewContextProviderProps> = (
       const title =
         error.title !== undefined
           ? error.title
-          : (messages["common.fail.notifications"] as string);
+          : (messages["common.error.notifications"] as string);
 
       let message = "";
       const localeId = locale.locale;

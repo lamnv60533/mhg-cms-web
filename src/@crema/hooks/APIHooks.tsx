@@ -183,7 +183,7 @@ export const postDataApi = <T,>(
           resolve,
           reject,
           "Thành công",
-          "Cập nhật dự liệu thành công"
+          "Cập nhật dữ liệu thành công"
         );
       })
       .catch((error: APIErrorProps) => {
