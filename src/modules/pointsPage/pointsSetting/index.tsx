@@ -38,7 +38,7 @@ const PointsSetting = () => {
         present: item?.descriptions || "",
         dateFrom: item?.start_date || "",
         dateTo: item?.end_date || "",
-        subIndustry: item?.subCategoryId || "",
+        subIndustry: item?.sub_category?.[0]?.id || "",
         money: parseFloat(item?.price).formatWithCommas() || "",
         point: parseFloat(item?.point_amount).formatWithCommas() || "",
         status: item?.status || Status.active,

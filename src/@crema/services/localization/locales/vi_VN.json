@@ -837,6 +837,7 @@
   "settings.bank.bank": "Ngân hàng",
   "settings.bank.accountNumber": "Số tài khoản",
   "settings.bank.accountName": "Tên chủ tài khoản",
+  "settings.bank.bin": "Mã BIN ngân hàng",
   "settings.bank.status": "Trạng thái",
   "settings.bank.note": "Ghi chú",
   "settings.bank.createNew": "Thêm tài khoản ngân hàng",
@@ -866,6 +867,7 @@
   "table.notifyList.content": "Nội dung tóm tắt thông báo",
   "table.notifyList.childCategory": "Thương hiệu",
   "table.notifyList.childCategoryApply": "Thương hiệu áp dụng",
+  "table.notifyList.sub_categories": "Ngành hàng con",
   "table.notifyList.province": "Tình/ TP",
   "table.notifyList.district": "Quận/ Huyện",
   "table.notifyList.ward": "Phường/ Xã",
@@ -1246,7 +1248,8 @@
   "table.customer.ward": "Phường/Xã",
   "table.customer.street": "Đường Phố",
   "table.customer.address": "Địa chỉ",
-  "error.imageSize": "Kích thước hình ảnh không được vượt quá 50Kb",
+  "error.imageSize": "Kích thước hình ảnh không được vượt quá {value}",
   "banner.home": "Màn hình chính",
-  "banner.training": "Màn hình đào tạo"
+  "banner.training": "Màn hình đào tạo",
+  "notify.add.type": "Loại thông báo"
 }

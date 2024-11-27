@@ -1,168 +1,135 @@
-import AppTextField from "@crema/components/AppFormComponents/AppTextField";
 import AppInfoView from "@crema/components/AppInfoView";
 import { Fonts } from "@crema/constants/AppEnums";
-import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
-import IntlMessages from "@crema/helpers/IntlMessages";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import { Form, Formik } from "formik";
-import { useState } from "react";
-import ReactCodeInput from "react-code-input";
 import { useIntl } from "react-intl";
-import * as yup from "yup";
 import AuthWrapper from "../AuthWrapper";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
+import { Controller, FormProvider, useForm } from "react-hook-form";
+import ButtonRound from "@csm/components/Button/ButtonRound";
+import UIInput from "@csm/form-components/UIInput";
+// import { ArrowRight } from "@mui/icons-material";
 
 const ResetPassword = () => {
 
-  const location = useLocation();
-
-  const { email, oldPassword } = location.state || {};
-
-  const infoViewActionsContext = useInfoViewActionsContext();
-
-  const [pin, setPin] = useState("");
-
   const { messages } = useIntl();
-
   const { resetPassword } = useJWTAuthActions();
+  const methods = useForm();
+  const newPassword = methods.watch("newPassword");
+  const location = useLocation();
+  const { isFirstLoginResetPassword, email, token } = location.state || {};
 
-  const navigate = useNavigate();
-
-  const validationSchema = yup.object({
-    newPassword: yup
-      .string()
-      .required(String(messages["validation.enterNewPassword"])),
-    confirmPassword: yup
-      .string()
-      .required(String(messages["validation.reTypePassword"])),
-  });
+  const onSubmit = (data: any) => {
+    if (data.oldPassword) {
+      resetPassword({ email: email, newPassword: data.newPassword, oldPassword: data.oldPassword });
+    } else {
+      resetPassword({ email: email, newPassword: data.newPassword, token: token });
+    }
+  }
 
   return (
     <AuthWrapper>
-      <Box sx={{ width: "100%" }}>
-        <Typography
-          variant="h2"
-          component="h2"
-          sx={{
-            mb: 1.5,
-            color: (theme) => theme.palette.text.primary,
-            fontWeight: Fonts.SEMI_BOLD,
-            fontSize: { xs: 14, xl: 16 },
-          }}
-        >
-          <IntlMessages id="common.resetPassword" />
+      <Box sx={{ mt: "48px" }}>
+        <Typography sx={{ fontWeight: Fonts.SEMI_BOLD, fontSize: "50px" }}>
+          Đổi mật khẩu
         </Typography>
 
-        <Formik
-          validateOnChange={true}
-          initialValues={{
-            newPassword: "",
-            confirmPassword: "",
-          }}
-          validationSchema={validationSchema}
-          onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
-            if (pin.length !== 6) {
-              infoViewActionsContext.fetchError({
-                message: messages["validation.pinLength"] as string,
-              });
-            } else if (data.newPassword !== data.confirmPassword) {
-              setErrors({
-                confirmPassword: String(
-                  <IntlMessages id="validation.passwordMisMatch" />
-                ),
-              });
-            } else {
-              setSubmitting(true);
-              resetPassword({
-                email: email,
-                oldPassword: oldPassword,
-                newPassword: data.newPassword,
-              });
-              resetForm();
-              setSubmitting(false);
-              navigate("/login")
-            }
-          }}
-        >
-          {({ isSubmitting }) => (
-            <Form noValidate autoComplete="off">
-              <Box
+        <Box sx={{ mb: { xs: 3, xl: 4 }, mt: "55px" }}>
+          <FormProvider {...methods}>
+            <Box
+              component="form"
+              onSubmit={methods.handleSubmit(onSubmit)}
+              bgcolor={"#fff"}
+            >
+              {isFirstLoginResetPassword && (
+                <Controller
+                  name="oldPassword"
+                  control={methods.control}
+                  rules={{
+                    required: String(messages["validation.passwordRequired"])
+                  }}
+                  render={({ field, fieldState }) => (
+                    <Box sx={{ mb: "20px" }}>
+                      <UIInput
+                        label="Mật khẩu cũ"
+                        placeholder=""
+                        fieldState={fieldState}
+                        field={{ ...field, autoFocus: isFirstLoginResetPassword }}
+                        disabled={false}
+                        isPassword={true}
+                      />
+                    </Box>
+                  )}
+                />
+              )}
+              <Controller
+                name="newPassword"
+                control={methods.control}
+                rules={{
+                  required: String(messages["validation.passwordRequired"])
+                }}
+                render={({ field, fieldState }) => (
+                  <Box sx={{ mb: "20px" }}>
+                    <UIInput
+                      label="Mật khẩu mới"
+                      placeholder=""
+                      fieldState={fieldState}
+                      field={{ ...field, autoFocus: !isFirstLoginResetPassword }}
+                      disabled={false}
+                      isPassword={true}
+                    />
+                  </Box>
+                )}
+              />
+              <Controller
+                name="confirmNewPassword"
+                control={methods.control}
+                defaultValue=""
+                rules={{
+                  required: String(messages["validation.passwordRequired"]),
+                  validate: (value) =>
+                    value === newPassword ||
+                    "Mật khẩu không khớp",
+                }}
+                render={({ field, fieldState }) => (
+                  <Box sx={{ mb: "20px" }}>
+                    <UIInput
+                      label="Xác nhận mật khẩu"
+                      placeholder=""
+                      fieldState={fieldState}
+                      field={{ ...field }}
+                      disabled={false}
+                      isPassword={true}
+                    />
+                  </Box>
+                )}
+              />
+              <ButtonRound
+                onClick={methods.handleSubmit(onSubmit)}
+                customVariant="primary"
+                type="submit"
                 sx={{
-                  mb: 6,
-                  fontSize: { xs: 16, sm: 18 },
+                  variant: "contained",
+                  backgroundColor: "rgba(244, 116, 88, 1)",
+                  color: "rgba(255, 255, 255, 1)",
+                  p: "14px 26px",
+                  mt: "40px",
+                  borderRadius: "23px",
+                  display: "flex",
+                  margin: "auto",
+                  "&:hover": {
+                    backgroundColor: "#f48d76"
+                  }
                 }}
               >
                 <Typography>
-                  <IntlMessages id="common.verificationMessage" />
+                  Xác nhận
                 </Typography>
-              </Box>
-              <Box
-                sx={{
-                  mb: { xs: 4, lg: 6 },
-                }}
-              >
-                <ReactCodeInput
-                  name="password"
-                  type="password"
-                  inputMode="numeric"
-                  value={pin}
-                  fields={6}
-                  onChange={(value) => setPin(value)}
-                />
-              </Box>
-
-              <Box
-                sx={{
-                  mb: { xs: 4, lg: 6 },
-                }}
-              >
-                <AppTextField
-                  name="newPassword"
-                  label={<IntlMessages id="common.newPassword" />}
-                  sx={{
-                    width: "100%",
-                  }}
-                  variant="outlined"
-                  type="password"
-                />
-              </Box>
-
-              <Box
-                sx={{
-                  mb: { xs: 4, lg: 6 },
-                }}
-              >
-                <AppTextField
-                  name="confirmPassword"
-                  label={<IntlMessages id="common.retypePassword" />}
-                  sx={{
-                    width: "100%",
-                  }}
-                  variant="outlined"
-                  type="password"
-                />
-              </Box>
-
-              <Button
-                variant="contained"
-                disabled={isSubmitting}
-                color="primary"
-                type="submit"
-                sx={{
-                  fontWeight: Fonts.REGULAR,
-                  textTransform: "capitalize",
-                  fontSize: 16,
-                  minWidth: 160,
-                }}
-              >
-                <IntlMessages id="common.resetMyPassword" />
-              </Button>
-            </Form>
-          )}
-        </Formik>
+              </ButtonRound>
+            </Box>
+          </FormProvider>
+        </Box>
         <AppInfoView />
       </Box>
     </AuthWrapper>

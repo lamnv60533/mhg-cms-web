@@ -11,8 +11,8 @@ export const useBanner = ({
 }: {
   permittedRole?: string[] | string;
 } = {}) => {
-  const email = useSignal<string>();
   const { messages } = useIntl();
+  const screenName = useSignal<string>();
   const {
     loading,
     data: banners,
@@ -24,6 +24,9 @@ export const useBanner = ({
     getData
   } = useCommonGetList<BannerType, BannerList>({
     url: "/banner",
+    additionalParams: {
+      screen_name: screenName.value
+    },
     mapData: (item) => {
       return {
         id: item.id,
@@ -46,10 +49,6 @@ export const useBanner = ({
     page.value = value;
   };
 
-  const handleSearch = (value: string) => {
-    email.value = value;
-  };
-
   return {
     loading,
     banners,
@@ -59,7 +58,7 @@ export const useBanner = ({
     getData,
     handleRemove,
     handleUpdateStatus,
-    handleSearch,
+    screenName,
     onPageChange
   };
 };

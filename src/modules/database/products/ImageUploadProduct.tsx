@@ -39,15 +39,20 @@ const ImageUploadProduct = ({
   const imageIndex = useSignal<number>(0);
   // Handle file upload
   const handleImageChange = (event) => {
+    // console.log("event", event);
     const file = event.target.files[0];
+    console.log("file", file);
     openCrop.value = true;
     imageCrop.value = URL.createObjectURL(file);
     return;
   };
 
-  const onCrop = (file: any) => {
-    if (file) {
-      console.log(file.size, maxSizeImage);
+  const onCrop = (blob) => {
+    if (blob) {
+      const file = new File([blob], new Date().getTime().toString(), {
+        type: blob.type
+      });
+
       if (file.size <= maxSizeImage) {
         tempImageList.value = [
           ...tempImageList.value,
@@ -59,7 +64,7 @@ const ImageUploadProduct = ({
         imageIndex.value = tempImageList.value.length;
       } else {
         fetchError({
-          message: messages["error.imageSize"] as string
+          message: formatMessage({ id: 'error.imageSize' }, { value: `${maxSizeImage/1024}KB` })
         });
       }
     }
@@ -69,7 +74,7 @@ const ImageUploadProduct = ({
     selectedImage.value =
       !isNull(defaultSrc) && !isEmpty(defaultSrc) ? defaultSrc : defaultIcon;
   }, [defaultSrc]);
-  const { messages } = useIntl();
+  const { messages, formatMessage } = useIntl();
   return (
     <Box width={342} flexDirection="column" display="flex" alignItems="center">
       <ImageSlider

@@ -147,8 +147,8 @@ const SigninJwtAuth = () => {
             </Box>
           </FormProvider>
         </Box>
+        <AppInfoView />
       </Box>
-      <AppInfoView />
     </AuthWrapper>
   );
 };
