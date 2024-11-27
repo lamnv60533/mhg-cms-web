@@ -64,7 +64,10 @@ const UISelect = forwardRef(
           }}
           SelectDisplayProps={{
             style: {
-              color: !field.value ? textLight.secondary : undefined
+              color: !field.value ? textLight.secondary : undefined,
+              maxWidth: "100%",
+              overflow: "hidden",
+              textOverflow: "ellipsis"
             }
           }}
           renderValue={

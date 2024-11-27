@@ -1,16 +1,15 @@
+import { getFormattedDate } from "@crema/helpers/DateHelper";
 import {
   SaleOrderDataType,
   SaleOrderDataTypeInterface
 } from "@csm/types/OrderHistory";
 import useCommonGetList from "../useCommonGetList";
-import { getFormattedDate } from "@crema/helpers/DateHelper";
 
 export const useOrderHistoryList = ({
   permittedRole
 }: {
   permittedRole?: string[] | string;
 } = {}) => {
-  const index = 0;
   const {
     loading,
     data: orderHistories,
@@ -30,10 +29,7 @@ export const useOrderHistoryList = ({
       orderStatus: item.delivery_status,
       paymentStatus: item.pay_status,
       totalOrderAmount: item.sale_order_amount,
-      orderDiscount: item.sale_order_product_mappings.reduce(
-        (total, product) => total + (product.discount || 0),
-        0
-      ),
+      orderDiscount: item.discount_summary ?? 0,
       amountPaid: item.total_receipted_amount,
       totalPayment: item.total_summary,
       orderCreator: item.sale_order_name,

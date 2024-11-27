@@ -1,30 +1,29 @@
 import React from "react";
 import { Box, Stack, Checkbox } from "@mui/material";
+import AppGridContainer from "@crema/components/AppGridContainer";
 import { Fonts } from "@crema/constants/AppEnums.ts";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
-import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
-import { FormProvider, Controller, useFieldArray } from "react-hook-form";
 import { useNotifyManualAdd } from "@crema/hooks/notifySetting/useNotifyManualAdd.ts";
-import UIInput from "@csm/form-components/UIInput";
-import { useIntl } from "react-intl";
-import UISelect from "@csm/form-components/UISelect";
-import TextField from "@mui/material/TextField";
-import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
-import uploadIcon from "/assets/images/Image.svg";
-import {
-  Status,
-  mapStatus,
-  NotificationType
-} from "@csm/constants/AppEnums.ts";
+import { subCategories } from "@crema/hooks/useInit";
+import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
 import UIDatePicker from "@csm/components/DatePicker";
-import { TimePicker } from "@mui/x-date-pickers";
-import IconButton from "@mui/material/IconButton";
-import { FaPlus } from "react-icons/fa6";
-import mahaiIcon from "/assets/images/mahaiIcon.svg";
-import AppGridContainer from "@crema/components/AppGridContainer";
+import {
+  mapStatus,
+  NotificationType,
+  Status
+} from "@csm/constants/AppEnums.ts";
+import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
+import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
 import Grid from "@mui/material/Grid";
-import { subCategories } from "@crema/hooks/useInit.ts";
-import { FaMinus } from "react-icons/fa";
+import IconButton from "@mui/material/IconButton";
+import TextField from "@mui/material/TextField";
+import { TimePicker } from "@mui/x-date-pickers";
+import { Controller, FormProvider, useFieldArray } from "react-hook-form";
+import { FaMinus, FaPlus } from "react-icons/fa6";
+import { useIntl } from "react-intl";
+import uploadIcon from "/assets/images/Image.svg";
+import mahaiIcon from "/assets/images/mahaiIcon.svg";
 import dayjs from "dayjs";
 import FormControlLabel from "@mui/material/FormControlLabel";
 
@@ -84,7 +83,7 @@ const NotifyManualAdd = () => {
         <Grid
           item
           xs={12}
-          md={5.8}
+          md={7.8}
           bgcolor="var(--bg-color5)"
           borderRadius="16px"
           sx={{
@@ -94,11 +93,17 @@ const NotifyManualAdd = () => {
           <FormProvider {...methods}>
             <form onSubmit={methods.handleSubmit(onSubmit)}>
               <Stack
+                width="100%"
                 flexDirection="row"
                 gap={5}
                 sx={{ p: "32px 20px", flexFlow: "wrap" }}
               >
-                <Stack spacing="20px" flex={1}>
+                <Stack
+                  minWidth={"50%"}
+                  maxWidth="calc(100% - 500px)"
+                  spacing="20px"
+                  flex={1}
+                >
                   <Controller
                     name="title"
                     control={methods.control}
@@ -106,7 +111,7 @@ const NotifyManualAdd = () => {
                       <UIInput
                         field={field}
                         fieldState={fieldState}
-                        label={`${messages["notify.title"] as string} `}
+                        label={`${messages["notify.title"]}`}
                         placeholder={messages["notify.title"] as string}
                       />
                     )}
@@ -317,7 +322,7 @@ const NotifyManualAdd = () => {
                           width="100%"
                           onChanged={(file) => {
                             imageFile.value = file as Blob;
-                            let _src = URL.createObjectURL(file as Blob);
+                            let _src = URL.createObjectURL(file);
                             if (_src === uploadIcon) {
                               _src = mahaiIcon;
                             }
@@ -419,7 +424,7 @@ const NotifyManualAdd = () => {
                               control={methods.control}
                               disabled={isStartNow}
                               render={({ field }) => (
-                                <Stack flex={1} minWidth="75px">
+                                <Stack flex={1} minWidth="130px">
                                   <IntlMessages id={"notify.dateSend"} />
 
                                   <UIDatePicker
@@ -434,7 +439,7 @@ const NotifyManualAdd = () => {
                               control={methods.control}
                               disabled={isStartNow}
                               render={({ field }) => (
-                                <Stack flex={1} minWidth="75px">
+                                <Stack flex={1} minWidth="130px">
                                   <IntlMessages id={"notify.timeSend"} />
 
                                   <TimePicker
@@ -447,6 +452,8 @@ const NotifyManualAdd = () => {
                                         }
                                     }}
                                     sx={{
+                                      minWidth: "140px",
+                                      display: "inline-block",
                                       pt: "6px",
                                       "& div": {
                                         height: "40px"
@@ -494,7 +501,7 @@ const NotifyManualAdd = () => {
         <Grid
           item
           xs={12}
-          md={5.8}
+          md={4}
           height="fit-content"
           pb="20px"
           pr="32px"
@@ -517,11 +524,11 @@ const NotifyManualAdd = () => {
             height="289px"
             alignItems="center"
             justifyContent="center"
+            p={2}
           >
             <Stack
               bgcolor="var(--bg-color5)"
-              maxWidth="468px"
-              height="191px"
+              height="fit-content"
               borderRadius="10px"
               py="10px"
               px="21px"

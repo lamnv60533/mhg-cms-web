@@ -8,7 +8,7 @@ import {
   APIErrorProps,
   APIErrorResProps
 } from "@crema/types/models/APIDataProps";
-import axios, { AxiosResponse, CancelToken } from "axios";
+import { AxiosResponse, CancelToken } from "axios";
 import _ from "lodash";
 import { useEffect, useRef, useState } from "react";
 
@@ -183,7 +183,7 @@ export const postDataApi = <T,>(
           resolve,
           reject,
           "Thành công",
-          "Cập nhật dự liệu thành công"
+          "Cập nhật dữ liệu thành công"
         );
       })
       .catch((error: APIErrorProps) => {
@@ -285,13 +285,12 @@ export const uploadDataApi = <T,>(
   onUploadProgress = () => {
     console.log("");
   },
-  allowDownload = false,
   headers = {}
 ): Promise<T> => {
   const { fetchStart, fetchSuccess, fetchError } = infoViewContext;
   return new Promise((resolve, reject) => {
     if (!isHideLoader) fetchStart();
-    axios
+    jwtAxios
       .post(url, payload, {
         onUploadProgress,
         headers: {

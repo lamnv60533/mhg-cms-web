@@ -1,12 +1,14 @@
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import ImageCrop from "@csm/components/ImageCrop";
-import ImageSlider from "@csm/components/ImageSlider";
 import { Box, Button } from "@mui/material";
 import { SxProps } from "@mui/system";
 import { useSignal } from "@preact/signals-react";
-import { cloneDeep, isEmpty, isNull } from "lodash";
+import { isEmpty, isNull } from "lodash";
 import { ReactNode, useEffect, useMemo } from "react";
 import "react-image-crop/dist/ReactCrop.css";
+import { useIntl } from "react-intl";
+import { maxSizeImage } from "../../../utils/constant";
 import defaultIcon from "/assets/images/Profile.svg";
 import uploadIcon from "/assets/images/UploadSimple.svg";
 
@@ -16,23 +18,21 @@ type Props = {
   isSlide?: boolean;
   isCrop?: boolean;
   aspectRatio?: number;
-  onChanged?: (file?: Blob | Blob[]) => void;
+  onChanged?: (file?: File) => void;
 };
 const ImageUpload = ({
   note,
   defaultSrc,
   onChanged,
-  isSlide,
   isCrop,
   aspectRatio,
   ...rest
 }: Props & SxProps) => {
   const selectedImage = useSignal<string>(defaultSrc ?? defaultIcon);
-  const imageIndex = useSignal<number>(0);
   const openCrop = useSignal<boolean>(false);
-  const images = useSignal<string[]>([]);
   const imageCrop = useSignal<string>();
-
+  const { fetchError } = useInfoViewActionsContext();
+  const { messages, formatMessage } = useIntl();
   const isRemove = useMemo(() => {
     if (defaultSrc) {
       return selectedImage.value !== defaultSrc;
@@ -50,10 +50,7 @@ const ImageUpload = ({
         imageCrop.value = URL.createObjectURL(file);
         return;
       }
-      if (isSlide) {
-        images.value = [...images.value, URL.createObjectURL(file)];
-        return;
-      }
+
       selectedImage.value = URL.createObjectURL(file);
 
       onChanged?.(file);
@@ -61,38 +58,35 @@ const ImageUpload = ({
   };
 
   const handleRemove = () => {
-    selectedImage.value = defaultSrc ?? defaultIcon;
-    if (isSlide) {
-      const newList = cloneDeep(images.value);
-      newList.splice(imageIndex.value, 1);
-      images.value = cloneDeep(newList);
-    }
+    selectedImage.value =
+      !isNull(defaultSrc) && !isEmpty(defaultSrc) ? defaultSrc : defaultIcon;
   };
 
-  const onCrop = (file: Blob | string) => {
-    if (isSlide) {
-      images.value = [
-        ...images.value,
-        typeof file === "string" ? file : URL.createObjectURL(file)
-      ];
-      imageIndex.value = images.value.length - 1;
-      onChanged?.(
-        images.value.map((item) =>
-          typeof item === "string"
-            ? new Blob([item], { type: "image/png" })
-            : item
-        )
-      );
-    } else {
-      selectedImage.value =
-        typeof file === "string" ? file : URL.createObjectURL(file);
+  const onCrop = (blobRaw: Blob | string) => {
+    selectedImage.value =
+      typeof blobRaw === "string" ? blobRaw : URL.createObjectURL(blobRaw);
+    const blob =
+      blobRaw === "string"
+        ? new Blob([blobRaw], { type: "image/png" })
+        : (blobRaw as Blob);
+    const file = new File([blob], new Date().getTime().toString(), {
+      type: blob.type
+    });
+    selectedImage.value =
+      typeof file === "string" ? file : URL.createObjectURL(file);
 
-      onChanged?.(
-        typeof file === "string"
-          ? new Blob([file], { type: "image/png" })
-          : file
-      );
+    if (file.size <= maxSizeImage) {
+      onChanged?.(file);
+    } else {
+      fetchError({
+        message: formatMessage(
+          { id: "error.imageSize" },
+          { value: `${maxSizeImage / 1024}KB` }
+        )
+      });
     }
+
+    onChanged?.(file);
   };
 
   useEffect(() => {
@@ -113,21 +107,13 @@ const ImageUpload = ({
       }}
     >
       <Box width={152} height={152}>
-        {isSlide && images.value.length ? (
-          <ImageSlider
-            index={imageIndex.value}
-            afterChange={(index) => (imageIndex.value = index)}
-            images={images.value}
-          />
-        ) : (
-          <img
-            src={selectedImage.value}
-            alt="Uploaded Preview"
-            width="100%"
-            height="100%"
-            style={{ maxHeight: "160px" }}
-          />
-        )}
+        <img
+          src={selectedImage.value}
+          alt="Uploaded Preview"
+          width="100%"
+          height="100%"
+          style={{ maxHeight: "160px" }}
+        />
       </Box>
 
       <Button
@@ -152,7 +138,7 @@ const ImageUpload = ({
           onChange={handleImageChange}
         />
       </Button>
-      {((!isSlide && isRemove) || (isSlide && images.value.length > 0)) && (
+      {isRemove && (
         <Button
           sx={{
             mb: 2,
