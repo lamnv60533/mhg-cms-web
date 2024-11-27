@@ -14,6 +14,7 @@ export const useOrderHistoryList = ({
     loading,
     data: orderHistories,
     total: orderHistoriesCount,
+    handleSearch,
     page
   } = useCommonGetList<SaleOrderDataType, SaleOrderDataTypeInterface>({
     url: "/sale-orders",
@@ -54,6 +55,7 @@ export const useOrderHistoryList = ({
     orderHistories,
     orderHistoriesCount,
     page,
+    handleSearch,
     onPageChange
   };
 };

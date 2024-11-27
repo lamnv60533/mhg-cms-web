@@ -10,6 +10,40 @@ import { Hidden, Link } from "@mui/material";
 import { useState } from "react";
 import { useIntl } from "react-intl";
 import DetailModal from "./OrderHistoryDetail/DetailModal";
+import { useForm } from "react-hook-form";
+
+const orderTypeData = [
+  {
+    label: "Loại đơn hàng 1",
+    value: "type1",
+  },
+  {
+    label: "Loại đơn hàng 2",
+    value: "type2",
+  },
+];
+
+const orderStatusOption = [
+  {
+    label: "Đã hoàn thành",
+    value: "done",
+  },
+  {
+    label: "Chưa hoàn thành",
+    value: "undone",
+  },
+];
+
+const paymentStatusOption = [
+  {
+    label: "Đã thanh toán",
+    value: "paid",
+  },
+  {
+    label: "Chưa thanh toán",
+    value: "unpaid",
+  },
+];
 
 const OrderHistory = () => {
   const { messages } = useIntl();
@@ -21,6 +55,7 @@ const OrderHistory = () => {
     orderHistories,
     orderHistoriesCount,
     page,
+    handleSearch,
     onPageChange
   } = useOrderHistoryList({
     permittedRole: [
@@ -29,11 +64,24 @@ const OrderHistory = () => {
     ]
   });
 
-
   const handleViewDetail = (item: SaleOrderDataTypeInterface) => {
     setSelectedItem(item);
     setOpen(true);
   };
+
+  const methods = useForm({
+    defaultValues: {
+      dateFrom: null,
+      dateTo: null,
+      orderType: orderTypeData[0].value,
+      orderStatus: orderStatusOption[0].value,
+      paymentStatus: paymentStatusOption[0].value,
+    },
+  });
+
+  const handleFormSubmit = (data: any) => {
+  };
+
 
   return (
     <Container
@@ -46,6 +94,7 @@ const OrderHistory = () => {
         page={page.value}
         pageCount={orderHistoriesCount}
         handlePageChange={onPageChange}
+        onFilter={methods.handleSubmit(handleFormSubmit)}
         exportData={{
           name: `${messages["export.name.list"].toString()} ${messages["sidebar.orderHistory"].toString()}`,
           tableData: orderHistories.map((order) => ({
@@ -67,9 +116,8 @@ const OrderHistory = () => {
           })),
         }}
       >
-        <OrderHistoryHeader />
+        <OrderHistoryHeader control={methods.control}/>
       </HistoryHeader>
-
       <AppTableContainer>
         <CoreTable
           loading={loading}
