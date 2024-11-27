@@ -1251,5 +1251,7 @@
   "error.imageSize": "Kích thước hình ảnh không được vượt quá {value}",
   "banner.home": "Màn hình chính",
   "banner.training": "Màn hình đào tạo",
-  "notify.add.type": "Loại thông báo"
+  "notify.add.type": "Loại thông báo",
+  "survey.url.video": "Link URL Video",
+  "survey.url.thumbnail": "Link URL Thumbnail"
 }

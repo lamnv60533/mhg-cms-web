@@ -280,14 +280,14 @@ const FormContainer = (props) => {
                     <Box display="flex" justifyContent="space-between" gap={4}>
                       <SurveyInput
                         value={survey.videoUrl}
-                        placeholder="Link URL Video"
+                        placeholder="survey.url.video"
                         onChange={(
                           event: React.ChangeEvent<HTMLInputElement>
                         ) => handleChangeUrl(event, survey.id, "videoUrl")}
                       />
                       <SurveyInput
                         value={survey.thumbnailUrl}
-                        placeholder="Link URL Thumbnail"
+                        placeholder="survey.url.thumbnail"
                         onChange={(
                           event: React.ChangeEvent<HTMLInputElement>
                         ) => handleChangeUrl(event, survey.id, "thumbnailUrl")}
