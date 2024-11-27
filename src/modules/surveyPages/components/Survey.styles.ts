@@ -64,7 +64,21 @@ export const InputAnswer = styled(TextField)({
     borderBottom: "1px solid #9F9A9A",
     whiteSpace: "nowrap",
     overflow: "hidden",
-    textOverflow: "ellipsis"
+    textOverflow: "ellipsis",
+  }
+});
+
+export const InputLink = styled(TextField)({
+  maxHeight: "80px",
+  flex: 1,
+  input: {
+    padding: "25px 12px 8px",
+    backgroundColor: "#fff",
+    fontSize: "16px",
+    borderBottom: "1px solid #9F9A9A",
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
   }
 });
 

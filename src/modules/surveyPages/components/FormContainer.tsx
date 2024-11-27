@@ -12,6 +12,7 @@ import { HiOutlineDotsHorizontal } from "react-icons/hi";
 import DraggableAnswer from "./DraggableAnswer";
 import {
   FormContainerStyle,
+  InputLink,
   SurveyHead,
   SurveyList,
   SurveySelect,
@@ -21,7 +22,6 @@ import SurveyAnswer from "./SurveyAnswer";
 import SurveyCheckbox from "./SurveyCheckbox";
 import SurveyFooter from "./SurveyFooter";
 import SurveyImg from "./SurveyImg";
-import SurveyInput from "./SurveyInput";
 import SurveyOther from "./SurveyOther";
 import SurveyRadio from "./SurveyRadio";
 import SurveySingleImage from "./SurveySingleImage";
@@ -70,7 +70,8 @@ const FormContainer = (props) => {
     handleRequired,
     handleDeleteQuestion,
     handleCopyQuestion,
-    handleChangeUrl
+    handleChangeUrl,
+    handleShowUrl
   } = props;
 
   const moveItem = useCallback(
@@ -158,9 +159,9 @@ const FormContainer = (props) => {
         return (
           <SurveySingleImage
             valueAnswer={valueAnswer}
-            onAnswer={(e: SelectChangeEvent<string>) =>
-              console.log(e)
-            }
+            onAnswer={(file: Blob) => {
+              handleChangeAnswer(file as Blob, id, answerId);
+            }}
           />
         );
       default:
@@ -238,6 +239,32 @@ const FormContainer = (props) => {
                     ))}
                   </SurveySelect>
                 </SurveyHead>
+                {survey.showUrl && (
+                  <Box
+                    display="flex"
+                    justifyContent="space-between"
+                    flexDirection={"column"}
+                    gap={4}
+                    m={"10px 0 15px"}
+                  >
+                    <InputLink
+                      variant="filled"
+                      label="Link URL Video"
+                      value={survey.videoUrl}
+                      onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                        handleChangeUrl(event, survey.id, "videoUrl")
+                      }
+                    />
+                    <InputLink
+                      variant="filled"
+                      label="Link URL Thumbnail"
+                      value={survey.thumbnailUrl}
+                      onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                        handleChangeUrl(event, survey.id, "thumbnailUrl")
+                      }
+                    />
+                  </Box>
+                )}
                 {!snapshot.isDraggingOver ? (
                   <SurveyList>
                     {survey.answers.map((answer, index) => (
@@ -277,22 +304,6 @@ const FormContainer = (props) => {
                         onOther={() => handleUpdateOtherAnswer(survey.id)}
                       />
                     )}
-                    <Box display="flex" justifyContent="space-between" gap={4}>
-                      <SurveyInput
-                        value={survey.videoUrl}
-                        placeholder="survey.url.video"
-                        onChange={(
-                          event: React.ChangeEvent<HTMLInputElement>
-                        ) => handleChangeUrl(event, survey.id, "videoUrl")}
-                      />
-                      <SurveyInput
-                        value={survey.thumbnailUrl}
-                        placeholder="survey.url.thumbnail"
-                        onChange={(
-                          event: React.ChangeEvent<HTMLInputElement>
-                        ) => handleChangeUrl(event, survey.id, "thumbnailUrl")}
-                      />
-                    </Box>
                   </SurveyList>
                 ) : (
                   <Box
@@ -321,6 +332,9 @@ const FormContainer = (props) => {
                 onRequired={(value: boolean) =>
                   handleRequired({ id: survey.id, value })
                 }
+                onShowUrl={() => {
+                  handleShowUrl(survey.id);
+                }}
               />
             </FormContainerStyle>
           </Box>

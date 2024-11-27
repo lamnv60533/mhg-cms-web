@@ -1,12 +1,14 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { postDataApi } from "@crema/hooks/APIHooks";
 import { QuestionEnum } from "@csm/constants/AppEnums";
+import { BaseResponse } from "@csm/constants/AppInterfaces";
 import { SelectChangeEvent } from "@mui/material";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { v4 as uuidv4 } from "uuid";
-import { defaultSurveyInfo } from "../../utils/constant";
+import { defaultImg, defaultSurveyInfo } from "../../utils/constant";
+import { handleUploadImage } from "../../utils/helper";
 
 interface Survey {
   id?: string;
@@ -18,6 +20,8 @@ interface Survey {
   isNew?: boolean;
   videoUrl?: string;
   thumbnailUrl?: string;
+  imgFile?: Blob;
+  showUrl?: boolean;
 }
 
 const answerTemplate = "";
@@ -30,7 +34,9 @@ const surveyTemplate: Omit<Survey, "id"> = {
   answers: [answerTemplate],
   isNew: true,
   videoUrl: "",
-  thumbnailUrl: ""
+  thumbnailUrl: "",
+  imgFile: null,
+  showUrl: false
 };
 
 const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
@@ -56,7 +62,9 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
     isRequired: question.required,
     isOther: question.answers.includes("khác"),
     videoUrl: question?.video_url,
-    thumbnailUrl: question?.video_thumnail_url
+    thumbnailUrl: question?.video_thumnail_url,
+    imgFile: null,
+    showUrl: question?.video_url || question?.video_thumnail_url || false
   }));
 
   const [surveyData, setSurveyData] = useState<Survey[]>(
@@ -75,16 +83,33 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
 
   const handleChangeType = (event: SelectChangeEvent<string>, id: string) => {
     const { value } = event.target;
-    const noChoice =
-      value === QuestionEnum["SHORT_ANSWER"] ||
-      value === QuestionEnum["GET_PICTURE"];
+
+    const isNoChoiceType = (type: string) => {
+      return [
+        QuestionEnum["GET_PICTURE"],
+        QuestionEnum["SHORT_ANSWER"],
+        QuestionEnum["SINGLE_CHOICE_IMAGE"]
+      ].includes(type as QuestionEnum);
+    };
+
+    const getDefaultAnswer = (type: string) => {
+      switch (type) {
+        case QuestionEnum["GET_PICTURE"]:
+          return "1";
+        case QuestionEnum["SINGLE_CHOICE_IMAGE"]:
+          return "";
+        default:
+          return "";
+      }
+    };
+
+    const noChoice = isNoChoiceType(value);
+
     updateSurvey(id, (survey) => ({
       ...survey,
       type: value as string,
       isOther: noChoice ? false : survey.isOther,
-      answers: noChoice
-        ? [QuestionEnum["GET_PICTURE"] ? "1" : ""]
-        : [...survey.answers]
+      answers: noChoice ? [getDefaultAnswer(value)] : [...survey.answers]
     }));
   };
 
@@ -145,10 +170,18 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
   };
 
   const handleChangeAnswer = (
-    event: React.ChangeEvent<HTMLInputElement>,
+    event: React.ChangeEvent<HTMLInputElement> | Blob,
     id: string,
     answerId: number
   ) => {
+    if (event instanceof Blob) {
+      updateSurvey(id, (survey) => ({
+        ...survey,
+        imgFile: event,
+        answers: [URL.createObjectURL(event)]
+      }));
+      return;
+    }
     const { value } = event.target;
     updateSurvey(id, (survey) => ({
       ...survey,
@@ -164,6 +197,13 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       answers: survey.answers.filter((_, index) => index !== answerId)
     }));
   };
+
+  const handleShowUrl = (id: string) => {
+    updateSurvey(id, (survey) => ({
+      ...survey,
+      showUrl: !survey.showUrl
+    }));
+  }
 
   const handleChangeUrl = (
     event: React.ChangeEvent<HTMLInputElement>,
@@ -189,8 +229,25 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
     }
   };
 
+  const uploadImage = async (file) => {
+    const imageResponse = (await handleUploadImage(
+      file,
+      infoViewActionsContext
+    )) as BaseResponse<{
+      url: string;
+    }>;
+    return imageResponse.data ? [imageResponse.data.url] : [defaultImg];
+  };
+
   const handleSubmit = async (data) => {
-    const formatSurvey = (survey) => {
+    const formatSurvey = async (survey) => {
+      if (survey.type === QuestionEnum["SINGLE_CHOICE_IMAGE"]) {
+        if (!survey.imgFile) {
+          survey.answers = [defaultImg];
+        } else {
+          survey.answers = await uploadImage(survey.imgFile);
+        }
+      }
       const answers = survey.answers.map((answer) => answer.toString());
       if (survey.isOther) {
         answers.push("khác");
@@ -203,10 +260,11 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
         required: survey.isRequired,
         correct_answers: [""],
         point: 0,
-        video_url: survey?.videoUrl || "",
-        video_thumnail_url: survey?.thumbnailUrl || ""
+        video_url: survey.showUrl ? survey?.videoUrl : "",
+        video_thumnail_url: survey.showUrl ? survey?.thumbnailUrl : ""
       };
     };
+    const formattedQuestions = await Promise.all(surveyData.map(formatSurvey));
 
     const totalData = {
       id: isEdit ? valueSurveys.id : undefined,
@@ -215,9 +273,8 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       note: data.note,
       status: data.status,
       kind_survey: { id: data.typeSurvey },
-      questionIds: surveyData.map(formatSurvey)
+      questionIds: formattedQuestions
     };
-
     await postDataApi("surveys", infoViewActionsContext, totalData);
     navigate("/survey-info");
   };
@@ -238,7 +295,8 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
     handleRequired,
     handleDeleteQuestion,
     handleCopyQuestion,
-    handleChangeUrl
+    handleChangeUrl,
+    handleShowUrl
   };
 };
 

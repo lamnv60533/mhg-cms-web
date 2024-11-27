@@ -62,7 +62,8 @@ const SurveyForm = ({ isEdit, permittedRole }: SurveyFormProps) => {
     handleRequired,
     handleDeleteQuestion,
     handleCopyQuestion,
-    handleChangeUrl
+    handleChangeUrl,
+    handleShowUrl
   } = useSurvey({ valueSurveys: defaultValues, isEdit });
 
   return (
@@ -186,6 +187,7 @@ const SurveyForm = ({ isEdit, permittedRole }: SurveyFormProps) => {
         handleDeleteQuestion={handleDeleteQuestion}
         handleCopyQuestion={handleCopyQuestion}
         handleChangeUrl={handleChangeUrl}
+        handleShowUrl={handleShowUrl}
       />
     </Box>
   );
