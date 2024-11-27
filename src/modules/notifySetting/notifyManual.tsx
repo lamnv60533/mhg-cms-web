@@ -1,6 +1,9 @@
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
-import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
+import {
+  RoutePermittedRoleWrite,
+  RoutePermittedRoleDelete
+} from "@crema/constants/AppEnums";
 import { useNotifyManual } from "@crema/hooks/notifySetting/useNotifyManual.ts";
 import AdminHeader from "@csm/components/AdminHeader";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
@@ -53,6 +56,8 @@ const NotifyManual = () => {
           tableData={notifications}
           isOrderAction
           permittedRole={[RoutePermittedRoleWrite.NotificationMaster]}
+          permittedDeleteRole={RoutePermittedRoleDelete.NotificationMaster}
+          showRemove
           handleEdit={(_, index) => {
             navigate(ADD_NOTIFICATION_MANUAL, {
               state: { item: rawData[index] }

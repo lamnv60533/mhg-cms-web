@@ -184,6 +184,40 @@ export enum RoutePermittedRoleExport {
   RankingClassify = "ranking-export"
 }
 
+export enum RoutePermittedRoleDelete {
+  Campaign = "campaigns-delete",
+  Bank = "banks-delete",
+  AddressBook = "address-book-delete",
+  GiftRedemption = "gift-redemption-delete",
+  Category = "category-delete",
+  Customer = "customer-delete",
+  Image = "image-delete",
+  KindSurvey = "kind-survey-delete",
+  MasterUser = "master-user-delete",
+  NotificationMaster = "notification-master-delete",
+  NotificationUserConfig = "notification-user-config-delete",
+  Permission = "permission-delete",
+  Points = "points-delete",
+  PointsHistories = "points-histories-delete",
+  PointsMaster = "points-master-delete",
+  Products = "products-delete",
+  Questions = "questions-delete",
+  RankingMaster = "ranking-master-delete",
+  Role = "role-delete",
+  RoleGroup = "role-group-delete",
+  SaleOrders = "sale-orders-delete",
+  SaleOrderProductMappings = "sale-order-product-mappings-delete",
+  SubCategory = "sub-category-delete",
+  Surveys = "surveys-delete",
+  Tenant = "tenant-delete",
+  Training = "training-delete",
+  Unit = "unit-delete",
+  Users = "users-delete",
+  Banner = "banner-delete",
+  RankingClassify = "ranking-delete"
+}
+
+
 export enum TrainingType {
   ONLINE = "online"
 }

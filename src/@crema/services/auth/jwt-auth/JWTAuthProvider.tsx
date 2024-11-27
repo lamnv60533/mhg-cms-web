@@ -3,7 +3,6 @@ import useInitMasterData from "@crema/hooks/useInit";
 import apiConfig, { setAuthToken } from "@crema/services/axios/ApiConfig";
 import { AuthUserType } from "@crema/types/models/AuthUser";
 import { UserDataType } from "@csm/types/UserApp";
-import { string } from "prop-types";
 import React, {
   createContext,
   ReactNode,
@@ -59,13 +58,13 @@ const JWTAuthContext = createContext<JWTAuthContextProps>({
   isLoading: true
 });
 const JWTAuthActionsContext = createContext<JWTAuthActionsProps>({
-  signUpUser: () => { },
-  signInUser: () => { },
-  logout: () => { },
-  updateUserInfo: () => { },
-  resetPassword: () => { },
-  getEmailOTP: () => { },
-  verifyOTP: () => { }
+  signUpUser: () => {},
+  signInUser: () => {},
+  logout: () => {},
+  updateUserInfo: () => {},
+  resetPassword: () => {},
+  getEmailOTP: () => {},
+  verifyOTP: () => {}
 });
 
 export const useJWTAuth = () => useContext(JWTAuthContext);
@@ -90,7 +89,6 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
 
   const infoViewActionsContext = useInfoViewActionsContext();
 
-
   const setUserInfo = useCallback(
     (userInfo: UserDataType, accessToken: string) => {
       const listRole = (
@@ -109,6 +107,9 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         }
         if (role.permission.export) {
           listRoleExport.push(`${role.path}-export`);
+        }
+        if (role.permission.delete) {
+          listRoleExport.push(`${role.path}-delete`);
         }
       });
       const roles = new Set(
@@ -200,13 +201,17 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         isLoading: false
       });
 
-      if (error.response?.data?.message === "please change your password" && error.response?.data?.statusCode === 400) {
+      if (
+        error.response?.data?.message === "please change your password" &&
+        error.response?.data?.statusCode === 400
+      ) {
         infoViewActionsContext.showInfo({
           message: "Bạn cần thay đổi mật khẩu do lần đầu tiên đăng nhập"
-        })
-        navigate("/reset-password", { state: { isFirstLoginResetPassword: true, email: email } })
-      }
-      else {
+        });
+        navigate("/reset-password", {
+          state: { isFirstLoginResetPassword: true, email: email }
+        });
+      } else {
         infoViewActionsContext.fetchError({
           message: "Đăng nhập thất bại"
         });
@@ -218,13 +223,13 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     email,
     newPassword,
     oldPassword,
-    token,
+    token
   }: ResetPasswordProps) => {
     infoViewActionsContext.fetchStart();
     try {
       const payload: any = {
         username: email,
-        new_password: newPassword,
+        new_password: newPassword
       };
       if (token) {
         payload.token = token;
@@ -232,23 +237,27 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         payload.old_assword = oldPassword;
       }
       await apiConfig.put("users/password", payload);
-      infoViewActionsContext.showMessage({ message: "Bạn đã đổi mật khẩu thành công" });
+      infoViewActionsContext.showMessage({
+        message: "Bạn đã đổi mật khẩu thành công"
+      });
       navigate("/signin");
-    }
-    catch (error) {
-      if (error.response?.data?.message === "The username or password is incorrect" && error.response?.data?.statusCode === 400) {
+    } catch (error) {
+      if (
+        error.response?.data?.message ===
+          "The username or password is incorrect" &&
+        error.response?.data?.statusCode === 400
+      ) {
         infoViewActionsContext.fetchError({
           message: "Mật khẩu không khớp"
-        })
-      }
-      else {
+        });
+      } else {
         infoViewActionsContext.fetchError({
           message: "Đã có lỗi xảy ra, vui lòng thử lại sau"
         });
         navigate("/signin");
       }
     }
-  }
+  };
 
   const getEmailOTP = async (email: string) => {
     infoViewActionsContext.fetchStart();
@@ -256,27 +265,32 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       await apiConfig.post("/users/otp", { search: email });
       infoViewActionsContext.showMessage({ message: "Gửi email thành công" });
       navigate("/verify-email", { state: { email: email } });
-    }
-    catch (error) {
+    } catch (error) {
       infoViewActionsContext.fetchError({
         message: "Đã có lỗi xảy ra, vui lòng thử lại sau"
       });
     }
-  }
+  };
 
   const verifyOTP = async ({ email, otp }: OTPVerifyProps) => {
     infoViewActionsContext.fetchStart();
     try {
-      const res = await apiConfig.post("/users/verify-otp", { search: email, otp: otp });
-      infoViewActionsContext.showMessage({ message: "Xác minh email thành công" });
-      navigate("/reset-password", { state: { email: email, token: res.data.data.resetToken } })
-    }
-    catch (error) {
+      const res = await apiConfig.post("/users/verify-otp", {
+        search: email,
+        otp: otp
+      });
+      infoViewActionsContext.showMessage({
+        message: "Xác minh email thành công"
+      });
+      navigate("/reset-password", {
+        state: { email: email, token: res.data.data.resetToken }
+      });
+    } catch (error) {
       infoViewActionsContext.fetchError({
         message: "Mã OTP không hợp lệ, vui lòng thử lại."
       });
     }
-  }
+  };
 
   const signUpUser = async ({
     name,
