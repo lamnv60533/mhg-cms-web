@@ -34,6 +34,9 @@ const NotifyManualAdd = () => {
     districts,
     wards,
     imageFile,
+    campaignData,
+    notificationType,
+    typeId,
     handleBack,
     onSubmit
   } = useNotifyManualAdd();
@@ -119,6 +122,7 @@ const NotifyManualAdd = () => {
                   <Controller
                     name="destination_url"
                     control={methods.control}
+                    disabled={!!typeId}
                     render={({ field, fieldState }) => (
                       <UIInput
                         field={field}
@@ -134,35 +138,61 @@ const NotifyManualAdd = () => {
                     render={({ field, fieldState }) => (
                       <UISelect
                         {...field}
+                        onChange={(event) => {
+                          methods.setValue("destination_url", "");
+                          methods.setValue("typeId", "");
+                          field.onChange(event.target.value);
+                        }}
                         fieldState={fieldState}
                         isAsterisk={true}
                         boxProps={{ overflow: "initial" }}
                         options={[
                           {
-                            value: NotificationType.all,
-                            label: "All"
+                            value: NotificationType.OrderCreatedEvent,
+                            label: "OrderCreatedEvent"
                           },
                           {
-                            value: NotificationType.promotion,
-                            label: "Promotion"
+                            value: NotificationType.SystemEvent,
+                            label: "SystemEvent"
                           },
                           {
-                            value: NotificationType.training,
-                            label: "Training"
+                            value: NotificationType.CampaignEvent,
+                            label: "CampaignEvent"
                           },
                           {
-                            value: NotificationType.survey,
-                            label: "Survey"
+                            value: NotificationType.TrainingEvent,
+                            label: "TrainingEvent"
                           },
                           {
-                            value: NotificationType.system,
-                            label: "System"
+                            value: NotificationType.MarketingEvent,
+                            label: "MarketingEvent"
                           }
                         ]}
                         label={`${messages["notify.add.type"].toString()}`}
                       />
                     )}
                   />
+                  {notificationType === NotificationType.TrainingEvent && (
+                    <Controller
+                      name="typeId"
+                      control={methods.control}
+                      render={({ field, fieldState }) => (
+                        <UISelect
+                          {...field}
+                          fieldState={fieldState}
+                          boxProps={{
+                            overflow: "initial",
+                            marginTop: "5px !important"
+                          }}
+                          options={campaignData.value.map((item) => ({
+                            value: item?.id,
+                            label: item?.name
+                          }))}
+                          label=""
+                        />
+                      )}
+                    />
+                  )}
                   <Controller
                     name="location.province"
                     control={methods.control}
@@ -446,10 +476,9 @@ const NotifyManualAdd = () => {
                                     {...field}
                                     minutesStep={15}
                                     slotProps={{
-                                        field: {
-                                            readOnly: true
-
-                                        }
+                                      field: {
+                                        readOnly: true
+                                      }
                                     }}
                                     sx={{
                                       minWidth: "140px",

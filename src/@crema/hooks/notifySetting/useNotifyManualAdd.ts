@@ -6,7 +6,12 @@ import dayjs from "dayjs";
 import { useEffect } from "react";
 import { useSignal } from "@preact/signals-react";
 import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
-import { BaseResponse } from "@csm/constants/AppInterfaces.ts";
+import {
+  BaseResponse,
+  TrainingItem,
+  BaseListResponse,
+  CampaignItem
+} from "@csm/constants/AppInterfaces.ts";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
 import { ProvinceType, NotifyDataType } from "@csm/types/UserApp.ts";
 import { useDebounce } from "@crema/hooks/useDebounce.ts";
@@ -43,7 +48,8 @@ export const useNotifyManualAdd = () => {
       status: item?.status ?? Status.active,
       imageIcon: item?.data ?? mahaiIcon,
       destination_url: item?.destination_url ?? "",
-      type: item?.type ?? NotificationType.all,
+      type: item?.type ?? NotificationType.OrderCreatedEvent,
+      typeId: "",
       is_start_now: item?.is_start_now ?? false,
       scheduleSendNotify: item?.start_date?.map((item) => ({
         start_date: dayjs(item).toJSON(),
@@ -51,7 +57,7 @@ export const useNotifyManualAdd = () => {
       })) ?? [
         {
           start_date: dayjs(new Date()).toJSON(),
-          start_time: null
+          start_time: dayjs(new Date()).startOf("hour")
         }
       ]
     }
@@ -68,7 +74,11 @@ export const useNotifyManualAdd = () => {
   const provinces = useSignal<ProvinceType[]>([]);
   const districts = useSignal<ProvinceType[]>([]);
   const wards = useSignal<ProvinceType[]>([]);
+  const campaignData = useSignal<TrainingItem[]>();
   const imageFile = useSignal<Blob>();
+  const typeId = methods.watch("typeId");
+  const notificationType = methods.watch("type");
+  const destinationUrl = methods.watch("destination_url");
 
   const getProvince = async () => {
     const province = await getDataApi<BaseResponse<ProvinceType[]>>(
@@ -120,7 +130,7 @@ export const useNotifyManualAdd = () => {
       content: data.content,
       status: data.status,
       createdAt: dayjs().toJSON(),
-      destination_url: data.destination_url
+      destination_url: destinationUrl
     });
     navigate(NOTIFICATION_MANUAL);
   };
@@ -173,6 +183,21 @@ export const useNotifyManualAdd = () => {
     });
   };
 
+  const getTrainingASurvey = async () => {
+    const res = await getDataApi<BaseListResponse<CampaignItem>>(
+      "/campaigns",
+      infoViewActionsContext
+    );
+    campaignData.value = res.data.items.map((item) => item.training);
+  };
+
+  useEffect(() => {
+    methods.setValue(
+      "destination_url",
+      typeId ? `/training?training_id=${typeId}}` : ""
+    );
+  }, [typeId]);
+
   useEffect(() => {
     if (selectedProvinces.length) {
       getDistrict();
@@ -189,6 +214,7 @@ export const useNotifyManualAdd = () => {
 
   useEffect(() => {
     getProvince();
+    getTrainingASurvey();
   }, []);
 
   return {
@@ -197,6 +223,9 @@ export const useNotifyManualAdd = () => {
     districts,
     wards,
     imageFile,
+    campaignData,
+    notificationType,
+    typeId,
     handleBack,
     onSubmit
   };

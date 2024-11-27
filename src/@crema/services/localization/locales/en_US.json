@@ -1235,6 +1235,7 @@
   "banner.home": "Home",
   "banner.training": "Training",
   "notify.add.type": "Notification Type",
-  "notify.add.sendNow": "Send now"
+  "notify.add.sendNow": "Send now",
+  "common.notifications": "Notifications"
 
 }

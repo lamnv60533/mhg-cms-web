@@ -135,9 +135,9 @@ export const TagTraining = [
 ];
 
 export enum NotificationType {
-  all = "all",
-  promotion = "promotion",
-  training = "training",
-  survey = "survey",
-  system = "system"
+  OrderCreatedEvent = "OrderCreatedEvent",
+  SystemEvent = "SystemEvent",
+  CampaignEvent = "CampaignEvent",
+  TrainingEvent = "TrainingEvent",
+  MarketingEvent = "MarketingEvent"
 }
