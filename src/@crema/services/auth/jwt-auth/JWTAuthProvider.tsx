@@ -201,7 +201,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       });
 
       if (error.response?.data?.message === "please change your password" && error.response?.data?.statusCode === 400) {
-        infoViewActionsContext.fetchError({
+        infoViewActionsContext.showInfo({
           message: "Bạn cần thay đổi mật khẩu do lần đầu tiên đăng nhập"
         })
         navigate("/reset-password", { state: { isFirstLoginResetPassword: true, email: email } })
