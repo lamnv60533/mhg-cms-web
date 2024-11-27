@@ -838,6 +838,7 @@
   "settings.bank.bank": "Ngân hàng",
   "settings.bank.accountNumber": "Số tài khoản",
   "settings.bank.accountName": "Tên chủ tài khoản",
+  "settings.bank.bin": "Mã BIN ngân hàng",
   "settings.bank.status": "Trạng thái",
   "settings.bank.note": "Ghi chú",
   "settings.bank.createNew": "Thêm tài khoản ngân hàng",

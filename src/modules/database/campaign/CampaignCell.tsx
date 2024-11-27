@@ -77,7 +77,13 @@ const CampaignCell = ({
           ></Box>
         )}
         <Box display="flex" flexDirection="column" px={5}>
-          <Typography fontSize={20} fontWeight={600}>
+          <Typography
+            fontSize={20}
+            textOverflow="ellipsis"
+            whiteSpace="nowrap"
+            overflow="hidden"
+            fontWeight={600}
+          >
             {item.name}
           </Typography>
           <Typography paddingY={2} minHeight={"61px"} fontSize={15}>
