@@ -32,7 +32,7 @@ const DraggableAnswer = ({ answer, index, moveAnswer, renderQuestion }) => {
       sx={{
         position: 'relative',
         opacity: isDragging ? 0.5 : 1,
-        '& img': {
+        '& .drag-icon': {
           display: 'none',
           position: 'absolute',
           left: '-30px',
@@ -40,7 +40,7 @@ const DraggableAnswer = ({ answer, index, moveAnswer, renderQuestion }) => {
           transform: 'translateY(-100%) rotate(90deg)',
           cursor: 'grab',
         },
-        '&:hover img': {
+        '&:hover .drag-icon': {
           display: 'inline-block',
         },
         '&::before': {
@@ -55,6 +55,7 @@ const DraggableAnswer = ({ answer, index, moveAnswer, renderQuestion }) => {
       }}
     >
         <img
+          className="drag-icon"
           ref={ref}
           src={DragIcon}
           alt="Drag Icon"
