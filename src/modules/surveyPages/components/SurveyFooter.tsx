@@ -1,15 +1,16 @@
 import AddIcon from "@mui/icons-material/Add";
+import AddLinkIcon from "@mui/icons-material/AddLink";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import { Box, FormControlLabel, FormGroup, Switch } from "@mui/material";
 import { useIntl } from "react-intl";
-
 interface SurveyFooterProps {
   onDelete: () => void;
   onCopy: () => void;
   onAddQuestion: () => void;
   onRequired: (value: boolean) => void;
   isRequired: boolean;
+  onShowUrl: () => void;
 }
 
 const SurveyFooter = ({
@@ -17,7 +18,8 @@ const SurveyFooter = ({
   onDelete,
   onCopy,
   onAddQuestion,
-  onRequired
+  onRequired,
+  onShowUrl
 }: SurveyFooterProps) => {
   const { messages } = useIntl();
   return (
@@ -39,6 +41,10 @@ const SurveyFooter = ({
           borderRight: "1px solid #e0e0e0"
         }}
       >
+        <AddLinkIcon
+          onClick={onShowUrl}
+          sx={{ fontSize: "24px", color: "#9F9A9A", cursor: "pointer" }}
+        />
         <AddIcon
           onClick={onAddQuestion}
           sx={{ fontSize: "24px", color: "#9F9A9A", cursor: "pointer" }}

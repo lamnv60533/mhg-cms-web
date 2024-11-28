@@ -946,6 +946,7 @@
   "training.trainingTarget": "Training Target",
   "training.trainingObject": "Training Object",
   "training.trainingContent": "Training Content",
+  "campaign.campaignSurveyContent": "Discribe the content of the survey",
   "common.subCategory": "Sub Category",
   "common.addNew": "Add New",
   "superAdmin.user.create": "Create",

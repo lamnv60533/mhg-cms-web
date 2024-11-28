@@ -12,6 +12,7 @@ import { HiOutlineDotsHorizontal } from "react-icons/hi";
 import DraggableAnswer from "./DraggableAnswer";
 import {
   FormContainerStyle,
+  InputLink,
   SurveyHead,
   SurveyList,
   SurveySelect,
@@ -23,10 +24,12 @@ import SurveyFooter from "./SurveyFooter";
 import SurveyImg from "./SurveyImg";
 import SurveyOther from "./SurveyOther";
 import SurveyRadio from "./SurveyRadio";
+import SurveySingleImage from "./SurveySingleImage";
 import AnswerIcon from "/src/assets/icon/answer_icon.svg";
 import CameraIcon from "/src/assets/icon/camera_icon.svg";
 import CheckBoxIcon from "/src/assets/icon/checkbox_icon.svg";
 import DragIcon from "/src/assets/icon/drag.svg";
+import PictureIcon from "/src/assets/icon/image.svg";
 import RadioIcon from "/src/assets/icon/radio_icon.svg";
 
 const optionSelect = [
@@ -45,7 +48,12 @@ const optionSelect = [
     label: "Trả lời ngắn",
     icon: AnswerIcon
   },
-  { value: QuestionEnum["GET_PICTURE"], label: "Chụp hình", icon: CameraIcon }
+  { value: QuestionEnum["GET_PICTURE"], label: "Chụp hình", icon: CameraIcon },
+  {
+    value: QuestionEnum["SINGLE_CHOICE_IMAGE"],
+    label: "Lựa chọn hình ảnh",
+    icon: PictureIcon
+  }
 ];
 
 const FormContainer = (props) => {
@@ -61,7 +69,9 @@ const FormContainer = (props) => {
     handleDeleteAnswer,
     handleRequired,
     handleDeleteQuestion,
-    handleCopyQuestion
+    handleCopyQuestion,
+    handleChangeUrl,
+    handleShowUrl
   } = props;
 
   const moveItem = useCallback(
@@ -145,6 +155,19 @@ const FormContainer = (props) => {
             }
           />
         );
+      case QuestionEnum["SINGLE_CHOICE_IMAGE"]:
+        return (
+          <SurveySingleImage
+            isCrop
+            valueAnswer={valueAnswer}
+            onDelete={() =>
+              isOther
+                ? handleUpdateOtherAnswer(id, false)
+                : handleDeleteAnswer(id, answerId)
+            }
+            onAnswer={(file: Blob) => handleChangeAnswer(file, id, answerId)}
+          />
+        );
       default:
         return null;
     }
@@ -220,6 +243,32 @@ const FormContainer = (props) => {
                     ))}
                   </SurveySelect>
                 </SurveyHead>
+                {survey.showUrl && (
+                  <Box
+                    display="flex"
+                    justifyContent="space-between"
+                    flexDirection={"column"}
+                    gap={4}
+                    m={"10px 0 15px"}
+                  >
+                    <InputLink
+                      variant="filled"
+                      label="Link URL Video"
+                      value={survey.videoUrl}
+                      onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                        handleChangeUrl(event, survey.id, "videoUrl")
+                      }
+                    />
+                    <InputLink
+                      variant="filled"
+                      label="Link URL Thumbnail"
+                      value={survey.thumbnailUrl}
+                      onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                        handleChangeUrl(event, survey.id, "thumbnailUrl")
+                      }
+                    />
+                  </Box>
+                )}
                 {!snapshot.isDraggingOver ? (
                   <SurveyList>
                     {survey.answers.map((answer, index) => (
@@ -250,11 +299,17 @@ const FormContainer = (props) => {
                         })}
                       </Box>
                     )}
-                    {(survey.type === QuestionEnum["MULTIPLE_CHOICE"] ||
-                      survey.type === QuestionEnum["SINGLE_CHOICE"]) && (
+                    {[
+                      QuestionEnum["SINGLE_CHOICE"],
+                      QuestionEnum["MULTIPLE_CHOICE"],
+                      QuestionEnum["SINGLE_CHOICE_IMAGE"]
+                    ].includes(survey.type as QuestionEnum) && (
                       <SurveyOther
                         type={survey.type}
-                        isOther={survey?.isOther}
+                        isOther={
+                          survey.type === QuestionEnum["SINGLE_CHOICE_IMAGE"] ||
+                          survey?.isOther
+                        }
                         onClick={() => handleAddAnswer(survey.id)}
                         onOther={() => handleUpdateOtherAnswer(survey.id)}
                       />
@@ -287,6 +342,9 @@ const FormContainer = (props) => {
                 onRequired={(value: boolean) =>
                   handleRequired({ id: survey.id, value })
                 }
+                onShowUrl={() => {
+                  handleShowUrl(survey.id);
+                }}
               />
             </FormContainerStyle>
           </Box>

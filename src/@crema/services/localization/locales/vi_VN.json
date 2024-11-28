@@ -600,9 +600,9 @@
   "message.labelUpdatedTo": "Đã cập nhật nhãn thành công!",
   "common.searchHere": "Tìm kiếm ở đây",
   "common.info.notifications": "Đây là thông báo thông tin",
-  "common.error.notifications": "Đây là thông báo lỗi",
-  "common.warning.notifications": "Đây là thông báo cảnh báo",
-  "common.success.notifications": "Đây là thông báo thành công",
+  "common.error.notifications": "Thông báo lỗi",
+  "common.warning.notifications": "Cảnh báo",
+  "common.success.notifications": "Thông báo thành công",
   "scrumBoard.boardEdited": "Đã chỉnh sửa bảng thành công!",
   "scrumBoard.boardAdded": "Đã thêm bảng thành công!",
   "scrumBoard.listAdded": "Đã thêm danh sách thành công!",
@@ -914,6 +914,7 @@
   "training.trainingTarget": "Mục tiêu đào tạo",
   "training.trainingObject": "Đối tượng đào tạo",
   "training.trainingContent": "Nội dung đào tạo",
+  "campaign.campaignSurveyContent": "Mô tả khảo sát",
   "training.tag": "Nhãn",
   "common.subCategory": "Thương hiệu",
   "common.addNew": "Tạo mới",
@@ -1257,5 +1258,7 @@
   "banner.training": "Màn hình đào tạo",
   "notify.add.type": "Loại thông báo",
   "notify.add.sendNow": "Gửi ngay lập tức",
-  "common.notifications": "Thông báo"
+  "common.notifications": "Thông báo",
+  "survey.url.video": "Link URL Video",
+  "survey.url.thumbnail": "Link URL Thumbnail"
 }
