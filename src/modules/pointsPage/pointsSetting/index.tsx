@@ -3,7 +3,10 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
-import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
+import {
+  RoutePermittedRoleWrite,
+  RoutePermittedRoleDelete
+} from "@crema/constants/AppEnums";
 import { getFormattedDate } from "@crema/helpers/DateHelper";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
 import { subCategories } from "@crema/hooks/useInit";
@@ -38,7 +41,7 @@ const PointsSetting = () => {
         present: item?.descriptions || "",
         dateFrom: item?.start_date || "",
         dateTo: item?.end_date || "",
-        subIndustry: item?.subCategoryId || "",
+        subIndustry: item?.sub_category?.[0]?.id || "",
         money: parseFloat(item?.price).formatWithCommas() || "",
         point: parseFloat(item?.point_amount).formatWithCommas() || "",
         status: item?.status || Status.active,
@@ -77,6 +80,8 @@ const PointsSetting = () => {
           <CoreTable
             loading={loading}
             permittedRole={RoutePermittedRoleWrite.PointsMaster}
+            permittedDeleteRole={RoutePermittedRoleDelete.PointsMaster}
+            showRemove
             tableName="points"
             tableData={Array.isArray(pointsData) ? pointsData : []}
             isOrderAction

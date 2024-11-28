@@ -644,8 +644,10 @@
   "message.contactUpdated": "Contact updated successfully!",
   "message.labelUpdatedTo": "Label Updated successfully!",
   "common.searchHere": "Search here",
-  "common.notifications": "Notifications",
-  "common.fail.notifications": "Fail Notifications",
+  "common.info.notifications": "This is an informational alerts.",
+  "common.error.notifications": "This is an error alerts.",
+  "common.warning.notifications": "This is a warning alerts.",
+  "common.success.notifications": "This is a success alerts.",
   "scrumBoard.boardEdited": "Board Edited Successfully!",
   "scrumBoard.boardAdded": "Board Added Successfully!",
   "scrumBoard.listAdded": "List Added Successfully!",
@@ -1231,5 +1233,4 @@
   "banner.home": "Home",
   "banner.training": "Training",
   "notify.add.type": "Notification Type"
-
 }

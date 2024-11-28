@@ -9,7 +9,7 @@ import {
 
 const AppInfoView = () => {
   // Only for Context APIs
-  const { error, loading, message } = useInfoViewContext();
+  const { error, loading, message, info, warning } = useInfoViewContext();
 
   const { clearInfoView } = useInfoViewActionsContext();
 
@@ -19,6 +19,28 @@ const AppInfoView = () => {
         variant="success"
         title={message.title?.toString()}
         message={message.message?.toString()}
+        clearInfoView={clearInfoView}
+      />
+    );
+  };
+
+  const showInfo = () => {
+    return (
+      <AppMessageView
+        variant="info"
+        title={info.title?.toString()}
+        message={info.message?.toString()}
+        clearInfoView={clearInfoView}
+      />
+    );
+  };
+
+  const showWarning = () => {
+    return (
+      <AppMessageView
+        variant="warning"
+        title={warning.title?.toString()}
+        message={warning.message?.toString()}
         clearInfoView={clearInfoView}
       />
     );
@@ -38,6 +60,8 @@ const AppInfoView = () => {
     <>
       {loading && <AppLoader />}
       {message && showMessage()}
+      {info && showInfo()}
+      {warning && showWarning()}
       {error && showError()}
     </>
   );
