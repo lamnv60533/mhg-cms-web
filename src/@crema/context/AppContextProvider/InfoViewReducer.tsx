@@ -5,6 +5,8 @@ export const InFoViewActions = {
   FETCH_SUCCESS: "FETCH_SUCCESS",
   SET_MESSAGE: "SET_MESSAGE",
   SET_ERROR: "SET_ERROR",
+  SET_INFO: "SET_INFO",
+  SET_WARNING: "SET_WARNING",
   CLEAR_INFOVIEW: "CLEAR_INFOVIEW",
 } as const;
 
@@ -18,10 +20,18 @@ export function contextReducer(state: InfoViewData, action: any) {
           title: "",
           message: "",
         },
+        info: {
+          title: "",
+          message: "",
+        },
         error: {
           title: "",
           message: "",
         },
+        warning: {
+          title: "",
+          message: "",
+        }
       };
     }
     case InFoViewActions.FETCH_SUCCESS: {
@@ -36,6 +46,14 @@ export function contextReducer(state: InfoViewData, action: any) {
           title: "",
           message: "",
         },
+        info: {
+          title: "",
+          message: "",
+        },
+        warning: {
+          title: "",
+          message: "",
+        }
       };
     }
     case InFoViewActions.SET_MESSAGE: {
@@ -47,6 +65,52 @@ export function contextReducer(state: InfoViewData, action: any) {
           title: "",
           message: "",
         },
+        info: {
+          title: "",
+          message: "",
+        },
+        warning: {
+          title: "",
+          message: "",
+        }
+      };
+    }
+    case InFoViewActions.SET_INFO: {
+      return {
+        ...state,
+        loading: false,
+        info: action.payload,
+        message: {
+          title: "",
+          message: "",
+        },
+        error: {
+          title: "",
+          message: "",
+        },
+        warning: {
+          title: "",
+          message: "",
+        }
+      };
+    }
+    case InFoViewActions.SET_WARNING: {
+      return {
+        ...state,
+        loading: false,
+        warning: action.payload,
+        message: {
+          title: "",
+          message: "",
+        },
+        error: {
+          title: "",
+          message: "",
+        },
+        info: {
+          title: "",
+          message: "",
+        }
       };
     }
     case InFoViewActions.SET_ERROR: {
@@ -54,6 +118,14 @@ export function contextReducer(state: InfoViewData, action: any) {
         ...state,
         loading: false,
         message: {
+          title: "",
+          message: "",
+        },
+        info: {
+          title: "",
+          message: "",
+        },
+        warning: {
           title: "",
           message: "",
         },
@@ -68,10 +140,18 @@ export function contextReducer(state: InfoViewData, action: any) {
           title: "",
           message: "",
         },
+        info: {
+          title: "",
+          message: "",
+        },
         error: {
           title: "",
           message: "",
         },
+        warning: {
+          title: "",
+          message: "",
+        }
       };
     }
     default:

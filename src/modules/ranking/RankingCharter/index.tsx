@@ -3,7 +3,10 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
-import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
+import {
+  RoutePermittedRoleWrite,
+  RoutePermittedRoleDelete
+} from "@crema/constants/AppEnums";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import ButtonAdd from "@csm/components/Button/ButtonAdd";
@@ -72,6 +75,8 @@ const RankingCharter = () => {
             tableData={Array.isArray(data) ? data : []}
             isOrderAction
             permittedRole={[RoutePermittedRoleWrite.RankingClassify]}
+            permittedDeleteRole={RoutePermittedRoleDelete.RankingClassify}
+            showRemove
             handleEdit={(item: CharterTableType) => {
               navigate(`/charter/edit/`, {
                 state: { charterProp: item }
