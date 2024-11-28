@@ -27,9 +27,6 @@ const SurveySingleImage = ({
 }: Props) => {
   const openCrop = useSignal<boolean>(false);
   const imageCrop = useSignal<string>();
-  const selectedImage = useSignal<string>(
-    valueAnswer instanceof Blob ? URL.createObjectURL(valueAnswer) : valueAnswer
-  );
   const { fetchError } = useInfoViewActionsContext();
   const { formatMessage } = useIntl();
 
@@ -42,16 +39,11 @@ const SurveySingleImage = ({
         imageCrop.value = URL.createObjectURL(file);
         return;
       }
-
-      selectedImage.value = URL.createObjectURL(file);
-
       onAnswer?.(file);
     }
   };
 
   const onCrop = (blobRaw: Blob | string) => {
-    selectedImage.value =
-      typeof blobRaw === "string" ? blobRaw : URL.createObjectURL(blobRaw);
     const blob =
       blobRaw === "string"
         ? new Blob([blobRaw], { type: "image/png" })
@@ -59,8 +51,6 @@ const SurveySingleImage = ({
     const file = new File([blob], new Date().getTime().toString(), {
       type: blob.type
     });
-    selectedImage.value =
-      typeof file === "string" ? file : URL.createObjectURL(file);
 
     if (file.size <= maxSizeImage) {
       onAnswer?.(file);
@@ -77,10 +67,14 @@ const SurveySingleImage = ({
   };
   return (
     <SurveyItem>
-      {selectedImage.value ? (
+      {valueAnswer ? (
         <Box width={30} height={30}>
           <img
-            src={selectedImage.value}
+            src={
+              valueAnswer instanceof Blob
+                ? URL.createObjectURL(valueAnswer)
+                : valueAnswer
+            }
             alt="Uploaded Preview"
             width="100%"
             height="100%"
