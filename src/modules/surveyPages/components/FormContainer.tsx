@@ -335,6 +335,7 @@ const FormContainer = (props) => {
                 )}
               </Box>
               <SurveyFooter
+                showUrl={survey.showUrl}
                 isRequired={survey.isRequired}
                 onAddQuestion={() => handleAddQuestion(index)}
                 onCopy={() => handleCopyQuestion(survey.id, index)}

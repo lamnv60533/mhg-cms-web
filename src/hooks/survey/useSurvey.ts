@@ -20,7 +20,6 @@ interface Survey {
   isNew?: boolean;
   videoUrl?: string;
   thumbnailUrl?: string;
-  imgFile?: (Blob | null)[];
   showUrl?: boolean;
 }
 
@@ -35,7 +34,6 @@ const surveyTemplate: Omit<Survey, "id"> = {
   isNew: true,
   videoUrl: "",
   thumbnailUrl: "",
-  imgFile: [],
   showUrl: false
 };
 
@@ -109,7 +107,13 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       ...survey,
       type: value as string,
       isOther: noChoice ? false : survey.isOther,
-      answers: noChoice ? [getDefaultAnswer(value)] : [...survey.answers]
+      answers: noChoice
+        ? [getDefaultAnswer(value)]
+        : [
+            ...survey.answers.map((answer) =>
+              answer instanceof Blob ? "" : answer
+            )
+          ]
     }));
   };
 
