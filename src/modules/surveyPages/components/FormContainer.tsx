@@ -158,10 +158,14 @@ const FormContainer = (props) => {
       case QuestionEnum["SINGLE_CHOICE_IMAGE"]:
         return (
           <SurveySingleImage
+            isCrop
             valueAnswer={valueAnswer}
-            onAnswer={(file: Blob) => {
-              handleChangeAnswer(file as Blob, id, answerId);
-            }}
+            onDelete={() =>
+              isOther
+                ? handleUpdateOtherAnswer(id, false)
+                : handleDeleteAnswer(id, answerId)
+            }
+            onAnswer={() => {}}
           />
         );
       default:
@@ -295,8 +299,11 @@ const FormContainer = (props) => {
                         })}
                       </Box>
                     )}
-                    {(survey.type === QuestionEnum["MULTIPLE_CHOICE"] ||
-                      survey.type === QuestionEnum["SINGLE_CHOICE"]) && (
+                    {[
+                      QuestionEnum["SINGLE_CHOICE"],
+                      QuestionEnum["MULTIPLE_CHOICE"],
+                      QuestionEnum["SINGLE_CHOICE_IMAGE"]
+                    ].includes(survey.type as QuestionEnum) && (
                       <SurveyOther
                         type={survey.type}
                         isOther={survey?.isOther}

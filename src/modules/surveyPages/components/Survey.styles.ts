@@ -64,7 +64,7 @@ export const InputAnswer = styled(TextField)({
     borderBottom: "1px solid #9F9A9A",
     whiteSpace: "nowrap",
     overflow: "hidden",
-    textOverflow: "ellipsis",
+    textOverflow: "ellipsis"
   }
 });
 
@@ -78,8 +78,16 @@ export const InputLink = styled(TextField)({
     borderBottom: "1px solid #9F9A9A",
     whiteSpace: "nowrap",
     overflow: "hidden",
-    textOverflow: "ellipsis",
+    textOverflow: "ellipsis"
   }
+});
+
+export const ButtonImage = styled(Button)({
+  width: "100%",
+  backgroundColor: "#fff",
+  fontSize: "16px",
+  borderBottom: "1px solid #9F9A9A",
+  borderRadius: "0",
 });
 
 export const DeleteAnswer = styled(Button)({

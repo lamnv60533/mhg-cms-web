@@ -1,12 +1,15 @@
-import { Box, Checkbox, Radio, Typography } from "@mui/material"
-import { SurveyItem } from "./Survey.styles"
-import { QuestionEnum } from "@csm/constants/AppEnums"
+import { QuestionEnum } from "@csm/constants/AppEnums";
+import { Box, Checkbox, Radio, Typography } from "@mui/material";
+import { Image } from "@phosphor-icons/react";
+import { SurveyItem } from "./Survey.styles";
 
 const SurveyOther = ({ type, isOther, onClick, onOther }) => {
   return (
     <SurveyItem>
       {type === QuestionEnum["MULTIPLE_CHOICE"] ? (
         <Checkbox disabled sx={{ width: "30px", color: "#C5C5C5" }} />
+      ) : type === QuestionEnum["SINGLE_CHOICE_IMAGE"] ? (
+        <Image size={28} />
       ) : (
         <Radio disabled sx={{ width: "30px", color: "#C5C5C5" }} />
       )}
@@ -14,7 +17,7 @@ const SurveyOther = ({ type, isOther, onClick, onOther }) => {
         sx={{
           display: "flex",
           alignItems: "center",
-          gap: "5px",
+          gap: "5px"
         }}
       >
         <Typography
@@ -22,7 +25,7 @@ const SurveyOther = ({ type, isOther, onClick, onOther }) => {
           sx={{
             color: "#BDBDBD",
             fontSize: "16px",
-            cursor: "pointer",
+            cursor: "pointer"
           }}
         >
           Thêm lựa chọn
@@ -31,7 +34,7 @@ const SurveyOther = ({ type, isOther, onClick, onOther }) => {
           <>
             <Typography
               sx={{
-                fontSize: "16px",
+                fontSize: "16px"
               }}
             >
               or
@@ -41,7 +44,7 @@ const SurveyOther = ({ type, isOther, onClick, onOther }) => {
               sx={{
                 color: "#367AE9",
                 fontSize: "16px",
-                cursor: "pointer",
+                cursor: "pointer"
               }}
             >
               Thêm lựa chọn “Khác”
@@ -50,7 +53,7 @@ const SurveyOther = ({ type, isOther, onClick, onOther }) => {
         )}
       </Box>
     </SurveyItem>
-  )
-}
+  );
+};
 
-export default SurveyOther
+export default SurveyOther;
