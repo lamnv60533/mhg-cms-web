@@ -3,7 +3,10 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
-import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
+import {
+  RoutePermittedRoleWrite,
+  RoutePermittedRoleDelete
+} from "@crema/constants/AppEnums";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
@@ -63,6 +66,8 @@ const SurveyInfo = () => {
             tableName="survey"
             tableData={data}
             permittedRole={RoutePermittedRoleWrite.Surveys}
+            permittedDeleteRole={RoutePermittedRoleDelete.Surveys}
+            showRemove
             isOrderAction
             defaultValue={{
               name: "",

@@ -1,6 +1,9 @@
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
-import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
+import {
+  RoutePermittedRoleWrite,
+  RoutePermittedRoleDelete
+} from "@crema/constants/AppEnums";
 import { useBanner } from "@crema/hooks/banner/useBanner.ts";
 import AdminHeader from "@csm/components/AdminHeader";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
@@ -29,7 +32,10 @@ const Banner = () => {
     screenName,
     onPageChange
   } = useBanner({
-    permittedRole: [RoutePermittedRoleWrite.Banner]
+    permittedRole: [
+      RoutePermittedRoleWrite.Banner,
+      RoutePermittedRoleDelete.Banner
+    ]
   });
   const isOpen = useSignal<boolean>(false);
   const item = useSignal<BannerType>();
@@ -72,6 +78,8 @@ const Banner = () => {
           tableName="bannerList"
           tableData={banners}
           permittedRole={RoutePermittedRoleWrite.Banner}
+          permittedDeleteRole={RoutePermittedRoleDelete.Banner}
+          showRemove
           isOrderAction
           handleEdit={(_, index) => {
             item.value = rawBanner[index];
