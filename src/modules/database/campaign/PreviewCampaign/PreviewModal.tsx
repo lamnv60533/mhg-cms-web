@@ -1,6 +1,6 @@
 import IntlMessages from "@crema/helpers/IntlMessages";
 import ButtonRound from "@csm/components/Button/ButtonRound";
-import { TrainingItem } from "@csm/constants/AppInterfaces";
+import { CampaignItem, TrainingItem } from "@csm/constants/AppInterfaces";
 import { SurveyInfoTable } from "@csm/types/survey/SurveyType";
 import { Box, Divider, Modal, Typography } from "@mui/material";
 import ReactPlayer from "react-player";
@@ -11,12 +11,14 @@ const PreviewModal = ({
   open,
   handleClose,
   trainingItem,
-  surveyItem
+  surveyItem,
+  campaignItem
 }: {
   open: boolean;
   handleClose: () => void;
   trainingItem?: TrainingItem;
   surveyItem?: SurveyInfoTable;
+  campaignItem?: CampaignItem;
 }) => {
   return (
     <Modal
@@ -72,7 +74,7 @@ const PreviewModal = ({
                 }
                 url={trainingItem.link_URL}
               />
-              <Box flexDirection="column" display="flex" width="100%">
+              <Box flexDirection="column" display="flex" width="100%" mb="16px">
                 <Typography
                   fontSize={19}
                   fontWeight={600}
@@ -95,21 +97,23 @@ const PreviewModal = ({
               display="flex"
               width="100%"
             >
-              <Typography
-                color="rgba(218, 37, 29, 1)"
-                fontSize={16}
-                fontWeight={700}
-                sx={{ my: "16px", whiteSpace: "pre-line" }}
-              >
-                {"Thực hiện khảo sát nhận ngay quà tặng từ Bánh mì Má Hải"}
-              </Typography>
-              <Divider
-                orientation="horizontal"
-                sx={{
-                  marginY: "20px"
-                }}
-                flexItem
-              />
+              {campaignItem.content && (
+                <Box
+                  id="joditEditor"
+                  dangerouslySetInnerHTML={{ __html: campaignItem.content }} // Rendering HTML
+                />
+              )}
+              {((trainingItem && !campaignItem.content) ||
+                campaignItem.content) && (
+                <Divider
+                  orientation="horizontal"
+                  sx={{
+                    marginY: "20px"
+                  }}
+                  flexItem
+                />
+              )}
+
               {surveyItem.question_ids.map((question, index) => (
                 <QuestionSelectCell
                   key={index}

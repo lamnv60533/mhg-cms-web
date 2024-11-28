@@ -185,6 +185,7 @@ export interface CampaignItem {
   time?: string;
   status?: Status;
   sub_categories?: (string | number)[];
+  content?: string;
 }
 
 export interface CampaignItemRequest {

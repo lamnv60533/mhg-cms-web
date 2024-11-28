@@ -3,19 +3,21 @@ import { Box, Card, Slide } from "@mui/material";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import AppLoader from "@crema/components/AppLoader";
-import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import { joditConfig } from "@crema/constants/defaultConfig";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import useAddEditCampaign from "@crema/hooks/campaign/useAddEditCampaign";
 import { subCategories } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
+import { Label } from "@csm/components/Selection/selection.styles";
 import SelectionSearch from "@csm/components/Selection/SelectionSearch";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { CampaignItem } from "@csm/constants/AppInterfaces";
 import FormContainer from "@csm/form-components/FormContainer";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
+import JoditEditor from "jodit-react";
 import moment from "moment";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { stringToNumber } from "../../../../utils/helper";
@@ -27,7 +29,7 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
   const { selectedProd }: { selectedProd?: CampaignItem } =
     location.state || {}; // Access passed data
   const navigate = useNavigate();
-  const infoViewActionsContext = useInfoViewActionsContext();
+  const editor = useRef(null);
   const {
     loading,
     survey,
@@ -61,7 +63,8 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
         scheduled_at: (selectedProd?.scheduled_at
           ? moment(selectedProd?.scheduled_at)
           : moment()
-        ).format("YYYY-MM-DDTHH:mm")
+        ).format("YYYY-MM-DDTHH:mm"),
+        content: selectedProd?.content
       }
     });
 
@@ -384,6 +387,27 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
                       )}
                     />
                   </Box>
+                  <Label sx={{ mt: 3 }}>
+                    <IntlMessages id="campaign.campaignSurveyContent" />
+                  </Label>
+                  <Controller
+                    name="content"
+                    control={control}
+                    render={({ field }) => (
+                      <Box
+                        id="joditEditor"
+                        sx={{
+                          width: "100%"
+                        }}
+                      >
+                        <JoditEditor
+                          ref={editor}
+                          config={joditConfig}
+                          {...field}
+                        />
+                      </Box>
+                    )}
+                  />
                 </Card>
               </Slide>
             </Box>
