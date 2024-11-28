@@ -11,7 +11,7 @@ import { DeleteAnswer, SurveyItem } from "./Survey.styles";
 import uploadIcon from "/assets/images/UploadSimple.svg";
 
 type Props = {
-  valueAnswer?: string;
+  valueAnswer?: string | Blob;
   isCrop?: boolean;
   aspectRatio?: number;
   onAnswer?: (file?: File) => void;
@@ -27,7 +27,9 @@ const SurveySingleImage = ({
 }: Props) => {
   const openCrop = useSignal<boolean>(false);
   const imageCrop = useSignal<string>();
-  const selectedImage = useSignal<string>(valueAnswer);
+  const selectedImage = useSignal<string>(
+    valueAnswer instanceof Blob ? URL.createObjectURL(valueAnswer) : valueAnswer
+  );
   const { fetchError } = useInfoViewActionsContext();
   const { formatMessage } = useIntl();
 

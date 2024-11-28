@@ -165,7 +165,7 @@ const FormContainer = (props) => {
                 ? handleUpdateOtherAnswer(id, false)
                 : handleDeleteAnswer(id, answerId)
             }
-            onAnswer={() => {}}
+            onAnswer={(file: Blob) => handleChangeAnswer(file, id, answerId)}
           />
         );
       default:
@@ -306,7 +306,10 @@ const FormContainer = (props) => {
                     ].includes(survey.type as QuestionEnum) && (
                       <SurveyOther
                         type={survey.type}
-                        isOther={survey?.isOther}
+                        isOther={
+                          survey.type === QuestionEnum["SINGLE_CHOICE_IMAGE"] ||
+                          survey?.isOther
+                        }
                         onClick={() => handleAddAnswer(survey.id)}
                         onOther={() => handleUpdateOtherAnswer(survey.id)}
                       />

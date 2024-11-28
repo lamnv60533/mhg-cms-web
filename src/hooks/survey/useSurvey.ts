@@ -16,11 +16,11 @@ interface Survey {
   type: string;
   isRequired: boolean;
   isOther?: boolean;
-  answers: string[];
+  answers: (Blob | string)[];
   isNew?: boolean;
   videoUrl?: string;
   thumbnailUrl?: string;
-  imgFile?: Blob;
+  imgFile?: (Blob | null)[];
   showUrl?: boolean;
 }
 
@@ -35,7 +35,7 @@ const surveyTemplate: Omit<Survey, "id"> = {
   isNew: true,
   videoUrl: "",
   thumbnailUrl: "",
-  imgFile: null,
+  imgFile: [],
   showUrl: false
 };
 
@@ -63,7 +63,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
     isOther: question.answers.includes("khác"),
     videoUrl: question?.video_url,
     thumbnailUrl: question?.video_thumnail_url,
-    imgFile: null,
+    imgFile: [],
     showUrl: question?.video_url || question?.video_thumnail_url || false
   }));
 
@@ -177,8 +177,9 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
     if (event instanceof Blob) {
       updateSurvey(id, (survey) => ({
         ...survey,
-        imgFile: event,
-        answers: [URL.createObjectURL(event)]
+        answers: survey.answers.map((answer, index) =>
+          index === answerId ? event : answer
+        )
       }));
       return;
     }
@@ -203,7 +204,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       ...survey,
       showUrl: !survey.showUrl
     }));
-  }
+  };
 
   const handleChangeUrl = (
     event: React.ChangeEvent<HTMLInputElement>,
@@ -236,22 +237,27 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
     )) as BaseResponse<{
       url: string;
     }>;
-    return imageResponse.data ? [imageResponse.data.url] : [defaultImg];
+    return imageResponse.data ? imageResponse.data.url : defaultImg;
   };
 
   const handleSubmit = async (data) => {
     const formatSurvey = async (survey) => {
-      if (survey.type === QuestionEnum["SINGLE_CHOICE_IMAGE"]) {
-        if (!survey.imgFile) {
-          survey.answers = [defaultImg];
-        } else {
-          survey.answers = await uploadImage(survey.imgFile);
-        }
-      }
-      const answers = survey.answers.map((answer) => answer.toString());
+      const answers = await Promise.all(
+        survey.answers.map(async (answer) => {
+          if (
+            survey.type === QuestionEnum["SINGLE_CHOICE_IMAGE"] &&
+            answer instanceof Blob
+          ) {
+            return await uploadImage(answer);
+          }
+          return answer.toString();
+        })
+      );
+
       if (survey.isOther) {
         answers.push("khác");
       }
+
       return {
         id: isEdit && !survey.isNew ? survey.id : undefined,
         name: survey.question,
@@ -264,8 +270,8 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
         video_thumnail_url: survey.showUrl ? survey?.thumbnailUrl : ""
       };
     };
-    const formattedQuestions = await Promise.all(surveyData.map(formatSurvey));
 
+    const formattedQuestions = await Promise.all(surveyData.map(formatSurvey));
     const totalData = {
       id: isEdit ? valueSurveys.id : undefined,
       name: data.name,
@@ -275,6 +281,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       kind_survey: { id: data.typeSurvey },
       questionIds: formattedQuestions
     };
+
     await postDataApi("surveys", infoViewActionsContext, totalData);
     navigate("/survey-info");
   };
