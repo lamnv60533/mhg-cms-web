@@ -30,7 +30,7 @@ const useCommonGetList = <T, D = T>({
   const page = useSignal(0);
   const name = useSignal<string>(undefined);
   const category = useSignal<number>(undefined);
-  const tag = useSignal<string>(undefined);
+  const tag = useSignal<string[]>(undefined);
   const infoViewActionsContext = useInfoViewActionsContext();
 
   const { user } = useAuthUser();
