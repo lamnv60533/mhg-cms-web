@@ -898,6 +898,8 @@
   "table.notifyList.dateSend": "Date Send",
   "table.notifyList.statusSend": "Status Send",
   "table.notifyList.reasonSendFail": "Reason Send Fail",
+  "table.notifyList.summary_content": "Summary content",
+  "table.notifyList.failed_reason": "Failed reason",
   "table.notifyList.userReceiveNotify": "User Receive Notification",
   "sidebar.data": "Database",
   "sidebar.data.training": "Training",
@@ -1233,5 +1235,8 @@
   "ranking.edit.title": "Edit Ranking Type",
   "banner.home": "Home",
   "banner.training": "Training",
-  "notify.add.type": "Notification Type"
+  "notify.add.type": "Notification Type",
+  "notify.add.sendNow": "Send now",
+  "common.notifications": "Notifications"
+
 }
