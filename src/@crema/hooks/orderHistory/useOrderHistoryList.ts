@@ -14,7 +14,7 @@ export const useOrderHistoryList = ({
     loading,
     data: orderHistories,
     total: orderHistoriesCount,
-    handleSearch,
+    setQueryParams,
     page
   } = useCommonGetList<SaleOrderDataType, SaleOrderDataTypeInterface>({
     url: "/sale-orders",
@@ -29,18 +29,18 @@ export const useOrderHistoryList = ({
       orderType: item.currency_type,
       orderStatus: item.delivery_status,
       paymentStatus: item.pay_status,
-      totalOrderAmount: item.sale_order_amount,
-      orderDiscount: item.discount_summary ?? 0,
-      amountPaid: item.total_receipted_amount,
-      totalPayment: item.total_summary,
+      totalOrderAmount: item.sale_order_amount.formatWithCommas(),
+      orderDiscount: item.discount_summary.formatWithCommas() ?? "",
+      amountPaid: item.discount_summary.formatWithCommas() ?? "", ///
+      totalPayment: item.total_summary.formatWithCommas() ?? "",
       orderCreator: item.sale_order_name,
       products: item.sale_order_product_mappings.map((product) => ({
         productImage: product.product_image,
         productName: product.product_name,
-        quantity: product.amount,
+        quantity: product.amount.formatWithCommas() ?? "",
         unit: product.usage_unit,
-        unitPrice: product.usage_unit_price,
-        totalPrice: product.total
+        unitPrice: product.amount.formatWithCommas() ?? "",
+        totalPrice: product.total.formatWithCommas() ?? ""
       }))
     }),
     permittedRole
@@ -55,7 +55,7 @@ export const useOrderHistoryList = ({
     orderHistories,
     orderHistoriesCount,
     page,
-    handleSearch,
+    setQueryParams,
     onPageChange
   };
 };
