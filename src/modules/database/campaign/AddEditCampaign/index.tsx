@@ -125,7 +125,8 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
         : undefined,
       startDate: moment(`${data.start_date} ${data.time}`).toDate(),
       endDate: moment(data.end_date).toDate(),
-      scheduledAt: moment(data.scheduled_at).toDate()
+      scheduledAt: moment(data.scheduled_at).toDate(),
+      type: data.trainingId ? "training" : "survey"
     }).then(() => {
       navigate("/campaign");
     });

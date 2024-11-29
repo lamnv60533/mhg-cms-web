@@ -1,24 +1,22 @@
-import { useNavigate, useLocation } from "react-router-dom";
-import { useForm } from "react-hook-form";
-import mahaiIcon from "/assets/images/mahaiIcon.svg";
-import { Status, NotificationType } from "@csm/constants/AppEnums.ts";
-import dayjs from "dayjs";
-import { useEffect } from "react";
-import { useSignal } from "@preact/signals-react";
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
 import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
+import { useDebounce } from "@crema/hooks/useDebounce.ts";
+import { NOTIFICATION_MANUAL } from "@csm/constants/AppConstant.ts";
+import { NotificationType, Status } from "@csm/constants/AppEnums.ts";
 import {
-  BaseResponse,
-  TrainingItem,
   BaseListResponse,
+  BaseResponse,
   CampaignItem
 } from "@csm/constants/AppInterfaces.ts";
-import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
-import { ProvinceType, NotifyDataType } from "@csm/types/UserApp.ts";
-import { useDebounce } from "@crema/hooks/useDebounce.ts";
+import { NotifyDataType, ProvinceType } from "@csm/types/UserApp.ts";
+import { useSignal } from "@preact/signals-react";
+import dayjs from "dayjs";
 import { flatten, isNull } from "lodash";
+import { useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { useLocation, useNavigate } from "react-router-dom";
 import { handleUploadImage } from "../../../utils/helper";
-import { NOTIFICATION_MANUAL } from "@csm/constants/AppConstant.ts";
-import { SurveyInfoTable } from "@csm/types/survey/SurveyType.ts";
+import mahaiIcon from "/assets/images/mahaiIcon.svg";
 
 export const useNotifyManualAdd = () => {
   const navigate = useNavigate();
@@ -76,7 +74,7 @@ export const useNotifyManualAdd = () => {
   const provinces = useSignal<ProvinceType[]>([]);
   const districts = useSignal<ProvinceType[]>([]);
   const wards = useSignal<ProvinceType[]>([]);
-  const campaignData = useSignal<(TrainingItem | SurveyInfoTable)[]>([]);
+  const campaignData = useSignal<CampaignItem[]>([]);
   const imageFile = useSignal<Blob>();
   const campaignId = methods.watch("campaignId");
   const notificationType = methods.watch("type");
@@ -216,19 +214,9 @@ export const useNotifyManualAdd = () => {
       "/campaigns",
       infoViewActionsContext
     );
-    campaignData.value = [
-      ...res.data.items.map((item) =>
-        item.training
-          ? {
-              ...item.training,
-              type: "training"
-            }
-          : null
-      ),
-      ...res.data.items.map((item) =>
-        item.survey ? { ...item.survey, type: "survey" } : null
-      )
-    ].filter(Boolean);
+    campaignData.value = res.data.items.filter(
+      (item) => item.status === Status.active
+    );
 
     if (
       item &&
@@ -238,9 +226,8 @@ export const useNotifyManualAdd = () => {
       const _campaignId = item.destination_url.split("_id=")?.[1];
 
       const campaignItem = campaignData.value?.find(
-        (item) => item.id === _campaignId
-      ) as TrainingItem & SurveyInfoTable;
-
+        (item) => item.id === campaignId
+      );
       methods.setValue(
         "destination_url",
         campaignItem
@@ -255,7 +242,7 @@ export const useNotifyManualAdd = () => {
     if (!campaignData.value.length) return;
     const campaignItem = campaignData.value?.find(
       (item) => item.id === campaignId
-    ) as TrainingItem & SurveyInfoTable;
+    );
 
     methods.setValue(
       "destination_url",
