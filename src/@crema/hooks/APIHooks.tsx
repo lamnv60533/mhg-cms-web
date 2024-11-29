@@ -139,7 +139,6 @@ const handleApiResponse = <T,>(
   title?: string,
   message?: string
 ) => {
-  console.log(url, data.data);
   fetchSuccess({ title, message });
   if (isRequestSuccessful(data.status)) {
     return resolve(data.data);
