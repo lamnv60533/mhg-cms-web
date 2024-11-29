@@ -26,24 +26,15 @@ export const useNotifyManualAdd = () => {
   const methods = useForm({
     defaultValues: {
       id: item?.id ?? null,
-      title: item?.title ?? "Your Order was picked up 😘 ",
+      title: item?.title ?? "",
       location: {
         ward: item?.location?.ward ?? [],
         district: item?.location?.district ?? [],
         province: item?.location?.province ?? []
       },
       sub_categories: item?.sub_categories.map((item) => item.id) ?? [],
-      summaryContent:
-        item?.summary_content ??
-        "We wish you a lot of fun with your order!\n" +
-          "Were you satisfied? Feel free to leave us a review. \n" +
-          "Thank you 💖💖 ",
-      content:
-        item?.content ??
-        "We wish you a lot of fun with your order!\n" +
-          "Were you satisfied? Feel free to leave us a review.\n" +
-          " Pls..........................................\n" +
-          "Thank you 💖💖 ",
+      summaryContent: item?.summary_content ?? "",
+      content: item?.content ?? "",
       status: item?.status ?? Status.active,
       imageIcon: item?.data?.image_url ?? mahaiIcon,
       destination_url: item?.destination_url ?? "",
@@ -226,12 +217,12 @@ export const useNotifyManualAdd = () => {
       const _campaignId = item.destination_url.split("_id=")?.[1];
 
       const campaignItem = campaignData.value?.find(
-        (item) => item.id === campaignId
+        (item) => item.id === _campaignId
       );
       methods.setValue(
         "destination_url",
         campaignItem
-          ? `${campaignItem.type}?${campaignItem.type}_id=${_campaignId}`
+          ? `/${campaignItem.type}?${campaignItem.type}_id=${_campaignId}`
           : ""
       );
 
@@ -247,7 +238,7 @@ export const useNotifyManualAdd = () => {
     methods.setValue(
       "destination_url",
       campaignItem
-        ? `${campaignItem.type}?${campaignItem.type}_id=${campaignId}`
+        ? `/${campaignItem.type}?${campaignItem.type}_id=${campaignId}`
         : ""
     );
   }, [campaignId]);
