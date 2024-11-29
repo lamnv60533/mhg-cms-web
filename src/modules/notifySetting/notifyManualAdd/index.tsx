@@ -1,5 +1,3 @@
-import React from "react";
-import { Box, Stack, Checkbox } from "@mui/material";
 import AppGridContainer from "@crema/components/AppGridContainer";
 import { Fonts } from "@crema/constants/AppEnums.ts";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
@@ -15,17 +13,18 @@ import {
 import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
+import { Box, Checkbox, Stack } from "@mui/material";
+import FormControlLabel from "@mui/material/FormControlLabel";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import TextField from "@mui/material/TextField";
 import { TimePicker } from "@mui/x-date-pickers";
+import dayjs from "dayjs";
 import { Controller, FormProvider, useFieldArray } from "react-hook-form";
 import { FaMinus, FaPlus } from "react-icons/fa6";
 import { useIntl } from "react-intl";
 import uploadIcon from "/assets/images/Image.svg";
 import mahaiIcon from "/assets/images/mahaiIcon.svg";
-import dayjs from "dayjs";
-import FormControlLabel from "@mui/material/FormControlLabel";
 
 const NotifyManualAdd = () => {
   const {
@@ -158,10 +157,6 @@ const NotifyManualAdd = () => {
                         isAsterisk={true}
                         boxProps={{ overflow: "initial" }}
                         options={[
-                          {
-                            value: NotificationType.OrderCreatedEvent,
-                            label: "OrderCreatedEvent"
-                          },
                           {
                             value: NotificationType.SystemEvent,
                             label: "SystemEvent"
