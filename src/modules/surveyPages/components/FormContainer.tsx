@@ -339,7 +339,10 @@ const FormContainer = (props) => {
                 isRequired={survey.isRequired}
                 onAddQuestion={() => handleAddQuestion(index)}
                 onCopy={() => handleCopyQuestion(survey.id, index)}
-                onDelete={() => handleDeleteQuestion(survey.id)}
+                onDelete={() => {
+                  if (surveyData.length === 1) return;
+                  handleDeleteQuestion(survey.id);
+                }}
                 onRequired={(value: boolean) =>
                   handleRequired({ id: survey.id, value })
                 }

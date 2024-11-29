@@ -3,7 +3,7 @@ import AddLinkIcon from "@mui/icons-material/AddLink";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import LinkOffIcon from "@mui/icons-material/LinkOff";
-import { Box, FormControlLabel, FormGroup, Switch } from "@mui/material";
+import { Box, FormControlLabel, FormGroup, Switch, Tooltip } from "@mui/material";
 import { useIntl } from "react-intl";
 interface SurveyFooterProps {
   isRequired: boolean;
@@ -45,28 +45,38 @@ const SurveyFooter = ({
         }}
       >
         {showUrl ? (
-          <LinkOffIcon
-            onClick={onShowUrl}
-            sx={{ fontSize: "24px", color: "#9F9A9A", cursor: "pointer" }}
-          />
+          <Tooltip title="Ẩn đường liên kết">
+            <LinkOffIcon
+              onClick={onShowUrl}
+              sx={{ fontSize: "24px", color: "#9F9A9A", cursor: "pointer" }}
+            />
+          </Tooltip>
         ) : (
-          <AddLinkIcon
-            onClick={onShowUrl}
+          <Tooltip title="Hiện đường liên kết">
+            <AddLinkIcon
+              onClick={onShowUrl}
+              sx={{ fontSize: "24px", color: "#9F9A9A", cursor: "pointer" }}
+            />
+          </Tooltip>
+        )}
+        <Tooltip title="Tạo câu hỏi">
+          <AddIcon
+            onClick={onAddQuestion}
             sx={{ fontSize: "24px", color: "#9F9A9A", cursor: "pointer" }}
           />
-        )}
-        <AddIcon
-          onClick={onAddQuestion}
-          sx={{ fontSize: "24px", color: "#9F9A9A", cursor: "pointer" }}
-        />
-        <ContentCopyIcon
-          onClick={onCopy}
-          sx={{ fontSize: "24px", color: "#9F9A9A", cursor: "pointer" }}
-        />
-        <DeleteOutlineIcon
-          onClick={onDelete}
-          sx={{ fontSize: "24px", color: "#9F9A9A", cursor: "pointer" }}
-        />
+        </Tooltip>
+        <Tooltip title="Câu hỏi trùng lăp">
+          <ContentCopyIcon
+            onClick={onCopy}
+            sx={{ fontSize: "24px", color: "#9F9A9A", cursor: "pointer" }}
+          />
+        </Tooltip>
+        <Tooltip title="Xóa câu hỏi">
+          <DeleteOutlineIcon
+            onClick={onDelete}
+            sx={{ fontSize: "24px", color: "#9F9A9A", cursor: "pointer" }}
+          />
+        </Tooltip>
       </Box>
       <FormGroup>
         <FormControlLabel
