@@ -50,7 +50,7 @@ const Training = () => {
         ? tagSelect.filter((tag) => tag !== item)
         : [...tagSelect, item];
   
-      tag.value = newTags.join(",");
+      tag.value = newTags;
       setTagSelect(newTags);
       page.value = 0;
     });

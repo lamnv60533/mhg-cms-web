@@ -19,6 +19,8 @@ export type Question = {
   options?: string[];
   answers?: string[];
   type?: QuestionEnum;
+  video_thumnail_url?: string;
+  video_url?: string;
 };
 
 export type SurveyInfoTable = {

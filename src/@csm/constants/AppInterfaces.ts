@@ -166,7 +166,7 @@ export interface CampaignItem {
   modify_by: string;
   scheduled_at: string;
   point_amount: string | number;
-  type: number;
+  type: string;
   custom_fields: any;
   surveyId:
     | string
