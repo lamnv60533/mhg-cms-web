@@ -132,7 +132,7 @@ const NotifyManualAdd = () => {
                           ...field,
                           readOnly: !!campaignId,
                           sx: {
-                            backgroundColor: !!campaignId
+                            backgroundColor: campaignId
                               ? "rgba(239, 239, 239, 0.3)"
                               : "initial"
                           }
@@ -208,9 +208,6 @@ const NotifyManualAdd = () => {
                         fieldState={fieldState}
                         displayEmpty
                         name="location.province"
-                        onChange={(event) => {
-                          console.log(event);
-                        }}
                         options={provinces.value?.map((item) => ({
                           value: item.name,
                           label: item.name
