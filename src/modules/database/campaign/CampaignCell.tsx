@@ -215,6 +215,7 @@ const CampaignCell = ({
         handleClose={() => setOpen(false)}
         trainingItem={item.training}
         surveyItem={item.survey}
+        campaignItem={item}
       />
     </>
   );

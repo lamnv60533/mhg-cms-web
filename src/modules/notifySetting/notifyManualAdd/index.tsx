@@ -1,3 +1,5 @@
+import React from "react";
+import { Box, Stack, Checkbox } from "@mui/material";
 import AppGridContainer from "@crema/components/AppGridContainer";
 import { Fonts } from "@crema/constants/AppEnums.ts";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
@@ -13,17 +15,17 @@ import {
 import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
-import { Box, Stack } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import TextField from "@mui/material/TextField";
 import { TimePicker } from "@mui/x-date-pickers";
-import dayjs from "dayjs";
 import { Controller, FormProvider, useFieldArray } from "react-hook-form";
 import { FaMinus, FaPlus } from "react-icons/fa6";
 import { useIntl } from "react-intl";
 import uploadIcon from "/assets/images/Image.svg";
 import mahaiIcon from "/assets/images/mahaiIcon.svg";
+import dayjs from "dayjs";
+import FormControlLabel from "@mui/material/FormControlLabel";
 
 const NotifyManualAdd = () => {
   const {
@@ -32,6 +34,10 @@ const NotifyManualAdd = () => {
     districts,
     wards,
     imageFile,
+    campaignData,
+    notificationType,
+    campaignId,
+    item,
     handleBack,
     onSubmit
   } = useNotifyManualAdd();
@@ -43,6 +49,7 @@ const NotifyManualAdd = () => {
   const title = methods.watch("title");
   const summaryContent = methods.watch("summaryContent");
   const imageIcon = methods.watch("imageIcon");
+  const isStartNow = methods.watch("is_start_now");
 
   return (
     <Box>
@@ -56,7 +63,10 @@ const NotifyManualAdd = () => {
             fontWeight: Fonts.BOLD
           }}
         >
-          <IntlMessages id="notify.manual.addNew" onBack={handleBack} />
+          <IntlMessages
+            id={item ? "notify.manual.edit" : "notify.manual.addNew"}
+            onBack={handleBack}
+          />
         </Box>
         <Box display={"flex"} gap={2}>
           <ButtonRound onClick={handleBack} customVariant="secondary">
@@ -118,7 +128,15 @@ const NotifyManualAdd = () => {
                     control={methods.control}
                     render={({ field, fieldState }) => (
                       <UIInput
-                        field={field}
+                        field={{
+                          ...field,
+                          readOnly: !!campaignId,
+                          sx: {
+                            backgroundColor: campaignId
+                              ? "rgba(239, 239, 239, 0.3)"
+                              : "initial"
+                          }
+                        }}
                         fieldState={fieldState}
                         label={`${messages["banner.add.URL"] as string} `}
                         placeholder={messages["banner.add.URL"] as string}
@@ -131,35 +149,57 @@ const NotifyManualAdd = () => {
                     render={({ field, fieldState }) => (
                       <UISelect
                         {...field}
+                        onChange={(event) => {
+                          methods.setValue("destination_url", "");
+                          methods.setValue("campaignId", "");
+                          field.onChange(event.target.value);
+                        }}
                         fieldState={fieldState}
                         isAsterisk={true}
                         boxProps={{ overflow: "initial" }}
                         options={[
                           {
-                            value: NotificationType.all,
-                            label: "All"
+                            value: NotificationType.OrderCreatedEvent,
+                            label: "OrderCreatedEvent"
                           },
                           {
-                            value: NotificationType.promotion,
-                            label: "Promotion"
+                            value: NotificationType.SystemEvent,
+                            label: "SystemEvent"
                           },
                           {
-                            value: NotificationType.training,
-                            label: "Training"
+                            value: NotificationType.CampaignEvent,
+                            label: "CampaignEvent"
                           },
                           {
-                            value: NotificationType.survey,
-                            label: "Survey"
-                          },
-                          {
-                            value: NotificationType.system,
-                            label: "System"
+                            value: NotificationType.MarketingEvent,
+                            label: "MarketingEvent"
                           }
                         ]}
                         label={`${messages["notify.add.type"].toString()}`}
                       />
                     )}
                   />
+                  {notificationType === NotificationType.CampaignEvent && (
+                    <Controller
+                      name="campaignId"
+                      control={methods.control}
+                      render={({ field, fieldState }) => (
+                        <UISelect
+                          {...field}
+                          fieldState={fieldState}
+                          boxProps={{
+                            overflow: "initial",
+                            marginTop: "5px !important"
+                          }}
+                          options={campaignData.value?.map((item) => ({
+                            value: item?.id,
+                            label: item?.name
+                          }))}
+                          label=""
+                        />
+                      )}
+                    />
+                  )}
                   <Controller
                     name="location.province"
                     control={methods.control}
@@ -168,7 +208,7 @@ const NotifyManualAdd = () => {
                         fieldState={fieldState}
                         displayEmpty
                         name="location.province"
-                        options={provinces.value.map((item) => ({
+                        options={provinces.value?.map((item) => ({
                           value: item.name,
                           label: item.name
                         }))}
@@ -196,7 +236,7 @@ const NotifyManualAdd = () => {
                             ? value.join(", ")
                             : "Chọn Quận/Huyện"
                         }
-                        options={districts.value.map((item) => ({
+                        options={districts.value?.map((item) => ({
                           value: item.name,
                           label: item.name
                         }))}
@@ -219,7 +259,7 @@ const NotifyManualAdd = () => {
                             ? value.join(", ")
                             : "Chọn Phường/Xã"
                         }
-                        options={wards.value.map((item) => ({
+                        options={wards.value?.map((item) => ({
                           value: item.name,
                           label: item.name
                         }))}
@@ -238,14 +278,14 @@ const NotifyManualAdd = () => {
                         name="sub_categories"
                         displayEmpty
                         renderValue={(value: number[]) => {
-                          const selected = subCategories.value.filter((item) =>
+                          const selected = subCategories.value?.filter((item) =>
                             value.includes(item.id)
                           );
                           return selected && selected.length
                             ? selected.map((item) => item.name).join(", ")
                             : "Chọn Ngành hàng con";
                         }}
-                        options={subCategories.value.map((item) => ({
+                        options={subCategories.value?.map((item) => ({
                           value: item.id,
                           label: item.name
                         }))}
@@ -380,7 +420,34 @@ const NotifyManualAdd = () => {
                     >
                       <IntlMessages id={"notify.scheduleSend"} />
                     </Box>
-                    <Stack flexDirection="row" gap="10px" px="20px" py="20px">
+                    <Box px="20px">
+                      <Controller
+                        name="is_start_now"
+                        control={methods.control}
+                        render={({ field }) => {
+                          return (
+                            <FormControlLabel
+                              control={
+                                <Checkbox {...field} checked={field.value} />
+                              }
+                              label={
+                                <p>
+                                  {messages["notify.add.sendNow"].toString()}
+                                </p>
+                              }
+                            />
+                          );
+                        }}
+                      />
+                    </Box>
+
+                    <Stack
+                      flexDirection="row"
+                      gap="10px"
+                      px="20px"
+                      pt="10px"
+                      pb="20px"
+                    >
                       <Stack spacing={5}>
                         {fields.map((field, i) => (
                           <Stack
@@ -399,6 +466,7 @@ const NotifyManualAdd = () => {
                                   <UIDatePicker
                                     field={field}
                                     value={field.value}
+                                    isDisabled={isStartNow}
                                   />
                                 </Stack>
                               )}
@@ -406,20 +474,32 @@ const NotifyManualAdd = () => {
                             <Controller
                               name={`scheduleSendNotify.${i}.start_time`}
                               control={methods.control}
+                              disabled={isStartNow}
                               render={({ field }) => (
                                 <Stack flex={1} minWidth="130px">
                                   <IntlMessages id={"notify.timeSend"} />
 
                                   <TimePicker
                                     {...field}
+                                    minutesStep={15}
+                                    slotProps={{
+                                      field: {
+                                        readOnly: true
+                                      }
+                                    }}
                                     sx={{
                                       minWidth: "140px",
                                       display: "inline-block",
                                       pt: "6px",
                                       "& div": {
                                         height: "40px"
+                                      },
+                                      "& fieldset": {
+                                        borderColor:
+                                          "rgb(229, 231, 232) !important"
                                       }
                                     }}
+                                    disabled={isStartNow}
                                     views={["hours", "minutes"]}
                                   />
                                 </Stack>
@@ -435,6 +515,7 @@ const NotifyManualAdd = () => {
                                 marginTop: "32px",
                                 color: i ? "red" : "var(--bg-color4)"
                               }}
+                              disabled={isStartNow}
                               onClick={() => {
                                 if (i) {
                                   remove(i);
@@ -442,7 +523,7 @@ const NotifyManualAdd = () => {
                                 }
                                 append({
                                   start_date: dayjs().toJSON(),
-                                  start_time: dayjs()
+                                  start_time: dayjs().startOf("hours")
                                 });
                               }}
                             >

@@ -14,7 +14,7 @@ const PreviewCampaign = ({
   survey,
   ref,
   defaultData,
-  buttonProps,
+  buttonProps
 }: {
   training: TrainingItem[];
   survey: SurveyInfoTable[];
@@ -33,7 +33,7 @@ const PreviewCampaign = ({
       return;
     }
     infoViewActionsContext.fetchError({
-      message: "Phải chọn khóa đào tạo hoặc khảo sát trước",
+      message: "Phải chọn khóa đào tạo hoặc khảo sát trước"
     });
   };
   const handleClose = () => setOpen(false);
@@ -55,6 +55,7 @@ const PreviewCampaign = ({
         handleClose={handleClose}
         trainingItem={trainingItem}
         surveyItem={surveyItem}
+        campaignItem={data.value}
       />
     </>
   );

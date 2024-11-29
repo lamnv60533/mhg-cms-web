@@ -6,13 +6,19 @@ import dayjs from "dayjs";
 import { useEffect } from "react";
 import { useSignal } from "@preact/signals-react";
 import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
-import { BaseResponse } from "@csm/constants/AppInterfaces.ts";
+import {
+  BaseResponse,
+  TrainingItem,
+  BaseListResponse,
+  CampaignItem
+} from "@csm/constants/AppInterfaces.ts";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
 import { ProvinceType, NotifyDataType } from "@csm/types/UserApp.ts";
 import { useDebounce } from "@crema/hooks/useDebounce.ts";
-import { flatten } from "lodash";
+import { flatten, isNull } from "lodash";
 import { handleUploadImage } from "../../../utils/helper";
 import { NOTIFICATION_MANUAL } from "@csm/constants/AppConstant.ts";
+import { SurveyInfoTable } from "@csm/types/survey/SurveyType.ts";
 
 export const useNotifyManualAdd = () => {
   const navigate = useNavigate();
@@ -28,7 +34,7 @@ export const useNotifyManualAdd = () => {
         district: item?.location?.district ?? [],
         province: item?.location?.province ?? []
       },
-      sub_categories: item?.sub_categories ?? [],
+      sub_categories: item?.sub_categories.map((item) => item.id) ?? [],
       summaryContent:
         item?.summary_content ??
         "We wish you a lot of fun with your order!\n" +
@@ -41,16 +47,18 @@ export const useNotifyManualAdd = () => {
           " Pls..........................................\n" +
           "Thank you 💖💖 ",
       status: item?.status ?? Status.active,
-      imageIcon: item?.data ?? mahaiIcon,
+      imageIcon: item?.data?.image_url ?? mahaiIcon,
       destination_url: item?.destination_url ?? "",
-      type: item?.type ?? NotificationType.all,
+      type: item?.type ?? NotificationType.OrderCreatedEvent,
+      campaignId: "",
+      is_start_now: item?.is_start_now ?? false,
       scheduleSendNotify: item?.start_date?.map((item) => ({
         start_date: dayjs(item).toJSON(),
         start_time: dayjs(item)
       })) ?? [
         {
           start_date: dayjs(new Date()).toJSON(),
-          start_time: dayjs()
+          start_time: dayjs(new Date()).startOf("hour")
         }
       ]
     }
@@ -63,11 +71,15 @@ export const useNotifyManualAdd = () => {
     methods.watch("location.district") as string[],
     400
   ) as string[];
+  const selectedWard = methods.watch("location.ward");
   const infoViewActionsContext = useInfoViewActionsContext();
   const provinces = useSignal<ProvinceType[]>([]);
   const districts = useSignal<ProvinceType[]>([]);
   const wards = useSignal<ProvinceType[]>([]);
+  const campaignData = useSignal<(TrainingItem | SurveyInfoTable)[]>([]);
   const imageFile = useSignal<Blob>();
+  const campaignId = methods.watch("campaignId");
+  const notificationType = methods.watch("type");
 
   const getProvince = async () => {
     const province = await getDataApi<BaseResponse<ProvinceType[]>>(
@@ -104,23 +116,40 @@ export const useNotifyManualAdd = () => {
       location: data.location,
       start_date: data.scheduleSendNotify.map((item) => {
         return dayjs(
-          `${dayjs(item.start_date).format("YYYY-MM-DD")} ${dayjs(item.start_time).format("HH:mm")}`
+          `${dayjs(item.start_date).format("YYYY-MM-DD")} ${data.is_start_now ? dayjs().startOf("hour").format("HH:mm") : dayjs(item.start_time).format("HH:mm")}`
         ).toDate();
       }),
-      // start_time: getFormattedDate(
-      //   data.scheduleSendNotify[0].start_time,
-      //   "HH:mm"
-      // ),
-      // end_date: "2024-11-20T15:09:24.527Z",
-      // end_time: "string",
-      summary_content: data.summaryContent,
-      data: imageUrl,
+      sub_categories: data.sub_categories.map((item) => ({
+        id: item
+      })),
+      is_start_now: data.is_start_now ?? false,
       content: data.content,
+      destination_url: data.destination_url ?? "",
+      data: {
+        destination_url: data.destination_url ?? "",
+        image_url: imageUrl
+      },
+      summary_content: data.summaryContent,
       status: data.status,
-      createdAt: dayjs().toJSON(),
-      destination_url: data.destination_url
+      createdAt: dayjs().toJSON()
     });
     navigate(NOTIFICATION_MANUAL);
+  };
+
+  const handleReSelectLocation = (
+    data: ProvinceType[],
+    defaultData: string[]
+  ) => {
+    const _selectedLocation = [];
+    data.forEach((item) => {
+      if (defaultData.includes(item.name)) {
+        _selectedLocation.push(item.name);
+      }
+    });
+    if (_selectedLocation.length !== defaultData.length) {
+      return _selectedLocation;
+    }
+    return null;
   };
 
   const getDistrict = () => {
@@ -144,6 +173,13 @@ export const useNotifyManualAdd = () => {
           return item.data;
         })
       );
+      const _selectedDistricts = handleReSelectLocation(
+        districts.value,
+        selectedDistricts
+      );
+      if (!isNull(_selectedDistricts)) {
+        methods.setValue("location.district", _selectedDistricts);
+      }
     });
   };
 
@@ -168,25 +204,86 @@ export const useNotifyManualAdd = () => {
           return item.data;
         })
       );
+      const _selectedWards = handleReSelectLocation(wards.value, selectedWard);
+      if (!isNull(_selectedWards)) {
+        methods.setValue("location.ward", _selectedWards);
+      }
     });
   };
+
+  const getTrainingASurvey = async () => {
+    const res = await getDataApi<BaseListResponse<CampaignItem>>(
+      "/campaigns",
+      infoViewActionsContext
+    );
+    campaignData.value = [
+      ...res.data.items.map((item) =>
+        item.training
+          ? {
+              ...item.training,
+              type: "training"
+            }
+          : null
+      ),
+      ...res.data.items.map((item) =>
+        item.survey ? { ...item.survey, type: "survey" } : null
+      )
+    ].filter(Boolean);
+
+    if (
+      item &&
+      item.type === NotificationType.CampaignEvent &&
+      item.destination_url
+    ) {
+      const _campaignId = item.destination_url.split("_id=")?.[1];
+
+      const campaignItem = campaignData.value?.find(
+        (item) => item.id === _campaignId
+      ) as TrainingItem & SurveyInfoTable;
+
+      methods.setValue(
+        "destination_url",
+        campaignItem
+          ? `${campaignItem.type}?${campaignItem.type}_id=${_campaignId}`
+          : ""
+      );
+
+      methods.setValue("campaignId", _campaignId);
+    }
+  };
+  useEffect(() => {
+    if (!campaignData.value.length) return;
+    const campaignItem = campaignData.value?.find(
+      (item) => item.id === campaignId
+    ) as TrainingItem & SurveyInfoTable;
+
+    methods.setValue(
+      "destination_url",
+      campaignItem
+        ? `${campaignItem.type}?${campaignItem.type}_id=${campaignId}`
+        : ""
+    );
+  }, [campaignId]);
 
   useEffect(() => {
     if (selectedProvinces.length) {
       getDistrict();
     } else {
       districts.value = [];
+      methods.setValue("location.district", []);
     }
 
     if (selectedDistricts.length) {
       getWard();
     } else {
       wards.value = [];
+      methods.setValue("location.ward", []);
     }
   }, [selectedProvinces.length, selectedDistricts.length]);
 
   useEffect(() => {
     getProvince();
+    getTrainingASurvey();
   }, []);
 
   return {
@@ -195,6 +292,10 @@ export const useNotifyManualAdd = () => {
     districts,
     wards,
     imageFile,
+    campaignData,
+    notificationType,
+    campaignId,
+    item,
     handleBack,
     onSubmit
   };

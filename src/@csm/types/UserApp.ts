@@ -273,6 +273,29 @@ type Location = {
   province: string[];
 };
 
+export type NotificationHistoryItem = {
+  order?: number;
+  title: string;
+  id?: string;
+  location?: Location;
+  type?: string;
+  start_date?: string;
+  end_date?: string;
+  status?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  data?: string;
+  notification_token?: string;
+  failed_reason?: string;
+  content?: string;
+  sub_categories?: subCategories[] | Customer[] | string;
+  summary_content?: string;
+  province?: string;
+  district?: string;
+  ward?: string;
+  timeSend: string;
+};
+
 export type NotifyDataType = {
   id: number;
   title: string;
@@ -287,8 +310,12 @@ export type NotifyDataType = {
   destination_url: string;
   summary_content: string;
   imageId: number;
-  data: string;
+  data: {
+    image_url?: string;
+  };
+  is_start_now?: boolean;
   sub_categories?: subCategories[] | Customer[];
+  notification_history?: NotificationHistoryItem[];
 };
 
 export type NotifyDataTypeInterface = {

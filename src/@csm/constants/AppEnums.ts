@@ -6,6 +6,9 @@ const intl = createIntl({ locale: "vi-VN", messages: messageVi }, cache);
 export enum Status {
   active = "ACTIVE",
   inactive = "INACTIVE",
+  success = "SUCCESS",
+  failed = "FAILED",
+  sending = "SENDING",
   unknown = ""
 }
 
@@ -18,7 +21,8 @@ export enum QuestionEnum {
   SINGLE_CHOICE = "SINGLE_CHOICE",
   MULTIPLE_CHOICE = "MULTIPLE_CHOICE",
   SHORT_ANSWER = "SHORT_ANSWER",
-  GET_PICTURE = "GET_PICTURE"
+  GET_PICTURE = "GET_PICTURE",
+  SINGLE_CHOICE_IMAGE = "SINGLE_CHOICE_IMAGE",
 }
 
 export const mapStatus = {
@@ -51,6 +55,21 @@ export const mapStatus = {
     text: intl.formatMessage({ id: "common.inactive" }),
     color: "#F35F4C",
     oposite: Status.active
+  },
+  [Status.success]: {
+    text: intl.formatMessage({ id: "common.success" }),
+    color: "#0A8A30",
+    oposite: Status.failed
+  },
+  [Status.failed]: {
+    text: intl.formatMessage({ id: "common.failed" }),
+    color: "#F35F4C",
+    oposite: Status.success
+  },
+  [Status.sending]: {
+    text: intl.formatMessage({ id: "common.sending" }),
+    color: "transparent",
+    oposite: Status.unknown
   }
 };
 
@@ -114,12 +133,12 @@ export const TagTraining = [
   { value: "product", label: "Sản phẩm" },
   { value: "progress", label: "Quy trình" },
   { value: "prepare", label: "Cách chế biến" }
-]
+];
 
 export enum NotificationType {
-  all = "all",
-  promotion = "promotion",
-  training = "training",
-  survey = "survey",
-  system = "system"
+  OrderCreatedEvent = "OrderCreatedEvent",
+  SystemEvent = "SystemEvent",
+  CampaignEvent = "CampaignEvent",
+  TrainingEvent = "TrainingEvent",
+  MarketingEvent = "MarketingEvent"
 }

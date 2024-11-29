@@ -15,14 +15,13 @@ import { useNotifyHistory } from "@crema/hooks/notifySetting/useNotifyHistory.ts
 
 const NotifyHistory = () => {
   const { messages } = useIntl();
-  const { notifies, notifyCount, page, onPageChange, onSearchCustomer } =
-    useNotifyHistory();
+  const { notifications, notifyCount, page, onPageChange } = useNotifyHistory();
 
   return (
     <Container
       title={messages["notify.notifySample"] as string}
       titleStyle={{
-        fontSize: 20,
+        fontSize: 20
       }}
     >
       <Stack flexDirection="row" py="18px" px="32px" gap={10}>
@@ -40,61 +39,59 @@ const NotifyHistory = () => {
             name="sendStatus"
             value={[]}
             options={[
-              {
-                value: "1",
-                label: messages["training.online"] as string,
-              },
-              {
-                value: "2",
-                label: messages["training.online"] as string,
-              },
-              {
-                value: "3",
-                label: messages["training.online"] as string,
-              },
+                {
+                    value: Status.success,
+                    label: messages["common.success"].toString()
+                },
+                {
+                    value: Status.failed,
+                    label: messages["common.failed"].toString()
+                },
+                {
+                    value: Status.sending,
+                    label: messages["common.sending"].toString()
+                }
             ]}
             label={messages["notify.sendStatus"] as string}
           />
         </Stack>
       </Stack>
       <AdminHeader
-        page={page}
+        page={page.value}
         isSearch={false}
         pageCount={notifyCount}
         handlePageChange={onPageChange}
-        handleSearch={onSearchCustomer}
         createTitle="notify.dataFilter"
       />
 
       <AppsContent
         sx={{
-          paddingTop: 2.5,
-          paddingBottom: 2.5,
+          paddingTop: 0,
+          paddingBottom: 0
         }}
       >
         <CoreTable
           tableName="notifyList"
-          tableData={notifies}
+          tableData={notifications.value}
           defaultValue={{
             order: 1,
             title: "",
-            content: "",
-            childCategoryApply: "",
+            summary_content: "",
+            sub_categories: "",
             province: "",
             district: "",
             ward: "",
-            dateSend: "",
-            statusSend: "",
-            reasonSendFail: "",
-            userReceiveNotify: "",
+            timeSend: "",
+            status: "",
+            failed_reason: ""
           }}
           customColumns={{
             status: {
               cell: (info) => {
                 const value = mapStatus[info.getValue() as Status];
                 return <BadgeCustom color={value?.color} value={value?.text} />;
-              },
-            },
+              }
+            }
           }}
         />
       </AppsContent>
@@ -103,7 +100,7 @@ const NotifyHistory = () => {
         <AppsPagination
           rowsPerPage={10}
           count={notifyCount}
-          page={page}
+          page={page.value}
           onPageChange={onPageChange}
         />
       </Hidden>

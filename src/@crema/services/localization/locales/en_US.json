@@ -898,6 +898,8 @@
   "table.notifyList.dateSend": "Date Send",
   "table.notifyList.statusSend": "Status Send",
   "table.notifyList.reasonSendFail": "Reason Send Fail",
+  "table.notifyList.summary_content": "Summary content",
+  "table.notifyList.failed_reason": "Failed reason",
   "table.notifyList.userReceiveNotify": "User Receive Notification",
   "sidebar.data": "Database",
   "sidebar.data.training": "Training",
@@ -944,6 +946,7 @@
   "training.trainingTarget": "Training Target",
   "training.trainingObject": "Training Object",
   "training.trainingContent": "Training Content",
+  "campaign.campaignSurveyContent": "Discribe the content of the survey",
   "common.subCategory": "Sub Category",
   "common.addNew": "Add New",
   "superAdmin.user.create": "Create",
@@ -1118,6 +1121,8 @@
   "notify.scheduleSend": "Schedule Send",
   "notify.dateSend": "Date Send",
   "notify.timeSend": "Time Send",
+  "notify.manual.addNew": "Add new notification",
+  "notify.manual.edit": "Edit notification",
   "notify.notifyReview": "Notify Review",
   "imageUpload.remove": "Remove Image",
   "export.name.list": "List",
@@ -1232,5 +1237,8 @@
   "ranking.edit.title": "Edit Ranking Type",
   "banner.home": "Home",
   "banner.training": "Training",
-  "notify.add.type": "Notification Type"
+  "notify.add.type": "Notification Type",
+  "notify.add.sendNow": "Send now",
+  "common.notifications": "Notifications"
+
 }

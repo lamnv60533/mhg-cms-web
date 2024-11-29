@@ -1,12 +1,14 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { postDataApi } from "@crema/hooks/APIHooks";
 import { QuestionEnum } from "@csm/constants/AppEnums";
+import { BaseResponse } from "@csm/constants/AppInterfaces";
 import { SelectChangeEvent } from "@mui/material";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { v4 as uuidv4 } from "uuid";
-import { defaultSurveyInfo } from "../../utils/constant";
+import { defaultImg, defaultSurveyInfo } from "../../utils/constant";
+import { handleUploadImage } from "../../utils/helper";
 
 interface Survey {
   id?: string;
@@ -14,8 +16,12 @@ interface Survey {
   type: string;
   isRequired: boolean;
   isOther?: boolean;
-  answers: string[];
+  answers: (Blob | string)[];
   isNew?: boolean;
+  videoUrl?: string;
+  thumbnailUrl?: string;
+  imgFile?: (Blob | null)[];
+  showUrl?: boolean;
 }
 
 const answerTemplate = "";
@@ -26,7 +32,11 @@ const surveyTemplate: Omit<Survey, "id"> = {
   isRequired: true,
   isOther: false,
   answers: [answerTemplate],
-  isNew: true
+  isNew: true,
+  videoUrl: "",
+  thumbnailUrl: "",
+  imgFile: [],
+  showUrl: false
 };
 
 const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
@@ -50,7 +60,11 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       ? question.answers.slice(0, -1)
       : question.answers,
     isRequired: question.required,
-    isOther: question.answers.includes("khác")
+    isOther: question.answers.includes("khác"),
+    videoUrl: question?.video_url,
+    thumbnailUrl: question?.video_thumnail_url,
+    imgFile: [],
+    showUrl: question?.video_url || question?.video_thumnail_url || false
   }));
 
   const [surveyData, setSurveyData] = useState<Survey[]>(
@@ -69,16 +83,33 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
 
   const handleChangeType = (event: SelectChangeEvent<string>, id: string) => {
     const { value } = event.target;
-    const noChoice =
-      value === QuestionEnum["SHORT_ANSWER"] ||
-      value === QuestionEnum["GET_PICTURE"];
+
+    const isNoChoiceType = (type: string) => {
+      return [
+        QuestionEnum["GET_PICTURE"],
+        QuestionEnum["SHORT_ANSWER"],
+        QuestionEnum["SINGLE_CHOICE_IMAGE"]
+      ].includes(type as QuestionEnum);
+    };
+
+    const getDefaultAnswer = (type: string) => {
+      switch (type) {
+        case QuestionEnum["GET_PICTURE"]:
+          return "1";
+        case QuestionEnum["SINGLE_CHOICE_IMAGE"]:
+          return "";
+        default:
+          return "";
+      }
+    };
+
+    const noChoice = isNoChoiceType(value);
+
     updateSurvey(id, (survey) => ({
       ...survey,
       type: value as string,
       isOther: noChoice ? false : survey.isOther,
-      answers: noChoice
-        ? [QuestionEnum["GET_PICTURE"] ? "1" : ""]
-        : [...survey.answers]
+      answers: noChoice ? [getDefaultAnswer(value)] : [...survey.answers]
     }));
   };
 
@@ -139,10 +170,19 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
   };
 
   const handleChangeAnswer = (
-    event: React.ChangeEvent<HTMLInputElement>,
+    event: React.ChangeEvent<HTMLInputElement> | Blob,
     id: string,
     answerId: number
   ) => {
+    if (event instanceof Blob) {
+      updateSurvey(id, (survey) => ({
+        ...survey,
+        answers: survey.answers.map((answer, index) =>
+          index === answerId ? event : answer
+        )
+      }));
+      return;
+    }
     const { value } = event.target;
     updateSurvey(id, (survey) => ({
       ...survey,
@@ -159,12 +199,65 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
     }));
   };
 
+  const handleShowUrl = (id: string) => {
+    updateSurvey(id, (survey) => ({
+      ...survey,
+      showUrl: !survey.showUrl
+    }));
+  };
+
+  const handleChangeUrl = (
+    event: React.ChangeEvent<HTMLInputElement>,
+    id: string,
+    type: string
+  ) => {
+    const { value } = event.target;
+    switch (type) {
+      case "videoUrl":
+        updateSurvey(id, (survey) => ({
+          ...survey,
+          videoUrl: value
+        }));
+        break;
+      case "thumbnailUrl":
+        updateSurvey(id, (survey) => ({
+          ...survey,
+          thumbnailUrl: value
+        }));
+        break;
+      default:
+        break;
+    }
+  };
+
+  const uploadImage = async (file) => {
+    const imageResponse = (await handleUploadImage(
+      file,
+      infoViewActionsContext
+    )) as BaseResponse<{
+      url: string;
+    }>;
+    return imageResponse.data ? imageResponse.data.url : defaultImg;
+  };
+
   const handleSubmit = async (data) => {
-    const formatSurvey = (survey) => {
-      const answers = survey.answers.map((answer) => answer.toString());
+    const formatSurvey = async (survey) => {
+      const answers = await Promise.all(
+        survey.answers.map(async (answer) => {
+          if (
+            survey.type === QuestionEnum["SINGLE_CHOICE_IMAGE"] &&
+            answer instanceof Blob
+          ) {
+            return await uploadImage(answer);
+          }
+          return answer.toString();
+        })
+      );
+
       if (survey.isOther) {
         answers.push("khác");
       }
+
       return {
         id: isEdit && !survey.isNew ? survey.id : undefined,
         name: survey.question,
@@ -172,10 +265,13 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
         answers: answers,
         required: survey.isRequired,
         correct_answers: [""],
-        point: 0
+        point: 0,
+        video_url: survey.showUrl ? survey?.videoUrl : "",
+        video_thumnail_url: survey.showUrl ? survey?.thumbnailUrl : ""
       };
     };
 
+    const formattedQuestions = await Promise.all(surveyData.map(formatSurvey));
     const totalData = {
       id: isEdit ? valueSurveys.id : undefined,
       name: data.name,
@@ -183,7 +279,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       note: data.note,
       status: data.status,
       kind_survey: { id: data.typeSurvey },
-      questionIds: surveyData.map(formatSurvey)
+      questionIds: formattedQuestions
     };
 
     await postDataApi("surveys", infoViewActionsContext, totalData);
@@ -205,7 +301,9 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
     handleDeleteAnswer,
     handleRequired,
     handleDeleteQuestion,
-    handleCopyQuestion
+    handleCopyQuestion,
+    handleChangeUrl,
+    handleShowUrl
   };
 };
 
