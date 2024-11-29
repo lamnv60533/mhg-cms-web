@@ -39,7 +39,7 @@ export const useNotifyHistory = ({
         }))
       )
       .map((item, index) => ({
-        order: index,
+        order: index + 1 ,
         title: item.title,
         summary_content: item.summary_content,
         sub_categories: (item.sub_categories as SubCategory[])

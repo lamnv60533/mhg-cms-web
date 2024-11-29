@@ -310,7 +310,9 @@ export type NotifyDataType = {
   destination_url: string;
   summary_content: string;
   imageId: number;
-  data: string;
+  data: {
+    image_url?: string;
+  };
   is_start_now?: boolean;
   sub_categories?: subCategories[] | Customer[];
   notification_history?: NotificationHistoryItem[];
