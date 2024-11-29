@@ -1121,6 +1121,8 @@
   "notify.scheduleSend": "Schedule Send",
   "notify.dateSend": "Date Send",
   "notify.timeSend": "Time Send",
+  "notify.manual.addNew": "Add new notification",
+  "notify.manual.edit": "Edit notification",
   "notify.notifyReview": "Notify Review",
   "imageUpload.remove": "Remove Image",
   "export.name.list": "List",
