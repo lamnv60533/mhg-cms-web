@@ -5,11 +5,12 @@ import Container from "@csm/components/Container";
 import HistoryHeader from "@csm/components/HistoryHeader";
 import OrderHistoryHeader from "@csm/components/HistoryHeader/OrderHistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
-import { SaleOrderDataTypeInterface } from "@csm/types/OrderHistory";
-import { Hidden, Link } from "@mui/material";
+import { orderStatusOption, orderTypeData, paymentStatusOption, SaleOrderDataTypeInterface } from "@csm/types/OrderHistory";
+import { Hidden, Link, Typography } from "@mui/material";
 import { useState } from "react";
 import { useIntl } from "react-intl";
 import DetailModal from "./OrderHistoryDetail/DetailModal";
+import { useForm } from "react-hook-form";
 
 const OrderHistory = () => {
   const { messages } = useIntl();
@@ -21,6 +22,7 @@ const OrderHistory = () => {
     orderHistories,
     orderHistoriesCount,
     page,
+    setQueryParams,
     onPageChange
   } = useOrderHistoryList({
     permittedRole: [
@@ -29,10 +31,31 @@ const OrderHistory = () => {
     ]
   });
 
-
   const handleViewDetail = (item: SaleOrderDataTypeInterface) => {
     setSelectedItem(item);
     setOpen(true);
+  };
+
+  const methods = useForm({
+    defaultValues: {
+      dateFrom: null,
+      dateTo: null,
+      orderType: orderTypeData[0].value,
+      orderStatus: orderStatusOption[0].value,
+      paymentStatus: paymentStatusOption[0].value,
+    },
+  });
+
+  const handleFormSubmit = (data) => {
+    const queryParams = {
+      start_date: data.dateFrom ? data.dateFrom.format("YYYY-MM-DD") : undefined,
+      end_date: data.dateTo ? data.dateTo.format("YYYY-MM-DD") : undefined,
+      status: data.orderType,
+      pay_status: data.paymentStatus,
+      delivery_status: data.orderStatus,
+    };
+
+    setQueryParams(queryParams);
   };
 
   return (
@@ -46,6 +69,7 @@ const OrderHistory = () => {
         page={page.value}
         pageCount={orderHistoriesCount}
         handlePageChange={onPageChange}
+        onFilter={methods.handleSubmit(handleFormSubmit)}
         exportData={{
           name: `${messages["export.name.list"].toString()} ${messages["sidebar.orderHistory"].toString()}`,
           tableData: orderHistories.map((order) => ({
@@ -67,9 +91,8 @@ const OrderHistory = () => {
           })),
         }}
       >
-        <OrderHistoryHeader />
+        <OrderHistoryHeader control={methods.control} />
       </HistoryHeader>
-
       <AppTableContainer>
         <CoreTable
           loading={loading}
@@ -93,10 +116,10 @@ const OrderHistory = () => {
             orderType: "",
             orderStatus: "",
             paymentStatus: "",
-            totalOrderAmount: 0,
-            orderDiscount: 0,
-            amountPaid: 0,
-            totalPayment: 0,
+            totalOrderAmount: "",
+            orderDiscount: "",
+            amountPaid: "",
+            totalPayment: "",
             orderCreator: "",
           }}
           customColumns={{
@@ -107,13 +130,49 @@ const OrderHistory = () => {
                   <Link
                     sx={{
                       textDecoration: "none",
-                      color: "rgb(17, 24, 39)"
+                      color: "rgb(17, 24, 39)",
                     }}>
                     {index}
                   </Link>
                 )
               }
-            }
+            },
+            totalOrderAmount: {
+              cell: (info) => {
+                return (
+                  <Typography pr={5} width="100%" textAlign="center">
+                    {info.row.original.totalOrderAmount}
+                  </Typography>
+                )
+              }
+            },
+            orderDiscount: {
+              cell: (info) => {
+                return (
+                  <Typography pr={5} width="100%" textAlign="center">
+                    {info.row.original.orderDiscount}
+                  </Typography>
+                )
+              }
+            },
+            totalPayment: {
+              cell: (info) => {
+                return (
+                  <Typography pr={5} width="100%" textAlign="center">
+                    {info.row.original.totalPayment}
+                  </Typography>
+                )
+              }
+            },
+            amountPaid: {
+              cell: (info) => {
+                return (
+                  <Typography pr={5} width="100%" textAlign="center">
+                    {info.row.original.totalPayment}
+                  </Typography>
+                )
+              }
+            },
           }}
         />
       </AppTableContainer>

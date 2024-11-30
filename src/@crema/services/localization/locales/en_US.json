@@ -1239,6 +1239,6 @@
   "banner.training": "Training",
   "notify.add.type": "Notification Type",
   "notify.add.sendNow": "Send now",
-  "common.notifications": "Notifications"
-
+  "common.notifications": "Notifications",
+  "sidebar.trading": "Trading"
 }
