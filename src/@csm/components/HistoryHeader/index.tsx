@@ -15,7 +15,7 @@ type HistoryHeaderProps = {
     tableData: { [x: string]: string }[];
   };
   permittedRole?: string[] | string;
-
+  onFilter?: () => void;
   handlePageChange?: (
     event: React.MouseEvent<HTMLButtonElement> | null,
     page: number,
@@ -29,14 +29,12 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
   handlePageChange,
   isExport = true,
   exportData,
+  onFilter,
   ...rest
 }) => {
 
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.up("sm"));
-
-  const handleFilter = () => {
-  };
 
   return (
     <Box
@@ -75,7 +73,7 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
               )}
               <ButtonRound
                 variant="contained"
-                onClick={handleFilter}
+                onClick={onFilter}
                 sx={{
                   backgroundColor: "var(--bg-color4)",
                   ".MuiButton-icon": {

@@ -21,10 +21,11 @@ export type OrderHistoryDataType = {
 export interface Product {
   productImage: string;
   productName: string;
-  quantity: number;
+  quantity: string;
   unit: string;
-  unitPrice: number; 
-  totalPrice: number;
+  unitPrice: string; 
+  totalPrice: string;
+  subCategory?: string;
 }
 
 export interface SaleOrderDataType {
@@ -113,10 +114,9 @@ export interface SaleOrderDataTypeInterface {
   orderType: string;
   orderStatus: string;
   paymentStatus: string;
-  totalOrderAmount: number;
-  orderDiscount: number;
-  amountPaid: number;
-  totalPayment: number;
+  totalOrderAmount: string;
+  orderDiscount: string;
+  totalPayment?: string;
   orderCreator: string;
   products?: Product[];
 }
@@ -156,4 +156,41 @@ export interface SaleOrderProductMappingDataType {
   usage_unit_price: number | null;
   usage_unit_amount: number | null;
   is_discount_directly: boolean | null;
+  sub_category?: {
+    id: string;
+    name: string;
+  };
 }
+
+export const orderTypeData = [
+  {
+    label: "Đơn hàng bán",
+    value: "ACTIVE",
+  },
+  {
+    label: "Đơn hàng đổi quà",
+    value: "Đã hủy bỏ",
+  },
+];
+
+export const orderStatusOption = [
+  {
+    label: "Đã giao hàng",
+    value: "Đã giao hàng",
+  },
+  {
+    label: "Chưa giao hàng",
+    value: "Chưa giao hàng",
+  },
+];
+
+export const paymentStatusOption = [
+  {
+    label: "Đã thanh toán",
+    value: "Đã thanh toán",
+  },
+  {
+    label: "Chưa thanh toán",
+    value: "Chưa thanh toán",
+  },
+];
