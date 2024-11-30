@@ -133,6 +133,7 @@ const MenuAction = ({
             {
               showEdit && (
                 <MenuItem
+                  key="edit"
                   sx={{
                     color: "#328EB2"
                   }}
@@ -149,6 +150,7 @@ const MenuAction = ({
 
             {showRemove && (
               <MenuItem
+                key="remove"
                 sx={{
                   color: "#E84646"
                 }}
@@ -164,6 +166,7 @@ const MenuAction = ({
 
             {isStop && (
               <MenuItem
+                key="stop"
                 sx={{
                   color: "#777D7F"
                 }}

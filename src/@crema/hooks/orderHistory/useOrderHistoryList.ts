@@ -31,6 +31,7 @@ export const useOrderHistoryList = ({
       paymentStatus: item.pay_status,
       totalOrderAmount: item.sale_order_amount.formatWithCommas(),
       orderDiscount: item.discount_summary.formatWithCommas() ?? "",
+      amountPaid: item.total_summary.formatWithCommas() ?? "",
       totalPayment: item.total_summary.formatWithCommas() ?? "",
       orderCreator: item.sale_order_name,
       products: item.sale_order_product_mappings.map((product) => ({

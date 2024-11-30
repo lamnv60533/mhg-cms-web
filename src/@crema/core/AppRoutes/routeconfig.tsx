@@ -312,7 +312,7 @@ const routesConfig = [
   {
     id: "trading",
     title: "Trading",
-    messageId: "Giao dịch",
+    messageId: "sidebar.trading",
     icon: <Notebook />,
     type: "group",
     permittedRole: [
@@ -354,7 +354,7 @@ const routesConfig = [
       {
         id: "ranking-history",
         title: "Ranking History",
-        messageId: "Thông tin Ranking",
+        messageId: "sidebar.rankingHistories",
         permittedRole: [RoutePermittedRole.RankingMaster],
         icon: <Notebook />,
         type: "item",
