@@ -25,6 +25,7 @@ export interface Product {
   unit: string;
   unitPrice: string; 
   totalPrice: string;
+  subCategory?: string;
 }
 
 export interface SaleOrderDataType {
@@ -115,8 +116,7 @@ export interface SaleOrderDataTypeInterface {
   paymentStatus: string;
   totalOrderAmount: string;
   orderDiscount: string;
-  amountPaid: string;
-  totalPayment: string;
+  totalPayment?: string;
   orderCreator: string;
   products?: Product[];
 }
@@ -156,16 +156,20 @@ export interface SaleOrderProductMappingDataType {
   usage_unit_price: number | null;
   usage_unit_amount: number | null;
   is_discount_directly: boolean | null;
+  sub_category?: {
+    id: string;
+    name: string;
+  };
 }
 
 export const orderTypeData = [
   {
-    label: "Đang hoạt động",
+    label: "Đơn hàng bán",
     value: "ACTIVE",
   },
   {
-    label: "Ngưng hoạt động",
-    value: "INACTIVE",
+    label: "Đơn hàng đổi quà",
+    value: "Đã hủy bỏ",
   },
 ];
 

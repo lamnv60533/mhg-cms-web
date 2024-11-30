@@ -31,7 +31,6 @@ export const useOrderHistoryList = ({
       paymentStatus: item.pay_status,
       totalOrderAmount: item.sale_order_amount.formatWithCommas(),
       orderDiscount: item.discount_summary.formatWithCommas() ?? "",
-      amountPaid: item.discount_summary.formatWithCommas() ?? "", ///
       totalPayment: item.total_summary.formatWithCommas() ?? "",
       orderCreator: item.sale_order_name,
       products: item.sale_order_product_mappings.map((product) => ({
@@ -40,7 +39,8 @@ export const useOrderHistoryList = ({
         quantity: product.amount.formatWithCommas() ?? "",
         unit: product.usage_unit,
         unitPrice: product.amount.formatWithCommas() ?? "",
-        totalPrice: product.total.formatWithCommas() ?? ""
+        totalPrice: product.total.formatWithCommas() ?? "",
+        subCategory: product?.sub_category?.name || "h"
       }))
     }),
     permittedRole
