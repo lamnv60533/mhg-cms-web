@@ -116,6 +116,7 @@ export interface SaleOrderDataTypeInterface {
   paymentStatus: string;
   totalOrderAmount: string;
   orderDiscount: string;
+  amountPaid: string;
   totalPayment?: string;
   orderCreator: string;
   products?: Product[];

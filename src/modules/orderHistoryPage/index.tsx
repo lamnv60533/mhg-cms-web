@@ -85,6 +85,7 @@ const OrderHistory = () => {
             [messages["table.orderHistoryList.paymentStatus"].toString()]: order.paymentStatus,
             [messages["table.orderHistoryList.totalOrderAmount"].toString()]: String(order?.totalOrderAmount || ''),
             [messages["table.orderHistoryList.orderDiscount"].toString()]: String(order?.orderDiscount || ''),
+            [messages["table.orderHistoryList.amountPaid"].toString()]: String(order?.amountPaid || ''),
             [messages["table.orderHistoryList.totalPayment"].toString()]: String(order?.totalPayment || ''),
             [messages["table.orderHistoryList.orderCreator"].toString()]: order.orderCreator,
           })),
@@ -117,6 +118,7 @@ const OrderHistory = () => {
             paymentStatus: "",
             totalOrderAmount: "",
             orderDiscount: "",
+            amountPaid: "",
             totalPayment: "",
             orderCreator: "",
           }}
@@ -154,6 +156,15 @@ const OrderHistory = () => {
               }
             },
             totalPayment: {
+              cell: (info) => {
+                return (
+                  <Typography pr={5} width="100%" textAlign="center">
+                    {info.row.original.totalPayment}
+                  </Typography>
+                )
+              }
+            },
+            amountPaid: {
               cell: (info) => {
                 return (
                   <Typography pr={5} width="100%" textAlign="center">

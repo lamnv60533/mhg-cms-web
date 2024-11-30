@@ -38,8 +38,8 @@ const VerticalNavGroup: React.FC<VerticalNavGroupProps> = ({ item, level }) => {
 
       {item!.children && (
         <>
-          {item!.children.map((item) => (
-            <React.Fragment key={item.id}>
+          {item!.children.map((item, index) => (
+            <React.Fragment key={`${item.id}-${index}`}>
               {item.type === "group" && (
                 <NavVerticalGroup item={item} level={level} />
               )}

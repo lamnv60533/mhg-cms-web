@@ -179,8 +179,8 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
                           asc: <FaChevronUp />,
                           desc: <FaChevronDown />
                         }[header.column.getIsSorted() as string]) ?? (
-                        <TbCaretUpDownFilled />
-                      )}
+                          <TbCaretUpDownFilled />
+                        )}
                     </Box>
                   </Box>
                 </TableCell>
@@ -209,17 +209,18 @@ export default function CoreTable<T extends { [key: string]: any }>(props: {
                     options={
                       isViewDetail
                         ? [
-                            <MenuItem
-                              sx={{ color: "#0A8A30" }}
-                              onClick={() =>
-                                onViewDetail && onViewDetail(row.original)
-                              }
-                              disableRipple
-                            >
-                              <VisibilityOutlinedIcon sx={{ marginRight: 2 }} />
-                              Xem chi tiết
-                            </MenuItem>
-                          ]
+                          <MenuItem
+                            key="detail"
+                            sx={{ color: "#0A8A30" }}
+                            onClick={() =>
+                              onViewDetail && onViewDetail(row.original)
+                            }
+                            disableRipple
+                          >
+                            <VisibilityOutlinedIcon sx={{ marginRight: 2 }} />
+                            Xem chi tiết
+                          </MenuItem>
+                        ]
                         : []
                     }
                   ></MenuAction>
