@@ -29,6 +29,8 @@ type AdminHeaderProps = {
     event: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
   ) => void;
   addButton?: ReactNode;
+  addTitle?: string;
+  addIcon?: boolean;
 };
 
 const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
@@ -43,6 +45,8 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
   exportData,
   createTitle = "superAdmin.user.create",
   addButton,
+  addTitle,
+  addIcon,
   ...rest
 }) => {
   const { messages } = useIntl();
@@ -100,6 +104,8 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
           {addButton ?? (
             <ButtonAdd
               onClick={() => navigate(navigateUrl)}
+              title={addTitle}
+              isIcon={addIcon}
               style={{
                 marginLeft: "10px"
               }}

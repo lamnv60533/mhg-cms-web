@@ -3,12 +3,12 @@ import { createIntl, createIntlCache } from "react-intl";
 
 const cache = createIntlCache();
 const intl = createIntl({ locale: "vi-VN", messages: messageVi }, cache);
+
 export enum Status {
   active = "ACTIVE",
   inactive = "INACTIVE",
   success = "SUCCESS",
   failed = "FAILED",
-  sending = "SENDING",
   unknown = ""
 }
 
@@ -22,7 +22,7 @@ export enum QuestionEnum {
   MULTIPLE_CHOICE = "MULTIPLE_CHOICE",
   SHORT_ANSWER = "SHORT_ANSWER",
   GET_PICTURE = "GET_PICTURE",
-  SINGLE_CHOICE_IMAGE = "SINGLE_CHOICE_IMAGE",
+  SINGLE_CHOICE_IMAGE = "SINGLE_CHOICE_IMAGE"
 }
 
 export const mapStatus = {
@@ -65,11 +65,6 @@ export const mapStatus = {
     text: intl.formatMessage({ id: "common.failed" }),
     color: "#F35F4C",
     oposite: Status.success
-  },
-  [Status.sending]: {
-    text: intl.formatMessage({ id: "common.sending" }),
-    color: "transparent",
-    oposite: Status.unknown
   }
 };
 
