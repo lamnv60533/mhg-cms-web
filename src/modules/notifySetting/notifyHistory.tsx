@@ -12,14 +12,24 @@ import UIDatePicker from "../../@csm/components/DatePicker";
 import React from "react";
 import UISelect from "@csm/form-components/UISelect";
 import { useNotifyHistory } from "@crema/hooks/notifySetting/useNotifyHistory.ts";
+import {
+  RoutePermittedRoleExport,
+  RoutePermittedRoleWrite,
+  RoutePermittedRoleDelete
+} from "@crema/constants/AppEnums.ts";
 
 const NotifyHistory = () => {
   const { messages } = useIntl();
-  const { notifications, notifyCount, page, onPageChange } = useNotifyHistory();
+  const { notifications, notifyCount, page, onPageChange } = useNotifyHistory({
+    permittedRole: [
+      RoutePermittedRoleWrite.NotificationMaster,
+      RoutePermittedRoleDelete.NotificationMaster
+    ]
+  });
 
   return (
     <Container
-      title={messages["notify.notifySample"] as string}
+      title={messages["sidebar.notifyHistory"] as string}
       titleStyle={{
         fontSize: 20
       }}
@@ -39,18 +49,14 @@ const NotifyHistory = () => {
             name="sendStatus"
             value={[]}
             options={[
-                {
-                    value: Status.success,
-                    label: messages["common.success"].toString()
-                },
-                {
-                    value: Status.failed,
-                    label: messages["common.failed"].toString()
-                },
-                {
-                    value: Status.sending,
-                    label: messages["common.sending"].toString()
-                }
+              {
+                value: Status.success,
+                label: messages["common.success"].toString()
+              },
+              {
+                value: Status.failed,
+                label: messages["common.failed"].toString()
+              }
             ]}
             label={messages["notify.sendStatus"] as string}
           />
@@ -59,9 +65,34 @@ const NotifyHistory = () => {
       <AdminHeader
         page={page.value}
         isSearch={false}
+        addIcon={false}
+        addTitle={messages["notify.dataFilter"].toString()}
         pageCount={notifyCount}
         handlePageChange={onPageChange}
         createTitle="notify.dataFilter"
+        permittedRole={[
+          RoutePermittedRoleExport.NotificationMaster,
+          RoutePermittedRoleWrite.NotificationMaster
+        ]}
+        exportData={{
+          name: `${messages["export.name.list"].toString()} ${messages["sidebar.notifyHistory"].toString()}`,
+          tableData: notifications?.value.map((item) => ({
+            [messages["table.notifyList.order"].toString()]: String(item.order),
+            [messages["table.notifyList.title"].toString()]: item.title,
+            [messages["table.notifyList.summary_content"].toString()]:
+              item.summary_content,
+            [messages["table.notifyList.sub_categories"].toString()]:
+              item.sub_categories as string,
+            [messages["table.notifyList.province"].toString()]: item.province,
+            [messages["table.notifyList.district"].toString()]: item.district,
+            [messages["table.notifyList.ward"].toString()]: item.ward,
+            [messages["table.notifyList.timeSend"].toString()]: item.timeSend,
+            [messages["table.notifyList.status"].toString()]:
+              mapStatus[item.status as Status].text,
+            [messages["table.notifyList.failed_reason"].toString()]:
+              item.failed_reason
+          }))
+        }}
       />
 
       <AppsContent

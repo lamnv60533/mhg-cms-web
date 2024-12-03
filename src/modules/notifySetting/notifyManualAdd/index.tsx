@@ -17,14 +17,13 @@ import { Box, Checkbox, Stack } from "@mui/material";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
-import TextField from "@mui/material/TextField";
 import { TimePicker } from "@mui/x-date-pickers";
 import dayjs from "dayjs";
 import { Controller, FormProvider, useFieldArray } from "react-hook-form";
 import { FaMinus, FaPlus } from "react-icons/fa6";
 import { useIntl } from "react-intl";
 import uploadIcon from "/assets/images/Image.svg";
-import mahaiIcon from "/assets/images/mahaiIcon.svg";
+import UITextArea from "@csm/form-components/UITextArea";
 
 const NotifyManualAdd = () => {
   const {
@@ -112,11 +111,15 @@ const NotifyManualAdd = () => {
                 >
                   <Controller
                     name="title"
+                    rules={{
+                      required: `${messages["notify.title"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                    }}
                     control={methods.control}
                     render={({ field, fieldState }) => (
                       <UIInput
                         field={field}
                         fieldState={fieldState}
+                        isAsterisk
                         label={`${messages["notify.title"]}`}
                         placeholder={messages["notify.title"] as string}
                       />
@@ -145,6 +148,9 @@ const NotifyManualAdd = () => {
                   <Controller
                     name="type"
                     control={methods.control}
+                    rules={{
+                      required: `${messages["notify.add.type"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                    }}
                     render={({ field, fieldState }) => (
                       <UISelect
                         {...field}
@@ -198,11 +204,15 @@ const NotifyManualAdd = () => {
                   <Controller
                     name="location.province"
                     control={methods.control}
+                    rules={{
+                      required: `${messages["notify.areaApply"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                    }}
                     render={({ field, fieldState }) => (
                       <UISelect
                         fieldState={fieldState}
                         displayEmpty
                         name="location.province"
+                        isAsterisk
                         options={provinces.value?.map((item) => ({
                           value: item.name,
                           label: item.name
@@ -221,6 +231,9 @@ const NotifyManualAdd = () => {
                   <Controller
                     name="location.district"
                     control={methods.control}
+                    rules={{
+                      required: `Quận/Huyện ${messages["superAdmin.user.add.required"] as string}`
+                    }}
                     render={({ field, fieldState }) => (
                       <UISelect
                         fieldState={fieldState}
@@ -244,6 +257,9 @@ const NotifyManualAdd = () => {
                   <Controller
                     name="location.ward"
                     control={methods.control}
+                    rules={{
+                      required: `Phường/Xã ${messages["superAdmin.user.add.required"] as string}`
+                    }}
                     render={({ field, fieldState }) => (
                       <UISelect
                         fieldState={fieldState}
@@ -267,6 +283,9 @@ const NotifyManualAdd = () => {
                   <Controller
                     name="sub_categories"
                     control={methods.control}
+                    rules={{
+                      required: `${messages["common.subCategory"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                    }}
                     render={({ field, fieldState }) => (
                       <UISelect
                         fieldState={fieldState}
@@ -278,7 +297,7 @@ const NotifyManualAdd = () => {
                           );
                           return selected && selected.length
                             ? selected.map((item) => item.name).join(", ")
-                            : "Chọn Ngành hàng con";
+                            : "";
                         }}
                         options={subCategories.value?.map((item) => ({
                           value: item.id,
@@ -293,51 +312,37 @@ const NotifyManualAdd = () => {
                   <Controller
                     name="summaryContent"
                     control={methods.control}
-                    render={({ field }) => (
-                      <Stack>
-                        <IntlMessages id="notify.summaryContent" />
-                        <TextField
-                          type="text"
-                          multiline
-                          {...field}
-                          inputProps={{
-                            "aria-label": "description",
-                            style: { minHeight: "50px" }
-                          }}
-                          placeholder={
-                            messages["notify.summaryContent"] as string
-                          }
-                          sx={{
-                            pt: "6px",
-                            width: "100%"
-                          }}
-                        />
-                      </Stack>
+                    rules={{
+                      required: `${messages["notify.summaryContent"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                    }}
+                    render={({ field, fieldState }) => (
+                      <UITextArea
+                        label={messages["notify.summaryContent"].toString()}
+                        isAsterisk
+                        fieldState={fieldState}
+                        field={field}
+                        placeholder={messages[
+                          "notify.summaryContent"
+                        ].toString()}
+                      />
                     )}
                   />
                   <Controller
                     name="content"
                     control={methods.control}
-                    render={({ field }) => (
-                      <Stack>
-                        <IntlMessages id="notify.notifyContent" />
-                        <TextField
-                          type="text"
-                          multiline
-                          {...field}
-                          inputProps={{
-                            "aria-label": "description",
-                            style: { minHeight: "50px" }
-                          }}
-                          placeholder={
-                            messages["notify.notifyContent"] as string
-                          }
-                          sx={{
-                            pt: "6px",
-                            width: "100%"
-                          }}
-                        />
-                      </Stack>
+                    rules={{
+                      required: `${messages["notify.notifyContent"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                    }}
+                    render={({ field, fieldState }) => (
+                      <UITextArea
+                        label={messages["notify.notifyContent"].toString()}
+                        isAsterisk
+                        fieldState={fieldState}
+                        field={field}
+                        placeholder={messages[
+                          "notify.notifyContent"
+                        ].toString()}
+                      />
                     )}
                   />
                   <Box>
@@ -354,11 +359,7 @@ const NotifyManualAdd = () => {
                           width="100%"
                           onChanged={(file) => {
                             imageFile.value = file as Blob;
-                            let _src = URL.createObjectURL(file);
-                            if (_src === uploadIcon) {
-                              _src = mahaiIcon;
-                            }
-                            field.onChange(_src);
+                            field.onChange(URL.createObjectURL(file));
                           }}
                           note={
                             <Box mt="24px" fontSize="14px" width="100%">
