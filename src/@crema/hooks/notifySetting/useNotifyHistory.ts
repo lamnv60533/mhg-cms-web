@@ -7,7 +7,6 @@ import { getFormattedDate } from "@crema/helpers/DateHelper.ts";
 import { Status } from "@csm/constants/AppEnums.ts";
 import { getDataApi } from "@crema/hooks/APIHooks.tsx";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
-import dayjs from "dayjs";
 
 export const useNotifyHistory = ({
   permittedRole
@@ -61,10 +60,8 @@ export const useNotifyHistory = ({
       infoViewActionsContext,
       {
         type: type.value,
-        start_date: startDate.value
-          ? dayjs(startDate.value).toJSON()
-          : undefined,
-        end_date: endDate.value ? dayjs(endDate.value).toJSON() : undefined
+        start_date: startDate.value ?? undefined,
+        end_date: endDate.value ?? undefined
       }
     );
     notifications.value = res.data.items.map((item, index) => ({

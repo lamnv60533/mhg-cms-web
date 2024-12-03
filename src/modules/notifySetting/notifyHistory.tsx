@@ -50,7 +50,7 @@ const NotifyHistory = () => {
           <UIDatePicker
             value={startDate.value}
             onChange={(event) => {
-              startDate.value = dayjs(event).toString();
+              startDate.value = dayjs(event).toJSON();
             }}
           />
         </Stack>
@@ -59,7 +59,7 @@ const NotifyHistory = () => {
           <UIDatePicker
             value={endDate.value}
             onChange={(event) => {
-              endDate.value = dayjs(event).toString();
+              endDate.value = dayjs(event).toJSON();
             }}
           />
         </Stack>
