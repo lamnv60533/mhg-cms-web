@@ -96,6 +96,7 @@ export enum RoutePermittedRole {
   KindSurvey = "kind-survey-read",
   MasterUser = "master-user-read",
   NotificationMaster = "notification-master-read",
+  NotificationHistory = "notification-history-read",
   NotificationUserConfig = "notification-user-config-read",
   Permission = "permission-read",
   Points = "points-read",
@@ -129,6 +130,7 @@ export enum RoutePermittedRoleWrite {
   KindSurvey = "kind-survey-write",
   MasterUser = "master-user-write",
   NotificationMaster = "notification-master-write",
+  NotificationHistory = "notification-history-write",
   NotificationUserConfig = "notification-user-config-write",
   Permission = "permission-write",
   Points = "points-write",
@@ -162,6 +164,7 @@ export enum RoutePermittedRoleExport {
   KindSurvey = "kind-survey-export",
   MasterUser = "master-user-export",
   NotificationMaster = "notification-master-export",
+  NotificationHistory = "notification-history-export",
   NotificationUserConfig = "notification-user-config-export",
   Permission = "permission-export",
   Points = "points-export",
@@ -195,6 +198,7 @@ export enum RoutePermittedRoleDelete {
   KindSurvey = "kind-survey-delete",
   MasterUser = "master-user-delete",
   NotificationMaster = "notification-master-delete",
+  NotificationHistory = "notification-history-delete",
   NotificationUserConfig = "notification-user-config-delete",
   Permission = "permission-delete",
   Points = "points-delete",
@@ -216,7 +220,6 @@ export enum RoutePermittedRoleDelete {
   Banner = "banner-delete",
   RankingClassify = "ranking-delete"
 }
-
 
 export enum TrainingType {
   ONLINE = "online"

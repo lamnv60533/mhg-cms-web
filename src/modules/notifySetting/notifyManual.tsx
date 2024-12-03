@@ -25,7 +25,8 @@ const NotifyManual = () => {
     rawData,
     onPageChange,
     handleRemove,
-    handleUpdateStatus
+    handleUpdateStatus,
+    handleSearch
   } = useNotifyManual({
     permittedRole: [
       RoutePermittedRoleWrite.NotificationMaster,
@@ -47,6 +48,7 @@ const NotifyManual = () => {
         pageCount={notifyCount}
         navigateUrl={ADD_NOTIFICATION_MANUAL}
         handlePageChange={onPageChange}
+        handleSearch={(event) => handleSearch(event.target.value)}
       />
 
       <AppsContent

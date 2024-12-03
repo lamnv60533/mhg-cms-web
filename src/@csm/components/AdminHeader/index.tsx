@@ -28,6 +28,7 @@ type AdminHeaderProps = {
   handleSearch?: (
     event: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
   ) => void;
+  handleAdd?: () => void;
   addButton?: ReactNode;
   addTitle?: string;
   addIcon?: boolean;
@@ -39,6 +40,7 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
   pageCount,
   handlePageChange,
   handleSearch,
+  handleAdd,
   navigateUrl = ADD_USER,
   isExport = true,
   isSearch = true,
@@ -103,7 +105,9 @@ const AdminHeader: React.FC<AdminHeaderProps & BoxProps> = ({
           )}
           {addButton ?? (
             <ButtonAdd
-              onClick={() => navigate(navigateUrl)}
+              onClick={() =>
+                handleAdd ? handleAdd?.() : navigate(navigateUrl)
+              }
               title={addTitle}
               isIcon={addIcon}
               style={{

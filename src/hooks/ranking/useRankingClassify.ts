@@ -17,7 +17,8 @@ export const useRankingClassify = ({
         revenueTo: item?.revenue_to || "",
         discount: item?.discount || "",
         relagatedRevenue: item?.relagated_revenue || 0,
-        status: item?.status
+        status: item?.status,
+        rankingRule: item?.ranking_rule?.id
       };
     },
     permittedRole

@@ -14,7 +14,8 @@ export const useNotifyManual = ({
     page,
     rawData,
     handleRemove,
-    handleUpdateStatus
+    handleUpdateStatus,
+    handleSearch
   } = useCommonGetList<NotifyDataType, NotifyDataTypeInterface>({
     url: "/notification-master",
     mapData: (item) => {
@@ -50,6 +51,7 @@ export const useNotifyManual = ({
     rawData,
     onPageChange,
     handleRemove,
-    handleUpdateStatus
+    handleUpdateStatus,
+    handleSearch
   };
 };
