@@ -91,7 +91,7 @@ export enum UserTab {
 
 export enum ScreenNameMap {
   "campaigns" = "sidebar.data.campaign",
-  "banks" = "sidebar.setting.bank",
+  "bank" = "sidebar.setting.bank",
   "address-book" = "common.address",
   "gift-redemption" = "sidebar.setting.gifts",
   "category" = "product.category",
@@ -121,7 +121,10 @@ export enum ScreenNameMap {
   "users" = "sidebar.admin.users",
   "surveys" = "surveys",
   "tenant" = "tenant",
-  banner = "banner"
+  "banner" = "banner",
+  "ranking-rule" = "ranking-rule",
+  "notification-history" = "notification-history",
+  "gift-redemption-history" = "gift-redemption-history",
 }
 
 export const TagTraining = [

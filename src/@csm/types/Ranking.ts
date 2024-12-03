@@ -1,12 +1,13 @@
 export type RankingClassifyType = {
     id?: string;
-    name: string;
-    desc: string;
-    revenueFrom: string;
-    revenueTo: string;
-    discount: string;
-    relagatedRevenue: number;
-    status: string;
+    name?: string;
+    desc?: string;
+    revenueFrom?: string;
+    revenueTo?: string;
+    discount?: string;
+    relagatedRevenue?: number;
+    rankingRule?: string;
+    status?: string;
   };
 
   export type RankingClassifyTable = {
@@ -18,6 +19,7 @@ export type RankingClassifyType = {
     discount?: string;
     relagatedRevenue?: number;
     status?: string;
+    rankingRule?: string;
   };
 
   export type RankingClassifyRequest = {
@@ -29,6 +31,7 @@ export type RankingClassifyType = {
     discount?: string;
     relagated_revenue?: number;
     status?: string;
+    ranking_rule?: CharterRespond;
   };
 
   export type CharterTableType = {

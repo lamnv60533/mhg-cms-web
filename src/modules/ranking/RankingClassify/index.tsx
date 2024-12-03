@@ -94,7 +94,7 @@ const RankingClassify = () => {
               revenueTo: "",
               discount: "",
               relagatedRevenue: 0,
-              status: Status.active
+              status: Status.active,
             }}
             customColumns={{
               name: {

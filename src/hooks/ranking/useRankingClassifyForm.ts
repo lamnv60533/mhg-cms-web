@@ -17,11 +17,14 @@ export const useRankingClassifyForm = ({ isEdit = false, defaultValues }) => {
         id: isEdit ? data?.id : undefined,
         name: data.name,
         descriptions: data.desc,
-        revenue_from: data.revenueFrom,
-        revenue_to: data.revenueTo,
-        discount: data.discount,
+        revenue_from: Number(data.revenueFrom),
+        revenue_to: Number(data.revenueTo),
+        discount: Number(data.discount),
         relagated_revenue: Number(data.relagatedRevenue),
-        status: data.status
+        status: data.status,
+        ranking_rule: {
+          id: data.rankingRule
+        }
       });
       navigate("/ranking-classify");
     } catch (error) {
