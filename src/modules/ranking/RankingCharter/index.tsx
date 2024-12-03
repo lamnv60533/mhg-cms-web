@@ -13,8 +13,7 @@ import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
-import { CharterTableType } from "@csm/types/Ranking";
-import { RankingRuleRespond, RankingRuleTable } from "@csm/types/RankingRule";
+import { CharterRespond, CharterTableType } from "@csm/types/Ranking";
 import { Box, Hidden, Link } from "@mui/material";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
@@ -30,7 +29,7 @@ const RankingCharter = () => {
     handleSearch,
     handleRemove,
     handleUpdateStatus
-  } = useCommonGetList<RankingRuleRespond, RankingRuleTable>({
+  } = useCommonGetList<CharterRespond, CharterTableType>({
     url: "/ranking-rule",
     mapData: (item) => {
       return {
@@ -92,7 +91,7 @@ const RankingCharter = () => {
             defaultValue={{
               name: "",
               desc: "",
-              month: "",
+              month: 0,
               status: Status.active
             }}
             customColumns={{
