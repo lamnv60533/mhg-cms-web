@@ -1,5 +1,5 @@
 export type PointHistoryDataType = {
-    serialNumber: string;
+    serialNumber?: string;
     accumulationType: 'Points' | 'Cash';
     documentNumber: string;
     recognitionDate: string;
