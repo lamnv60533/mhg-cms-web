@@ -1226,6 +1226,7 @@
   "table.ranking.revenueTo": "Doanh số đến",
   "table.ranking.discount": "% Chiết khấu",
   "table.ranking.relagatedRevenue": "Doanh số xuống hạng",
+  "table.ranking.rankingRule": "Cài đặt điều lệ",
   "table.ranking.status": "Trạng thái",
   "ranking.create.title": "Tạo mới loại Ranking",
   "ranking.edit.title": "Chỉnh sửa loại Ranking",

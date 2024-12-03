@@ -1,4 +1,4 @@
-import { Fonts } from "@crema/constants/AppEnums";
+import { Fonts, RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import UIInput from "@csm/form-components/UIInput";
@@ -12,6 +12,10 @@ import {
   defaultRankingClassifyType,
   optionStatus
 } from "../../../../utils/constant";
+import useCommonGetList from "@crema/hooks/useCommonGetList";
+import { CharterRespond, CharterTableType } from "@csm/types/Ranking";
+import { useMemo } from "react";
+import { Status } from "@csm/constants/AppEnums";
 
 interface AddEditRankingClassifyProps {
   isEdit: boolean;
@@ -28,6 +32,33 @@ const AddEditRankingClassify = ({ isEdit }: AddEditRankingClassifyProps) => {
     isEdit,
     defaultValues
   });
+  const {
+    data: rankingRule,
+  } = useCommonGetList<CharterRespond, CharterTableType>({
+    url: "/ranking-rule",
+    mapData: (item) => {
+      return {
+        id: item?.id || "",
+        name: item?.name || "",
+        desc: item?.description || "",
+        month: item?.duration_in_months || 0,
+        status: item?.status,
+      };
+    },
+    permittedRole: [RoutePermittedRoleWrite.RankingClassify]
+  });
+
+  const optionRule = useMemo(
+    () =>
+      rankingRule
+      .filter((item) => item.status === Status.active)
+      .map((item) => ({
+        label: item?.name || "",
+        value: item?.id || ""
+      })),
+
+    [rankingRule]
+  );
 
   return (
     <Box>
@@ -151,6 +182,22 @@ const AddEditRankingClassify = ({ isEdit }: AddEditRankingClassifyProps) => {
                 placeholder={
                   messages["table.ranking.relagatedRevenue"] as string
                 }
+              />
+            )}
+          />
+          <Controller
+            rules={{ required: "Trường này bắt buộc nhập" }}
+            name="rankingRule"
+            control={methods.control}
+            render={({ field, fieldState }) => (
+              <UISelect
+                fieldState={fieldState}
+                label={`${messages["table.ranking.rankingRule"] as string}`}
+                placeholder={
+                  messages["table.ranking.rankingRule"] as string
+                }
+                options={optionRule}
+                {...field}
               />
             )}
           />
