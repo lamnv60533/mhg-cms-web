@@ -5,6 +5,8 @@ import Container from "@csm/components/Container";
 import HistoryHeader from "@csm/components/HistoryHeader";
 import RankingHistoryHeader from "@csm/components/HistoryHeader/RankingHistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
+import { rankingStatusOption, rankingTypeOption } from "@csm/types/RankingHistory";
+import { useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 
 const RankingHistoryPage = () => {
@@ -15,13 +17,27 @@ const RankingHistoryPage = () => {
         rankingHistories,
         rankingHistoriesCount,
         page,
-        onPageChange
+        onPageChange,
+        setQueryParams
     } = useRankingHistoryList({
         permittedRole: [
             RoutePermittedRoleExport.MasterUser,
             RoutePermittedRoleWrite.MasterUser
         ]
     });
+
+    const methods = useForm({
+        defaultValues: {
+            dateFrom: null,
+            dateTo: null,
+            rankingType: rankingTypeOption[0].value,
+            rankingStatus: rankingStatusOption[0].value,
+        },
+    });
+
+    const handleFormSubmit = (data) => {
+        setQueryParams();
+    };
 
     return (
         <Container
@@ -33,10 +49,10 @@ const RankingHistoryPage = () => {
                 page={page.value}
                 pageCount={rankingHistoriesCount}
                 handlePageChange={onPageChange}
+                onFilter={methods.handleSubmit(handleFormSubmit)}
                 exportData={{
                     name: `${messages["export.name.list"].toString()} ${messages["sidebar.rankingHistories"].toString()}`,
                     tableData: rankingHistories.map((rankingHistory) => ({
-                        [messages["table.rankingHistoryList.serialNumber"].toString()]: rankingHistory.serialNumber,
                         [messages["table.rankingHistoryList.customerCode"].toString()]: rankingHistory.customerCode,
                         [messages["table.rankingHistoryList.customerName"].toString()]: rankingHistory.customerName,
                         [messages["table.rankingHistoryList.discountPercentage"].toString()]: rankingHistory.discountPercentage.toString(),
@@ -52,7 +68,7 @@ const RankingHistoryPage = () => {
                     })),
                 }}
             >
-                <RankingHistoryHeader />
+                <RankingHistoryHeader control={methods.control} />
             </HistoryHeader>
             <AppTableContainer>
                 <CoreTable

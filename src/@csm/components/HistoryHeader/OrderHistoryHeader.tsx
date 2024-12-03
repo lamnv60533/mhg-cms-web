@@ -23,7 +23,6 @@ const OrderHistoryHeader = ({ control }) => {
     >
       <Controller
         name="dateFrom"
-        rules={{ required: "Trường này bắt buộc chọn" }}
         control={control}
         render={({ field, fieldState }) => (
           <UIDatePicker
@@ -36,7 +35,6 @@ const OrderHistoryHeader = ({ control }) => {
       />
       <Controller
         name="dateTo"
-        rules={{ required: "Trường này bắt buộc chọn" }}
         control={control}
         render={({ field, fieldState }) => (
           <UIDatePicker

@@ -12,6 +12,7 @@ export const useGiftHistoryList = ({
   } = useCommonGetList<any>({
     url: "/gift-redemption-history",
     mapData: (item) =>
+      //chia mỗi item theo từng product
       item.products.flatMap((product) => ({
         documentNumber: item.sale_order?.sale_order_no,
         recognitionDate: item.modified_date,
@@ -25,6 +26,7 @@ export const useGiftHistoryList = ({
       })),
   });
 
+  //flat lại thành 1 array
   const giftHistories = data.flat(1);
   const giftHistoriesCount = giftHistories.length
 

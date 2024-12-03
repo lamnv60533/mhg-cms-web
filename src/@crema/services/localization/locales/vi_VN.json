@@ -1212,7 +1212,7 @@
   "table.rankingHistoryList.downgradeTime": "Thời điểm xuống hạng",
   "table.rankingHistoryList.downgradeReason": "Lý do xuống hạng",
   "table.rankingHistoryList.status": "Trạng thái",
-  "sidebar.rankingHistories": "Thông tin ranking",
+  "sidebar.rankingHistories": "Lịch sử ranking",
   "table.rankingHistoryList.salesAtRecognition": "Doanh số tại thời điểm ghi nhận",
   "table.rankingHistoryList.salesCalculation": "Doanh số tính hạng",
   "sidebar.fileManage": "Quản lý tập tin",

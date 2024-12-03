@@ -1219,7 +1219,7 @@
   "table.rankingHistoryList.downgradeTime": "Downgrade Time",
   "table.rankingHistoryList.downgradeReason": "Downgrade Reason",
   "table.rankingHistoryList.status": "Status",
-  "sidebar.rankingHistories": "Ranking Information",
+  "sidebar.rankingHistories": "Ranking History",
   "table.rankingHistoryList.salesAtRecognition": "Sales at Recognition",
   "table.rankingHistoryList.salesCalculation": "Sales for Ranking",
   "sidebar.fileManage": "File Management",

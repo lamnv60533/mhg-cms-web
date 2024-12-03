@@ -1,4 +1,6 @@
+import { accumulationMethodMap, PointHistoryDataType } from "@csm/types/PointHistory";
 import useCommonGetList from "../useCommonGetList";
+import { getFormattedDate } from "@crema/helpers/DateHelper";
 
 export const usePointHistoryList = ({
   permittedRole
@@ -9,20 +11,21 @@ export const usePointHistoryList = ({
     loading,
     data: pointHistories,
     total: pointHistoriesCount,
-    page
-  } = useCommonGetList<any>({
-    url: "/point-histories",
+    page,
+    setQueryParams
+  } = useCommonGetList<any, PointHistoryDataType>({
+    url: "/points-histories",
     mapData: (item) => ({
-      accumulationType: item.id,
+      accumulationType: accumulationMethodMap[item.accumulation_method],
       documentNumber: item.id,
-      recognitionDate: item.id,
-      subIndustry: item.id,
-      customerCode: item.id,
-      customerName: item.id,
-      convertedValue: item.id,
-      convertedPoints: item.id,
-      recognizedValue: item.id,
-      recognizedPoints: item.id
+      recognitionDate: getFormattedDate(item.created_at, "DD/MM/YYYY"),
+      subIndustry: item.campains?.[0]?.subCategory?.[0]?.name || "Gà Trái Đất",
+      customerCode: item.customer_id,
+      customerName: item.customer_id,
+      convertedValue: (item.amount * 1000).formatWithCommas(),
+      convertedPoints: item.amount,
+      recognizedValue: (item.amount * 1000).formatWithCommas(),
+      recognizedPoints: item.amount
     }),
     permittedRole
   });
@@ -36,6 +39,7 @@ export const usePointHistoryList = ({
     pointHistories,
     pointHistoriesCount,
     page,
-    onPageChange
+    onPageChange,
+    setQueryParams
   };
 };
