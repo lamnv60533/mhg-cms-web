@@ -36,7 +36,6 @@ const GiftHistoryHeader = () => {
           >
             <Controller
               name="dateFrom"
-              rules={{ required: "Trường này bắt buộc chọn" }}
               control={methods.control}
               render={({ field, fieldState }) => (
                 <UIDatePicker
@@ -48,8 +47,7 @@ const GiftHistoryHeader = () => {
               )}
             />
             <Controller
-              name="dateTo"
-              rules={{ required: "Trường này bắt buộc chọn" }}
+              name="dateTo"ẻ
               control={methods.control}
               render={({ field, fieldState }) => (
                 <UIDatePicker
