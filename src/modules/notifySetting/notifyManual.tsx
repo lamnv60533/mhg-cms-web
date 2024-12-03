@@ -26,7 +26,12 @@ const NotifyManual = () => {
     onPageChange,
     handleRemove,
     handleUpdateStatus
-  } = useNotifyManual();
+  } = useNotifyManual({
+    permittedRole: [
+      RoutePermittedRoleWrite.NotificationMaster,
+      RoutePermittedRoleDelete.NotificationMaster
+    ]
+  });
   const navigate = useNavigate();
 
   return (
