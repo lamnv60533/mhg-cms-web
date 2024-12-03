@@ -16,7 +16,7 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { handleUploadImage } from "../../../utils/helper";
-import mahaiIcon from "/assets/images/mahaiIcon.svg";
+import uploadIcon from "/assets/images/Image.svg";
 
 export const useNotifyManualAdd = () => {
   const navigate = useNavigate();
@@ -36,9 +36,9 @@ export const useNotifyManualAdd = () => {
       summaryContent: item?.summary_content ?? "",
       content: item?.content ?? "",
       status: item?.status ?? Status.active,
-      imageIcon: item?.data?.image_url ?? mahaiIcon,
+      imageIcon: item?.data?.image_url ?? uploadIcon,
       destination_url: item?.destination_url ?? "",
-      type: item?.type ?? NotificationType.OrderCreatedEvent,
+      type: item?.type ?? null,
       campaignId: "",
       is_start_now: item?.is_start_now ?? false,
       scheduleSendNotify: item?.start_date?.map((item) => ({
@@ -47,7 +47,7 @@ export const useNotifyManualAdd = () => {
       })) ?? [
         {
           start_date: dayjs(new Date()).toJSON(),
-          start_time: dayjs(new Date()).startOf("hour")
+          start_time: dayjs(new Date()).add(1, "hour")
         }
       ]
     }

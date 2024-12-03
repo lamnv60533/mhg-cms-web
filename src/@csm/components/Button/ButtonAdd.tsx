@@ -10,8 +10,10 @@ const ButtonAdd = ({
   permittedRole,
   onClick,
   title,
+  isIcon = true,
   ...props
 }: {
+  isIcon?: boolean;
   permittedRole?: string | string[];
   onClick: () => void;
   title?: string;
@@ -29,12 +31,14 @@ const ButtonAdd = ({
 
   return (
     <ButtonRound onClick={onClick} {...props}>
-      <BsPlusLg
-        style={{
-          marginRight: 5,
-          marginTop: 3
-        }}
-      />
+      {isIcon && (
+        <BsPlusLg
+          style={{
+            marginRight: 5,
+            marginTop: 3
+          }}
+        />
+      )}
       <Typography lineHeight={1}>
         {title ?? (messages["common.addNew"] as string)}
       </Typography>
