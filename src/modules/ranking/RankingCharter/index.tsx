@@ -4,8 +4,8 @@ import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
 import {
-  RoutePermittedRoleWrite,
-  RoutePermittedRoleDelete
+  RoutePermittedRoleDelete,
+  RoutePermittedRoleWrite
 } from "@crema/constants/AppEnums";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
@@ -13,8 +13,8 @@ import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
-import { CharterTableType } from "@csm/types/Ranking";
-import { Hidden, Link } from "@mui/material";
+import { CharterRespond, CharterTableType } from "@csm/types/Ranking";
+import { Box, Hidden, Link } from "@mui/material";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 
@@ -29,14 +29,14 @@ const RankingCharter = () => {
     handleSearch,
     handleRemove,
     handleUpdateStatus
-  } = useCommonGetList<any>({
-    url: "/ranking",
+  } = useCommonGetList<CharterRespond, CharterTableType>({
+    url: "/ranking-rule",
     mapData: (item) => {
       return {
         id: item?.id || "",
         name: item?.name || "",
-        desc: item?.descriptions || "",
-        month: item?.month || 0,
+        desc: item?.description || "",
+        month: item?.duration_in_months || 0,
         status: item?.status
       };
     },
@@ -91,7 +91,7 @@ const RankingCharter = () => {
             defaultValue={{
               name: "",
               desc: "",
-              month: "",
+              month: 0,
               status: Status.active
             }}
             customColumns={{
@@ -111,6 +111,16 @@ const RankingCharter = () => {
                   const value = mapStatus[info.getValue() as Status];
                   return (
                     <BadgeCustom color={value?.color} value={value?.text} />
+                  );
+                }
+              },
+              desc: {
+                cell: (info) => {
+                  return (
+                    <Box
+                      id="joditEditor"
+                      dangerouslySetInnerHTML={{ __html: info.getValue() }} // Rendering HTML
+                    />
                   );
                 }
               }
