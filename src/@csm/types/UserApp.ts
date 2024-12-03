@@ -294,6 +294,7 @@ export type NotificationHistoryItem = {
   district?: string;
   ward?: string;
   timeSend: string;
+  user?: UserDataType[] | string;
 };
 
 export type NotifyDataType = {

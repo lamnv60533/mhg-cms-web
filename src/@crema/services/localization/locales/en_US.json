@@ -900,7 +900,7 @@
   "table.notifyList.reasonSendFail": "Reason Send Fail",
   "table.notifyList.summary_content": "Summary content",
   "table.notifyList.failed_reason": "Failed reason",
-  "table.notifyList.userReceiveNotify": "User Receive Notification",
+  "table.notifyList.user": "User Receive Notification",
   "sidebar.data": "Database",
   "sidebar.data.training": "Training",
   "sidebar.data.products": "Product",

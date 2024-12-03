@@ -22,7 +22,7 @@ export const notifyConfigs = [
     element: <NotificationManual />
   },
   {
-    permittedRole: RoutePermittedRole.NotificationMaster,
+    permittedRole: RoutePermittedRole.NotificationHistory,
     path: "/notification-history",
     element: <NotificationHistory />
   },

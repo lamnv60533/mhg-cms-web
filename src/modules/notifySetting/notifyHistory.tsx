@@ -17,13 +17,23 @@ import {
   RoutePermittedRoleWrite,
   RoutePermittedRoleDelete
 } from "@crema/constants/AppEnums.ts";
+import dayjs from "dayjs";
 
 const NotifyHistory = () => {
   const { messages } = useIntl();
-  const { notifications, notifyCount, page, onPageChange } = useNotifyHistory({
+  const {
+    notifications,
+    notifyCount,
+    page,
+    startDate,
+    endDate,
+    type,
+    handleFilterData,
+    onPageChange
+  } = useNotifyHistory({
     permittedRole: [
-      RoutePermittedRoleWrite.NotificationMaster,
-      RoutePermittedRoleDelete.NotificationMaster
+      RoutePermittedRoleWrite.NotificationHistory,
+      RoutePermittedRoleDelete.NotificationHistory
     ]
   });
 
@@ -37,17 +47,29 @@ const NotifyHistory = () => {
       <Stack flexDirection="row" py="18px" px="32px" gap={10}>
         <Stack flex={1}>
           <IntlMessages id="notify.from" />
-          <UIDatePicker />
+          <UIDatePicker
+            value={startDate.value}
+            onChange={(event) => {
+              startDate.value = dayjs(event).toString();
+            }}
+          />
         </Stack>
         <Stack flex={1}>
           <IntlMessages id="notify.to" />
-          <UIDatePicker />
+          <UIDatePicker
+            value={endDate.value}
+            onChange={(event) => {
+              endDate.value = dayjs(event).toString();
+            }}
+          />
         </Stack>
         <Stack flex={1}>
           <UISelect
-            multiple
             name="sendStatus"
-            value={[]}
+            value={type.value}
+            onChange={(event) => {
+              type.value = event.target.value as Status;
+            }}
             options={[
               {
                 value: Status.success,
@@ -71,9 +93,10 @@ const NotifyHistory = () => {
         handlePageChange={onPageChange}
         createTitle="notify.dataFilter"
         permittedRole={[
-          RoutePermittedRoleExport.NotificationMaster,
-          RoutePermittedRoleWrite.NotificationMaster
+          RoutePermittedRoleExport.NotificationHistory,
+          RoutePermittedRoleWrite.NotificationHistory
         ]}
+        handleAdd={handleFilterData}
         exportData={{
           name: `${messages["export.name.list"].toString()} ${messages["sidebar.notifyHistory"].toString()}`,
           tableData: notifications?.value.map((item) => ({
@@ -90,7 +113,8 @@ const NotifyHistory = () => {
             [messages["table.notifyList.status"].toString()]:
               mapStatus[item.status as Status].text,
             [messages["table.notifyList.failed_reason"].toString()]:
-              item.failed_reason
+              item.failed_reason,
+            [messages["table.notifyList.user"].toString()]: item.user as string
           }))
         }}
       />
@@ -114,7 +138,8 @@ const NotifyHistory = () => {
             ward: "",
             timeSend: "",
             status: "",
-            failed_reason: ""
+            failed_reason: "",
+            user: ""
           }}
           customColumns={{
             status: {
