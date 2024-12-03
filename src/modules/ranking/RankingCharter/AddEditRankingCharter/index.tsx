@@ -32,12 +32,11 @@ const AddEditRankingCharter = ({ isEdit }: { isEdit: boolean }) => {
   const handleBack = () => navigate("/charter", { replace: true });
   const onSubmit = async (data: CharterTableType) => {
     try {
-      return;
-      await postDataApi("ranking", infoViewActionsContext, {
+      await postDataApi("ranking-rule", infoViewActionsContext, {
         id: isEdit ? data?.id : undefined,
         name: data.name,
-        descriptions: data.desc,
-        month: data.month,
+        description: data.desc,
+        duration_in_months: Number(data.month),
         status: data.status
       });
       navigate("/charter");

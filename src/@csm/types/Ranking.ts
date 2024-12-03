@@ -35,6 +35,14 @@ export type RankingClassifyType = {
     id?: string;
     name: string;
     desc: string;
-    month: string;
+    month: number;
     status: string;
   }
+
+  export type CharterRespond = {
+    id?: string;
+    name?: string;
+    description?: string;
+    duration_in_months?: number;
+    status?: string;
+  };
