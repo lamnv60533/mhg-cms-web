@@ -14,6 +14,7 @@ import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { CharterTableType } from "@csm/types/Ranking";
+import { RankingRuleRespond, RankingRuleTable } from "@csm/types/RankingRule";
 import { Box, Hidden, Link } from "@mui/material";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
@@ -29,7 +30,7 @@ const RankingCharter = () => {
     handleSearch,
     handleRemove,
     handleUpdateStatus
-  } = useCommonGetList<any>({
+  } = useCommonGetList<RankingRuleRespond, RankingRuleTable>({
     url: "/ranking-rule",
     mapData: (item) => {
       return {
