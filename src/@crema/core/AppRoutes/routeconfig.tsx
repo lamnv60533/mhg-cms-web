@@ -268,7 +268,10 @@ const routesConfig = [
         messageId: "sidebar.notifySetting",
         type: "collapse",
         icon: <Bell />,
-        permittedRole: [RoutePermittedRole.NotificationMaster],
+        permittedRole: [
+          RoutePermittedRole.NotificationMaster,
+          RoutePermittedRole.NotificationHistory
+        ],
         children: [
           {
             id: "notification-manual",
@@ -283,7 +286,7 @@ const routesConfig = [
             title: "Notification History",
             messageId: "sidebar.notifyHistory",
             type: "item",
-            permittedRole: [RoutePermittedRole.NotificationMaster],
+            permittedRole: [RoutePermittedRole.NotificationHistory],
             url: "/notification-history"
           }
         ]

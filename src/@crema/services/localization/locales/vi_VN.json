@@ -877,7 +877,7 @@
   "table.notifyList.dateSend": "Thời điểm gửi",
   "table.notifyList.statusSend": "Trạng thái gửi",
   "table.notifyList.failed_reason": "Lý do gửi thất bại",
-  "table.notifyList.userReceiveNotify": "Người dùng nhận thông báo",
+  "table.notifyList.user": "Người dùng nhận thông báo",
   "table.industry.name": "Tên loại phân cấp",
   "table.industry.level": "Mức phân cấp",
   "table.industry.code": "Mã phân cấp",
