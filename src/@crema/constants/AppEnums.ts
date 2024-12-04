@@ -87,7 +87,7 @@ export enum MessageType {
 export enum RoutePermittedRole {
   Guest = "guest",
   Campaign = "campaigns-read",
-  Bank = "banks-read",
+  Bank = "bank-read",
   AddressBook = "address-book-read",
   GiftRedemption = "gift-redemption-read",
   Category = "category-read",
@@ -121,7 +121,7 @@ export enum RoutePermittedRole {
 
 export enum RoutePermittedRoleWrite {
   Campaign = "campaigns-write",
-  Bank = "banks-write",
+  Bank = "bank-write",
   AddressBook = "address-book-write",
   GiftRedemption = "gift-redemption-write",
   Category = "category-write",
@@ -155,7 +155,7 @@ export enum RoutePermittedRoleWrite {
 
 export enum RoutePermittedRoleExport {
   Campaign = "campaigns-export",
-  Bank = "banks-export",
+  Bank = "bank-export",
   AddressBook = "address-book-export",
   GiftRedemption = "gift-redemption-export",
   Category = "category-export",
@@ -189,7 +189,7 @@ export enum RoutePermittedRoleExport {
 
 export enum RoutePermittedRoleDelete {
   Campaign = "campaigns-delete",
-  Bank = "banks-delete",
+  Bank = "bank-delete",
   AddressBook = "address-book-delete",
   GiftRedemption = "gift-redemption-delete",
   Category = "category-delete",

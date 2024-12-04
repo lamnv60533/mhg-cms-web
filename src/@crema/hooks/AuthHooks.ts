@@ -14,11 +14,10 @@ export const useAuthUser = () => {
 };
 
 export const useAuthMethod = () => {
-  const { signInUser, signUpUser, logout } = useJWTAuthActions();
+  const { signInUser, logout } = useJWTAuthActions();
 
   return {
     logInWithEmailAndPassword: signInUser,
-    registerUserWithEmailAndPassword: signUpUser,
     logout
   };
 };

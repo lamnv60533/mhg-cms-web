@@ -1,9 +1,12 @@
+import { dialogRef } from "@crema/components/AppConfirmDialog";
 import {
   InfoViewActions,
   useInfoViewActionsContext
 } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { isRequestSuccessful, sanitizeData } from "@crema/helpers/ApiHelper";
+import { PassJWTAuthActionsContext } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 import jwtAxios from "@crema/services/axios";
+import { renewToken } from "@crema/services/axios/ApiConfig";
 import {
   APIErrorProps,
   APIErrorResProps
@@ -60,12 +63,6 @@ export const useGetDataApi = <T,>(
       jwtAxios
         .get(initialUrl, { params: sanitizeData(params), cancelToken: cts })
         .then((data: AxiosResponse) => {
-          console.log(
-            initialUrl,
-            data.data,
-            didCancelRef.current,
-            isRequestSuccessful(data.status)
-          );
           resStateRef.current = false;
           if (!didCancelRef.current) {
             if (isRequestSuccessful(data.status)) {
@@ -74,7 +71,6 @@ export const useGetDataApi = <T,>(
               if (callbackFun) callbackFun(data.data);
             } else {
               setLoading(false);
-              console.log("Error", data.data);
               fetchError(data.data.error ? data.data.error : data.data.message);
               setData(initialData ? initialData : ({} as T));
               if (callbackFun) callbackFun(data.data);
@@ -147,13 +143,59 @@ const handleApiResponse = <T,>(
   }
 };
 
-const handleAPIError = (
+const handle401Error = async () => {
+  await dialogRef.current.show({
+    title: "Phiên làm việc của bạn đã hết hạn",
+    message: "Vui lòng đăng nhập lại",
+    negative: {
+      hide: true
+    },
+    positive: {
+      text: "Đăng nhập lại",
+      onClick: async () => {
+        const currentPath = window.location.pathname;
+        const signinUrl = `/signin?redirect=${encodeURIComponent(currentPath)}`;
+        window.location.href = signinUrl;
+      }
+    }
+  });
+};
+const handleAPIError = async (
   url: string,
   fetchSuccess: () => void,
-  fetchError: (error: { title?: string; message: string }) => void,
+  fetchError: (error: {
+    isSessionExpired?: boolean;
+    title?: string;
+    message: string;
+  }) => void,
   error: APIErrorProps,
   reject: (data: APIErrorResProps) => void
 ) => {
+  if (error.response?.status === 401) {
+    const refreshToken = localStorage.getItem("token");
+    const { accessToken, refreshToken: newRefreshToken } =
+      await renewToken(refreshToken);
+    if (accessToken && newRefreshToken) {
+      PassJWTAuthActionsContext.setAuthToken(accessToken, newRefreshToken);
+      return new Promise((resolve, reject) => {
+        jwtAxios
+          .request(error.config)
+          .then((data: AxiosResponse) => {
+            return handleApiResponse(url, fetchSuccess, data, resolve, reject);
+          })
+          .catch(async (error: APIErrorProps) => {
+            fetchSuccess();
+            await handle401Error();
+            return reject(error.response.data);
+          });
+      });
+    }
+
+    fetchSuccess();
+    await handle401Error();
+    return;
+  }
+
   fetchError({ message: error.response?.data?.message });
   if (error.response?.data?.message) {
     return reject(error.response.data);
