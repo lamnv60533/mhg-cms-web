@@ -20,7 +20,7 @@ export const renewToken = async (rfToken: string) => {
     });
     return { accessToken, refreshToken };
   } catch (error) {
-    //
+    return {};
   }
 };
 

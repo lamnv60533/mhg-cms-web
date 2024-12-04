@@ -22,12 +22,6 @@ interface JWTAuthContextProps {
   isLoading: boolean;
 }
 
-interface SignUpProps {
-  name: string;
-  email: string;
-  password: string;
-}
-
 interface SignInProps {
   email: string;
   password: string;
@@ -74,7 +68,6 @@ export const PassJWTAuthActionsContext = {
     isAuthenticated: false,
     isLoading: true
   },
-  setAuthToken: (accessToken: string, refreshToken: string) => {},
   setAuthError: () => {}
 };
 
@@ -355,7 +348,6 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   );
 
   PassJWTAuthActionsContext.data = data;
-  PassJWTAuthActionsContext.setAuthToken = setAuthToken;
   PassJWTAuthActionsContext.setAuthError = setAuthError;
 
   return (
