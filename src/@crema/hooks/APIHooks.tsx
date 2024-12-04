@@ -4,9 +4,8 @@ import {
   useInfoViewActionsContext
 } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { isRequestSuccessful, sanitizeData } from "@crema/helpers/ApiHelper";
-import { PassJWTAuthActionsContext } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 import jwtAxios from "@crema/services/axios";
-import { renewToken } from "@crema/services/axios/ApiConfig";
+import { renewToken, setAuthToken } from "@crema/services/axios/ApiConfig";
 import {
   APIErrorProps,
   APIErrorResProps
@@ -77,9 +76,50 @@ export const useGetDataApi = <T,>(
             }
           }
         })
-        .catch((error: APIErrorProps) => {
+        .catch(async (error: APIErrorProps) => {
+          if (error.response?.status === 401) {
+            const refreshToken = localStorage.getItem("token");
+            const { accessToken, refreshToken: newRefreshToken } =
+              await renewToken(refreshToken);
+            if (accessToken && newRefreshToken) {
+              setAuthToken(accessToken, newRefreshToken);
+              return new Promise((_, reject) => {
+                error.config.headers.Authorization = `Bearer ${accessToken}`;
+                jwtAxios
+                  .get(initialUrl, {
+                    params: sanitizeData(params),
+                    cancelToken: cts
+                  })
+                  .then((data: AxiosResponse) => {
+                    resStateRef.current = false;
+                    if (!didCancelRef.current) {
+                      if (isRequestSuccessful(data.status)) {
+                        setLoading(false);
+                        setData(data.data);
+                        if (callbackFun) callbackFun(data.data);
+                      } else {
+                        setLoading(false);
+                        fetchError(
+                          data.data.error ? data.data.error : data.data.message
+                        );
+                        setData(initialData ? initialData : ({} as T));
+                        if (callbackFun) callbackFun(data.data);
+                      }
+                    }
+                  })
+                  .catch(async (error: APIErrorProps) => {
+                    setLoading(false);
+                    await handle401Error();
+                    return reject(error.response.data);
+                  });
+              });
+            }
+
+            setLoading(false);
+            await handle401Error();
+            return;
+          }
           if (error.response.data.message) {
-            console.log(initialUrl, error.response.data.message);
             if (callbackFun) callbackFun(error.response.data as T);
             fetchError({
               message: error.response.data.message
@@ -144,7 +184,8 @@ const handleApiResponse = <T,>(
 };
 
 const handle401Error = async () => {
-  await dialogRef.current.show({
+  setAuthToken();
+  await dialogRef?.current?.show({
     title: "Phiên làm việc của bạn đã hết hạn",
     message: "Vui lòng đăng nhập lại",
     negative: {
@@ -169,26 +210,26 @@ const handleAPIError = async (
     message: string;
   }) => void,
   error: APIErrorProps,
-  reject: (data: APIErrorResProps) => void
+  reject: (data: APIErrorResProps) => void,
+  resolve?: (data: any) => void
 ) => {
   if (error.response?.status === 401) {
     const refreshToken = localStorage.getItem("token");
     const { accessToken, refreshToken: newRefreshToken } =
       await renewToken(refreshToken);
     if (accessToken && newRefreshToken) {
-      PassJWTAuthActionsContext.setAuthToken(accessToken, newRefreshToken);
-      return new Promise((resolve, reject) => {
-        jwtAxios
-          .request(error.config)
-          .then((data: AxiosResponse) => {
-            return handleApiResponse(url, fetchSuccess, data, resolve, reject);
-          })
-          .catch(async (error: APIErrorProps) => {
-            fetchSuccess();
-            await handle401Error();
-            return reject(error.response.data);
-          });
-      });
+      setAuthToken(accessToken, newRefreshToken);
+      error.config.headers.Authorization = `Bearer ${accessToken}`;
+      return jwtAxios
+        .request(error.config)
+        .then((data: AxiosResponse) => {
+          return handleApiResponse(url, fetchSuccess, data, resolve, reject);
+        })
+        .catch(async (error: APIErrorProps) => {
+          fetchSuccess();
+          await handle401Error();
+          return reject(error.response.data);
+        });
     }
 
     fetchSuccess();
@@ -228,7 +269,14 @@ export const postDataApi = <T,>(
         );
       })
       .catch((error: APIErrorProps) => {
-        return handleAPIError(url, fetchSuccess, fetchError, error, reject);
+        return handleAPIError(
+          url,
+          fetchSuccess,
+          fetchError,
+          error,
+          reject,
+          resolve
+        );
       });
     return Promise.resolve();
   });
@@ -249,7 +297,14 @@ export const putDataApi = <T,>(
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
       })
       .catch((error: APIErrorProps) => {
-        return handleAPIError(url, fetchSuccess, fetchError, error, reject);
+        return handleAPIError(
+          url,
+          fetchSuccess,
+          fetchError,
+          error,
+          reject,
+          resolve
+        );
       });
     return Promise.resolve();
   });
@@ -269,7 +324,14 @@ export const patchDataApi = <T,>(
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
       })
       .catch((error: APIErrorProps) => {
-        return handleAPIError(url, fetchSuccess, fetchError, error, reject);
+        return handleAPIError(
+          url,
+          fetchSuccess,
+          fetchError,
+          error,
+          reject,
+          resolve
+        );
       });
     return Promise.resolve();
   });
@@ -291,7 +353,14 @@ export const getDataApi = <T,>(
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
       })
       .catch((error: APIErrorProps) => {
-        return handleAPIError(url, fetchSuccess, fetchError, error, reject);
+        return handleAPIError(
+          url,
+          fetchSuccess,
+          fetchError,
+          error,
+          reject,
+          resolve
+        );
       });
     return Promise.resolve();
   });
@@ -312,7 +381,14 @@ export const deleteDataApi = <T,>(
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
       })
       .catch((error: APIErrorProps) => {
-        return handleAPIError(url, fetchSuccess, fetchError, error, reject);
+        return handleAPIError(
+          url,
+          fetchSuccess,
+          fetchError,
+          error,
+          reject,
+          resolve
+        );
       });
     return Promise.resolve();
   });
@@ -343,7 +419,14 @@ export const uploadDataApi = <T,>(
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
       })
       .catch((error: APIErrorProps) => {
-        return handleAPIError(url, fetchSuccess, fetchError, error, reject);
+        return handleAPIError(
+          url,
+          fetchSuccess,
+          fetchError,
+          error,
+          reject,
+          resolve
+        );
       });
     return Promise.resolve();
   });
@@ -368,7 +451,14 @@ export const uploadPutDataApi = <T,>(
         return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
       })
       .catch((error: APIErrorProps) => {
-        return handleAPIError(url, fetchSuccess, fetchError, error, reject);
+        return handleAPIError(
+          url,
+          fetchSuccess,
+          fetchError,
+          error,
+          reject,
+          resolve
+        );
       });
     return Promise.resolve();
   });
