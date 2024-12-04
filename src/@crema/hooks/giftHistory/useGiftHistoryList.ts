@@ -19,7 +19,7 @@ export const useGiftHistoryList = ({
         documentNumber: item.sale_order?.sale_order_no,
         recognitionDate: getFormattedDate(item.modified_date, "DD/MM/YYYY"),
         customerCode: item.user[0]?.customer?.account_number,
-        customerName: item.user[0]?.name,
+        customerName: item.user[0]?.customer?.account_name,
         productCode: product.product_code,
         productName: product.product_name,
         convertedQuantity: 1,
@@ -29,7 +29,10 @@ export const useGiftHistoryList = ({
   });
 
   const giftHistories = data.flatMap((giftHistoryArray, index) => {
-    giftHistoryArray[0].serialNumber = ((page.value * 10) + (index + 1)).toString();
+    giftHistoryArray[0].serialNumber = (
+      page.value * 10 +
+      (index + 1)
+    ).toString();
     return giftHistoryArray;
   });
 
