@@ -1,12 +1,12 @@
-import { useEffect } from "react";
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
+import { getFormattedDate } from "@crema/helpers/DateHelper.ts";
+import { getDataApi } from "@crema/hooks/APIHooks.tsx";
 import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
+import { Status } from "@csm/constants/AppEnums.ts";
+import { BaseListResponse, SubCategory } from "@csm/constants/AppInterfaces.ts";
 import { NotificationHistoryItem, UserDataType } from "@csm/types/UserApp.ts";
 import { useSignal } from "@preact/signals-react";
-import { SubCategory, BaseListResponse } from "@csm/constants/AppInterfaces.ts";
-import { getFormattedDate } from "@crema/helpers/DateHelper.ts";
-import { Status } from "@csm/constants/AppEnums.ts";
-import { getDataApi } from "@crema/hooks/APIHooks.tsx";
-import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
+import { useEffect } from "react";
 
 export const useNotifyHistory = ({
   permittedRole
@@ -21,28 +21,33 @@ export const useNotifyHistory = ({
   } = useCommonGetList<NotificationHistoryItem, NotificationHistoryItem>({
     url: "/notification-history",
     permittedRole,
-    mapData: (item) => ({
-      order: 0,
-      title: JSON.parse(item.content)?.title,
-      summary_content: JSON.parse(item.content)?.body,
-      sub_categories: (item.sub_categories as SubCategory[])
-        ?.map((item) => item.name)
-        .join(", "),
-      province: item.location?.province?.join(", "),
-      district: item.location?.district?.join(", "),
-      ward: item.location?.ward?.join(", "),
-      timeSend: getFormattedDate(
-        item?.start_date as string,
-        "hh:mm A DD/MM/YYYY"
-      ),
-      status: item.status,
-      failed_reason: item.failed_reason
-        ? JSON.parse(item.failed_reason)?.message
-        : "",
-      user: (item?.user as UserDataType[])
-        ?.map((userItem) => userItem.name)
-        ?.join(", ")
-    })
+    mapData: (item) => {
+      console.log(item);
+      return {
+        order: 0,
+        title: JSON.parse(item.content)?.title,
+        summary_content: JSON.parse(item.content)?.body,
+        sub_categories: (
+          item?.notificationMaster?.[0]?.sub_categories as SubCategory[]
+        )
+          ?.map((item) => item.name)
+          .join(", "),
+        province: item.location?.province?.join(", "),
+        district: item.location?.district?.join(", "),
+        ward: item.location?.ward?.join(", "),
+        timeSend: getFormattedDate(
+          item?.start_date as string,
+          "hh:mm A DD/MM/YYYY"
+        ),
+        status: item.status,
+        failed_reason: item.failed_reason
+          ? JSON.parse(item.failed_reason)?.message
+          : "",
+        user: (item?.user as UserDataType[])
+          ?.map((userItem) => userItem.name)
+          ?.join(", ")
+      };
+    }
   });
   const infoViewActionsContext = useInfoViewActionsContext();
   const notifications = useSignal<NotificationHistoryItem[]>([]);
