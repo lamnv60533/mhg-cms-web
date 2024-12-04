@@ -73,14 +73,13 @@ const GiftHistoryPage = () => {
                     customColumns={{
                         serialNumber: {
                             cell: (info) => {
-                                const index = (page.value * 10) + info.row.index + 1;
                                 return (
                                     <Link
                                         sx={{
                                             textDecoration: "none",
                                             color: "rgb(17, 24, 39)",
                                         }}>
-                                        {index}
+                                        {info.row.original.serialNumber}
                                     </Link>
                                 )
                             }

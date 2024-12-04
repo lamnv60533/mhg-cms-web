@@ -32,15 +32,15 @@ const Input = styled("input")(() => ({
   "::placeholder": {
     color: "#959FA3"
   },
-  "-moz-appearance": "textfield",
+  MozAppearance: "textfield",
   "&:hover": {
-    "-moz-appearance": "textfield"
+    MozAppearance: "textfield"
   },
   "&:focus": {
-    "-moz-appearance": "textfield"
+    MozAppearance: "textfield"
   },
   "&::-webkit-outer-spin-button, &::-webkit-inner-spin-button": {
-    "-webkit-appearance": "none"
+    WebkitAppearance: "none"
   }
 }));
 
