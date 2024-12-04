@@ -9,7 +9,6 @@ import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import UIInput from "@csm/form-components/UIInput";
-// import { ArrowRight } from "@mui/icons-material";
 
 const ResetPassword = () => {
 
