@@ -68,6 +68,16 @@ const JWTAuthActionsContext = createContext<JWTAuthActionsProps>({
   verifyOTP: () => {}
 });
 
+export const PassJWTAuthActionsContext = {
+  data: {
+    user: null,
+    isAuthenticated: false,
+    isLoading: true
+  },
+  setAuthToken: (accessToken: string, refreshToken: string) => {},
+  setAuthError: () => {}
+};
+
 export const useJWTAuth = () => useContext(JWTAuthContext);
 
 export const useJWTAuthActions = () => useContext(JWTAuthActionsContext);
@@ -343,6 +353,10 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     },
     [data.user]
   );
+
+  PassJWTAuthActionsContext.data = data;
+  PassJWTAuthActionsContext.setAuthToken = setAuthToken;
+  PassJWTAuthActionsContext.setAuthError = setAuthError;
 
   return (
     <JWTAuthContext.Provider
