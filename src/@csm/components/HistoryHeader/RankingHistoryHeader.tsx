@@ -1,12 +1,31 @@
-import UISelect from "@csm/form-components/UISelect";
-import { Box } from "@mui/material";
-import { Controller, FormProvider, useForm } from "react-hook-form";
-import { useIntl } from "react-intl";
+import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
+import { Status } from "@csm/constants/AppEnums";
 import UIDatePicker from "@csm/form-components/UIDatePicker";
-import { rankingStatusOption, rankingTypeOption } from "@csm/types/RankingHistory";
+import UISelect from "@csm/form-components/UISelect";
+import { rankingStatusOption } from "@csm/types/RankingHistory";
+import { Box } from "@mui/material";
+import { useMemo } from "react";
+import { Controller } from "react-hook-form";
+import { useIntl } from "react-intl";
+import { useRankingClassify } from "../../../hooks/ranking/useRankingClassify";
 
 const RankingHistoryHeader = ({ control }) => {
   const { messages } = useIntl();
+  const { data: rankingTypeData } = useRankingClassify({
+    permittedRole: [RoutePermittedRoleWrite.RankingClassify]
+  });
+
+  const optionRanking = useMemo(
+    () =>
+      rankingTypeData
+        .filter((item) => item.status === Status.active)
+        .map((item) => ({
+          label: item?.name || "",
+          value: item?.id || ""
+        })),
+
+    [rankingTypeData]
+  );
 
   return (
     <Box
@@ -17,7 +36,7 @@ const RankingHistoryHeader = ({ control }) => {
         gridTemplateColumns: "repeat(4, 1fr)",
         gap: 5,
         width: "100%",
-        justifyContent: "space-between",
+        justifyContent: "space-between"
       }}
       gap={5}
     >
@@ -52,7 +71,7 @@ const RankingHistoryHeader = ({ control }) => {
         render={({ field, fieldState }) => (
           <UISelect
             fieldState={fieldState}
-            options={rankingTypeOption}
+            options={optionRanking}
             label={`${messages["table.rankingHistoryList.rankingType"] as string}`}
             {...field}
           />
@@ -73,6 +92,6 @@ const RankingHistoryHeader = ({ control }) => {
       />
     </Box>
   );
-}
+};
 
-export default RankingHistoryHeader
+export default RankingHistoryHeader;

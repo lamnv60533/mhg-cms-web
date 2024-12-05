@@ -136,7 +136,8 @@ const RankingHistoryPage = () => {
             status: {
               cell: (info) => {
                 const value = mapStatus[info.getValue() as Status];
-                return <BadgeCustom color={value?.color} value={value?.text} />;
+                const text = value?.text === messages["common.active"] ? "Đang sử dụng" : "Đã kết thúc";
+                return <BadgeCustom color={value?.color} value={text} />;
               }
             }
           }}

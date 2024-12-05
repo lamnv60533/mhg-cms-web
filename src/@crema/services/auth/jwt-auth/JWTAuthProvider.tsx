@@ -148,15 +148,15 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       const email = localStorage.getItem("email");
 
       if (!refreshToken) {
-        setJWTAuthData({
-          user: undefined,
-          isLoading: false,
-          isAuthenticated: false
-        });
+        setAuthError();
         return;
       }
       const { accessToken, refreshToken: newRefreshToken } =
         await renewToken(refreshToken);
+      if (!accessToken) {
+        setAuthError();
+        return;
+      }
 
       setAuthToken(accessToken, newRefreshToken);
       const { userInfo } = await afterLoginProcess({ email });

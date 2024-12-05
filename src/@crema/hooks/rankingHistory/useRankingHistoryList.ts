@@ -20,10 +20,10 @@ export const useRankingHistoryList = ({
       customerCode: item?.customer_number || "",
       customerName: item?.customer_name || "",
       rankingType: item?.ranking_name || "",
-      salesCalculation: item?.revenue || "",
+      salesCalculation: parseFloat(item?.revenue).formatWithCommas() || "",
       discountPercentage: item?.discount,
       recognitionDate: getFormattedDate(item?.created_at, "DD/MM/YYYY") || "",
-      salesAtRecognition: item?.available_revenue || "",
+      salesAtRecognition: parseFloat(item?.available_revenue).formatWithCommas() || "",
       lastOrderDate: getFormattedDate(item?.last_order_at, "DD/MM/YYYY") || "",
       downgradeMonths: item?.duration_in_months || "",
       downgradeTime:
