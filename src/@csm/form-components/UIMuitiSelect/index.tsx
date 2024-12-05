@@ -45,7 +45,7 @@ const UIMuitiSelect = forwardRef(
                     displayEmpty
                     ref={ref}
                     labelId={`${name}-label`}
-                    value={value}
+                    value={Array.isArray(value) ? value : []}
                     onChange={onChange}
                     input={<OutlinedInput />}
                     renderValue={(selected) => {

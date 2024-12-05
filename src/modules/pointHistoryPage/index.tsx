@@ -6,17 +6,12 @@ import Container from "@csm/components/Container";
 import HistoryHeader from "@csm/components/HistoryHeader";
 import PointHistoryHeader from "@csm/components/HistoryHeader/PointHistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
-import { accumulationMethodOption } from "@csm/types/PointHistory";
 import { Link, Typography } from "@mui/material";
 import { useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 
 const PointHistoryPage = () => {
     const { messages } = useIntl();
-    const optionSubIndustry = subCategories.value.map((item) => ({
-        label: item.name,
-        value: item.id,
-    }));
 
     const {
         loading,
@@ -36,19 +31,20 @@ const PointHistoryPage = () => {
         defaultValues: {
             dateFrom: null,
             dateTo: null,
-            pointRedemptionType: accumulationMethodOption[0].value,
-            subCategory: optionSubIndustry[0].value,
+            pointRedemptionType: [],
+            subCategory: [],
         },
     });
 
     const handleFormSubmit = (data) => {
         const queryParams = {
-            start_date: data.dateFrom ? data.dateFrom.format("YYYY-MM-DD") : undefined,
-            end_date: data.dateTo ? data.dateTo.format("YYYY-MM-DD") : undefined,
-            accumulation_method: data.pointRedemptionType,
-            sub_category: data.subCategory,
+            page: page.value + 1,
+            perPage: 10,
+            start_date: data.dateFrom ? data.dateFrom.format("YYYY-MM-DD") : null,
+            end_date: data.dateTo ? data.dateTo.format("YYYY-MM-DD") : null,
+            method: data.pointRedemptionType,
+            sub_category_id: data.subCategory
         };
-
         setQueryParams(queryParams);
     };
 

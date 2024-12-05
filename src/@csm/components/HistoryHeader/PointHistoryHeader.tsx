@@ -5,6 +5,7 @@ import { useIntl } from "react-intl";
 import UIDatePicker from "@csm/form-components/UIDatePicker";
 import { accumulationMethodOption } from "@csm/types/PointHistory";
 import { subCategories } from "@crema/hooks/useInit";
+import UIMuitiSelect from "@csm/form-components/UIMuitiSelect";
 
 const PointHistoryHeader = ({ control }) => {
   const { messages } = useIntl();
@@ -53,10 +54,9 @@ const PointHistoryHeader = ({ control }) => {
       />
       <Controller
         name="pointRedemptionType"
-        rules={{ required: "Trường này bắt buộc chọn" }}
         control={control}
         render={({ field, fieldState }) => (
-          <UISelect
+          <UIMuitiSelect
             fieldState={fieldState}
             options={accumulationMethodOption}
             label={`${messages["table.pointHistoryList.accumulationType"] as string}`}
@@ -66,10 +66,9 @@ const PointHistoryHeader = ({ control }) => {
       />
       <Controller
         name="subCategory"
-        rules={{ required: "Trường này bắt buộc chọn" }}
         control={control}
         render={({ field, fieldState }) => (
-          <UISelect
+          <UIMuitiSelect
             fieldState={fieldState}
             options={optionSubIndustry}
             label={`${messages["table.pointHistoryList.subIndustry"] as string}`}
