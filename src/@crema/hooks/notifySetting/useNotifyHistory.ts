@@ -25,8 +25,12 @@ export const useNotifyHistory = ({
       order: 0,
       title: JSON.parse(item.content)?.title,
       summary_content: JSON.parse(item.content)?.body,
-      sub_categories: (item.sub_categories as SubCategory[])
-        ?.map((item) => item.name)
+      sub_categories: item.notificationMaster
+        ?.map((item) =>
+          (item.sub_categories as SubCategory[])
+            ?.map((subItem) => subItem.name)
+            .join(", ")
+        )
         .join(", "),
       province: item.location?.province?.join(", "),
       district: item.location?.district?.join(", "),
@@ -59,7 +63,7 @@ export const useNotifyHistory = ({
       "/notification-history",
       infoViewActionsContext,
       {
-        type: type.value,
+        status: type.value,
         start_date: startDate.value ?? undefined,
         end_date: endDate.value ?? undefined
       }
@@ -68,9 +72,13 @@ export const useNotifyHistory = ({
       order: index + 1,
       title: JSON.parse(item.content)?.title,
       summary_content: JSON.parse(item.content)?.body,
-      sub_categories: (item.sub_categories as SubCategory[])
-        ?.map((item) => item.name)
-        .join(", "),
+      sub_categories: item.notificationMaster
+        ?.map((item) =>
+          (item.sub_categories as SubCategory[])
+            ?.map((subItem) => subItem.name)
+            ?.join(", ")
+        )
+        ?.join(", "),
       province: item.location?.province?.join(", "),
       district: item.location?.district?.join(", "),
       ward: item.location?.ward?.join(", "),
