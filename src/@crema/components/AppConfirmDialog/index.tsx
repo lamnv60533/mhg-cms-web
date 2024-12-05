@@ -6,7 +6,7 @@ import {
   DialogActions,
   DialogContent,
   Slide,
-  Typography,
+  Typography
 } from "@mui/material";
 import Button from "@mui/material/Button";
 import { TransitionProps } from "@mui/material/transitions";
@@ -31,6 +31,7 @@ interface Params {
   message?: string;
   iconSrc?: string;
   negative?: {
+    hide?: boolean;
     text?: string;
     onClick?: () => Promise<void>;
   };
@@ -54,7 +55,7 @@ class DialogComponent extends Component<
   state: State = {
     show: false,
     params: {},
-    getTextSanitizeHtml: () => "",
+    getTextSanitizeHtml: () => ""
   };
   cancelRef = createRef<HTMLButtonElement>();
   isInitSanitizeHtml = false;
@@ -69,19 +70,19 @@ class DialogComponent extends Component<
 
     return (this.currentTask = new Promise((resolve) => {
       this.promiseInfo = {
-        resolve,
+        resolve
       };
 
       this.setState({
         show: true,
-        params,
+        params
       });
     }));
   };
   unshow = () => {
     this.setState({
       show: false,
-      params: {},
+      params: {}
     });
     this.promiseInfo.resolve?.(false);
   };
@@ -93,7 +94,7 @@ class DialogComponent extends Component<
 
     this.setState({
       show: false,
-      params: {},
+      params: {}
     });
     this.promiseInfo.resolve?.(false);
   };
@@ -105,7 +106,7 @@ class DialogComponent extends Component<
 
     this.setState({
       show: false,
-      params: {},
+      params: {}
     });
     this.promiseInfo.resolve?.(true);
   };
@@ -115,7 +116,7 @@ class DialogComponent extends Component<
       <Dialog
         TransitionComponent={Transition}
         open={this.state.show}
-        onClose={this.handleNegative}
+        // onClose={this.handleNegative}
       >
         <DialogContent
           sx={{
@@ -127,7 +128,7 @@ class DialogComponent extends Component<
             py: "35px",
             display: "flex",
             flexDirection: "column",
-            alignItems: "center",
+            alignItems: "center"
           }}
           id="alert-dialog-description"
         >
@@ -143,7 +144,7 @@ class DialogComponent extends Component<
             sx={{
               fontWeight: Fonts.SEMI_BOLD,
               fontSize: 30,
-              textAlign: "center",
+              textAlign: "center"
             }}
             id="alert-dialog-title"
           >
@@ -155,7 +156,7 @@ class DialogComponent extends Component<
               fontWeight: Fonts.SEMI_BOLD,
               fontSize: 15,
               whiteSpace: "pre-line",
-              textAlign: "center",
+              textAlign: "center"
             }}
             id="alert-dialog-title"
           >
@@ -166,29 +167,31 @@ class DialogComponent extends Component<
           sx={{
             display: "flex",
             pb: 5,
-            px: 6,
+            px: 6
           }}
         >
-          <Button
-            variant="outlined"
-            sx={{
-              flex: 1,
-              fontWeight: Fonts.MEDIUM,
-              color: "var(--bg-color4)",
-              borderRadius: "10px",
-              borderColor: "var(--bg-color4)",
-              "&:hover": {
+          {!this.state?.params?.negative?.hide && (
+            <Button
+              variant="outlined"
+              sx={{
+                flex: 1,
+                fontWeight: Fonts.MEDIUM,
+                color: "var(--bg-color4)",
+                borderRadius: "10px",
                 borderColor: "var(--bg-color4)",
-                backgroundColor: "rgba(0, 0, 0, 0.04)",
-              },
-            }}
-            onClick={this.handleNegative}
-            color="secondary"
-          >
-            {this.state.params.negative?.text || (
-              <IntlMessages id="common.no" />
-            )}
-          </Button>
+                "&:hover": {
+                  borderColor: "var(--bg-color4)",
+                  backgroundColor: "rgba(0, 0, 0, 0.04)"
+                }
+              }}
+              onClick={this.handleNegative}
+              color="secondary"
+            >
+              {this.state.params.negative?.text || (
+                <IntlMessages id="common.no" />
+              )}
+            </Button>
+          )}
           <Button
             variant="contained"
             sx={{
@@ -199,8 +202,8 @@ class DialogComponent extends Component<
               fontWeight: Fonts.MEDIUM,
               //hover
               "&:hover": {
-                boxShadow: "none",
-              },
+                boxShadow: "none"
+              }
             }}
             onClick={this.handlePositive}
             color="primary"

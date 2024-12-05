@@ -1,9 +1,8 @@
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { DatePicker, DatePickerProps } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import dayjs from "dayjs";
 import { ControllerRenderProps, Path } from "react-hook-form";
-import { BaseNonStaticPickerProps } from "@mui/x-date-pickers/internals";
 
 const UIDatePicker = <T, TName extends Path<T>>({
   field,
@@ -14,7 +13,7 @@ const UIDatePicker = <T, TName extends Path<T>>({
   field?: ControllerRenderProps<T, TName>;
   value?: string;
   isDisabled?: boolean;
-} & BaseNonStaticPickerProps) => {
+} & DatePickerProps<string>) => {
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <DatePicker

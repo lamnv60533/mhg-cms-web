@@ -1,6 +1,9 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import useInitMasterData from "@crema/hooks/useInit";
-import apiConfig, { setAuthToken } from "@crema/services/axios/ApiConfig";
+import apiConfig, {
+  renewToken,
+  setAuthToken
+} from "@crema/services/axios/ApiConfig";
 import { AuthUserType } from "@crema/types/models/AuthUser";
 import { UserDataType } from "@csm/types/UserApp";
 import React, {
@@ -17,12 +20,6 @@ interface JWTAuthContextProps {
   user: AuthUserType | null | undefined;
   isAuthenticated: boolean;
   isLoading: boolean;
-}
-
-interface SignUpProps {
-  name: string;
-  email: string;
-  password: string;
 }
 
 interface SignInProps {
@@ -43,7 +40,6 @@ interface OTPVerifyProps {
 }
 
 interface JWTAuthActionsProps {
-  signUpUser: (data: SignUpProps) => void;
   signInUser: (data: SignInProps) => void;
   logout: () => void;
   updateUserInfo: (userInfo: UserDataType) => void;
@@ -58,7 +54,6 @@ const JWTAuthContext = createContext<JWTAuthContextProps>({
   isLoading: true
 });
 const JWTAuthActionsContext = createContext<JWTAuthActionsProps>({
-  signUpUser: () => {},
   signInUser: () => {},
   logout: () => {},
   updateUserInfo: () => {},
@@ -66,6 +61,15 @@ const JWTAuthActionsContext = createContext<JWTAuthActionsProps>({
   getEmailOTP: () => {},
   verifyOTP: () => {}
 });
+
+export const PassJWTAuthActionsContext = {
+  data: {
+    user: null,
+    isAuthenticated: false,
+    isLoading: true
+  },
+  setAuthError: () => {}
+};
 
 export const useJWTAuth = () => useContext(JWTAuthContext);
 
@@ -89,50 +93,46 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
 
   const infoViewActionsContext = useInfoViewActionsContext();
 
-  const setUserInfo = useCallback(
-    (userInfo: UserDataType, accessToken: string) => {
-      const listRole = (
-        userInfo?.role?.map((role) => role.role_list ?? []) ?? []
-      ).flat();
-      const listRoleRead: string[] = [];
-      const listRoleWrite: string[] = [];
-      const listRoleExport: string[] = [];
+  const setUserInfo = useCallback((userInfo: UserDataType) => {
+    const listRole = (
+      userInfo?.role?.map((role) => role.role_list ?? []) ?? []
+    ).flat();
+    const listRoleRead: string[] = [];
+    const listRoleWrite: string[] = [];
+    const listRoleExport: string[] = [];
 
-      listRole.forEach((role) => {
-        if (role.permission.read) {
-          listRoleRead.push(`${role.path}-read`);
-        }
-        if (role.permission.write) {
-          listRoleWrite.push(`${role.path}-write`);
-        }
-        if (role.permission.export) {
-          listRoleExport.push(`${role.path}-export`);
-        }
-        if (role.permission.delete) {
-          listRoleExport.push(`${role.path}-delete`);
-        }
-      });
-      const roles = new Set(
-        listRoleRead.concat(listRoleWrite).concat(listRoleExport)
-      );
+    listRole.forEach((role) => {
+      if (role.permission.read) {
+        listRoleRead.push(`${role.path}-read`);
+      }
+      if (role.permission.write) {
+        listRoleWrite.push(`${role.path}-write`);
+      }
+      if (role.permission.export) {
+        listRoleExport.push(`${role.path}-export`);
+      }
+      if (role.permission.delete) {
+        listRoleExport.push(`${role.path}-delete`);
+      }
+    });
+    const roles = new Set(
+      listRoleRead.concat(listRoleWrite).concat(listRoleExport)
+    );
 
-      setJWTAuthData({
-        user: {
-          id: userInfo?.id,
-          displayName: userInfo ? `${userInfo.surname} ${userInfo?.name}` : "",
-          email: userInfo?.email,
-          photoURL: userInfo?.avatar,
-          token: accessToken,
-          roleData: userInfo?.role,
-          userName: userInfo?.user_name,
-          role: Array.from(roles)
-        },
-        isAuthenticated: true,
-        isLoading: false
-      });
-    },
-    []
-  );
+    setJWTAuthData({
+      user: {
+        id: userInfo?.id,
+        displayName: userInfo ? `${userInfo.surname} ${userInfo?.name}` : "",
+        email: userInfo?.email,
+        photoURL: userInfo?.avatar,
+        roleData: userInfo?.role,
+        userName: userInfo?.user_name,
+        role: Array.from(roles)
+      },
+      isAuthenticated: true,
+      isLoading: false
+    });
+  }, []);
 
   const setAuthError = useCallback(() => {
     setJWTAuthData({
@@ -144,10 +144,10 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
 
   useEffect(() => {
     const getAuthUser = async () => {
-      const token = localStorage.getItem("token");
+      const refreshToken = localStorage.getItem("token");
       const email = localStorage.getItem("email");
 
-      if (!token) {
+      if (!refreshToken) {
         setJWTAuthData({
           user: undefined,
           isLoading: false,
@@ -155,13 +155,16 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
         });
         return;
       }
-      setAuthToken(token);
+      const { accessToken, refreshToken: newRefreshToken } =
+        await renewToken(refreshToken);
+
+      setAuthToken(accessToken, newRefreshToken);
       const { userInfo } = await afterLoginProcess({ email });
       if (!userInfo) {
         setAuthError();
         return;
       }
-      setUserInfo(userInfo, token);
+      setUserInfo(userInfo);
     };
 
     getAuthUser().catch(() => {
@@ -184,15 +187,16 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     try {
       const {
         data: {
-          data: { accessToken }
+          data: { accessToken, refreshToken }
         }
       } = await apiConfig.post("/oauth/login", {
         username: email,
         password
       });
-      setAuthToken(accessToken, email);
+
+      setAuthToken(accessToken, refreshToken, email);
       const { userInfo } = await afterLoginProcess({ email });
-      setUserInfo(userInfo, accessToken);
+      setUserInfo(userInfo);
       infoViewActionsContext.fetchSuccess();
     } catch (error) {
       setJWTAuthData({
@@ -292,39 +296,6 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     }
   };
 
-  const signUpUser = async ({
-    name,
-    email,
-    password
-  }: {
-    name: string;
-    email: string;
-    password: string;
-  }) => {
-    infoViewActionsContext.fetchStart();
-    try {
-      const { data } = await apiConfig.post("users", { name, email, password });
-      localStorage.setItem("token", data.token);
-      setAuthToken(data.token);
-      const res = await apiConfig.get("/auth");
-      setJWTAuthData({
-        user: res.data,
-        isAuthenticated: true,
-        isLoading: false
-      });
-      infoViewActionsContext.fetchSuccess();
-    } catch (error) {
-      setJWTAuthData({
-        ...data,
-        isAuthenticated: false,
-        isLoading: false
-      });
-      infoViewActionsContext.fetchError({
-        message: "Something went wrong"
-      });
-    }
-  };
-
   const logout = async () => {
     infoViewActionsContext.clearInfoView();
     setAuthToken();
@@ -376,6 +347,9 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     [data.user]
   );
 
+  PassJWTAuthActionsContext.data = data;
+  PassJWTAuthActionsContext.setAuthError = setAuthError;
+
   return (
     <JWTAuthContext.Provider
       value={{
@@ -384,7 +358,6 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     >
       <JWTAuthActionsContext.Provider
         value={{
-          signUpUser,
           signInUser,
           logout,
           updateUserInfo,

@@ -1,29 +1,39 @@
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
+import {
+  RoutePermittedRoleDelete,
+  RoutePermittedRoleExport,
+  RoutePermittedRoleWrite
+} from "@crema/constants/AppEnums.ts";
+import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import { useNotifyHistory } from "@crema/hooks/notifySetting/useNotifyHistory.ts";
 import AdminHeader from "@csm/components/AdminHeader";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import Container from "@csm/components/Container";
 import CoreTable from "@csm/components/Table/CoreTable.tsx";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
-import { Hidden, Stack } from "@mui/material";
-import { useIntl } from "react-intl";
-import IntlMessages from "@crema/helpers/IntlMessages.tsx";
-import UIDatePicker from "../../@csm/components/DatePicker";
-import React from "react";
 import UISelect from "@csm/form-components/UISelect";
-import { useNotifyHistory } from "@crema/hooks/notifySetting/useNotifyHistory.ts";
-import {
-  RoutePermittedRoleExport,
-  RoutePermittedRoleWrite,
-  RoutePermittedRoleDelete
-} from "@crema/constants/AppEnums.ts";
+import { Hidden, Stack } from "@mui/material";
+import dayjs from "dayjs";
+import { useIntl } from "react-intl";
+import UIDatePicker from "../../@csm/components/DatePicker";
 
 const NotifyHistory = () => {
   const { messages } = useIntl();
-  const { notifications, notifyCount, page, onPageChange } = useNotifyHistory({
+  const {
+    notifications,
+    notifyCount,
+    page,
+    startDate,
+    endDate,
+    type,
+    loading,
+    handleFilterData,
+    onPageChange
+  } = useNotifyHistory({
     permittedRole: [
-      RoutePermittedRoleWrite.NotificationMaster,
-      RoutePermittedRoleDelete.NotificationMaster
+      RoutePermittedRoleWrite.NotificationHistory,
+      RoutePermittedRoleDelete.NotificationHistory
     ]
   });
 
@@ -37,17 +47,29 @@ const NotifyHistory = () => {
       <Stack flexDirection="row" py="18px" px="32px" gap={10}>
         <Stack flex={1}>
           <IntlMessages id="notify.from" />
-          <UIDatePicker />
+          <UIDatePicker
+            value={startDate.value}
+            onChange={(event) => {
+              startDate.value = dayjs(event).toJSON();
+            }}
+          />
         </Stack>
         <Stack flex={1}>
           <IntlMessages id="notify.to" />
-          <UIDatePicker />
+          <UIDatePicker
+            value={endDate.value}
+            onChange={(event) => {
+              endDate.value = dayjs(event).toJSON();
+            }}
+          />
         </Stack>
         <Stack flex={1}>
           <UISelect
-            multiple
             name="sendStatus"
-            value={[]}
+            value={type.value}
+            onChange={(event) => {
+              type.value = event.target.value as Status;
+            }}
             options={[
               {
                 value: Status.success,
@@ -71,9 +93,10 @@ const NotifyHistory = () => {
         handlePageChange={onPageChange}
         createTitle="notify.dataFilter"
         permittedRole={[
-          RoutePermittedRoleExport.NotificationMaster,
-          RoutePermittedRoleWrite.NotificationMaster
+          RoutePermittedRoleExport.NotificationHistory,
+          RoutePermittedRoleWrite.NotificationHistory
         ]}
+        handleAdd={handleFilterData}
         exportData={{
           name: `${messages["export.name.list"].toString()} ${messages["sidebar.notifyHistory"].toString()}`,
           tableData: notifications?.value.map((item) => ({
@@ -90,7 +113,8 @@ const NotifyHistory = () => {
             [messages["table.notifyList.status"].toString()]:
               mapStatus[item.status as Status].text,
             [messages["table.notifyList.failed_reason"].toString()]:
-              item.failed_reason
+              item.failed_reason,
+            [messages["table.notifyList.user"].toString()]: item.user as string
           }))
         }}
       />
@@ -102,6 +126,7 @@ const NotifyHistory = () => {
         }}
       >
         <CoreTable
+          loading={loading}
           tableName="notifyList"
           tableData={notifications.value}
           defaultValue={{
@@ -114,7 +139,8 @@ const NotifyHistory = () => {
             ward: "",
             timeSend: "",
             status: "",
-            failed_reason: ""
+            failed_reason: "",
+            user: ""
           }}
           customColumns={{
             status: {
