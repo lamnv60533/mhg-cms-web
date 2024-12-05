@@ -48,7 +48,7 @@ export const usePointHistoryList = ({
             ] as string;
             break;
           }
-          data.accumulationType = messages["point.history.campaign"] as string;
+          data.accumulationType = messages["point.history.survey"] as string;
           break;
         case AccumulationMethod.REDEEM:
           data.accumulationType = messages["point.history.redeem"] as string;
