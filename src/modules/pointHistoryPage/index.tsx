@@ -1,7 +1,6 @@
 import AppTableContainer from "@crema/components/AppTableContainer";
 import { RoutePermittedRoleExport, RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import { usePointHistoryList } from "@crema/hooks/pointHistory/userPointHistoryList";
-import { subCategories } from "@crema/hooks/useInit";
 import Container from "@csm/components/Container";
 import HistoryHeader from "@csm/components/HistoryHeader";
 import PointHistoryHeader from "@csm/components/HistoryHeader/PointHistoryHeader";
