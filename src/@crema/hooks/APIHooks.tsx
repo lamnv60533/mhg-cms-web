@@ -194,7 +194,7 @@ const handle401Error = async () => {
     positive: {
       text: "Đăng nhập lại",
       onClick: async () => {
-        const currentPath = window.location.pathname;
+        const currentPath = window.location.pathname.replace("edit", "");
         const signinUrl = `/signin?redirect=${encodeURIComponent(currentPath)}`;
         window.location.href = signinUrl;
       }
@@ -227,14 +227,14 @@ const handleAPIError = async (
         })
         .catch(async (error: APIErrorProps) => {
           fetchSuccess();
-          await handle401Error();
+          handle401Error();
           return reject(error.response.data);
         });
     }
 
     fetchSuccess();
-    await handle401Error();
-    return;
+    handle401Error();
+    return reject(error.response.data);
   }
 
   fetchError({ message: error.response?.data?.message });
