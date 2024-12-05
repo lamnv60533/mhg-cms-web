@@ -1264,5 +1264,8 @@
   "common.notifications": "Thông báo",
   "survey.url.video": "Link URL Video",
   "survey.url.thumbnail": "Link URL Thumbnail",
-  "sidebar.trading": "Giao dịch"
+  "sidebar.trading": "Giao dịch",
+  "point.history.training": "Chiến dịch (Đào tạo)",
+  "point.history.survey": "Chiến dịch (Khảo sát)",
+  "point.history.redeem": "Quy đổi quà"
 }

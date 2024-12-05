@@ -1,7 +1,7 @@
 export type PointHistoryDataType = {
   serialNumber?: string;
-  accumulationType: string;
-  documentNumber: string;
+  accumulationType?: string;
+  documentNumber?: string;
   recognitionDate: string;
   subIndustry: string;
   customerCode: string;
@@ -12,25 +12,22 @@ export type PointHistoryDataType = {
   recognizedPoints: string;
 };
 
+export enum AccumulationMethod {
+  DISCOUNT_ON_TOTAL_ORDER = "DISCOUNT_ON_TOTAL_ORDER",
+  BY_CAMPAIGN = "BY_CAMPAIGN",
+  REDEEM = "REDEEM"
+}
 export const accumulationMethodOption = [
   {
     label: "Đơn hàng",
-    value: "DISCOUNT_ON_TOTAL_ORDER"
+    value: AccumulationMethod.DISCOUNT_ON_TOTAL_ORDER
   },
   {
-    label: "Chiến dịch đào tạo",
-    value: "BY_CAMPAIGN"
+    label: "Chiến dịch",
+    value: AccumulationMethod.BY_CAMPAIGN
   },
   {
-    label: "Chiến dịch khảo sát",
-    value: "REDEEM"
+    label: "Quy đổi quà",
+    value: AccumulationMethod.REDEEM
   }
 ];
-
-export const accumulationMethodMap = {
-  DISCOUNT_ON_TOTAL_ORDER: "Đơn hàng",
-  BY_CAMPAIGN: "Chiến dịch đào tạo",
-  REDEEM: "Chiến dịch khảo sát",
-};
-
-
