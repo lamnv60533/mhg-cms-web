@@ -1,49 +1,54 @@
-import {
-    FAKE_RANKING_HISTORY_DATA,
-    RankingHistoryDataType
-  } from "@csm/types/RankingHistory";
-import { useSignal } from "@preact/signals-react";
-  import { useEffect, useState } from "react";
+import { getFormattedDate } from "@crema/helpers/DateHelper";
+import dayjs from "dayjs";
+import useCommonGetList from "../useCommonGetList";
 
 export const useRankingHistoryList = ({
+  permittedRole
+}: {
+  permittedRole?: string[] | string;
+} = {}) => {
+  const {
+    loading,
+    data: rankingHistories,
+    total: rankingHistoriesCount,
+    setQueryParams,
+    page
+  } = useCommonGetList<any>({
+    url: "/ranking-histories",
+    mapData: (item) => ({
+      serialNumber: "",
+      customerCode: item?.customer_number || "",
+      customerName: item?.customer_name || "",
+      rankingType: item?.ranking_name || "",
+      salesCalculation: item?.revenue || "",
+      discountPercentage: item?.discount,
+      recognitionDate: getFormattedDate(item?.created_at, "DD/MM/YYYY") || "",
+      salesAtRecognition: item?.available_revenue || "",
+      lastOrderDate: getFormattedDate(item?.last_order_at, "DD/MM/YYYY") || "",
+      downgradeMonths: item?.duration_in_months || "",
+      downgradeTime:
+        getFormattedDate(
+          dayjs(item?.last_order_at)
+            .add(item?.duration_in_months || 0, "day")
+            .toISOString(),
+          "DD/MM/YYYY"
+        ) || "",
+      downgradeReason: item?.reason || "",
+      status: item?.status || ""
+    }),
     permittedRole
-  }: {
-    permittedRole?: string[] | string;
-  } = {}) => {
-    // const {
-    //   loading,
-    //   data: rankingHistories,
-    //   total: rankingHistoriesCount,
-    //   page
-    // } = useCommonGetList<RankingHistoryDataType>({
-    //   url: "/ranking-histories",
-    //   mapData: (item) => ({
-    //     }))
-    //   }),
-    //   permittedRole
-    // });
-    const [loading, setLoading] = useState(true);
-    const [rankingHistories, setRankingHistories] = useState<RankingHistoryDataType[]>([]);
-    const [rankingHistoriesCount, setRankingHistoriesCount] = useState(0);
-    const page = useSignal(0);
-  
-    useEffect(() => {
-      setTimeout(() => {
-        setRankingHistories(FAKE_RANKING_HISTORY_DATA);
-        setRankingHistoriesCount(FAKE_RANKING_HISTORY_DATA.length);
-        setLoading(false);
-      }, 1000);
-    }, []);
-  
-    const onPageChange = (event: any, value: number) => {
-      page.value = value;
-    };
-  
-    return {
-      loading,
-      rankingHistories,
-      rankingHistoriesCount,
-      page,
-      onPageChange
-    };
+  });
+
+  const onPageChange = (event: any, value: number) => {
+    page.value = value;
   };
+
+  return {
+    loading,
+    rankingHistories,
+    rankingHistoriesCount,
+    page,
+    onPageChange,
+    setQueryParams
+  };
+};

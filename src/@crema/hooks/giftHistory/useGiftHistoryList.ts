@@ -1,47 +1,48 @@
-import {
-  FAKE_GIFT_HISTORY_DATA,
-  GiftHistoryDataType
-} from "@csm/types/GiftHistory";
-import { useSignal } from "@preact/signals-react";
-import { useEffect, useState } from "react";
+import { getFormattedDate } from "@crema/helpers/DateHelper";
+import useCommonGetList from "../useCommonGetList";
 
 export const useGiftHistoryList = ({
   permittedRole
 }: {
   permittedRole?: string[] | string;
 } = {}) => {
-  // const {
-  //   loading,
-  //   data: pointHistories,
-  //   total: pointHistoriesCount,
-  //   page
-  // } = useCommonGetList<PointHistoryDataType>({
-  //   url: "/point-histories",
-  //   mapData: (item) => ({
-  //     }))
-  //   }),
-  //   permittedRole
-  // });
-  const [loading, setLoading] = useState(true);
-  const [giftHistories, setGiftHistories] = useState<GiftHistoryDataType[]>([]);
-  const [giftHistoriesCount, setGiftHistoriesCount] = useState(0);
-  const page = useSignal(0);
+  const {
+    total: giftHistoriesCount,
+    data,
+    loading,
+    page
+  } = useCommonGetList<any>({
+    url: "/gift-redemption-history",
+    mapData: (item) =>
+      item.products.flatMap((product) => ({
+        serialNumber: "",
+        documentNumber: item.sale_order?.sale_order_no,
+        recognitionDate: getFormattedDate(item.modified_date, "DD/MM/YYYY"),
+        customerCode: item.user[0]?.customer?.account_number,
+        customerName: item.user[0]?.customer?.account_name,
+        productCode: product.product_code,
+        productName: product.product_name,
+        convertedQuantity: 1,
+        convertedUnit: product.unit,
+        convertedPoints: product.point_redeem
+      }))
+  });
 
-  useEffect(() => {
-    setTimeout(() => {
-      setGiftHistories(FAKE_GIFT_HISTORY_DATA);
-      setGiftHistoriesCount(FAKE_GIFT_HISTORY_DATA.length);
-      setLoading(false);
-    }, 1000);
-  }, []);
+  const giftHistories = data.flatMap((giftHistoryArray, index) => {
+    giftHistoryArray[0].serialNumber = (
+      page.value * 10 +
+      (index + 1)
+    ).toString();
+    return giftHistoryArray;
+  });
 
   const onPageChange = (event: any, value: number) => {
     page.value = value;
   };
 
   return {
-    loading,
     giftHistories,
+    loading,
     giftHistoriesCount,
     page,
     onPageChange

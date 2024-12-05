@@ -4,8 +4,8 @@ import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
 import {
-  RoutePermittedRoleWrite,
-  RoutePermittedRoleDelete
+  RoutePermittedRoleDelete,
+  RoutePermittedRoleWrite
 } from "@crema/constants/AppEnums";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import ButtonAdd from "@csm/components/Button/ButtonAdd";
@@ -17,6 +17,7 @@ import { Hidden, Link } from "@mui/material";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import { useRankingClassify } from "../../../hooks/ranking/useRankingClassify";
+import { stringToNumber } from "../../../utils/helper";
 
 const RankingClassify = () => {
   const { messages } = useIntl();
@@ -79,10 +80,11 @@ const RankingClassify = () => {
               handleUpdateStatus(
                 {
                   ...item,
-                  revenue_from: item.revenueFrom,
-                  revenue_to: item.revenueTo,
+                  revenue_from: stringToNumber(item.revenueFrom),
+                  revenue_to: stringToNumber(item.revenueTo),
                   descriptions: item.desc,
-                  relagated_revenue: item.relagatedRevenue || 0
+                  relagated_revenue: stringToNumber(item.relagatedRevenue),
+                  discount: stringToNumber(item.discount)
                 },
                 mapStatus[item.status].oposite
               );
@@ -93,7 +95,7 @@ const RankingClassify = () => {
               revenueFrom: "",
               revenueTo: "",
               discount: "",
-              relagatedRevenue: 0,
+              relagatedRevenue: "0",
               status: Status.active
             }}
             customColumns={{

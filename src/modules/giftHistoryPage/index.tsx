@@ -5,16 +5,17 @@ import Container from "@csm/components/Container";
 import HistoryHeader from "@csm/components/HistoryHeader";
 import GiftHistoryHeader from "@csm/components/HistoryHeader/GiftHistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
+import { Link, Typography } from "@mui/material";
 import { useIntl } from "react-intl";
 
 const GiftHistoryPage = () => {
     const { messages } = useIntl();
 
     const {
-        loading,
         giftHistories,
-        giftHistoriesCount,
         page,
+        loading,
+        giftHistoriesCount,
         onPageChange
     } = useGiftHistoryList({
         permittedRole: [
@@ -37,8 +38,7 @@ const GiftHistoryPage = () => {
                 exportData={{
                     name: `${messages["export.name.list"].toString()} ${messages["sidebar.giftHistories"].toString()}`,
                     tableData: giftHistories.map((giftHistory) => ({
-                        [messages["table.giftHistoryList.serialNumber"].toString()]: giftHistory.serialNumber.toString(),
-                        [messages["table.giftHistoryList.documentNumber"].toString()]: giftHistory.documentNumber.toString(),
+                        [messages["table.giftHistoryList.documentNumber"].toString()]: giftHistory.documentNumber,
                         [messages["table.giftHistoryList.recognitionDate"].toString()]: giftHistory.recognitionDate,
                         [messages["table.giftHistoryList.customerCode"].toString()]: giftHistory.customerCode,
                         [messages["table.giftHistoryList.customerName"].toString()]: giftHistory.customerName,
@@ -69,6 +69,48 @@ const GiftHistoryPage = () => {
                         convertedQuantity: 0,
                         convertedUnit: "",
                         convertedPoints: 0
+                    }}
+                    customColumns={{
+                        serialNumber: {
+                            cell: (info) => {
+                                return (
+                                    <Link
+                                        sx={{
+                                            textDecoration: "none",
+                                            color: "rgb(17, 24, 39)",
+                                        }}>
+                                        {info.row.original.serialNumber}
+                                    </Link>
+                                )
+                            }
+                        },
+                        convertedPoints: {
+                            cell: (info) => {
+                                return (
+                                    <Typography pr={5} width="100%" textAlign="center">
+                                        {info.row.original.convertedPoints}
+                                    </Typography>
+                                )
+                            }
+                        },
+                        convertedQuantity: {
+                            cell: (info) => {
+                                return (
+                                    <Typography pr={5} width="100%" textAlign="center">
+                                        {info.row.original.convertedQuantity}
+                                    </Typography>
+                                )
+                            }
+                        },
+                        convertedUnit: {
+                            cell: (info) => {
+                                return (
+                                    <Typography pr={5} width="100%" textAlign="center">
+                                        {info.row.original.convertedUnit}
+                                    </Typography>
+                                )
+                            }
+                        }
                     }}
                 />
             </AppTableContainer>

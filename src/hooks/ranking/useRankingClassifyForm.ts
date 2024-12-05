@@ -3,6 +3,7 @@ import { postDataApi } from "@crema/hooks/APIHooks";
 import { RankingClassifyType } from "@csm/types/Ranking";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import { stringToNumber } from "../../utils/helper";
 
 export const useRankingClassifyForm = ({ isEdit = false, defaultValues }) => {
   const navigate = useNavigate();
@@ -17,11 +18,14 @@ export const useRankingClassifyForm = ({ isEdit = false, defaultValues }) => {
         id: isEdit ? data?.id : undefined,
         name: data.name,
         descriptions: data.desc,
-        revenue_from: data.revenueFrom,
-        revenue_to: data.revenueTo,
-        discount: data.discount,
-        relagated_revenue: Number(data.relagatedRevenue),
-        status: data.status
+        revenue_from: stringToNumber(String(data.revenueFrom)),
+        revenue_to: stringToNumber(String(data.revenueTo)),
+        discount: stringToNumber(String(data.discount)),
+        relagated_revenue: stringToNumber(String(data.relagatedRevenue)),
+        status: data.status,
+        ranking_rule: {
+          id: data.rankingRule
+        }
       });
       navigate("/ranking-classify");
     } catch (error) {

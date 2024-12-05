@@ -18,7 +18,7 @@ export type OrderHistoryDataType = {
   products?: Product[];
 };
 
-export interface Product {
+export type Product = {
   productImage: string;
   productName: string;
   quantity: string;
@@ -28,7 +28,7 @@ export interface Product {
   subCategory?: string;
 }
 
-export interface SaleOrderDataType {
+export type SaleOrderDataType = {
   id: string;
   account_id: string;
   account_name: string;
@@ -102,7 +102,7 @@ export interface SaleOrderDataType {
   discount_summary: number | null;
 }
 
-export interface SaleOrderDataTypeInterface {
+export type SaleOrderDataTypeInterface = {
   serialNumber?: number;
   orderDate: string;
   transactionCode: string;
@@ -122,7 +122,7 @@ export interface SaleOrderDataTypeInterface {
   products?: Product[];
 }
 
-export interface SaleOrderProductMappingDataType {
+export type SaleOrderProductMappingDataType = {
   tax: number | null;
   unit: string | null;
   price: number;

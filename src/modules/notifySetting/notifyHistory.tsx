@@ -1,23 +1,22 @@
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
+import {
+  RoutePermittedRoleDelete,
+  RoutePermittedRoleExport,
+  RoutePermittedRoleWrite
+} from "@crema/constants/AppEnums.ts";
+import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import { useNotifyHistory } from "@crema/hooks/notifySetting/useNotifyHistory.ts";
 import AdminHeader from "@csm/components/AdminHeader";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 import Container from "@csm/components/Container";
 import CoreTable from "@csm/components/Table/CoreTable.tsx";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
-import { Hidden, Stack } from "@mui/material";
-import { useIntl } from "react-intl";
-import IntlMessages from "@crema/helpers/IntlMessages.tsx";
-import UIDatePicker from "../../@csm/components/DatePicker";
-import React from "react";
 import UISelect from "@csm/form-components/UISelect";
-import { useNotifyHistory } from "@crema/hooks/notifySetting/useNotifyHistory.ts";
-import {
-  RoutePermittedRoleExport,
-  RoutePermittedRoleWrite,
-  RoutePermittedRoleDelete
-} from "@crema/constants/AppEnums.ts";
+import { Hidden, Stack } from "@mui/material";
 import dayjs from "dayjs";
+import { useIntl } from "react-intl";
+import UIDatePicker from "../../@csm/components/DatePicker";
 
 const NotifyHistory = () => {
   const { messages } = useIntl();
@@ -28,6 +27,7 @@ const NotifyHistory = () => {
     startDate,
     endDate,
     type,
+    loading,
     handleFilterData,
     onPageChange
   } = useNotifyHistory({
@@ -126,6 +126,7 @@ const NotifyHistory = () => {
         }}
       >
         <CoreTable
+          loading={loading}
           tableName="notifyList"
           tableData={notifications.value}
           defaultValue={{
