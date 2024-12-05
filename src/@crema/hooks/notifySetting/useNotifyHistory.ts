@@ -21,33 +21,32 @@ export const useNotifyHistory = ({
   } = useCommonGetList<NotificationHistoryItem, NotificationHistoryItem>({
     url: "/notification-history",
     permittedRole,
-    mapData: (item) => {
-      console.log(item);
-      return {
-        order: 0,
-        title: JSON.parse(item.content)?.title,
-        summary_content: JSON.parse(item.content)?.body,
-        sub_categories: (
-          item?.notificationMaster?.[0]?.sub_categories as SubCategory[]
+    mapData: (item) => ({
+      order: 0,
+      title: JSON.parse(item.content)?.title,
+      summary_content: JSON.parse(item.content)?.body,
+      sub_categories: item.notificationMaster
+        ?.map((item) =>
+          (item.sub_categories as SubCategory[])
+            ?.map((subItem) => subItem.name)
+            .join(", ")
         )
-          ?.map((item) => item.name)
-          .join(", "),
-        province: item.location?.province?.join(", "),
-        district: item.location?.district?.join(", "),
-        ward: item.location?.ward?.join(", "),
-        timeSend: getFormattedDate(
-          item?.start_date as string,
-          "hh:mm A DD/MM/YYYY"
-        ),
-        status: item.status,
-        failed_reason: item.failed_reason
-          ? JSON.parse(item.failed_reason)?.message
-          : "",
-        user: (item?.user as UserDataType[])
-          ?.map((userItem) => userItem.name)
-          ?.join(", ")
-      };
-    }
+        .join(", "),
+      province: item.location?.province?.join(", "),
+      district: item.location?.district?.join(", "),
+      ward: item.location?.ward?.join(", "),
+      timeSend: getFormattedDate(
+        item?.start_date as string,
+        "hh:mm A DD/MM/YYYY"
+      ),
+      status: item.status,
+      failed_reason: item.failed_reason
+        ? JSON.parse(item.failed_reason)?.message
+        : "",
+      user: (item?.user as UserDataType[])
+        ?.map((userItem) => userItem.name)
+        ?.join(", ")
+    })
   });
   const infoViewActionsContext = useInfoViewActionsContext();
   const notifications = useSignal<NotificationHistoryItem[]>([]);
@@ -64,7 +63,7 @@ export const useNotifyHistory = ({
       "/notification-history",
       infoViewActionsContext,
       {
-        type: type.value,
+        status: type.value,
         start_date: startDate.value ?? undefined,
         end_date: endDate.value ?? undefined
       }
@@ -73,9 +72,13 @@ export const useNotifyHistory = ({
       order: index + 1,
       title: JSON.parse(item.content)?.title,
       summary_content: JSON.parse(item.content)?.body,
-      sub_categories: (item.sub_categories as SubCategory[])
-        ?.map((item) => item.name)
-        .join(", "),
+      sub_categories: item.notificationMaster
+        ?.map((item) =>
+          (item.sub_categories as SubCategory[])
+            ?.map((subItem) => subItem.name)
+            ?.join(", ")
+        )
+        ?.join(", "),
       province: item.location?.province?.join(", "),
       district: item.location?.district?.join(", "),
       ward: item.location?.ward?.join(", "),

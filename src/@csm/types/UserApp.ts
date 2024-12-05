@@ -289,7 +289,7 @@ export type NotificationHistoryItem = {
   failed_reason?: string;
   content?: string;
   notificationMaster?: {
-    sub_categories?: subCategories[];
+    sub_categories?: subCategories[] | Customer[] | string;
   }[];
   sub_categories?: subCategories[] | Customer[] | string;
   summary_content?: string;
