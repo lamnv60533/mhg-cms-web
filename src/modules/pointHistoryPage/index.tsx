@@ -14,12 +14,12 @@ const PointHistoryPage = () => {
     const { messages } = useIntl();
 
     const {
+        query,
         loading,
         pointHistories,
         pointHistoriesCount,
         page,
         onPageChange,
-        setQueryParams
     } = usePointHistoryList({
         permittedRole: [
             RoutePermittedRoleExport.MasterUser,
@@ -38,14 +38,12 @@ const PointHistoryPage = () => {
 
     const handleFormSubmit = (data) => {
         const queryParams = {
-            page: page.value + 1,
-            perPage: 10,
             start_date: data.dateFrom ? data.dateFrom.format("YYYY-MM-DD") : null,
             end_date: data.dateTo ? data.dateTo.format("YYYY-MM-DD") : null,
             method: data.pointRedemptionType,
             sub_category_id: data.subCategory
         };
-        setQueryParams(queryParams);
+        query.value = queryParams;
     };
 
     return (
