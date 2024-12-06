@@ -9,7 +9,7 @@ import { useIntl } from "react-intl";
 const DetailModal = ({
   orderHistoryDataItem,
   open,
-  handleClose,
+  handleClose
 }: {
   orderHistoryDataItem?: SaleOrderDataTypeInterface;
   open: boolean;
@@ -37,8 +37,8 @@ const DetailModal = ({
           boxShadow: 24,
           borderRadius: "10px",
           "@media (max-width: 1000px)": {
-            width: "calc(100% - 50px)",
-          },
+            width: "calc(100% - 50px)"
+          }
         }}
       >
         <Box
@@ -48,7 +48,7 @@ const DetailModal = ({
             alignItems: "center",
             borderBottom: "1px solid #ccc",
             py: 5,
-            px: 8,
+            px: 8
           }}
         >
           <Typography id="modal-title" variant="h4">
@@ -61,17 +61,25 @@ const DetailModal = ({
             justifyContent: "space-between",
             alignItems: "center",
             py: 5,
-            px: 8,
-          }}>
+            px: 8
+          }}
+        >
           <Box
             sx={{
               display: "flex",
               flexDirection: "column",
-              gap: 2,
-            }}>
-            <Typography sx={{ color: "#FAA31B", fontSize: "28px", }}>{orderHistoryDataItem?.customerName || ""}</Typography>
-            <Typography><PhoneCall /> {orderHistoryDataItem?.customerPhone || ""}</Typography>
-            <Typography><MapPinLine /> {orderHistoryDataItem?.deliveryAddress || ""}</Typography>
+              gap: 2
+            }}
+          >
+            <Typography sx={{ color: "#FAA31B", fontSize: "28px" }}>
+              {orderHistoryDataItem?.customerName || ""}
+            </Typography>
+            <Typography>
+              <PhoneCall /> {orderHistoryDataItem?.customerPhone || ""}
+            </Typography>
+            <Typography>
+              <MapPinLine /> {orderHistoryDataItem?.deliveryAddress || ""}
+            </Typography>
           </Box>
           <Box
             sx={{
@@ -79,17 +87,41 @@ const DetailModal = ({
               justifyContent: "flex-end",
               flexDirection: "column",
               textAlign: "right",
-              gap: 5,
-            }}>
-            <Typography sx={{ color: "#626C70" }}>{messages["table.orderHistoryList.orderCode"] as string}: <span style={{ color: "black" }}>{orderHistoryDataItem?.orderCode || ""}</span></Typography>
-            <Typography sx={{ color: "#626C70" }}>{messages["modal.orderHistoryDetail.orderDate"] as string}: <span style={{ color: "black" }}>{orderHistoryDataItem?.orderDate || ""}</span></Typography>
-            <Typography sx={{ color: "#626C70" }}>{messages["table.orderHistoryList.orderStatus"] as string}: <span style={{ color: "black" }}>{orderHistoryDataItem?.orderStatus || ""}</span></Typography>
-            <Typography sx={{ color: "#626C70" }}>{messages["table.orderHistoryList.paymentsStatus"] as string}: <span style={{ color: "black" }}>{orderHistoryDataItem?.paymentStatus || ""}</span></Typography>
+              gap: 5
+            }}
+          >
+            <Typography sx={{ color: "#626C70" }}>
+              {messages["table.orderHistoryList.orderCode"] as string}:{" "}
+              <span style={{ color: "black" }}>
+                {orderHistoryDataItem?.orderCode || ""}
+              </span>
+            </Typography>
+            <Typography sx={{ color: "#626C70" }}>
+              {messages["modal.orderHistoryDetail.orderDate"] as string}:{" "}
+              <span style={{ color: "black" }}>
+                {orderHistoryDataItem?.orderDate || ""}
+              </span>
+            </Typography>
+            <Typography sx={{ color: "#626C70" }}>
+              {messages["table.orderHistoryList.orderStatus"] as string}:{" "}
+              <span style={{ color: "black" }}>
+                {orderHistoryDataItem?.orderStatus || ""}
+              </span>
+            </Typography>
+            <Typography sx={{ color: "#626C70" }}>
+              {messages["table.orderHistoryList.paymentsStatus"] as string}:{" "}
+              <span style={{ color: "black" }}>
+                {orderHistoryDataItem?.paymentStatus || ""}
+              </span>
+            </Typography>
           </Box>
         </Box>
-        {orderHistoryDataItem?.products && orderHistoryDataItem.products.length > 0 ? (
+        {orderHistoryDataItem?.products &&
+        orderHistoryDataItem.products.length > 0 ? (
           <DetailTable products={orderHistoryDataItem.products} />
-        ) : ""}
+        ) : (
+          ""
+        )}
         <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 2 }}>
           <Box
             sx={{
@@ -98,15 +130,27 @@ const DetailModal = ({
               mt: 2,
               display: "grid",
               gridTemplateColumns: "auto 1fr",
-              gap: 5,
+              gap: 5
             }}
           >
-            <Typography sx={{ fontWeight: "normal" }}>{messages["modal.orderHistoryDetail.grandTotal"] as string}: </Typography>
-            <Typography sx={{ fontWeight: "normal" }}>{orderHistoryDataItem?.totalOrderAmount || ""}</Typography>
-            <Typography sx={{ fontWeight: "normal" }}>{messages["modal.orderHistoryDetail.orderDiscount"] as string}: </Typography>
-            <Typography sx={{ fontWeight: "normal" }}>{orderHistoryDataItem?.orderDiscount || ""}</Typography>
-            <Typography sx={{ fontWeight: "bold", color: "black" }}>{messages["table.orderHistoryList.totalPayment"] as string}: </Typography>
-            <Typography sx={{ fontWeight: "bold", color: "orange" }}>{orderHistoryDataItem?.totalPayment || ""}</Typography>
+            <Typography sx={{ fontWeight: "normal" }}>
+              {messages["modal.orderHistoryDetail.grandTotal"] as string}:{" "}
+            </Typography>
+            <Typography sx={{ fontWeight: "normal" }}>
+              {orderHistoryDataItem?.totalOrderAmount || ""}
+            </Typography>
+            <Typography sx={{ fontWeight: "normal" }}>
+              {messages["modal.orderHistoryDetail.orderDiscount"] as string}:{" "}
+            </Typography>
+            <Typography sx={{ fontWeight: "normal" }}>
+              {orderHistoryDataItem?.orderDiscount || ""}
+            </Typography>
+            <Typography sx={{ fontWeight: "bold", color: "black" }}>
+              {messages["table.orderHistoryList.totalPayment"] as string}:{" "}
+            </Typography>
+            <Typography sx={{ fontWeight: "bold", color: "orange" }}>
+              {orderHistoryDataItem?.totalPayment || ""}
+            </Typography>
           </Box>
         </Box>
         <Box

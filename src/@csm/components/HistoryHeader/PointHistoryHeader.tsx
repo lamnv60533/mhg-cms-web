@@ -11,7 +11,7 @@ const PointHistoryHeader = ({ control }) => {
 
   const optionSubIndustry = subCategories.value.map((item) => ({
     label: item.name,
-    value: item.id,
+    value: item.id
   }));
 
   return (
@@ -23,7 +23,7 @@ const PointHistoryHeader = ({ control }) => {
         gridTemplateColumns: "repeat(4, 1fr)",
         gap: 5,
         width: "100%",
-        justifyContent: "space-between",
+        justifyContent: "space-between"
       }}
       gap={5}
     >
@@ -79,6 +79,6 @@ const PointHistoryHeader = ({ control }) => {
       />
     </Box>
   );
-}
+};
 
-export default PointHistoryHeader
+export default PointHistoryHeader;

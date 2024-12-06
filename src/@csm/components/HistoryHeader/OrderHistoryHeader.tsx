@@ -3,7 +3,11 @@ import { Box } from "@mui/material";
 import { Controller } from "react-hook-form";
 import { useIntl } from "react-intl";
 import UIDatePicker from "@csm/form-components/UIDatePicker";
-import { orderStatusOption, orderTypeData, paymentStatusOption } from "@csm/types/OrderHistory";
+import {
+  orderStatusOption,
+  orderTypeData,
+  paymentStatusOption
+} from "@csm/types/OrderHistory";
 
 const OrderHistoryHeader = ({ control }) => {
   const { messages } = useIntl();
@@ -17,7 +21,7 @@ const OrderHistoryHeader = ({ control }) => {
         gridTemplateColumns: "repeat(5, 1fr)",
         gap: 5,
         width: "100%",
-        justifyContent: "space-between",
+        justifyContent: "space-between"
       }}
       gap={5}
     >
@@ -86,6 +90,6 @@ const OrderHistoryHeader = ({ control }) => {
       />
     </Box>
   );
-}
+};
 
-export default OrderHistoryHeader
+export default OrderHistoryHeader;

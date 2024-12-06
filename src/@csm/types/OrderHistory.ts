@@ -23,10 +23,10 @@ export type Product = {
   productName: string;
   quantity: string;
   unit: string;
-  unitPrice: string; 
+  unitPrice: string;
   totalPrice: string;
   subCategory?: string;
-}
+};
 
 export type SaleOrderDataType = {
   id: string;
@@ -100,7 +100,7 @@ export type SaleOrderDataType = {
   owner_name: string | null;
   sale_order_product_mappings: SaleOrderProductMappingDataType[];
   discount_summary: number | null;
-}
+};
 
 export type SaleOrderDataTypeInterface = {
   serialNumber?: number;
@@ -120,7 +120,7 @@ export type SaleOrderDataTypeInterface = {
   totalPayment?: string;
   orderCreator: string;
   products?: Product[];
-}
+};
 
 export type SaleOrderProductMappingDataType = {
   tax: number | null;
@@ -161,37 +161,37 @@ export type SaleOrderProductMappingDataType = {
     id: string;
     name: string;
   };
-}
+};
 
 export const orderTypeData = [
   {
     label: "Đơn hàng bán",
-    value: "ACTIVE",
+    value: "ACTIVE"
   },
   {
     label: "Đơn hàng đổi quà",
-    value: "Đã hủy bỏ",
-  },
+    value: "Đã hủy bỏ"
+  }
 ];
 
 export const orderStatusOption = [
   {
     label: "Đã giao hàng",
-    value: "Đã giao hàng",
+    value: "Đã giao hàng"
   },
   {
     label: "Chưa giao hàng",
-    value: "Chưa giao hàng",
-  },
+    value: "Chưa giao hàng"
+  }
 ];
 
 export const paymentStatusOption = [
   {
     label: "Đã thanh toán",
-    value: "Đã thanh toán",
+    value: "Đã thanh toán"
   },
   {
     label: "Chưa thanh toán",
-    value: "Chưa thanh toán",
-  },
+    value: "Chưa thanh toán"
+  }
 ];
