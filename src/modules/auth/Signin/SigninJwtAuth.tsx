@@ -45,10 +45,10 @@ const SigninJwtAuth = () => {
             color: "rgba(0, 0, 0, 0.5)"
           }}
         >
-          <IntlMessages id="login.welcome" />
+          {messages["login.welcome"] as string}
         </Typography>
         <Typography sx={{ fontWeight: Fonts.SEMI_BOLD, fontSize: "50px" }}>
-          <IntlMessages id="login.title" />
+          {messages["login.title"] as string}
         </Typography>
 
         <Box sx={{ mb: { xs: 3, xl: 4 }, mt: "55px" }}>
@@ -104,7 +104,7 @@ const SigninJwtAuth = () => {
                       }}
                       onClick={onGoToForgetPassword}
                     >
-                      <IntlMessages id="common.forgetPassword" />
+                      {messages["common.forgetPassword"] as string}
                     </Typography>
                     <UIInput
                       label={`${messages["login.password.title"] as string}`}
@@ -136,7 +136,7 @@ const SigninJwtAuth = () => {
                 }}
               >
                 <Typography sx={{ marginRight: "13px" }}>
-                  <IntlMessages id="login.button" />
+                  {messages["login.button"] as string}
                 </Typography>
                 <img
                   src={ArrowRight}
