@@ -16,7 +16,7 @@ const PointHistoryPage = () => {
   const { messages } = useIntl();
 
   const {
-    query,
+    queryParams,
     loading,
     pointHistories,
     pointHistoriesCount,
@@ -39,13 +39,12 @@ const PointHistoryPage = () => {
   });
 
   const handleFormSubmit = (data) => {
-    const queryParams = {
-      start_date: data.dateFrom ? data.dateFrom.format("YYYY-MM-DD") : null,
-      end_date: data.dateTo ? data.dateTo.format("YYYY-MM-DD") : null,
+    queryParams.value = {
+      from_date: data.dateFrom,
+      to_date: data.dateTo,
       method: data.pointRedemptionType,
       sub_category_id: data.subCategory
     };
-    query.value = queryParams;
   };
 
   return (

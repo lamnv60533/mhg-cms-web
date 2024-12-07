@@ -51,10 +51,10 @@ const OrderHistoryHeader = ({ control }) => {
       />
       <Controller
         name="orderType"
-        rules={{ required: "Trường này bắt buộc chọn" }}
         control={control}
         render={({ field, fieldState }) => (
           <UISelect
+            multiple
             fieldState={fieldState}
             options={orderTypeData}
             label={`${messages["table.orderHistoryList.orderType"] as string}`}
@@ -64,10 +64,10 @@ const OrderHistoryHeader = ({ control }) => {
       />
       <Controller
         name="orderStatus"
-        rules={{ required: "Trường này bắt buộc chọn" }}
         control={control}
         render={({ field, fieldState }) => (
           <UISelect
+            multiple
             fieldState={fieldState}
             options={orderStatusOption}
             label={`${messages["table.orderHistoryList.orderStatus"] as string}`}
@@ -77,10 +77,10 @@ const OrderHistoryHeader = ({ control }) => {
       />
       <Controller
         name="paymentStatus"
-        rules={{ required: "Trường này bắt buộc chọn" }}
         control={control}
         render={({ field, fieldState }) => (
           <UISelect
+            multiple
             fieldState={fieldState}
             options={paymentStatusOption}
             label={`${messages["table.orderHistoryList.paymentsStatus"] as string}`}

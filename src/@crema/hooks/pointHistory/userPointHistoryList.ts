@@ -13,7 +13,19 @@ export const usePointHistoryList = ({
   permittedRole?: string[] | string;
 } = {}) => {
   const { messages } = useIntl();
-  const query = useSignal<any>({});
+  const queryParams = useSignal<{
+    from_date: string | null;
+    to_date: string | null;
+    order_type: string;
+    pay_status: string;
+    delivery_status: string;
+  }>({
+    from_date: null,
+    to_date: null,
+    order_type: null,
+    pay_status: null,
+    delivery_status: null
+  });
   const {
     loading,
     data: pointHistories,
@@ -22,7 +34,7 @@ export const usePointHistoryList = ({
   } = useCommonGetList<any, PointHistoryDataType>({
     url: "/points-histories",
     additionalParams: {
-      ...query.value
+      ...queryParams.value
     },
     mapData: (item) => {
       const customer = item?.user?.[0]?.customer;
@@ -70,7 +82,7 @@ export const usePointHistoryList = ({
   };
 
   return {
-    query,
+    queryParams,
     loading,
     pointHistories,
     pointHistoriesCount,

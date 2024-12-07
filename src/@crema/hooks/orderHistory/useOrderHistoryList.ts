@@ -4,20 +4,36 @@ import {
   SaleOrderDataTypeInterface
 } from "@csm/types/OrderHistory";
 import useCommonGetList from "../useCommonGetList";
+import { useSignal } from "@preact/signals-react";
 
 export const useOrderHistoryList = ({
   permittedRole
 }: {
   permittedRole?: string[] | string;
 } = {}) => {
+  const queryParams = useSignal<{
+    from_date: string | null;
+    to_date: string | null;
+    order_type: string;
+    pay_status: string | null;
+    delivery_status: string;
+  }>({
+    from_date: null,
+    to_date: null,
+    order_type: null,
+    pay_status: null,
+    delivery_status: null
+  });
   const {
     loading,
     data: orderHistories,
     total: orderHistoriesCount,
-    setQueryParams,
     page
   } = useCommonGetList<SaleOrderDataType, SaleOrderDataTypeInterface>({
     url: "/sale-orders",
+    additionalParams: {
+      ...queryParams.value
+    },
     mapData: (item) => ({
       orderDate: getFormattedDate(item.sale_order_date, "DD/MM/YYYY"),
       transactionCode: item.id,
@@ -56,7 +72,7 @@ export const useOrderHistoryList = ({
     orderHistories,
     orderHistoriesCount,
     page,
-    setQueryParams,
-    onPageChange
+    onPageChange,
+    queryParams
   };
 };
