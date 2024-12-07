@@ -18,8 +18,8 @@ type HistoryHeaderProps = {
   onFilter?: () => void;
   handlePageChange?: (
     event: React.MouseEvent<HTMLButtonElement> | null,
-    page: number,
-  ) => void
+    page: number
+  ) => void;
 };
 
 const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
@@ -32,7 +32,6 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
   onFilter,
   ...rest
 }) => {
-
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.up("sm"));
 
@@ -45,7 +44,7 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
         borderBottom: (theme) => `1px solid ${theme.palette.divider}`,
         padding: {
           xs: "4px 10px",
-          xl: "14px 10px",
+          xl: "14px 10px"
         },
         ...rest
       }}
@@ -62,7 +61,13 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
         }}
       >
         {children}
-        <CardTableHeader onSearch={null} onPageChange={handlePageChange} listLength={10} totalProducts={pageCount} page={page} isDisplaySearch={false}
+        <CardTableHeader
+          onSearch={null}
+          onPageChange={handlePageChange}
+          listLength={10}
+          totalProducts={pageCount}
+          page={page}
+          isDisplaySearch={false}
           trailingButton={
             <>
               {isExport && (
@@ -78,19 +83,20 @@ const HistoryHeader: React.FC<HistoryHeaderProps & BoxProps> = ({
                   backgroundColor: "var(--bg-color4)",
                   ".MuiButton-icon": {
                     marginRight: matches ? "8px" : "0",
-                    marginLeft: matches ? "-4px" : "0",
+                    marginLeft: matches ? "-4px" : "0"
                   },
                   padding: "10px 30px",
                   borderRadius: "30px",
-                  ml: "10px",
+                  ml: "10px"
                 }}
               >
                 {matches ? "Lọc dữ liệu" : ""}
               </ButtonRound>
             </>
-          } />
+          }
+        />
       </Box>
-    </Box >
+    </Box>
   );
 };
 

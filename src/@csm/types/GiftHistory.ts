@@ -1,4 +1,7 @@
-import { SaleOrderDataType, SaleOrderProductMappingDataType } from "./OrderHistory";
+import {
+  SaleOrderDataType,
+  SaleOrderProductMappingDataType
+} from "./OrderHistory";
 import { UserDataType } from "./UserApp";
 
 export type GiftRedemptionDataTypeInterface = {

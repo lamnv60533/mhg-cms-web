@@ -31,7 +31,7 @@ const ForgetPasswordJwtAuth = () => {
     <AuthWrapper>
       <Box sx={{ mt: "80px" }}>
         <Typography sx={{ fontWeight: Fonts.SEMI_BOLD, fontSize: "50px" }}>
-          <IntlMessages id="forgetPassword.title" />
+          {messages["forgetPassword.title"] as string}
         </Typography>
 
         <Box sx={{ mb: { xs: 3, xl: 4 }, mt: "55px" }}>
@@ -85,7 +85,7 @@ const ForgetPasswordJwtAuth = () => {
                     textTransform: "uppercase"
                   }}
                 >
-                  <IntlMessages id="forgetPassword.button" />
+                  {messages["forgetPassword.button"] as string}
                 </Typography>
                 <img
                   src={ArrowRight}
@@ -103,14 +103,14 @@ const ForgetPasswordJwtAuth = () => {
             }}
           >
             <Typography display="inline" sx={{ marginRight: "3px" }}>
-              <IntlMessages id="forgetPassword.havePasswordQuestion" />
+              {messages["forgetPassword.havePasswordQuestion"] as string}
             </Typography>
             <Typography
               display="inline"
               sx={{ color: "rgba(244, 116, 88, 1)", cursor: "pointer" }}
               onClick={onGoToSignin}
             >
-              <IntlMessages id="common.signIn" />
+              {messages["common.signIn"] as string}
             </Typography>
           </Box>
         </Box>

@@ -3,6 +3,7 @@ import {
   AccumulationMethod,
   PointHistoryDataType
 } from "@csm/types/PointHistory";
+import { useSignal } from "@preact/signals-react";
 import { useIntl } from "react-intl";
 import useCommonGetList from "../useCommonGetList";
 
@@ -12,14 +13,17 @@ export const usePointHistoryList = ({
   permittedRole?: string[] | string;
 } = {}) => {
   const { messages } = useIntl();
+  const query = useSignal<any>({});
   const {
     loading,
     data: pointHistories,
     total: pointHistoriesCount,
-    page,
-    setQueryParams
+    page
   } = useCommonGetList<any, PointHistoryDataType>({
     url: "/points-histories",
+    additionalParams: {
+      ...query.value
+    },
     mapData: (item) => {
       const customer = item?.user?.[0]?.customer;
       const subCategory = item?.sub_category?.[0];
@@ -66,11 +70,11 @@ export const usePointHistoryList = ({
   };
 
   return {
+    query,
     loading,
     pointHistories,
     pointHistoriesCount,
     page,
-    onPageChange,
-    setQueryParams
+    onPageChange
   };
 };
