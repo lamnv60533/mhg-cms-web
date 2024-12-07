@@ -1,4 +1,6 @@
 import { getFormattedDate } from "@crema/helpers/DateHelper";
+import { rankingStatusOption } from "@csm/types/RankingHistory";
+import { useSignal } from "@preact/signals-react";
 import dayjs from "dayjs";
 import useCommonGetList from "../useCommonGetList";
 
@@ -7,14 +9,27 @@ export const useRankingHistoryList = ({
 }: {
   permittedRole?: string[] | string;
 } = {}) => {
+  const queryParams = useSignal<{
+    status: string;
+    ranking_type: string | null;
+    from_date: string | null;
+    to_date: string | null;
+  }>({
+    status: rankingStatusOption[0].value,
+    ranking_type: null,
+    from_date: null,
+    to_date: null
+  });
   const {
     loading,
     data: rankingHistories,
     total: rankingHistoriesCount,
-    setQueryParams,
     page
   } = useCommonGetList<any>({
     url: "/ranking-histories",
+    additionalParams: {
+      ...queryParams.value
+    },
     mapData: (item) => ({
       serialNumber: "",
       customerCode: item?.customer_number || "",
@@ -23,7 +38,8 @@ export const useRankingHistoryList = ({
       salesCalculation: parseFloat(item?.revenue).formatWithCommas() || "",
       discountPercentage: item?.discount,
       recognitionDate: getFormattedDate(item?.created_at, "DD/MM/YYYY") || "",
-      salesAtRecognition: parseFloat(item?.available_revenue).formatWithCommas() || "",
+      salesAtRecognition:
+        parseFloat(item?.available_revenue).formatWithCommas() || "",
       lastOrderDate: getFormattedDate(item?.last_order_at, "DD/MM/YYYY") || "",
       downgradeMonths: item?.duration_in_months || "",
       downgradeTime:
@@ -49,6 +65,6 @@ export const useRankingHistoryList = ({
     rankingHistoriesCount,
     page,
     onPageChange,
-    setQueryParams
+    queryParams
   };
 };

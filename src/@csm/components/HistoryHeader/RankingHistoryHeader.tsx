@@ -66,7 +66,6 @@ const RankingHistoryHeader = ({ control }) => {
       />
       <Controller
         name="rankingType"
-        rules={{ required: "Trường này bắt buộc chọn" }}
         control={control}
         render={({ field, fieldState }) => (
           <UISelect
