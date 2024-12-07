@@ -10,10 +10,7 @@ import HistoryHeader from "@csm/components/HistoryHeader";
 import RankingHistoryHeader from "@csm/components/HistoryHeader/RankingHistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
-import {
-  rankingStatusOption,
-  rankingTypeOption
-} from "@csm/types/RankingHistory";
+import { rankingStatusOption } from "@csm/types/RankingHistory";
 import { Link } from "@mui/material";
 import { useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
@@ -27,7 +24,7 @@ const RankingHistoryPage = () => {
     rankingHistoriesCount,
     page,
     onPageChange,
-    setQueryParams
+    queryParams
   } = useRankingHistoryList({
     permittedRole: [
       RoutePermittedRoleExport.MasterUser,
@@ -39,15 +36,18 @@ const RankingHistoryPage = () => {
     defaultValues: {
       dateFrom: null,
       dateTo: null,
-      rankingType: rankingTypeOption[0].value,
+      rankingType: null,
       rankingStatus: rankingStatusOption[0].value
     }
   });
 
   const handleFormSubmit = (data) => {
-    setQueryParams({
-      ...data
-    });
+    queryParams.value = {
+      ranking_type: data?.rankingType,
+      status: data?.rankingStatus,
+      from_date: data?.dateFrom,
+      to_date: data?.dateTo
+    };
   };
 
   return (
@@ -136,7 +136,10 @@ const RankingHistoryPage = () => {
             status: {
               cell: (info) => {
                 const value = mapStatus[info.getValue() as Status];
-                const text = value?.text === messages["common.active"] ? "Đang sử dụng" : "Đã kết thúc";
+                const text =
+                  value?.text === messages["common.active"]
+                    ? "Đang sử dụng"
+                    : "Đã kết thúc";
                 return <BadgeCustom color={value?.color} value={text} />;
               }
             }
