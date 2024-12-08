@@ -16,15 +16,13 @@ export const usePointHistoryList = ({
   const queryParams = useSignal<{
     from_date: string | null;
     to_date: string | null;
-    order_type: string;
-    pay_status: string;
-    delivery_status: string;
+    method: string | null;
+    sub_category_id: string | null;
   }>({
     from_date: null,
     to_date: null,
-    order_type: null,
-    pay_status: null,
-    delivery_status: null
+    method: null,
+    sub_category_id: null
   });
   const {
     loading,

@@ -11,7 +11,6 @@ import {
 
 const OrderHistoryHeader = ({ control }) => {
   const { messages } = useIntl();
-
   return (
     <Box
       component="form"
@@ -59,6 +58,7 @@ const OrderHistoryHeader = ({ control }) => {
             options={orderTypeData}
             label={`${messages["table.orderHistoryList.orderType"] as string}`}
             {...field}
+            placeholder={messages["multiselect.placeholder"] as string}
           />
         )}
       />
@@ -72,6 +72,7 @@ const OrderHistoryHeader = ({ control }) => {
             options={orderStatusOption}
             label={`${messages["table.orderHistoryList.orderStatus"] as string}`}
             {...field}
+            placeholder={messages["multiselect.placeholder"] as string}
           />
         )}
       />
@@ -85,6 +86,7 @@ const OrderHistoryHeader = ({ control }) => {
             options={paymentStatusOption}
             label={`${messages["table.orderHistoryList.paymentsStatus"] as string}`}
             {...field}
+            placeholder={messages["multiselect.placeholder"] as string}
           />
         )}
       />

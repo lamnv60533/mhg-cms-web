@@ -31,6 +31,8 @@ const UISelect = forwardRef(
     }: UISelectProps & SelectProps,
     ref
   ) => {
+    const isEmpty: boolean =
+      !field.value || (Array.isArray(field.value) && field.value.length === 0);
     return (
       <Box maxWidth="100%" overflow="hidden" pb={2} {...boxProps}>
         <Label id={`${name}-label`}>
@@ -42,6 +44,7 @@ const UISelect = forwardRef(
         <Select
           ref={ref}
           labelId={`${name}-label`}
+          displayEmpty
           sx={{
             width: "100%",
             height: "40px",
@@ -64,16 +67,18 @@ const UISelect = forwardRef(
           }}
           SelectDisplayProps={{
             style: {
-              color: !field.value ? textLight.secondary : undefined,
+              color: isEmpty ? "#959FA3" : "#000",
               maxWidth: "100%",
               overflow: "hidden",
               textOverflow: "ellipsis"
             }
           }}
           renderValue={
-            !field.value
+            isEmpty
               ? (value) => {
-                  return !value ? field.placeholder : value.toString();
+                  return !value || (Array.isArray(value) && value.length === 0)
+                    ? field.placeholder
+                    : value.toString();
                 }
               : defaultValueName &&
                   !options.some((option) => option.value === field.value)

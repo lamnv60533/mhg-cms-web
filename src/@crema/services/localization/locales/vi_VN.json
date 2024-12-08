@@ -1267,5 +1267,6 @@
   "sidebar.trading": "Giao dịch",
   "point.history.training": "Chiến dịch (Đào tạo)",
   "point.history.survey": "Chiến dịch (Khảo sát)",
-  "point.history.redeem": "Quy đổi quà"
+  "point.history.redeem": "Quy đổi quà",
+  "multiselect.placeholder": "Chọn nhiều giá trị"
 }
