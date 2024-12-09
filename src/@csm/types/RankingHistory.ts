@@ -1,3 +1,5 @@
+import { Status } from "@csm/constants/AppEnums";
+
 export type RankingHistoryDataType = {
   serialNumber: string;
   customerCode: string;
@@ -32,11 +34,11 @@ export const rankingTypeOption = [
 export const rankingStatusOption = [
   {
     label: "Đang sử dụng",
-    value: "active"
+    value: Status.active
   },
   {
     label: "Đã kết thúc",
-    value: "inactive"
+    value: Status.inactive
   }
 ];
 

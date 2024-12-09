@@ -36,8 +36,8 @@ const RankingHistoryPage = () => {
     defaultValues: {
       dateFrom: null,
       dateTo: null,
-      rankingType: null,
-      rankingStatus: rankingStatusOption[0].value
+      rankingType: [],
+      rankingStatus: [rankingStatusOption[0].value]
     }
   });
 

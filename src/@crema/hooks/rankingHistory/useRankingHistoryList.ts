@@ -10,12 +10,12 @@ export const useRankingHistoryList = ({
   permittedRole?: string[] | string;
 } = {}) => {
   const queryParams = useSignal<{
-    status: string;
-    ranking_type: string | null;
+    status: string[] | null;
+    ranking_type: [] | null;
     from_date: string | null;
     to_date: string | null;
   }>({
-    status: rankingStatusOption[0].value,
+    status: [rankingStatusOption[0].value],
     ranking_type: null,
     from_date: null,
     to_date: null
