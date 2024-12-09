@@ -100,6 +100,7 @@ export type SaleOrderDataType = {
   owner_name: string | null;
   sale_order_product_mappings: SaleOrderProductMappingDataType[];
   discount_summary: number | null;
+  created_at: string | null;
 };
 
 export type SaleOrderDataTypeInterface = {

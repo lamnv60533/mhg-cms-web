@@ -9,6 +9,7 @@ import HistoryHeader from "@csm/components/HistoryHeader";
 import PointHistoryHeader from "@csm/components/HistoryHeader/PointHistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Link, Typography } from "@mui/material";
+import dayjs from "dayjs";
 import { useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 
@@ -40,8 +41,8 @@ const PointHistoryPage = () => {
 
   const handleFormSubmit = (data) => {
     queryParams.value = {
-      from_date: data.dateFrom,
-      to_date: data.dateTo,
+      from_date: data?.dateFrom ? dayjs(data?.dateFrom).format('YYYY-MM-DD') : null,
+      to_date: data?.dateTo ? dayjs(data?.dateTo).add(1, 'day').format('YYYY-MM-DD') : null,
       method: data.pointRedemptionType,
       sub_category_id: data.subCategory
     };

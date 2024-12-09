@@ -14,7 +14,7 @@ const OrderHistoryHeader = ({ control }) => {
   return (
     <Box
       component="form"
-      bgcolor={"#fff"}
+      bgcolor={"#fff"}  
       sx={{
         display: "grid",
         gridTemplateColumns: "repeat(5, 1fr)",

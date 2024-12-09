@@ -14,6 +14,9 @@ import { useState } from "react";
 import { useIntl } from "react-intl";
 import DetailModal from "./OrderHistoryDetail/DetailModal";
 import { useForm } from "react-hook-form";
+import dayjs from "dayjs";
+import { mapStatus } from "@csm/constants/AppEnums";
+import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 
 const OrderHistory = () => {
   const { messages } = useIntl();
@@ -44,7 +47,7 @@ const OrderHistory = () => {
     defaultValues: {
       dateFrom: null,
       dateTo: null,
-      status: [],
+      orderType: [],
       orderStatus: [],
       paymentStatus: []
     }
@@ -52,8 +55,12 @@ const OrderHistory = () => {
 
   const handleFormSubmit = (data) => {
     queryParams.value = {
-      from_date: data?.dateFrom,
-      to_date: data?.dateTo,
+      start_date: data?.dateFrom
+        ? dayjs(data?.dateFrom).format("YYYY-MM-DD")
+        : null,
+      end_date: data?.dateTo
+        ? dayjs(data?.dateTo).add(1, "day").format("YYYY-MM-DD")
+        : null,
       status: data?.orderType,
       pay_status: data?.paymentStatus,
       delivery_status: data?.orderStatus

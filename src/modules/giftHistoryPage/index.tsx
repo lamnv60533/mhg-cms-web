@@ -9,6 +9,7 @@ import HistoryHeader from "@csm/components/HistoryHeader";
 import GiftHistoryHeader from "@csm/components/HistoryHeader/GiftHistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Link, Typography } from "@mui/material";
+import dayjs from "dayjs";
 import { useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 
@@ -37,8 +38,8 @@ const GiftHistoryPage = () => {
 
   const handleFormSubmit = (data) => {
     queryParams.value = {
-      from_date: data?.dateFrom,
-      to_date: data?.dateTo
+      from_date: data?.dateFrom ? dayjs(data?.dateFrom).format('YYYY-MM-DD') : null,
+      to_date: data?.dateTo ? dayjs(data?.dateTo).add(1, 'day').format('YYYY-MM-DD') : null
     };
   };
 
