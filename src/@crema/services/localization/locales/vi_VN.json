@@ -868,7 +868,7 @@
   "table.notifyList.summary_content": "Nội dung tóm tắt thông báo",
   "table.notifyList.childCategory": "Thương hiệu",
   "table.notifyList.childCategoryApply": "Thương hiệu áp dụng",
-  "table.notifyList.sub_categories": "Ngành hàng con",
+  "table.notifyList.sub_categories": "Thương hiệu",
   "table.notifyList.province": "Tình/ TP",
   "table.notifyList.district": "Quận/ Huyện",
   "table.notifyList.ward": "Phường/ Xã",
@@ -1267,5 +1267,6 @@
   "sidebar.trading": "Giao dịch",
   "point.history.training": "Chiến dịch (Đào tạo)",
   "point.history.survey": "Chiến dịch (Khảo sát)",
-  "point.history.redeem": "Quy đổi quà"
+  "point.history.redeem": "Quy đổi quà",
+  "multiselect.placeholder": "Chọn nhiều giá trị"
 }

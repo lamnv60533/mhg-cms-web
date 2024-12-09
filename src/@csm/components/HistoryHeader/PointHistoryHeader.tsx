@@ -61,6 +61,7 @@ const PointHistoryHeader = ({ control }) => {
             options={accumulationMethodOption}
             label={`${messages["table.pointHistoryList.accumulationType"] as string}`}
             {...field}
+            placeholder={messages["multiselect.placeholder"] as string}
           />
         )}
       />
@@ -74,6 +75,7 @@ const PointHistoryHeader = ({ control }) => {
             options={optionSubIndustry}
             label={`${messages["table.pointHistoryList.subIndustry"] as string}`}
             {...field}
+            placeholder={messages["multiselect.placeholder"] as string}
           />
         )}
       />

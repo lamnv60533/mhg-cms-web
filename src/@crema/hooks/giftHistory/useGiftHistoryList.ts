@@ -1,11 +1,19 @@
 import { getFormattedDate } from "@crema/helpers/DateHelper";
 import useCommonGetList from "../useCommonGetList";
+import { useSignal } from "@preact/signals-react";
 
 export const useGiftHistoryList = ({
   permittedRole
 }: {
   permittedRole?: string[] | string;
 } = {}) => {
+  const queryParams = useSignal<{
+    from_date: string | null;
+    to_date: string | null;
+  }>({
+    from_date: null,
+    to_date: null
+  });
   const {
     total: giftHistoriesCount,
     data,
@@ -13,6 +21,9 @@ export const useGiftHistoryList = ({
     page
   } = useCommonGetList<any>({
     url: "/gift-redemption-history",
+    additionalParams: {
+      ...queryParams.value
+    },
     mapData: (item) =>
       item.products.flatMap((product) => ({
         serialNumber: "",
@@ -45,6 +56,7 @@ export const useGiftHistoryList = ({
     loading,
     giftHistoriesCount,
     page,
+    queryParams,
     onPageChange
   };
 };

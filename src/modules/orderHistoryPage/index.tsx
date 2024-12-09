@@ -8,17 +8,13 @@ import Container from "@csm/components/Container";
 import HistoryHeader from "@csm/components/HistoryHeader";
 import OrderHistoryHeader from "@csm/components/HistoryHeader/OrderHistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
-import {
-  orderStatusOption,
-  orderTypeData,
-  paymentStatusOption,
-  SaleOrderDataTypeInterface
-} from "@csm/types/OrderHistory";
+import { SaleOrderDataTypeInterface } from "@csm/types/OrderHistory";
 import { Hidden, Link, Typography } from "@mui/material";
 import { useState } from "react";
 import { useIntl } from "react-intl";
 import DetailModal from "./OrderHistoryDetail/DetailModal";
 import { useForm } from "react-hook-form";
+import dayjs from "dayjs";
 
 const OrderHistory = () => {
   const { messages } = useIntl();
@@ -31,8 +27,8 @@ const OrderHistory = () => {
     orderHistories,
     orderHistoriesCount,
     page,
-    setQueryParams,
-    onPageChange
+    onPageChange,
+    queryParams
   } = useOrderHistoryList({
     permittedRole: [
       RoutePermittedRoleExport.MasterUser,
@@ -49,24 +45,24 @@ const OrderHistory = () => {
     defaultValues: {
       dateFrom: null,
       dateTo: null,
-      orderType: orderTypeData[0].value,
-      orderStatus: orderStatusOption[0].value,
-      paymentStatus: paymentStatusOption[0].value
+      orderType: [],
+      orderStatus: [],
+      paymentStatus: []
     }
   });
 
   const handleFormSubmit = (data) => {
-    const queryParams = {
-      start_date: data.dateFrom
-        ? data.dateFrom.format("YYYY-MM-DD")
-        : undefined,
-      end_date: data.dateTo ? data.dateTo.format("YYYY-MM-DD") : undefined,
-      status: data.orderType,
-      pay_status: data.paymentStatus,
-      delivery_status: data.orderStatus
+    queryParams.value = {
+      start_date: data?.dateFrom
+        ? dayjs(data?.dateFrom).format("YYYY-MM-DD")
+        : null,
+      end_date: data?.dateTo
+        ? dayjs(data?.dateTo).add(1, "day").format("YYYY-MM-DD")
+        : null,
+      status: data?.orderType,
+      pay_status: data?.paymentStatus,
+      delivery_status: data?.orderStatus
     };
-
-    setQueryParams(queryParams);
   };
 
   return (

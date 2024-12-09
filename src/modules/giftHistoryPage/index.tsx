@@ -9,18 +9,39 @@ import HistoryHeader from "@csm/components/HistoryHeader";
 import GiftHistoryHeader from "@csm/components/HistoryHeader/GiftHistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Link, Typography } from "@mui/material";
+import dayjs from "dayjs";
+import { useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 
 const GiftHistoryPage = () => {
   const { messages } = useIntl();
+  const {
+    giftHistories,
+    page,
+    loading,
+    queryParams,
+    giftHistoriesCount,
+    onPageChange
+  } = useGiftHistoryList({
+    permittedRole: [
+      RoutePermittedRoleExport.MasterUser,
+      RoutePermittedRoleWrite.MasterUser
+    ]
+  });
 
-  const { giftHistories, page, loading, giftHistoriesCount, onPageChange } =
-    useGiftHistoryList({
-      permittedRole: [
-        RoutePermittedRoleExport.MasterUser,
-        RoutePermittedRoleWrite.MasterUser
-      ]
-    });
+  const methods = useForm({
+    defaultValues: {
+      dateFrom: null,
+      dateTo: null
+    }
+  });
+
+  const handleFormSubmit = (data) => {
+    queryParams.value = {
+      from_date: data?.dateFrom ? dayjs(data?.dateFrom).format('YYYY-MM-DD') : null,
+      to_date: data?.dateTo ? dayjs(data?.dateTo).add(1, 'day').format('YYYY-MM-DD') : null
+    };
+  };
 
   return (
     <Container
@@ -33,6 +54,7 @@ const GiftHistoryPage = () => {
         page={page.value}
         pageCount={giftHistoriesCount}
         handlePageChange={onPageChange}
+        onFilter={methods.handleSubmit(handleFormSubmit)}
         exportData={{
           name: `${messages["export.name.list"].toString()} ${messages["sidebar.giftHistories"].toString()}`,
           tableData: giftHistories.map((giftHistory) => ({
@@ -57,7 +79,7 @@ const GiftHistoryPage = () => {
           }))
         }}
       >
-        <GiftHistoryHeader />
+        <GiftHistoryHeader control={methods.control} />
       </HistoryHeader>
       <AppTableContainer>
         <CoreTable

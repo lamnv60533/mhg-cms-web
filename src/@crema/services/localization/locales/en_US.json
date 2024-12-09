@@ -1243,5 +1243,6 @@
   "notify.add.type": "Notification Type",
   "notify.add.sendNow": "Send now",
   "common.notifications": "Notifications",
-  "sidebar.trading": "Trading"
+  "sidebar.trading": "Trading",
+  "multiselect.placeholder": "Select multiple values"
 }
