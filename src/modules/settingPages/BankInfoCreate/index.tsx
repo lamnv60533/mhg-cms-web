@@ -126,6 +126,7 @@ const BankInfoCreate = ({ isEdit }: { isEdit: boolean }) => {
             control={methods.control}
             render={({ field, fieldState }) => (
               <SelectionSearch
+                isAsterisk
                 fieldState={fieldState}
                 label={`${messages["settings.bank.bank"] as string}`}
                 placeholder={`${messages["settings.bank.bank"] as string}`}
