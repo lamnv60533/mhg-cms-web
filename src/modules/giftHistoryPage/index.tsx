@@ -14,7 +14,6 @@ import { useIntl } from "react-intl";
 
 const GiftHistoryPage = () => {
   const { messages } = useIntl();
-
   const {
     giftHistories,
     page,

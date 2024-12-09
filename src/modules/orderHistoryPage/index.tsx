@@ -44,7 +44,7 @@ const OrderHistory = () => {
     defaultValues: {
       dateFrom: null,
       dateTo: null,
-      orderType: [],
+      status: [],
       orderStatus: [],
       paymentStatus: []
     }
@@ -54,7 +54,7 @@ const OrderHistory = () => {
     queryParams.value = {
       from_date: data?.dateFrom,
       to_date: data?.dateTo,
-      order_type: data?.orderType,
+      status: data?.orderType,
       pay_status: data?.paymentStatus,
       delivery_status: data?.orderStatus
     };

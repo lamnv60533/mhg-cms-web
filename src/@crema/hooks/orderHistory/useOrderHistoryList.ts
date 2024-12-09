@@ -14,13 +14,13 @@ export const useOrderHistoryList = ({
   const queryParams = useSignal<{
     from_date: string | null;
     to_date: string | null;
-    order_type: string;
+    status: string;
     pay_status: string | null;
     delivery_status: string;
   }>({
     from_date: null,
     to_date: null,
-    order_type: null,
+    status: null,
     pay_status: null,
     delivery_status: null
   });
