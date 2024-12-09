@@ -15,8 +15,6 @@ import { useIntl } from "react-intl";
 import DetailModal from "./OrderHistoryDetail/DetailModal";
 import { useForm } from "react-hook-form";
 import dayjs from "dayjs";
-import { mapStatus } from "@csm/constants/AppEnums";
-import BadgeCustom from "@csm/components/Badge/BadgeCustom";
 
 const OrderHistory = () => {
   const { messages } = useIntl();
