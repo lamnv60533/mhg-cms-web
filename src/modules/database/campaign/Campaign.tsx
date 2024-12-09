@@ -24,7 +24,7 @@ const Campaign = () => {
   );
   const campaignProcessStatus = useSignal<string>(CampaignProcessStatus.ALL);
 
-  const { loading, data, total, page, handleRemove, handleUpdateStatus } =
+  const { loading, data, total, page, handleRemove, handleUpdateStatus, handleSearch } =
     useCommonGetList<CampaignItem>({
       url: "/campaigns",
       additionalParams: {
@@ -49,9 +49,7 @@ const Campaign = () => {
         <AppsHeader>
           <Box width="100%" display="flex" flexDirection="column">
             <CardTableHeader
-              onSearch={function (e: string): void {
-                throw new Error("Function not implemented.");
-              }}
+              onSearch={handleSearch}
               onPageChange={(_, value: number) => {
                 page.value = value;
               }}

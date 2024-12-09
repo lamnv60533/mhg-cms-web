@@ -3,10 +3,14 @@ import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/Inf
 import IntlMessages from "@crema/helpers/IntlMessages";
 import { postDataApi } from "@crema/hooks/APIHooks";
 import ButtonRound from "@csm/components/Button/ButtonRound";
+import SelectionSearch from "@csm/components/Selection/SelectionSearch";
 import { Status } from "@csm/constants/AppEnums";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
 import { Box } from "@mui/material";
+import { useSignal } from "@preact/signals-react";
+import axios from "axios";
+import { useEffect } from "react";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -18,6 +22,7 @@ const BankInfoCreate = ({ isEdit }: { isEdit: boolean }) => {
   const navigate = useNavigate();
   const { bankProp } = location.state || {};
   const infoViewActionsContext = useInfoViewActionsContext();
+  const listBanks = useSignal([]);
   const methods = useForm({
     defaultValues: isEdit
       ? { ...bankProp }
@@ -58,6 +63,22 @@ const BankInfoCreate = ({ isEdit }: { isEdit: boolean }) => {
       console.error(error);
     }
   };
+
+  const fetchBankInfo = async () => {
+    try {
+      const res = await axios.get("https://api.vietqr.io/v2/banks");
+      return res.data.data;
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  };
+
+  useEffect(() => {
+    fetchBankInfo().then((res) => {
+      listBanks.value = res;
+    });
+  }, []);
 
   return (
     <>
@@ -104,12 +125,19 @@ const BankInfoCreate = ({ isEdit }: { isEdit: boolean }) => {
             rules={{ required: "Vui lòng nhập tên ngân hàng" }}
             control={methods.control}
             render={({ field, fieldState }) => (
-              <UIInput
-                field={field}
+              <SelectionSearch
                 isAsterisk
                 fieldState={fieldState}
                 label={`${messages["settings.bank.bank"] as string}`}
-                placeholder={messages["settings.bank.bank"] as string}
+                placeholder={`${messages["settings.bank.bank"] as string}`}
+                options={listBanks.value.map((item: any) => ({
+                  value: item.name,
+                  title: `(${item.short_name}) - ${item.name} - ${item.code}`
+                }))}
+                field={field}
+                onClick={(value) => {
+                  field.onChange(value.value);
+                }}
               />
             )}
           />
