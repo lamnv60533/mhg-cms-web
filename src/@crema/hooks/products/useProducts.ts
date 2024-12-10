@@ -25,11 +25,11 @@ const useProducts = ({
         status: item.status,
         img: item.image_url,
         note: "",
-        price: item.unit_price.formatWithCommas(),
+        price: item.unit_price?.formatWithCommas(),
         unit: item.unit?.id,
         unitName: item.unit?.name,
         unitCode: item.unit?.code,
-        stockNumber: item.quantity_instock.formatWithCommas()
+        stockNumber: item.quantity_instock?.formatWithCommas()
       };
     },
     permittedRole,
