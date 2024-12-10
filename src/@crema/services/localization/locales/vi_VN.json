@@ -1119,6 +1119,7 @@
   "common.success": "Thành công",
   "common.updateSuccess": "Cập nhật thành công",
   "common.insertData": "Nhập dữ liệu",
+  "common.syncData": "Đồng bộ dữ liệu",
   "campaign.pointRule": "Điểm chiến dịch phải lớn hơn 0",
   "notification-user-config": "Thông báo người dùng",
   "permission": "Quyền hạng",

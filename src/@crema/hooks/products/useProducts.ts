@@ -1,5 +1,7 @@
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import { ProductDataInterface } from "@crema/types/models/products/Products";
 import { ProductItem } from "@csm/constants/AppInterfaces";
+import { postDataApi } from "../APIHooks";
 import useCommonGetList from "../useCommonGetList";
 
 const useProducts = ({
@@ -9,6 +11,28 @@ const useProducts = ({
   permittedRole?: string[] | string;
   isGetAll?: boolean;
 } = {}) => {
+  const infoViewActionsContext = useInfoViewActionsContext();
+  const handleSyncProduct = (sub_category_id: string | number) => {
+    return postDataApi(
+      `products/sync/${sub_category_id}`,
+      infoViewActionsContext,
+      {},
+      true
+    )
+      .then(() => {
+        infoViewActionsContext.showMessage({
+          title: "Đồng bộ dữ liệu",
+          message: "Đồng bộ dữ liệu thành công"
+        });
+      })
+      .catch(() => {
+        infoViewActionsContext.fetchError({
+          title: "Đồng bộ dữ liệu",
+          message: "Đồng bộ dữ liệu thất bại"
+        });
+      });
+  };
+
   const { data: orderData, ...props } = useCommonGetList<
     ProductItem,
     ProductDataInterface
@@ -38,6 +62,7 @@ const useProducts = ({
 
   return {
     data: orderData,
+    handleSyncProduct,
     ...props
   };
 };
