@@ -849,6 +849,7 @@
   "sidebar.data.unitsInfo": "Đơn vị tính",
   "sidebar.data.productPriceInfo": "Thông tin giá",
   "table.productList.name": "Tên Sản Phẩm",
+  "table.productList.type": "Loại Sản Phẩm",
   "table.productList.description": "Mô Tả",
   "table.productList.price": "Giá Bán",
   "table.productList.stockNumber": "Số Lượng Tồn Kho",

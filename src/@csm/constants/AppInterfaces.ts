@@ -133,6 +133,7 @@ export interface ProductItem {
   product_usage?: string;
   ingredient?: string;
   images: any[];
+  product_category?: string;
 }
 
 export interface UnitItem {

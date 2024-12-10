@@ -92,7 +92,7 @@ const ProductList = () => {
               subCategory: "",
               category: "",
               status: Status.active,
-              note: ""
+              type: ""
             }}
             customColumns={{
               name: {
