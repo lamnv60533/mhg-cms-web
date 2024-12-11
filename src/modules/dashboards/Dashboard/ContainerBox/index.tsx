@@ -9,15 +9,21 @@ import { PropsWithChildren } from "react";
 const ContainerBox = ({
   title,
   showFilter = true,
+  filterData,
   ...props
-}: PropsWithChildren & BoxProps & { showFilter?: boolean; title?: string }) => {
+}: PropsWithChildren &
+  BoxProps & {
+    showFilter?: boolean;
+    title?: string;
+    filterData?: { value: number; label: string }[];
+  }) => {
   return (
     <AppCard
       sxStyle={{
         height: 1,
         textAlign: "left",
         display: "flex",
-        flexDirection: "column",
+        flexDirection: "column"
       }}
     >
       <Box display="flex" justifyContent="space-between">
@@ -25,7 +31,7 @@ const ContainerBox = ({
           sx={{
             fontSize: "16px",
             fontWeight: Fonts.BOLD,
-            mb: { xs: 4, md: 6 },
+            mb: { xs: 4, md: 6 }
           }}
         >
           <IntlMessages id={title ?? "dashboard.salesDashboard"} />
@@ -33,11 +39,13 @@ const ContainerBox = ({
         <Box display="flex" gap={3}>
           {showFilter && (
             <SelectionDropdown
-              options={[
-                { value: 1, label: "Ngày hôm nay" },
-                { value: 2, label: "Tháng" },
-                { value: 3, label: "Năm" },
-              ]}
+              options={
+                filterData ?? [
+                  { value: 1, label: "Ngày hôm nay" },
+                  { value: 2, label: "Tháng" },
+                  { value: 3, label: "Năm" }
+                ]
+              }
               selectedItem={1}
               onChangeSelectValue={() => {}}
             />
