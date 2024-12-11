@@ -50,7 +50,11 @@ const ContainerBox = ({
               onChangeSelectValue={() => {}}
             />
           )}
-          <ButtonSquare>
+          <ButtonSquare
+            sx={{
+              whiteSpace: "nowrap"
+            }}
+          >
             <IntlMessages id={"common.watchReport"} />
           </ButtonSquare>
         </Box>

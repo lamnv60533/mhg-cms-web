@@ -1,22 +1,10 @@
 import AppAnimate from "@crema/components/AppAnimate";
 import AppGridContainer from "@crema/components/AppGridContainer";
 import AppLoader from "@crema/components/AppLoader";
-import { BarChartRounded } from "@mui/icons-material";
-import { Box } from "@mui/material";
 import Grid from "@mui/material/Grid";
-import { BsTagFill } from "react-icons/bs";
-import { HiDocument } from "react-icons/hi";
-import { IoPeopleCircleSharp } from "react-icons/io5";
-import CartValue from "../../../@csm/components/Card/CartValue";
-import HorizontalBarChart from "./Chart/BarChart";
-import FoodChart from "./Chart/FoodChart";
-import PaidChart from "./Chart/PaidChart";
-import MyStackedBarChart from "./Chart/StackBarChart";
-import CircularProgressValue from "./CircularProgressValue/CircularProgressValue";
-import ContainerBox from "./ContainerBox";
-import React from "react";
 import ComposedBarLineChart from "./Chart/ComposedBarLineChart";
 import ComposedStackBarLineChart from "./Chart/ComposedStackBarLineChart";
+import ContainerBox from "./ContainerBox";
 
 const Dashboard = () => {
   const loading = false;
@@ -27,7 +15,7 @@ const Dashboard = () => {
       ) : (
         <AppAnimate animation="transition.slideUpIn" delay={200}>
           <AppGridContainer>
-            <Grid item xs={12}>
+            {/* <Grid item xs={12}>
               <ContainerBox title="dashboard.salesDashboard">
                 <Box
                   display="flex"
@@ -161,12 +149,12 @@ const Dashboard = () => {
                   <PaidChart />
                 </Box>
               </ContainerBox>
-            </Grid>
-            <Grid item xs={12} lg={6}>
+            </Grid> */}
+            {/* <Grid item xs={12} lg={6}>
               <ContainerBox showFilter={false} title="Độ phủ Thương hiệu">
                 <MyStackedBarChart />
               </ContainerBox>
-            </Grid>
+            </Grid> */}
             <Grid item xs={12} lg={6}>
               <ContainerBox
                 title="Tần suất mua hàng"
