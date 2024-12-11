@@ -47,29 +47,31 @@ const ImageUploadProduct = ({
   };
 
   const onCrop = (blob) => {
-    if (blob) {
-      const file = new File([blob], new Date().getTime().toString(), {
-        type: blob.type
-      });
-
-      if (file.size <= maxSizeImage) {
-        tempImageList.value = [
-          ...tempImageList.value,
-          {
-            images: URL.createObjectURL(file),
-            blobs: file
-          }
-        ];
-        imageIndex.value = tempImageList.value.length;
-      } else {
-        fetchError({
-          message: formatMessage(
-            { id: "error.imageSize" },
-            { value: `${maxSizeImage / 1024}KB` }
-          )
+    setTimeout(() => {
+      if (blob) {
+        const file = new File([blob], new Date().getTime().toString(), {
+          type: blob.type
         });
+
+        if (file.size <= maxSizeImage) {
+          tempImageList.value = [
+            ...tempImageList.value,
+            {
+              images: URL.createObjectURL(file),
+              blobs: file
+            }
+          ];
+          imageIndex.value = tempImageList.value.length;
+        } else {
+          fetchError({
+            message: formatMessage(
+              { id: "error.imageSize" },
+              { value: `${maxSizeImage / 1024}KB` }
+            )
+          });
+        }
       }
-    }
+    }, 0);
   };
 
   useEffect(() => {
