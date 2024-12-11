@@ -47,7 +47,7 @@ const useProducts = ({
         subCategory: item.subCategory?.name,
         category: item.category?.name,
         status: item.status,
-        img: item.image_url,
+        img: item.image_url ?? item.image?.[0]?.image_url,
         type: item.product_properties,
         price: item.unit_price?.formatWithCommas(),
         unit: item.unit?.id,
