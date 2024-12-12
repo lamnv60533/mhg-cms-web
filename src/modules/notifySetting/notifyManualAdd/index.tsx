@@ -43,7 +43,6 @@ const NotifyManualAdd = () => {
   const { messages } = useIntl();
   const title = methods.watch("title");
   const summaryContent = methods.watch("summaryContent");
-  const imageIcon = methods.watch("imageIcon");
   const isStartNow = methods.watch("is_start_now");
 
   return (
@@ -320,24 +319,6 @@ const NotifyManualAdd = () => {
                         field={field}
                         placeholder={messages[
                           "notify.summaryContent"
-                        ].toString()}
-                      />
-                    )}
-                  />
-                  <Controller
-                    name="content"
-                    control={methods.control}
-                    rules={{
-                      required: `${messages["notify.notifyContent"] as string} ${messages["superAdmin.user.add.required"] as string}`
-                    }}
-                    render={({ field, fieldState }) => (
-                      <UITextArea
-                        label={messages["notify.notifyContent"].toString()}
-                        isAsterisk
-                        fieldState={fieldState}
-                        field={field}
-                        placeholder={messages[
-                          "notify.notifyContent"
                         ].toString()}
                       />
                     )}
