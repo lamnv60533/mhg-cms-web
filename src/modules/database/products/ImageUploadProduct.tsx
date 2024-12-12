@@ -41,33 +41,37 @@ const ImageUploadProduct = ({
   const handleImageChange = (event) => {
     // console.log("event", event);
     const file = event.target.files[0];
-    console.log("file", file);
     openCrop.value = true;
     imageCrop.value = URL.createObjectURL(file);
     return;
   };
 
   const onCrop = (blob) => {
-    if (blob) {
-      const file = new File([blob], new Date().getTime().toString(), {
-        type: blob.type
-      });
-
-      if (file.size <= maxSizeImage) {
-        tempImageList.value = [
-          ...tempImageList.value,
-          {
-            images: URL.createObjectURL(file),
-            blobs: file
-          }
-        ];
-        imageIndex.value = tempImageList.value.length;
-      } else {
-        fetchError({
-          message: formatMessage({ id: 'error.imageSize' }, { value: `${maxSizeImage/1024}KB` })
+    setTimeout(() => {
+      if (blob) {
+        const file = new File([blob], new Date().getTime().toString(), {
+          type: blob.type
         });
+
+        if (file.size <= maxSizeImage) {
+          tempImageList.value = [
+            ...tempImageList.value,
+            {
+              images: URL.createObjectURL(file),
+              blobs: file
+            }
+          ];
+          imageIndex.value = tempImageList.value.length;
+        } else {
+          fetchError({
+            message: formatMessage(
+              { id: "error.imageSize" },
+              { value: `${maxSizeImage / 1024}KB` }
+            )
+          });
+        }
       }
-    }
+    }, 0);
   };
 
   useEffect(() => {
@@ -80,10 +84,14 @@ const ImageUploadProduct = ({
       <ImageSlider
         index={imageIndex.value}
         afterChange={(index) => (imageIndex.value = index)}
-        images={[
-          defaultImg,
-          ...tempImageList.value.map((item) => item.images ?? item.url)
-        ]}
+        images={
+          !defaultImg && tempImageList.value.length
+            ? [...tempImageList.value.map((item) => item.images ?? item.url)]
+            : [
+                defaultImg,
+                ...tempImageList.value.map((item) => item.images ?? item.url)
+              ]
+        }
       />
       <Button
         variant="outlined"

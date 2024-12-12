@@ -81,7 +81,7 @@ const UIInput = ({
             if (isNumber) {
               e.target.value = Number(
                 e.target.value.replace(/\D/g, "")
-              ).formatWithCommas();
+              )?.formatWithCommas();
             }
             field.onChange(e);
           }}

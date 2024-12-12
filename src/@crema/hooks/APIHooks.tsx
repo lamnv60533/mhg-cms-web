@@ -110,7 +110,7 @@ export const useGetDataApi = <T,>(
                   .catch(async (error: APIErrorProps) => {
                     setLoading(false);
                     await handle401Error();
-                    return reject(error.response.data);
+                    return reject(error.response?.data);
                   });
               });
             }

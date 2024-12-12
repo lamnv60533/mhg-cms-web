@@ -21,7 +21,7 @@ const RankingHistoryHeader = ({ control }) => {
         .filter((item) => item.status === Status.active)
         .map((item) => ({
           label: item?.name || "",
-          value: item?.id || ""
+          value: item?.name || ""
         })),
 
     [rankingTypeData]
@@ -70,6 +70,7 @@ const RankingHistoryHeader = ({ control }) => {
         render={({ field, fieldState }) => (
           <UISelect
             fieldState={fieldState}
+            multiple
             options={optionRanking}
             label={`${messages["table.rankingHistoryList.rankingType"] as string}`}
             {...field}
@@ -83,6 +84,7 @@ const RankingHistoryHeader = ({ control }) => {
         render={({ field, fieldState }) => (
           <UISelect
             fieldState={fieldState}
+            multiple
             options={rankingStatusOption}
             label={`${messages["table.rankingHistoryList.status"] as string}`}
             {...field}

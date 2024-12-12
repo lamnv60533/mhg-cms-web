@@ -158,7 +158,7 @@ const InfoDetail = ({
                 ]}
                 label={messages["common.status"].toString()}
                 renderValue={(value) => {
-                  return mapStatus[value as Status].text;
+                  return mapStatus[value as Status]?.text;
                 }}
                 {...field}
               />

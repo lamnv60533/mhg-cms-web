@@ -10,9 +10,9 @@ import {
   NotificationType,
   Status
 } from "@csm/constants/AppEnums.ts";
-import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
+import UITextArea from "@csm/form-components/UITextArea";
 import { Box, Checkbox, Stack } from "@mui/material";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Grid from "@mui/material/Grid";
@@ -22,8 +22,6 @@ import dayjs from "dayjs";
 import { Controller, FormProvider, useFieldArray } from "react-hook-form";
 import { FaMinus, FaPlus } from "react-icons/fa6";
 import { useIntl } from "react-intl";
-import uploadIcon from "/assets/images/Image.svg";
-import UITextArea from "@csm/form-components/UITextArea";
 
 const NotifyManualAdd = () => {
   const {
@@ -31,7 +29,6 @@ const NotifyManualAdd = () => {
     provinces,
     districts,
     wards,
-    imageFile,
     campaignData,
     notificationType,
     campaignId,
@@ -345,38 +342,7 @@ const NotifyManualAdd = () => {
                       />
                     )}
                   />
-                  <Box>
-                    <IntlMessages id="notify.image" />
-                    <Controller
-                      name="imageIcon"
-                      control={methods.control}
-                      render={({ field }) => (
-                        <ImageUpload
-                          isCrop
-                          defaultSrc={
-                            methods.getValues().imageIcon ?? uploadIcon
-                          }
-                          width="100%"
-                          onChanged={(file) => {
-                            imageFile.value = file as Blob;
-                            field.onChange(URL.createObjectURL(file));
-                          }}
-                          note={
-                            <Box mt="24px" fontSize="14px" width="100%">
-                              <b>
-                                {messages["superAdmin.user.add.note"] as string}
-                              </b>
-                              {
-                                messages[
-                                  "superAdmin.user.add.imageNote"
-                                ] as string
-                              }
-                            </Box>
-                          }
-                        />
-                      )}
-                    />
-                  </Box>
+
                   <Controller
                     name="status"
                     control={methods.control}
@@ -606,14 +572,6 @@ const NotifyManualAdd = () => {
               </p>
               <Stack flexDirection="row" justifyContent="space-between">
                 <p>{summaryContent}</p>
-                <img
-                  src={imageIcon}
-                  alt="icon"
-                  style={{
-                    width: "40px",
-                    height: "27px"
-                  }}
-                />
               </Stack>
             </Stack>
           </Stack>

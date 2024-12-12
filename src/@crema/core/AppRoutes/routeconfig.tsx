@@ -1,4 +1,5 @@
 import { RoutePermittedRole } from "@crema/constants/AppEnums";
+import { HomeOutlined } from "@mui/icons-material";
 import {
   Bell,
   Cube,
@@ -11,30 +12,32 @@ import {
   Notebook,
   Swatches,
   User,
-  UsersThree
+  UsersThree,
+  HouseLine
 } from "@phosphor-icons/react";
 import { BsDatabaseDash } from "react-icons/bs";
 import { GrUserAdmin } from "react-icons/gr";
 
 const routesConfig = [
-  // {
-  //   id: "app",
-  //   title: "Dashboard",
-  //   messageId: "sidebar.application",
-  //   icon: <HomeOutlined />,
-  //   type: "group",
-  //   url: "/dashboards",
-  //   children: [
-  //     {
-  //       id: "dashboard",
-  //       title: "Dashboard",
-  //       messageId: "sidebar.app.dashboard.dashboard",
-  //       type: "item",
-  //       icon: <HouseLine weight="duotone" />,
-  //       url: "/dashboards/dashboard",
-  //     },
-  //   ],
-  // },
+  {
+    id: "app",
+    title: "Dashboard",
+    messageId: "sidebar.application",
+    icon: <HomeOutlined />,
+    type: "group",
+    url: "/dashboards",
+    permittedRole: [RoutePermittedRole.MasterUser, RoutePermittedRole.Role],
+    children: [
+      {
+        id: "dashboard",
+        title: "Dashboard",
+        messageId: "sidebar.app.dashboard.dashboard",
+        type: "item",
+        icon: <HouseLine weight="duotone" />,
+        url: "/dashboards/dashboard"
+      }
+    ]
+  },
 
   {
     id: "senior-admin",

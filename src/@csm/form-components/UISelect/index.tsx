@@ -1,5 +1,4 @@
 // src/modules/settingPages/components/UISelect/index.tsx
-import { textLight } from "@crema/constants/defaultConfig";
 import { Box, BoxProps } from "@mui/material";
 import MenuItem from "@mui/material/MenuItem";
 import Select, { SelectProps } from "@mui/material/Select";
@@ -88,6 +87,7 @@ const UISelect = forwardRef(
                 : undefined
           }
           {...field}
+          value={field.value || ""}
         >
           {options.map((option, index) => (
             <MenuItem key={`${option.value}${index}`} value={option.value}>

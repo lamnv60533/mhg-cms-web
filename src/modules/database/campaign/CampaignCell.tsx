@@ -189,6 +189,7 @@ const CampaignCell = ({
                 }
                 options={[
                   <MenuItem
+                    key={"preview"}
                     sx={{
                       color: "green"
                     }}

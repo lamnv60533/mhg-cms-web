@@ -4,15 +4,14 @@ import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
 import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
-import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import useProducts from "@crema/hooks/products/useProducts";
+import { subCategories } from "@crema/hooks/useInit";
 import BadgeCustom from "@csm/components/Badge/BadgeCustom";
-import ButtonRound from "@csm/components/Button/ButtonRound";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
+import CommonMenuActions from "@csm/components/CommonMenuActions/CommonMenuActions";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { Hidden, Typography } from "@mui/material";
-import { UploadSimple } from "@phosphor-icons/react/dist/ssr";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import ProductCellColumn from "./ProductCellColumn";
@@ -26,13 +25,13 @@ const ProductList = () => {
     page,
     loading,
     rawData,
+    handleSyncProduct,
     handleUpdateStatus
   } = useProducts({
     permittedRole: [RoutePermittedRoleWrite.Products]
   });
   const navigate = useNavigate();
 
-  const infoViewContext = useInfoViewActionsContext();
   return (
     <AppsContainer title={messages["sidebar.ecommerce.products"] as string}>
       <AppsHeader>
@@ -45,19 +44,16 @@ const ProductList = () => {
           totalProducts={total}
           page={page.value}
           trailingButton={
-            <ButtonRound
-              onClick={() => {
-                infoViewContext.fetchError({
-                  message: "Tính năng đang được phát triển"
-                });
-                //
-              }}
-            >
-              <UploadSimple width={20} height={20} />
-              <Typography ml={"8px"} mt="-2px">
-                {messages["common.insertData"] as string}
-              </Typography>
-            </ButtonRound>
+            <CommonMenuActions
+              name={messages["common.syncData"] as string}
+              options={subCategories.value.map((item) => ({
+                name: item.name,
+                value: item.id,
+                onCLick: () => {
+                  handleSyncProduct(item.id);
+                }
+              }))}
+            />
           }
         />
       </AppsHeader>
@@ -92,7 +88,7 @@ const ProductList = () => {
               subCategory: "",
               category: "",
               status: Status.active,
-              note: ""
+              type: ""
             }}
             customColumns={{
               name: {
