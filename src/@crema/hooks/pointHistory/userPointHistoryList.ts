@@ -41,7 +41,7 @@ export const usePointHistoryList = ({
         recognitionDate: getFormattedDate(item.created_at, "DD/MM/YYYY"),
         subIndustry: subCategory?.name || "",
         customerCode: customer?.account_number || "",
-        customerName: customer.account_name || "",
+        customerName: customer?.account_name || "",
         convertedValue: Number(item.amount_converted).formatWithCommas(),
         convertedPoints: Number(item.point).formatWithCommas(),
         recognizedValue: Number(item.amount_credit).formatWithCommas(),

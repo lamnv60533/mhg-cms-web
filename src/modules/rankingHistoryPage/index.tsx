@@ -10,8 +10,8 @@ import HistoryHeader from "@csm/components/HistoryHeader";
 import RankingHistoryHeader from "@csm/components/HistoryHeader/RankingHistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { mapStatus, Status } from "@csm/constants/AppEnums";
-import { rankingStatusOption } from "@csm/types/RankingHistory";
 import { Link } from "@mui/material";
+import dayjs from "dayjs";
 import { useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 
@@ -37,7 +37,7 @@ const RankingHistoryPage = () => {
       dateFrom: null,
       dateTo: null,
       rankingType: [],
-      rankingStatus: [rankingStatusOption[0].value]
+      rankingStatus: []
     }
   });
 
@@ -45,8 +45,12 @@ const RankingHistoryPage = () => {
     queryParams.value = {
       ranking_type: data?.rankingType,
       status: data?.rankingStatus,
-      from_date: data?.dateFrom,
+      from_date: data?.dateFrom
+        ? dayjs(data?.dateFrom).format("YYYY-MM-DD")
+        : null,
       to_date: data?.dateTo
+        ? dayjs(data?.dateTo).add(1, "day").format("YYYY-MM-DD")
+        : null
     };
   };
 
