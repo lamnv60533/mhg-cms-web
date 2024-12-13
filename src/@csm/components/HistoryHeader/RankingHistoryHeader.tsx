@@ -74,12 +74,12 @@ const RankingHistoryHeader = ({ control }) => {
             options={optionRanking}
             label={`${messages["table.rankingHistoryList.rankingType"] as string}`}
             {...field}
+            placeholder={messages["multiselect.placeholder"] as string}
           />
         )}
       />
       <Controller
         name="rankingStatus"
-        rules={{ required: "Trường này bắt buộc chọn" }}
         control={control}
         render={({ field, fieldState }) => (
           <UISelect
@@ -88,6 +88,7 @@ const RankingHistoryHeader = ({ control }) => {
             options={rankingStatusOption}
             label={`${messages["table.rankingHistoryList.status"] as string}`}
             {...field}
+            placeholder={messages["multiselect.placeholder"] as string}
           />
         )}
       />

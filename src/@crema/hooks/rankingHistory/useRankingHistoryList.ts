@@ -1,5 +1,4 @@
 import { getFormattedDate } from "@crema/helpers/DateHelper";
-import { rankingStatusOption } from "@csm/types/RankingHistory";
 import { useSignal } from "@preact/signals-react";
 import dayjs from "dayjs";
 import useCommonGetList from "../useCommonGetList";
@@ -15,7 +14,7 @@ export const useRankingHistoryList = ({
     from_date: string | null;
     to_date: string | null;
   }>({
-    status: [rankingStatusOption[0].value],
+    status: null,
     ranking_type: null,
     from_date: null,
     to_date: null
