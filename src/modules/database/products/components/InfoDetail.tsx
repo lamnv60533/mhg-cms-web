@@ -1,5 +1,5 @@
 import { ProductDataInterface } from "@crema/types/models/products/Products";
-import { mapStatus, Status } from "@csm/constants/AppEnums";
+import { mapStatus, ProductTag, Status } from "@csm/constants/AppEnums";
 import { UnitItem } from "@csm/constants/AppInterfaces";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
@@ -139,6 +139,31 @@ const InfoDetail = ({
         />
         <Controller
           rules={{ required: "Trường này bắt buộc nhập" }}
+          name="tag"
+          control={methods.control}
+          render={({ field, fieldState }) => {
+            return (
+              <UISelect
+                multiple
+                fieldState={fieldState}
+                name="tag"
+                options={[
+                  {
+                    value: ProductTag.hot,
+                    label: messages["product.hot"].toString()
+                  },
+                  {
+                    value: ProductTag.new,
+                    label: messages["product.new"].toString()
+                  }
+                ]}
+                label={messages["common.labels"].toString()}
+                {...field}
+              />
+            );
+          }}
+        />
+        <Controller
           name="status"
           control={methods.control}
           render={({ field, fieldState }) => {

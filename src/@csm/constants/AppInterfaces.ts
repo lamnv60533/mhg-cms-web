@@ -134,6 +134,7 @@ export interface ProductItem {
   ingredient?: string;
   images: any[];
   product_category?: string;
+  tag?: string[];
 }
 
 export interface UnitItem {

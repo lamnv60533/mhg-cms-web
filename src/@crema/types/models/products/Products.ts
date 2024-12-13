@@ -13,6 +13,7 @@ export type ProductDataInterface = {
   category?: string; // Category;
   subCategory?: string;
   note?: string;
+  tag?: string[];
   status?: Status;
   unitName?: string;
   unitCode?: string;

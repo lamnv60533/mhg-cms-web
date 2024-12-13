@@ -47,7 +47,8 @@ const ProductDetail = () => {
       expiryDate: productProd?.expiryDate,
       warningInfo: productProd?.warningInfo,
       shippingInfo: productProd?.shippingInfo,
-      price: productProd?.price
+      price: productProd?.price,
+      tag: productProd?.tag ?? []
     }
   });
 
