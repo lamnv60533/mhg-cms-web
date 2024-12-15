@@ -1,6 +1,6 @@
 import { getFormattedDate } from "@crema/helpers/DateHelper";
-import useCommonGetList from "../useCommonGetList";
 import { useSignal } from "@preact/signals-react";
+import useCommonGetList from "../useCommonGetList";
 
 export const useGiftHistoryList = ({
   permittedRole
@@ -43,7 +43,7 @@ export const useGiftHistoryList = ({
     giftHistoryArray[0].serialNumber = (
       page.value * 10 +
       (index + 1)
-    ).toString();
+    )?.toString();
     return giftHistoryArray;
   });
 
