@@ -1,5 +1,10 @@
 import { ProductDataInterface } from "@crema/types/models/products/Products";
-import { mapStatus, ProductTag, Status } from "@csm/constants/AppEnums";
+import {
+  mapStatus,
+  ProductTag,
+  ProductType,
+  Status
+} from "@csm/constants/AppEnums";
 import { UnitItem } from "@csm/constants/AppInterfaces";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
@@ -74,8 +79,8 @@ const InfoDetail = ({
               disabled
               field={field}
               fieldState={fieldState}
-              label={`${messages["product.type"] as string}`}
-              placeholder={messages["product.type"] as string}
+              label={`${messages["common.type"] as string}`}
+              placeholder={messages["common.typee"] as string}
             />
           )}
         />
@@ -138,7 +143,6 @@ const InfoDetail = ({
           )}
         />
         <Controller
-          rules={{ required: "Trường này bắt buộc nhập" }}
           name="tag"
           control={methods.control}
           render={({ field, fieldState }) => {
@@ -158,6 +162,39 @@ const InfoDetail = ({
                   }
                 ]}
                 label={messages["common.labels"].toString()}
+                {...field}
+              />
+            );
+          }}
+        />
+        <Controller
+          rules={{ required: "Trường này bắt buộc nhập" }}
+          name="label"
+          control={methods.control}
+          render={({ field, fieldState }) => {
+            return (
+              <UISelect
+                fieldState={fieldState}
+                name="label"
+                options={[
+                  {
+                    value: ProductType.chaCa,
+                    label: ProductType.chaCa
+                  },
+                  {
+                    value: ProductType.gaRan,
+                    label: ProductType.gaRan
+                  },
+                  {
+                    value: ProductType.nuocSot,
+                    label: ProductType.nuocSot
+                  },
+                  {
+                    value: ProductType.phuKien,
+                    label: ProductType.phuKien
+                  }
+                ]}
+                label={messages["product.type"].toString()}
                 {...field}
               />
             );

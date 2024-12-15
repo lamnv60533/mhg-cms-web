@@ -16,6 +16,13 @@ export enum ProductTag {
   hot = "hot",
   new = "new"
 }
+
+export enum ProductType {
+  chaCa = "Chả cá",
+  gaRan = "Gà rán",
+  nuocSot = "Nước sốt",
+  phuKien = "Phụ kiện"
+}
 export enum Gender {
   male = "MALE",
   female = "FEMALE"

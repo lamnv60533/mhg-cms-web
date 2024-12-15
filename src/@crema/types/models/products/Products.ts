@@ -27,4 +27,5 @@ export type ProductDataInterface = {
   warningInfo?: string;
   shippingInfo?: string;
   type?: string;
+  label?: string;
 };
