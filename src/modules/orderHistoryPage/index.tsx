@@ -9,12 +9,12 @@ import HistoryHeader from "@csm/components/HistoryHeader";
 import OrderHistoryHeader from "@csm/components/HistoryHeader/OrderHistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { SaleOrderDataTypeInterface } from "@csm/types/OrderHistory";
-import { Hidden, Link, Typography } from "@mui/material";
+import { Link, Typography } from "@mui/material";
+import dayjs from "dayjs";
 import { useState } from "react";
+import { useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import DetailModal from "./OrderHistoryDetail/DetailModal";
-import { useForm } from "react-hook-form";
-import dayjs from "dayjs";
 
 const OrderHistory = () => {
   const { messages } = useIntl();
@@ -50,8 +50,13 @@ const OrderHistory = () => {
       paymentStatus: []
     }
   });
-
   const handleFormSubmit = (data) => {
+    let sale_order_type: string | string[] | null =
+      data?.orderType?.length === 1 ? data?.orderType[0] : null;
+    if (sale_order_type) {
+      sale_order_type = [data?.orderType[0], "partial"];
+    }
+
     queryParams.value = {
       start_date: data?.dateFrom
         ? dayjs(data?.dateFrom).format("YYYY-MM-DD")
@@ -59,7 +64,7 @@ const OrderHistory = () => {
       end_date: data?.dateTo
         ? dayjs(data?.dateTo).add(1, "day").format("YYYY-MM-DD")
         : null,
-      status: data?.orderType,
+      sale_order_type: sale_order_type,
       pay_status: data?.paymentStatus,
       delivery_status: data?.orderStatus
     };

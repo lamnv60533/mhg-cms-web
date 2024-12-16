@@ -167,11 +167,11 @@ export type SaleOrderProductMappingDataType = {
 export const orderTypeData = [
   {
     label: "Đơn hàng bán",
-    value: "ACTIVE"
+    value: "none"
   },
   {
     label: "Đơn hàng đổi quà",
-    value: "Đã hủy bỏ"
+    value: "full"
   }
 ];
 
@@ -179,6 +179,10 @@ export const orderStatusOption = [
   {
     label: "Đã giao hàng",
     value: "Đã giao hàng"
+  },
+  {
+    label: "Đang giao hàng",
+    value: "Đang giao hàng"
   },
   {
     label: "Chưa giao hàng",
@@ -194,5 +198,9 @@ export const paymentStatusOption = [
   {
     label: "Chưa thanh toán",
     value: "Chưa thanh toán"
+  },
+  {
+    label: "Đã thanh toán một phần",
+    value: "Đã thanh toán một phần"
   }
 ];
