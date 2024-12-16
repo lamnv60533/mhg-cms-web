@@ -1,6 +1,6 @@
 import { getFormattedDate } from "@crema/helpers/DateHelper";
-import useCommonGetList from "../useCommonGetList";
 import { useSignal } from "@preact/signals-react";
+import useCommonGetList from "../useCommonGetList";
 
 export const useGiftHistoryList = ({
   permittedRole
@@ -33,9 +33,9 @@ export const useGiftHistoryList = ({
         customerName: item.user[0]?.customer?.account_name,
         productCode: product.product_code,
         productName: product.product_name,
-        convertedQuantity: 1,
+        convertedQuantity: (+item.redemption_quantity)?.formatWithCommas(),
         convertedUnit: product.unit,
-        convertedPoints: product.point_redeem
+        convertedPoints: (+item.redemption_points)?.formatWithCommas()
       }))
   });
 
@@ -43,7 +43,7 @@ export const useGiftHistoryList = ({
     giftHistoryArray[0].serialNumber = (
       page.value * 10 +
       (index + 1)
-    ).toString();
+    )?.toString();
     return giftHistoryArray;
   });
 

@@ -134,6 +134,7 @@ export interface ProductItem {
   ingredient?: string;
   images: any[];
   product_category?: string;
+  tag?: string[];
 }
 
 export interface UnitItem {
@@ -217,7 +218,7 @@ export interface CampaignItemRequest {
 
 export interface CustomerItem {
   id: string;
-  IsDeleted: boolean;
+  is_deleted: boolean;
   account_name: string;
   account_number: string;
   account_type_name: string;

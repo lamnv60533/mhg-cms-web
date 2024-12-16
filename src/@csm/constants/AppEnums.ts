@@ -12,6 +12,17 @@ export enum Status {
   unknown = ""
 }
 
+export enum ProductTag {
+  hot = "hot",
+  new = "new"
+}
+
+export enum ProductType {
+  chaCa = "Chả cá",
+  gaRan = "Gà rán",
+  nuocSot = "Nước sốt",
+  phuKien = "Phụ kiện"
+}
 export enum Gender {
   male = "MALE",
   female = "FEMALE"
@@ -124,7 +135,7 @@ export enum ScreenNameMap {
   "banner" = "banner",
   "ranking-rule" = "ranking-rule",
   "notification-history" = "notification-history",
-  "gift-redemption-history" = "gift-redemption-history",
+  "gift-redemption-history" = "gift-redemption-history"
 }
 
 export const TagTraining = [

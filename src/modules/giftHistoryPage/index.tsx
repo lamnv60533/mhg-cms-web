@@ -38,8 +38,12 @@ const GiftHistoryPage = () => {
 
   const handleFormSubmit = (data) => {
     queryParams.value = {
-      from_date: data?.dateFrom ? dayjs(data?.dateFrom).format('YYYY-MM-DD') : null,
-      to_date: data?.dateTo ? dayjs(data?.dateTo).add(1, 'day').format('YYYY-MM-DD') : null
+      from_date: data?.dateFrom
+        ? dayjs(data?.dateFrom).format("YYYY-MM-DD")
+        : null,
+      to_date: data?.dateTo
+        ? dayjs(data?.dateTo).add(1, "day").format("YYYY-MM-DD")
+        : null
     };
   };
 
@@ -71,11 +75,11 @@ const GiftHistoryPage = () => {
             [messages["table.giftHistoryList.productName"].toString()]:
               giftHistory.productName,
             [messages["table.giftHistoryList.convertedQuantity"].toString()]:
-              giftHistory.convertedQuantity.toString(),
+              giftHistory.convertedQuantity?.toString(),
             [messages["table.giftHistoryList.convertedUnit"].toString()]:
               giftHistory.convertedUnit,
             [messages["table.giftHistoryList.convertedPoints"].toString()]:
-              giftHistory.convertedPoints.toString()
+              giftHistory.convertedPoints?.toString()
           }))
         }}
       >

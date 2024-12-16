@@ -13,6 +13,7 @@ export type ProductDataInterface = {
   category?: string; // Category;
   subCategory?: string;
   note?: string;
+  tag?: string[];
   status?: Status;
   unitName?: string;
   unitCode?: string;
@@ -26,4 +27,5 @@ export type ProductDataInterface = {
   warningInfo?: string;
   shippingInfo?: string;
   type?: string;
+  label?: string;
 };

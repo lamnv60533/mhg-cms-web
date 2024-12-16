@@ -54,7 +54,9 @@ const useProductDetail = () => {
       packaging: item.packing_info,
       expiryDate: item.expired_date,
       shippingInfo: item.shipping_info,
-      status: item.status
+      status: item.status,
+      tag: item.tag ?? [],
+      label: item.label
     };
   }, []);
   const init = useCallback(async () => {
@@ -117,7 +119,9 @@ const useProductDetail = () => {
         status: updateData.status,
         images: images,
         image: undefined,
-        unit_price: stringToNumber(updateData.price)
+        unit_price: stringToNumber(updateData.price),
+        tag: updateData.tag,
+        label: updateData.label
       };
 
       postDataApi<BaseResponse<ProductItem>>(

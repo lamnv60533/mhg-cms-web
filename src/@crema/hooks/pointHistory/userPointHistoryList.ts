@@ -55,7 +55,7 @@ export const usePointHistoryList = ({
           break;
         }
         case AccumulationMethod.BY_CAMPAIGN:
-          data.documentNumber = item.campains[0].id;
+          data.documentNumber = item.campains[0]?.id;
           if (isTraining) {
             data.accumulationType = messages[
               "point.history.training"

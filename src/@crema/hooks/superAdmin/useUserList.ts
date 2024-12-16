@@ -8,7 +8,7 @@ export const useUserList = ({
 }: {
   permittedRole?: string[] | string;
 } = {}) => {
-  const email = useSignal<string>();
+  const queryParam = useSignal<string>();
   const {
     loading,
     rawData: rawUsers,
@@ -20,7 +20,8 @@ export const useUserList = ({
   } = useCommonGetList<UserDataType, UserDataTypeInterface>({
     url: "/users",
     additionalParams: {
-      email: email.value
+      email: queryParam.value,
+      telephone_number: queryParam.value
     },
     mapData: (item) => {
       return {
@@ -44,7 +45,7 @@ export const useUserList = ({
   };
 
   const handleSearch = (value: string) => {
-    email.value = value;
+    queryParam.value = value;
   };
 
   return {
