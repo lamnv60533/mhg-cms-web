@@ -41,11 +41,16 @@ const PointHistoryPage = () => {
 
   const handleFormSubmit = (data) => {
     queryParams.value = {
-      from_date: data?.dateFrom ? dayjs(data?.dateFrom).format('YYYY-MM-DD') : null,
-      to_date: data?.dateTo ? dayjs(data?.dateTo).add(1, 'day').format('YYYY-MM-DD') : null,
+      from_date: data?.dateFrom
+        ? dayjs(data?.dateFrom).format("YYYY-MM-DD")
+        : null,
+      to_date: data?.dateTo
+        ? dayjs(data?.dateTo).add(1, "day").format("YYYY-MM-DD")
+        : null,
       method: data.pointRedemptionType,
       sub_category_id: data.subCategory
     };
+    page.value = 0;
   };
 
   return (

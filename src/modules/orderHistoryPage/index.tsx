@@ -56,7 +56,7 @@ const OrderHistory = () => {
     if (sale_order_type) {
       sale_order_type = [data?.orderType[0], "partial"];
     }
-
+ 
     queryParams.value = {
       start_date: data?.dateFrom
         ? dayjs(data?.dateFrom).format("YYYY-MM-DD")
@@ -68,6 +68,7 @@ const OrderHistory = () => {
       pay_status: data?.paymentStatus,
       delivery_status: data?.orderStatus
     };
+    page.value = 0;
   };
 
   return (
