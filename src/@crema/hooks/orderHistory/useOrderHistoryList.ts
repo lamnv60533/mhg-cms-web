@@ -41,7 +41,7 @@ export const useOrderHistoryList = ({
       customerCode: item.account_name,
       customerName: item.shipping_contact_name,
       customerPhone: item.phone,
-      deliveryAddress: `${item.shipping_ward} ${item.shipping_street} ${item.shipping_province} ${item.shipping_country}`,
+      deliveryAddress: item.description,
       orderType: item.currency_type,
       orderStatus: item.delivery_status,
       paymentStatus: item.pay_status,

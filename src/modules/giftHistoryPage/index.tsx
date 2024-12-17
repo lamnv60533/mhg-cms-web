@@ -45,6 +45,7 @@ const GiftHistoryPage = () => {
         ? dayjs(data?.dateTo).add(1, "day").format("YYYY-MM-DD")
         : null
     };
+    page.value = 0;
   };
 
   return (
