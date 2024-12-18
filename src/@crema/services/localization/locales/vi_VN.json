@@ -1038,6 +1038,7 @@
   "points.form.dateTo": "Đến ngày áp dụng",
   "points.form.subIndustry": "Thương hiệu áp dụng",
   "points.form.money": "Giá trị tiền",
+  "points.form.minimum_money": "Giá trị đơn hàng tối thiểu",
   "points.form.point": "Số điểm quy đổi",
   "points.form.status": "Trạng thái",
   "gifts.title": "Cài đặt quy đổi quà",

@@ -40,4 +40,5 @@ export type PointsTableRequest = {
   subCategoryId: number;
   descriptions: string;
   sub_category?: SubCategory[];
+  min_order_amount: string;
 };

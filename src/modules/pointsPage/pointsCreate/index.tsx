@@ -19,8 +19,12 @@ interface PointsTypeCreateProps {
 const optionMethod = [
   {
     label: "Chiết khấu trên tổng đơn hàng",
-    value: "DISCOUNT_ON_TOTAL_ORDER",
+    value: "DISCOUNT_ON_TOTAL_ORDER"
   },
+  {
+    label: "Chiết khấu theo chiến dịch",
+    value: "BY_CAMPAIGN"
+  }
 ];
 
 const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
@@ -30,11 +34,11 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
   const { messages } = useIntl();
   const { methods, handleBack, onSubmit } = usePointsForm({
     defaultValues,
-    isEdit,
+    isEdit
   });
   const optionSubIndustry = subCategories.value.map((item) => ({
     label: item.name,
-    value: item.id,
+    value: item.id
   }));
 
   return (
@@ -45,7 +49,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
             color: "#191B1C",
             mb: { xs: 4, sm: 4, xl: 6 },
             fontSize: 20,
-            fontWeight: Fonts.BOLD,
+            fontWeight: Fonts.BOLD
           }}
         >
           <IntlMessages
@@ -180,6 +184,19 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
                 fieldState={fieldState}
                 label={`${messages["points.form.point"] as string}`}
                 placeholder={messages["points.form.point"] as string}
+              />
+            )}
+          />
+          <Controller
+            name="min_order_amount"
+            control={methods.control}
+            render={({ field, fieldState }) => (
+              <UIInput
+                isNumber
+                field={field}
+                fieldState={fieldState}
+                label={`${messages["points.form.minimum_money"] as string}`}
+                placeholder={messages["points.form.minimum_money"] as string}
               />
             )}
           />
