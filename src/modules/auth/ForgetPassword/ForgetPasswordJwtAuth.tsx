@@ -1,6 +1,6 @@
 import AppInfoView from "@crema/components/AppInfoView";
 import { Fonts } from "@crema/constants/AppEnums";
-import IntlMessages from "@crema/helpers/IntlMessages";
+import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import UIInput from "@csm/form-components/UIInput";
 import Box from "@mui/material/Box";
@@ -10,7 +10,6 @@ import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import AuthWrapper from "../AuthWrapper";
 import ArrowRight from "/src/assets/login/Vector.svg";
-import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 
 const ForgetPasswordJwtAuth = () => {
   const { messages } = useIntl();
@@ -18,7 +17,7 @@ const ForgetPasswordJwtAuth = () => {
   const { getEmailOTP } = useJWTAuthActions();
 
   const onSubmit = (data: any) => {
-    getEmailOTP(data.email)
+    getEmailOTP(data.email);
   };
 
   const methods = useForm();
@@ -47,7 +46,7 @@ const ForgetPasswordJwtAuth = () => {
                 rules={{
                   required: String(messages["validation.emailRequired"]),
                   pattern: {
-                    value: /^[\w-\\.]+@([\w-]+\.)+[\w-]{2,4}$/,
+                    value: /^(?:\d{10}|[\w-.]+@([\w-]+\.)+[\w-]{2,4})$/i,
                     message: String(messages["validation.emailFormat"])
                   }
                 }}
