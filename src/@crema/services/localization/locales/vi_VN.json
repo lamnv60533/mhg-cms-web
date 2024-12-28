@@ -950,6 +950,8 @@
   "superAdmin.user.tableHeader.stop": "Ngưng hoạt động",
   "superAdmin.user.add.userCreate": "Tạo mới người dùng",
   "superAdmin.user.add.userEdit": "Chỉnh sửa người dùng",
+  "superAdmin.user.add.customerUserCreate": "Tạo mới khách hàng",
+  "superAdmin.user.add.customerUserEdit": "Chỉnh sửa khách hàng",
   "superAdmin.user.add.userInfo": "Thông tin người dùng",
   "superAdmin.user.add.moreInfo": "Thông tin thêm",
   "superAdmin.user.add.roleAssign": "Gán vai trò",

@@ -161,6 +161,9 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       setAuthToken(accessToken, newRefreshToken);
       const { userInfo } = await afterLoginProcess({ email });
       if (!userInfo) {
+        infoViewActionsContext.fetchError({
+          message: "Đăng nhập thất bại"
+        });
         setAuthError();
         return;
       }
@@ -196,6 +199,13 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
 
       setAuthToken(accessToken, refreshToken, email);
       const { userInfo } = await afterLoginProcess({ email });
+      if (!userInfo) {
+        infoViewActionsContext.fetchError({
+          message: "Đăng nhập thất bại"
+        });
+        setAuthError();
+        return;
+      }
       setUserInfo(userInfo);
       infoViewActionsContext.fetchSuccess();
     } catch (error) {

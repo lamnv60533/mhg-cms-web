@@ -32,7 +32,7 @@ const AddCustomerUser = ({ isEdit }: { isEdit: boolean }) => {
           }}
         >
           <IntlMessages
-            id={`superAdmin.user.add.${isEdit ? "userEdit" : "userCreate"}`}
+            id={`superAdmin.user.add.${isEdit ? "customerUserEdit" : "customerUserCreate"}`}
             onBack={handleBack}
           />
         </Box>
