@@ -37,7 +37,6 @@ export const CustomerInfo = ({
   const avatar = watch("avatar");
   const selectedCustomers = watch("customers") as Customer;
   const selectedSubCategories = watch("categories") as CategoryAssign[];
-  console.log({ customers, subCategories });
 
   return (
     <Stack spacing="50px" direction="row" sx={{ p: "20px" }}>
@@ -277,6 +276,7 @@ export const CustomerInfo = ({
               )}
             />
           </Grid>
+          <Grid item xs={4} />
           <Grid item xs={4}>
             <Stack flexDirection="row" style={{ paddingBottom: "8px" }}>
               <IntlMessages id="superAdmin.user.addRole.categoryLevel" />
@@ -321,14 +321,6 @@ export const CustomerInfo = ({
                   renderInput={(params) => (
                     <TextField
                       {...params}
-                      sx={{
-                        height: "40px",
-                        ".css-1qigp9q-MuiInputBase-root-MuiOutlinedInput-root":
-                          {
-                            height: "100%",
-                            borderRadius: "4px"
-                          }
-                      }}
                       variant="outlined"
                       placeholder={
                         messages[
@@ -341,7 +333,7 @@ export const CustomerInfo = ({
               )}
             />
           </Grid>
-          <Grid item xs={6}>
+          <Grid item xs={8}>
             <Controller
               name="moreInfo.note"
               control={control}

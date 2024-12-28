@@ -36,7 +36,7 @@ const UserCustomers = () => {
     handleRemove,
     handleUpdateStatus
   } = useCommonGetList<UserDataType, UserDataTypeInterface>({
-    url: "/users",
+    url: "/users/customer",
     additionalParams: {
       email: queryParam.value,
       telephone_number: queryParam.value
@@ -49,7 +49,6 @@ const UserCustomers = () => {
         email: item.email,
         phoneNumber: item.telephone_number,
         birthDay: getFormattedDate(item.date_of_birth, "DD/MM/YYYY"),
-        role: item.role.map((item) => item.name).join(", "),
         status: item.status,
         creator: item.created_by,
         creationDate: getFormattedDate(item.created_at, "DD/MM/YYYY")
@@ -135,7 +134,6 @@ const UserCustomers = () => {
             email: "",
             phoneNumber: "",
             birthDay: "",
-            role: "",
             status: "",
             creator: "",
             creationDate: ""

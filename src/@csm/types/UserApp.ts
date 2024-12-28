@@ -119,7 +119,7 @@ export type UserDataTypeInterface = {
   email: string;
   phoneNumber: string;
   birthDay: string;
-  role: string;
+  role?: string;
   status: string;
   creator: string;
   creationDate: string;

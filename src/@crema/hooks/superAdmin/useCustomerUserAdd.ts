@@ -1,7 +1,7 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
 import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
 import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
-import { USER } from "@csm/constants/AppConstant.ts";
+import { CUSTOMER_USER } from "@csm/constants/AppConstant.ts";
 import { Status } from "@csm/constants/AppEnums.ts";
 import {
   BaseListResponse,
@@ -13,7 +13,11 @@ import {
   RoleAssign,
   subCategories
 } from "@csm/constants/AppInterfaces.ts";
-import { UserDataType, UserInfoType } from "@csm/types/UserApp.ts";
+import {
+  RoleDataType,
+  UserDataType,
+  UserInfoType
+} from "@csm/types/UserApp.ts";
 import { useSignal } from "@preact/signals-react";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -44,14 +48,6 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
   const navigate = useNavigate();
   const methods = useForm({
     defaultValues: {
-      roles: isEdit
-        ? state?.item?.role.map((item) => ({
-            id: item.id,
-            role: item.name,
-            description: item.description,
-            isAssigned: true
-          }))
-        : ([] as RoleAssign[]),
       customers: isEdit
         ? {
             label: `${state?.item?.customer?.account_number} - ${state?.item?.customer?.account_name}`,
@@ -79,14 +75,6 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
         website: isEdit ? state?.item?.website : "",
         note: isEdit ? state?.item?.note : ""
       },
-      notify: isEdit
-        ? state?.item?.notification_user_config.map((item) => ({
-            isActive: item.is_active,
-            value: item?.id,
-            label: item.notificationMaster.name,
-            notificationMasterId: item?.notificationMasterId ?? undefined
-          }))
-        : ([] as NotificationMasterItem[])
     }
   });
   const customers = useSignal<Customer[]>([]);
@@ -105,9 +93,18 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
 
   const onSubmit = async (data: formData) => {
     try {
-      console.log(data);
-      return;
-      const role = data.roles.filter((item) => item.isAssigned);
+      const roleRes = await getDataApi<BaseListResponse<RoleDataType>>(
+        "/role",
+        infoViewActionsContext
+      );
+      const role = roleRes.data?.items
+        ?.filter((item) => item.name === "FRANCHISE_USER")
+        ?.map((item) => ({
+          id: item.id,
+          role: item.name,
+          description: item.description,
+          isAssigned: true
+        }));
       const customerId = data.customers?.value;
       const notificationServices = [];
       if (imageFile.value) {
@@ -125,21 +122,6 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
             "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s"
         );
       }
-
-      data.notify?.forEach((item) => {
-        notificationServices.push(
-          postDataApi("/notification-user-config", infoViewActionsContext, {
-            id: item.value ?? undefined,
-            notificationMaster: { id: item.notificationMasterId ?? item.value },
-            is_active: item.isActive,
-            user: isEdit
-              ? {
-                  id: state?.item.id
-                }
-              : undefined
-          })
-        );
-      });
       const notifyRes = (await Promise.allSettled(
         notificationServices
       )) as PromiseFulfilledResult<BaseResponse<NotificationMasterItem>>[];
@@ -150,18 +132,18 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
           id: isEdit ? state?.item.id : null,
           ...data.userInfo,
           ...data.moreInfo,
-          notification_user_config: notifyRes.map((item) => item.value.data),
+          notification_user_config: [],
           created_at: new Date().toJSON(),
           avatar: methods.getValues().avatar,
           customer: customerId ? { id: customerId } : null,
           subCategories: methods
             .getValues()
             .categories.map((item) => ({ id: item.value })),
-          ...(role.length ? { role } : undefined)
+          role: role.length ? role : undefined
         }
       );
       updateUserInfo(result.data);
-      navigate(USER);
+      navigate(CUSTOMER_USER);
     } catch (error) {
       /* empty */
     }
@@ -194,7 +176,7 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
 
       methods.setValue(
         "categories",
-        methods?.getValues("categories").length
+        !isEdit
           ? methods?.getValues("categories")
           : state?.item?.subCategories.map((item) => {
               return subCategories.value.find(
