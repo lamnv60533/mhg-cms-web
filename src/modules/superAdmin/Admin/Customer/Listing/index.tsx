@@ -121,11 +121,12 @@ const UserCustomers = () => {
           handleEdit={(_, index) =>
             navigate(EDIT_CUSTOMER_USER, { state: { item: rawUsers[index] } })
           }
-          handleRemove={(item) => handleRemove(item.id)}
+          handleRemove={(item) => handleRemove(item.id, "/users")}
           handleStop={(item, index) => {
-            return handleUpdateStatus(
+            handleUpdateStatus(
               rawUsers[index],
-              mapStatus[item.status].oposite
+              mapStatus[item.status].oposite,
+              "/users"
             );
           }}
           defaultValue={{

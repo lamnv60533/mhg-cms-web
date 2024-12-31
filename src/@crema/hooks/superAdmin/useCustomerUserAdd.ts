@@ -74,7 +74,7 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
         date_of_birth: isEdit ? state?.item?.date_of_birth : null,
         website: isEdit ? state?.item?.website : "",
         note: isEdit ? state?.item?.note : ""
-      },
+      }
     }
   });
   const customers = useSignal<Customer[]>([]);
@@ -173,7 +173,13 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
           };
         })
         .sort((a, b) => a.group.localeCompare(b.group));
-
+        
+      customers.value = res[0].data.items.map((item) => {
+        return {
+          label: `${item.account_number} - ${item.account_name}`,
+          value: item.id
+        };
+      });
       methods.setValue(
         "categories",
         !isEdit
@@ -184,12 +190,6 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
               );
             })
       );
-      customers.value = res[0].data.items.map((item) => {
-        return {
-          label: `${item.account_number} - ${item.account_name}`,
-          value: item.id
-        };
-      });
     } catch (error) {
       loading.value = false;
     }

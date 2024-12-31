@@ -284,13 +284,26 @@ export const CustomerInfo = ({
             </Stack>
             <Controller
               name="categories"
+              rules={{
+                required: `${messages["superAdmin.user.addRole.categoryLevel"] as string} ${messages["superAdmin.user.add.required"] as string}`
+              }}
               control={control}
-              render={({ field }) => (
-                <SubCategorySelect
-                  options={subCategories}
-                  value={selectedSubCategories}
-                  onChanged={field.onChange}
-                />
+              render={({ field, fieldState }) => (
+                <>
+                  <SubCategorySelect
+                    options={subCategories}
+                    value={selectedSubCategories}
+                    onChanged={field.onChange}
+                  />
+                  {fieldState?.error && (
+                    <Box
+                      component={"span"}
+                      style={{ color: "red", fontSize: "12px" }}
+                    >
+                      {fieldState?.error.message}
+                    </Box>
+                  )}
+                </>
               )}
             />
           </Grid>
@@ -301,35 +314,48 @@ export const CustomerInfo = ({
             </Stack>
             <Controller
               name="customers"
+              rules={{
+                required: `${messages["superAdmin.user.addRole.customer"] as string} ${messages["superAdmin.user.add.required"] as string}`
+              }}
               control={control}
-              render={({ field }) => (
-                <Autocomplete
-                  {...field}
-                  options={customers}
-                  disableCloseOnSelect
-                  value={
-                    selectedCustomers?.value === undefined
-                      ? null
-                      : selectedCustomers
-                  }
-                  isOptionEqualToValue={(option, value) =>
-                    option?.value === value?.value
-                  }
-                  onChange={(event, newValue) => {
-                    field.onChange(newValue);
-                  }}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      variant="outlined"
-                      placeholder={
-                        messages[
-                          "superAdmin.user.addRole.placeholder"
-                        ] as string
-                      }
-                    />
+              render={({ field, fieldState }) => (
+                <>
+                  <Autocomplete
+                    {...field}
+                    options={customers}
+                    disableCloseOnSelect
+                    value={
+                      selectedCustomers?.value === undefined
+                        ? null
+                        : selectedCustomers
+                    }
+                    isOptionEqualToValue={(option, value) =>
+                      option?.value === value?.value
+                    }
+                    onChange={(event, newValue) => {
+                      field.onChange(newValue);
+                    }}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        variant="outlined"
+                        placeholder={
+                          messages[
+                            "superAdmin.user.addRole.placeholder"
+                          ] as string
+                        }
+                      />
+                    )}
+                  />
+                  {fieldState?.error && (
+                    <Box
+                      component={"span"}
+                      style={{ color: "red", fontSize: "12px" }}
+                    >
+                      {fieldState?.error.message}
+                    </Box>
                   )}
-                />
+                </>
               )}
             />
           </Grid>
