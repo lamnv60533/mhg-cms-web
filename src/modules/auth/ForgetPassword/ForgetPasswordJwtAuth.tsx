@@ -14,10 +14,10 @@ import ArrowRight from "/src/assets/login/Vector.svg";
 const ForgetPasswordJwtAuth = () => {
   const { messages } = useIntl();
   const navigate = useNavigate();
-  const { getEmailOTP } = useJWTAuthActions();
+  const { getResetPasswordOTP } = useJWTAuthActions();
 
   const onSubmit = (data: any) => {
-    getEmailOTP(data.email);
+    getResetPasswordOTP(data.username);
   };
 
   const methods = useForm();
@@ -41,7 +41,7 @@ const ForgetPasswordJwtAuth = () => {
               bgcolor={"#fff"}
             >
               <Controller
-                name="email"
+                name="username"
                 control={methods.control}
                 rules={{
                   required: String(messages["validation.emailRequired"]),
@@ -53,8 +53,8 @@ const ForgetPasswordJwtAuth = () => {
                 render={({ field, fieldState }) => (
                   <Box sx={{ mb: "40px" }}>
                     <UIInput
-                      label={`${messages["common.emailAddress"] as string}`}
-                      placeholder={`${messages["login.username.placeholder"]}`}
+                      label={`${messages["forgetPassword.phone"] as string}`}
+                      placeholder={`${messages["forgetPassword.placeholder"]}`}
                       fieldState={fieldState}
                       field={{ ...field, autoFocus: true }}
                       disabled={false}
@@ -84,7 +84,7 @@ const ForgetPasswordJwtAuth = () => {
                     textTransform: "uppercase"
                   }}
                 >
-                  {messages["forgetPassword.button"] as string}
+                  {messages["common.next"] as string}
                 </Typography>
                 <img
                   src={ArrowRight}

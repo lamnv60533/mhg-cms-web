@@ -212,7 +212,7 @@
   "common.likes": "Thích",
   "common.comments": "Bình luận",
   "common.download": "Tải xuống",
-  "common.next": "Tiếp theo",
+  "common.next": "Tiếp tục",
   "common.edit": "Chỉnh sửa",
   "common.tag": "Thẻ",
   "common.labels": "Nhãn",
@@ -1276,5 +1276,7 @@
   "point.history.training": "Chiến dịch (Đào tạo)",
   "point.history.survey": "Chiến dịch (Khảo sát)",
   "point.history.redeem": "Quy đổi quà",
-  "multiselect.placeholder": "Chọn nhiều giá trị"
+  "multiselect.placeholder": "Chọn nhiều giá trị",
+  "forgetPassword.phone": "Số điện thoại",
+  "forgetPassword.placeholder": "Vui lòng nhập số điện thoại của bạn"
 }
