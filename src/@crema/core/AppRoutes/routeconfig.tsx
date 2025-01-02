@@ -64,6 +64,14 @@ const routesConfig = [
             url: "/admin/user"
           },
           {
+            id: "customer",
+            title: "Customer",
+            messageId: "sidebar.admin.customer",
+            type: "item",
+            permittedRole: [RoutePermittedRole.MasterUser],
+            url: "/admin/customer"
+          },
+          {
             id: "role",
             title: "Role",
             messageId: "sidebar.admin.role",
