@@ -1244,5 +1244,7 @@
   "notify.add.sendNow": "Send now",
   "common.notifications": "Notifications",
   "sidebar.trading": "Trading",
-  "multiselect.placeholder": "Select multiple values"
+  "multiselect.placeholder": "Select multiple values",
+  "forgetPassword.phone": "Phone Number",
+  "forgetPassword.placeholder": "Enter Phone Number"
 }
