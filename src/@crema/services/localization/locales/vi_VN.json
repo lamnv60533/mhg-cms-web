@@ -1280,5 +1280,14 @@
   "point.history.redeem": "Quy đổi quà",
   "multiselect.placeholder": "Chọn nhiều giá trị",
   "forgetPassword.phone": "Số điện thoại",
-  "forgetPassword.placeholder": "Vui lòng nhập số điện thoại của bạn"
+  "forgetPassword.placeholder": "Vui lòng nhập số điện thoại của bạn",
+
+  "settings.brand.create": "Tạo mới thương hiệu",
+  "settings.brand.edit": "Chỉnh sửa thương hiệu",
+  "settings.brand.code": "Mã phân cấp",
+  "settings.brand.name": "Tên loại thương hiệu",
+  "settings.industry.create": "Tạo mới ngành hàng",
+  "settings.industry.edit": "Chỉnh sửa ngành hàng",
+  "validation.industryCode": "Vui lòng nhập mã phân cấp!",
+  "validation.industryName": "Vui lòng nhập tên loại thương hiệu!"
 }

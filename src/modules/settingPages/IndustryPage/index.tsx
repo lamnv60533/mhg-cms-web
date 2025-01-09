@@ -3,12 +3,18 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
-import useCommonGetList from "@crema/hooks/useCommonGetList";
-import { IndustryTableType } from "@crema/types/models/setting/Industry";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
-import { Hidden } from "@mui/material";
+import { Hidden, Link } from "@mui/material";
 import { useIntl } from "react-intl";
-import TableNested from "../components/TableNested";
+import useCommonGetList from "@crema/hooks/useCommonGetList";
+import {
+  RoutePermittedRoleWrite,
+  RoutePermittedRoleDelete
+} from "@crema/constants/AppEnums";
+import ButtonAdd from "@csm/components/Button/ButtonAdd";
+import CoreTable from "@csm/components/Table/CoreTable";
+import { useNavigate } from "react-router-dom";
+import { IndustryTableType } from "@crema/types/models/setting/Industry";
 
 interface SubCategory {
   id: number;
@@ -29,12 +35,14 @@ interface Category {
 
 const IndustryPage = () => {
   const { messages } = useIntl();
+  const navigate = useNavigate();
   const {
     data: categoryData,
     total,
     loading,
     page,
-    handleSearch
+    handleSearch,
+    handleRemove
   } = useCommonGetList<Category, IndustryTableType>({
     url: "/category",
     mapData: (item) => {
@@ -62,6 +70,12 @@ const IndustryPage = () => {
           listLength={categoryData?.length}
           totalProducts={total}
           page={0}
+          trailingButton={
+            <ButtonAdd
+              permittedRole={[RoutePermittedRoleWrite.SubCategory]}
+              onClick={() => navigate("/industry/create")}
+            />
+          }
         />
       </AppsHeader>
       <AppsContent
@@ -71,7 +85,31 @@ const IndustryPage = () => {
         }}
       >
         <AppTableContainer>
-          <TableNested loading={loading} dataTable={categoryData} />
+          <CoreTable
+            loading={loading}
+            tableName="industry"
+            tableData={Array.isArray(categoryData) ? categoryData : []}
+            isOrderAction
+            permittedRole={[RoutePermittedRoleWrite.SubCategory]}
+            permittedDeleteRole={RoutePermittedRoleDelete.SubCategory}
+            showRemove
+            handleEdit={(item: Category) => {
+              navigate(`/industry/edit`, {
+                state: { IndustryProp: item }
+              });
+            }}
+            handleRemove={(item: any) => {
+              handleRemove(item.id);
+            }}
+            defaultValue={{
+              name: "",
+              level: "",
+              code: "",
+              value: "",
+              parent: "",
+              note: ""
+            }}
+          />
         </AppTableContainer>
       </AppsContent>
 

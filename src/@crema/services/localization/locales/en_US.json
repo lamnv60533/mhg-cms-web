@@ -1247,5 +1247,13 @@
   "forgetPassword.phone": "Phone Number",
   "forgetPassword.placeholder": "Enter Phone Number",
   "sidebar.setting.industry": "Industry hierarchy",
-  "sidebar.setting.branding": "Brand hierarchy"
+  "sidebar.setting.branding": "Brand hierarchy",
+  "settings.brand.create": "Create New Brand",
+  "settings.brand.edit": "Edit Brand",
+  "settings.brand.code": "Hierarchy Code",
+  "settings.brand.name": "Brand Type Name",
+  "settings.industry.create": "Create New Industry",
+  "settings.industry.edit": "Edit Industry",
+  "validation.industryCode": "Please enter the hierarchy code!",
+  "validation.industryName": "Please enter the brand type name!"
 }
