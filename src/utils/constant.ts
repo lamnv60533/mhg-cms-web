@@ -92,7 +92,8 @@ export const defaultPoints = {
   money: "",
   point: "",
   status: Status.active,
-  min_order_amount: ""
+  min_order_amount: "",
+  ranking_id: ""
 };
 
 export const defaultGifts = {

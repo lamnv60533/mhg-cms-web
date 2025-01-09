@@ -35,6 +35,7 @@ export const usePointsForm = ({
     point: string;
     status: string;
     min_order_amount: string;
+    ranking_id: string;
   }) => {
     try {
       await postDataApi("points-master", infoViewActionsContext, {
@@ -48,7 +49,8 @@ export const usePointsForm = ({
         status: data.status,
         subCategoryId: data.subIndustry,
         descriptions: data.present,
-        min_order_amount: stringToNumber(data.min_order_amount)
+        min_order_amount: stringToNumber(data.min_order_amount),
+        ranking_id: data.ranking_id
       });
       navigate("/points");
     } catch (error) {

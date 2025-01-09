@@ -1,5 +1,6 @@
 import { Status } from "@csm/constants/AppEnums";
 import { SubCategory } from "@csm/constants/AppInterfaces";
+import { RankingClassifyType } from "../Ranking";
 
 export type GiftTable = {
   id?: string;
@@ -27,6 +28,7 @@ export type PointsTable = {
   point: string;
   status: Status;
   method?: string;
+  ranking?: string;
 };
 export type PointsTableRequest = {
   id: string;
@@ -41,4 +43,6 @@ export type PointsTableRequest = {
   descriptions: string;
   sub_category?: SubCategory[];
   min_order_amount: string;
+  ranking_id: string | number;
+  ranking?: RankingClassifyType;
 };
