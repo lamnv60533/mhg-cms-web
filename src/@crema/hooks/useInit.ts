@@ -49,7 +49,10 @@ const useInitMasterData = () => {
         "/users",
         infoViewActionsContext,
         {
-          email: payload?.email
+          email: payload?.email.includes("@") ? payload?.email : undefined,
+          telephone_number: payload?.email.includes("@")
+            ? undefined
+            : payload?.email
         },
         true
       );
