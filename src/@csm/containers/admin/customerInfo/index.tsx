@@ -177,7 +177,6 @@ export const CustomerInfo = ({
               name="moreInfo.email"
               control={control}
               rules={{
-                required: `${messages["superAdmin.user.moreInfo.email"].toString()} ${messages["superAdmin.user.add.required"].toString()}`,
                 pattern: {
                   value: /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/,
                   message: `${messages["superAdmin.user.moreInfo.email"]} không hợp lệ`
@@ -187,7 +186,6 @@ export const CustomerInfo = ({
                 <UIInput
                   field={field}
                   fieldState={fieldState}
-                  isAsterisk
                   label={`${messages["superAdmin.user.moreInfo.email"] as string} `}
                   placeholder={
                     messages["superAdmin.user.moreInfo.email"] as string

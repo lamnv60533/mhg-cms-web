@@ -83,7 +83,7 @@ const RankingClassify = () => {
                   revenue_from: stringToNumber(item.revenueFrom),
                   revenue_to: stringToNumber(item.revenueTo),
                   descriptions: item.desc,
-                  relagated_revenue: stringToNumber(item.relagatedRevenue),
+                  point_multiplier: stringToNumber(item.point_multiplier),
                   discount: stringToNumber(item.discount)
                 },
                 mapStatus[item.status].oposite
@@ -95,7 +95,7 @@ const RankingClassify = () => {
               revenueFrom: "",
               revenueTo: "",
               discount: "",
-              relagatedRevenue: "0",
+              point_multiplier: "",
               status: Status.active
             }}
             customColumns={{

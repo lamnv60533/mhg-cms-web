@@ -17,7 +17,7 @@ export type RankingClassifyTable = {
   revenueFrom?: string;
   revenueTo?: string;
   discount?: string;
-  relagatedRevenue?: string;
+  point_multiplier?: string;
   status?: string;
   rankingRule?: string;
 };
@@ -29,7 +29,7 @@ export type RankingClassifyRequest = {
   revenue_from?: number;
   revenue_to?: number;
   discount?: number;
-  relagated_revenue?: number;
+  point_multiplier?: number;
   status?: string;
   ranking_rule?: CharterRespond;
 };
