@@ -1245,5 +1245,7 @@
   "sidebar.trading": "Trading",
   "multiselect.placeholder": "Select multiple values",
   "forgetPassword.phone": "Phone Number",
-  "forgetPassword.placeholder": "Enter Phone Number"
+  "forgetPassword.placeholder": "Enter Phone Number",
+  "sidebar.setting.industry": "Industry hierarchy",
+  "sidebar.setting.branding": "Brand hierarchy"
 }

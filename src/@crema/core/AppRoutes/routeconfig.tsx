@@ -105,12 +105,19 @@ const routesConfig = [
             type: "item",
             permittedRole: [RoutePermittedRole.Category],
             url: "/industry"
+          },
+          {
+            id: "branding",
+            title: "Branding",
+            messageId: "sidebar.setting.branding",
+            type: "item",
+            permittedRole: [RoutePermittedRole.Category],
+            url: "/brand"
           }
         ]
       }
     ]
   },
-
   {
     id: "data",
     title: "Dữ liệu nền",

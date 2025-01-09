@@ -13,6 +13,9 @@ const BankInfoCreate = React.lazy(
 const IndustryPage = React.lazy(
   () => import("../../../modules/settingPages/IndustryPage")
 );
+const BrandPage = React.lazy(
+  () => import("../../../modules/settingPages/BrandPage")
+);
 
 export const settingPagesConfigs = [
   {
@@ -34,5 +37,10 @@ export const settingPagesConfigs = [
     permittedRole: RoutePermittedRoleWrite.Category,
     path: "/industry",
     element: <IndustryPage />
+  },
+  {
+    permittedRole: RoutePermittedRoleWrite.Category,
+    path: "/brand",
+    element: <BrandPage />
   }
 ];
