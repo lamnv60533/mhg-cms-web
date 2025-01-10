@@ -13,6 +13,15 @@ const BankInfoCreate = React.lazy(
 const IndustryPage = React.lazy(
   () => import("../../../modules/settingPages/IndustryPage")
 );
+const IndustryCreate = React.lazy(
+  () => import("../../../modules/settingPages/IndustryCreate")
+);
+const BrandPage = React.lazy(
+  () => import("../../../modules/settingPages/BrandPage")
+); 
+const BrandCreate = React.lazy(
+  () => import("../../../modules/settingPages/BrandCreate")
+);
 
 export const settingPagesConfigs = [
   {
@@ -34,5 +43,30 @@ export const settingPagesConfigs = [
     permittedRole: RoutePermittedRoleWrite.Category,
     path: "/industry",
     element: <IndustryPage />
-  }
+  },
+  {
+    permittedRole: RoutePermittedRoleWrite.Category,
+    path: "/industry/create",
+    element: <IndustryCreate  isEdit={false}/>
+  },
+  {
+    permittedRole: RoutePermittedRoleWrite.Category,
+    path: "/industry/edit",
+    element: <IndustryCreate  isEdit={true}/>
+  },
+  {
+    permittedRole: RoutePermittedRoleWrite.SubCategory,
+    path: "/brand",
+    element: <BrandPage />
+  },
+  {
+    permittedRole: RoutePermittedRoleWrite.SubCategory,
+    path: "/brand/create",
+    element: <BrandCreate  isEdit={false}/>
+  },
+  {
+    permittedRole: RoutePermittedRoleWrite.SubCategory,
+    path: "/brand/edit",
+    element: <BrandCreate  isEdit={true}/>
+  },
 ];

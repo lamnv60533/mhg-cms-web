@@ -52,14 +52,14 @@ function Row(props: { row }) {
         <StyledTableBody>{row.parent}</StyledTableBody>
         <StyledTableBody>{row.note}</StyledTableBody>
       </TableRow>
-      {row.suCategory.length > 0 &&
-        row.suCategory.map((sub, index) => (
+      {/* {row.subCategory.length > 0 &&
+        row.subCategory.map((sub, index) => (
           <TableRow
             key={sub.id}
             sx={{
               borderBottom:
-                index + 1 === row.suCategory.length &&
-                "2px solid rgba(224, 224, 224, 1)"
+                index + 1 === row.subCategory.length &&
+                "2px solid #010101"
             }}
           >
             <StyledTableBody component="th" scope="row">
@@ -71,7 +71,7 @@ function Row(props: { row }) {
             <StyledTableBody>{row?.name || ""}</StyledTableBody>
             <StyledTableBody>{sub?.note || ""}</StyledTableBody>
           </TableRow>
-        ))}
+        ))} */}
     </React.Fragment>
   );
 }
