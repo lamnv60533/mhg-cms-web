@@ -222,10 +222,26 @@ export const CustomerInfo = ({
             <Controller
               name="moreInfo.date_of_birth"
               control={control}
-              render={({ field }) => (
+              rules={{
+                required: `${messages["superAdmin.user.moreInfo.birthday"] as string} ${messages["superAdmin.user.add.required"] as string}`
+              }}
+              render={({ field, fieldState }) => (
                 <Stack>
-                  <IntlMessages id="superAdmin.user.moreInfo.birthday" />
+                  <Box display="flex">
+                    <IntlMessages id="superAdmin.user.moreInfo.birthday" />
+                    <span
+                      style={{ color: "var(--text-color4)" }}
+                    >{` (*)`}</span>
+                  </Box>
                   <UIDatePicker field={field} value={field.value} />
+                  {fieldState?.error && (
+                    <Box
+                      component={"span"}
+                      style={{ color: "red", fontSize: "12px" }}
+                    >
+                      {fieldState?.error.message}
+                    </Box>
+                  )}
                 </Stack>
               )}
             />
