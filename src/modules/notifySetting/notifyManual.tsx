@@ -1,8 +1,8 @@
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
 import {
-  RoutePermittedRoleWrite,
-  RoutePermittedRoleDelete
+  RoutePermittedRoleDelete,
+  RoutePermittedRoleWrite
 } from "@crema/constants/AppEnums";
 import { useNotifyManual } from "@crema/hooks/notifySetting/useNotifyManual.ts";
 import AdminHeader from "@csm/components/AdminHeader";
@@ -82,8 +82,6 @@ const NotifyManual = () => {
             content: "",
             sub_categories: "",
             province: "",
-            district: "",
-            ward: "",
             timeSend: [],
             status: ""
           }}
@@ -92,6 +90,23 @@ const NotifyManual = () => {
               cell: (info) => {
                 return (
                   <p style={{ whiteSpace: "pre", textAlign: "end" }}>
+                    {info.getValue()}
+                  </p>
+                );
+              }
+            },
+            province: {
+              cell: (info) => {
+                return (
+                  <p
+                    style={{
+                      whiteSpace: "pre",
+                      textAlign: "end",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      maxWidth: "300px"
+                    }}
+                  >
                     {info.getValue()}
                   </p>
                 );

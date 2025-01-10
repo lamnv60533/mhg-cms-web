@@ -327,8 +327,8 @@ export type NotifyDataTypeInterface = {
   title: string;
   content: string;
   province: string;
-  district: string;
-  ward: string;
+  // district: string;
+  // ward: string;
   timeSend: string[];
   status: string;
   sub_categories?: string;
@@ -345,4 +345,10 @@ export type ProvinceType = {
   location_code: string;
   parent_placeName: string;
   grand_placeName: string;
+};
+
+export type Area = {
+  [key: string]: {
+    [key: string]: string[];
+  };
 };

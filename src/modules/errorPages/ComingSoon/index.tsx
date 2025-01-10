@@ -24,13 +24,13 @@ const FormWrapper = styled(Form)(() => {
     marginBottom: 12,
     "& .text-field": {
       width: "100%",
-      marginBottom: 20,
+      marginBottom: 20
     },
     "& .button": {
       fontWeight: Fonts.MEDIUM,
       fontSize: 16,
-      textTransform: "capitalize",
-    },
+      textTransform: "capitalize"
+    }
   };
 });
 
@@ -38,7 +38,7 @@ const validationSchema = yup.object({
   email: yup
     .string()
     .email("The Email you entered is not a valid format!")
-    .required("Please enter Email Address!"),
+    .required("Please enter Email Address!")
 });
 
 const ComingSoon = () => {
@@ -55,7 +55,7 @@ const ComingSoon = () => {
             flexDirection: "column",
             justifyContent: "center",
             alignItems: "center",
-            textAlign: "center",
+            textAlign: "center"
           }}
         >
           <Box
@@ -65,8 +65,8 @@ const ComingSoon = () => {
               maxWidth: { xs: 200, sm: 300, xl: 706 },
               "& img": {
                 width: "100%",
-                maxWidth: 400,
-              },
+                maxWidth: 400
+              }
             }}
           >
             <img src={Logo} alt={Logo} />
@@ -77,7 +77,7 @@ const ComingSoon = () => {
             sx={{
               mb: { xs: 3, xl: 4 },
               fontSize: { xs: 20, md: 24 },
-              fontWeight: Fonts.MEDIUM,
+              fontWeight: Fonts.MEDIUM
             }}
           >
             <IntlMessages id="error.comingSoon" />!
@@ -86,7 +86,7 @@ const ComingSoon = () => {
           <Box
             sx={{
               mb: { xs: 4, xl: 5 },
-              color: grey[600],
+              color: grey[600]
             }}
           >
             <Typography style={{ fontSize: 18, marginTop: 3 }}>
@@ -101,19 +101,18 @@ const ComingSoon = () => {
         <Box
           sx={{
             mx: "auto",
-            maxWidth: 384,
+            maxWidth: 384
           }}
         >
           <Formik
             validateOnChange={true}
             initialValues={{
-              email: "",
+              email: ""
             }}
             validationSchema={validationSchema}
             onSubmit={(data, { resetForm }) => {
-              console.log(data);
               infoViewActionsContext.showMessage({
-                message: messages["error.comingSoonNotification"] as string,
+                message: messages["error.comingSoonNotification"] as string
               });
               resetForm();
             }}

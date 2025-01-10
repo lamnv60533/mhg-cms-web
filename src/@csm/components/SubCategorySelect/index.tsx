@@ -1,16 +1,15 @@
-import React from "react";
-import { Checkbox, ListSubheader } from "@mui/material";
-import TextField from "@mui/material/TextField";
 import { CategoryAssign } from "@csm/constants/AppInterfaces.ts";
 import {
-  ExpandMore,
-  ExpandLess,
+  CheckBox,
   CheckBoxOutlineBlank,
-  CheckBox
+  ExpandLess,
+  ExpandMore
 } from "@mui/icons-material";
+import { Checkbox, ListSubheader } from "@mui/material";
 import Autocomplete from "@mui/material/Autocomplete";
-import { useIntl } from "react-intl";
+import TextField from "@mui/material/TextField";
 import { useSignal } from "@preact/signals-react";
+import { useIntl } from "react-intl";
 
 type Props = {
   options: CategoryAssign[];
