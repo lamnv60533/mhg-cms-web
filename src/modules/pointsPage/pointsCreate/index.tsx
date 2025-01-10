@@ -20,7 +20,6 @@ interface PointsTypeCreateProps {
 enum PointAccumulationMethod {
   DISCOUNT_ON_TOTAL_ORDER = "DISCOUNT_ON_TOTAL_ORDER",
   BY_CAMPAIGN = "BY_CAMPAIGN",
-  RANKED_UP = "RANKED_UP",
   BIRTH_DAY = "BIRTH_DAY"
 }
 const optionMethod = {
@@ -33,10 +32,6 @@ const optionMethod = {
     label: "Chiết khấu theo chiến dịch",
     value: PointAccumulationMethod.BY_CAMPAIGN,
     applyMoney: true
-  },
-  [PointAccumulationMethod.RANKED_UP]: {
-    label: "Thăng hạng",
-    value: PointAccumulationMethod.RANKED_UP
   },
   [PointAccumulationMethod.BIRTH_DAY]: {
     label: "Sinh nhật",

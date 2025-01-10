@@ -187,6 +187,21 @@ const AddEditRankingClassify = ({ isEdit }: AddEditRankingClassifyProps) => {
             )}
           />
           <Controller
+            name="up_ranked_point"
+            control={methods.control}
+            render={({ field, fieldState }) => (
+              <UIInput
+                isNumber
+                field={field}
+                fieldState={fieldState}
+                label={`${messages["table.ranking.up_ranked_point"] as string}`}
+                placeholder={
+                  messages["table.ranking.up_ranked_point"] as string
+                }
+              />
+            )}
+          />
+          <Controller
             rules={{ required: "Trường này bắt buộc nhập" }}
             name="rankingRule"
             control={methods.control}

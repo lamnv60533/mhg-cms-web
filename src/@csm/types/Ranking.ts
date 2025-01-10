@@ -8,6 +8,8 @@ export type RankingClassifyType = {
   relagatedRevenue?: number;
   rankingRule?: string;
   status?: string;
+  up_ranked_point?: string;
+  point_multiplier?: string;
 };
 
 export type RankingClassifyTable = {
@@ -20,6 +22,7 @@ export type RankingClassifyTable = {
   point_multiplier?: string;
   status?: string;
   rankingRule?: string;
+  up_ranked_point?: string;
 };
 
 export type RankingClassifyRequest = {
@@ -32,6 +35,7 @@ export type RankingClassifyRequest = {
   point_multiplier?: number;
   status?: string;
   ranking_rule?: CharterRespond;
+  up_ranked_point?: number;
 };
 
 export type CharterTableType = {
