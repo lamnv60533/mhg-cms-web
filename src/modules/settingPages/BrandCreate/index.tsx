@@ -3,12 +3,13 @@ import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/Inf
 import IntlMessages from "@crema/helpers/IntlMessages";
 import { postDataApi } from "@crema/hooks/APIHooks";
 import { useAuthUser } from "@crema/hooks/AuthHooks";
-import useCommonGetList from "@crema/hooks/useCommonGetList";
+import { categories, subCategories, SubCategory } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
+import { BaseResponse } from "@csm/constants/AppInterfaces";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
 import { Box } from "@mui/material";
-import { FormProvider, Controller, useForm } from "react-hook-form";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -25,36 +26,38 @@ const BrandCreate = ({ isEdit }: { isEdit: boolean }) => {
         subCategoryCode: BrandProp.code,
         subCategoryName: BrandProp.name,
         created_by: BrandProp.created_by,
-        category: BrandProp.categoryId,
+        category: BrandProp.categoryId
       }
     : {
         subCategoryCode: "",
         subCategoryName: "",
         created_by: "",
-        category: "",
+        category: ""
       };
-
-  const { data: categoryData } = useCommonGetList<any>({
-    url: "/category",
-    mapData: (item) => {
-      return {
-        value: item.id,
-        label: item?.name || ""
-      };
-    }
-  });
 
   const onSubmit = async (data: any) => {
     try {
-      await postDataApi("/sub-category", infoViewActionsContext, {
-        id: isEdit ? BrandProp?.id : undefined,
-        async_id: data.subCategoryCode,
-        name: data.subCategoryName,
-        created_by: user?.displayName ?? "",
-        category: {
-          id: data.category
-        },
-      });
+      const result = await postDataApi<BaseResponse<SubCategory>>(
+        "/sub-category",
+        infoViewActionsContext,
+        {
+          id: isEdit ? BrandProp?.id : undefined,
+          async_id: data.subCategoryCode,
+          name: data.subCategoryName,
+          created_by: user?.displayName ?? "",
+          category: {
+            id: data.category
+          }
+        }
+      );
+      const newSub = result.data;
+      if (isEdit) {
+        subCategories.value = subCategories.value.map((item) =>
+          item.id === newSub.id ? newSub : item
+        );
+      } else {
+        subCategories.value = [...subCategories.value, newSub];
+      }
       navigate("/brand");
     } catch (error) {
       console.error(error);
@@ -145,7 +148,12 @@ const BrandCreate = ({ isEdit }: { isEdit: boolean }) => {
                 isAsterisk
                 label={messages["settings.industry"] as string}
                 placeholder={messages["settings.industry"] as string}
-                options={categoryData}
+                options={categories.value.map((item) => {
+                  return {
+                    value: item.id,
+                    label: item?.name || ""
+                  };
+                })}
                 {...field}
               />
             )}

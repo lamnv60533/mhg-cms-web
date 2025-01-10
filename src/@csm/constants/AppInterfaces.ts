@@ -54,13 +54,6 @@ export interface SubCategory {
   created_date?: string;
 }
 
-export interface Category {
-  id: number;
-  async_id: string;
-  name: string;
-  created_by: string;
-  created_date: string;
-}
 export interface TrainingItem {
   id: string;
   name?: string;

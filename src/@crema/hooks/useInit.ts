@@ -6,7 +6,7 @@ import { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { getDataApi } from "./APIHooks";
 
-interface SubCategory {
+export interface SubCategory {
   id: number;
   async_id: string;
   name: string;
@@ -14,7 +14,7 @@ interface SubCategory {
   created_date: string;
 }
 
-interface Category {
+export interface Category {
   id: number;
   async_id: string;
   name: string;

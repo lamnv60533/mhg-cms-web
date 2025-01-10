@@ -1,14 +1,16 @@
 import { Fonts } from "@crema/constants/AppEnums";
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import IntlMessages from "@crema/helpers/IntlMessages";
+import { postDataApi } from "@crema/hooks/APIHooks";
 import { useAuthUser } from "@crema/hooks/AuthHooks";
+import { categories, Category } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
+import { BaseResponse } from "@csm/constants/AppInterfaces";
 import UIInput from "@csm/form-components/UIInput";
 import { Box } from "@mui/material";
-import { FormProvider, Controller, useForm } from "react-hook-form";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useLocation, useNavigate } from "react-router-dom";
-import { postDataApi } from "@crema/hooks/APIHooks";
-import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 
 const IndustryCreate = ({ isEdit }: { isEdit: boolean }) => {
   const { messages } = useIntl();
@@ -20,11 +22,11 @@ const IndustryCreate = ({ isEdit }: { isEdit: boolean }) => {
   const defaultValues = isEdit
     ? {
         categoryCode: IndustryProp.code,
-        categoryName: IndustryProp.name,
+        categoryName: IndustryProp.name
       }
     : {
         categoryCode: "",
-        categoryName: "",
+        categoryName: ""
       };
 
   const methods = useForm({ defaultValues });
@@ -35,12 +37,28 @@ const IndustryCreate = ({ isEdit }: { isEdit: boolean }) => {
 
   const onSubmit = async (data: any) => {
     try {
-      await postDataApi("/category", infoViewActionsContext, {
-        id: isEdit ? IndustryProp?.id : undefined,
-        async_id: data.categoryCode,
-        name: data.categoryName,
-        created_by: isEdit ? IndustryProp?.createBy : user?.displayName
-      });
+      const result = await postDataApi<BaseResponse<Category>>(
+        "/category",
+        infoViewActionsContext,
+        {
+          id: isEdit ? IndustryProp?.id : undefined,
+          async_id: data.categoryCode,
+          name: data.categoryName,
+          created_by: isEdit ? IndustryProp?.createBy : user?.displayName
+        }
+      );
+      const newCategory = result.data;
+      if (isEdit) {
+        categories.value = categories.value.map((item) => {
+          if (item.id === IndustryProp.id) {
+            return { ...item, ...newCategory };
+          }
+          return item;
+        });
+      } else {
+        categories.value = [...categories.value, newCategory];
+      }
+
       navigate("/industry");
     } catch (error) {
       console.error(error);
@@ -109,9 +127,9 @@ const IndustryCreate = ({ isEdit }: { isEdit: boolean }) => {
               <UIInput
                 field={field}
                 fieldState={fieldState}
-                label={`${messages["settings.brand.name"] as string}`}
+                label={`${messages["settings.industry.name"] as string}`}
                 isAsterisk
-                placeholder={messages["settings.brand.name"] as string}
+                placeholder={messages["settings.industry.name"] as string}
               />
             )}
           />

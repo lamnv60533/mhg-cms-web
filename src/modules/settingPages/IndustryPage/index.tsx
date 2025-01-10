@@ -3,18 +3,18 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
-import CardTableHeader from "@csm/components/CardHeaderWithSearch";
-import { Hidden, Link } from "@mui/material";
-import { useIntl } from "react-intl";
-import useCommonGetList from "@crema/hooks/useCommonGetList";
 import {
-  RoutePermittedRoleWrite,
-  RoutePermittedRoleDelete
+  RoutePermittedRoleDelete,
+  RoutePermittedRoleWrite
 } from "@crema/constants/AppEnums";
-import ButtonAdd from "@csm/components/Button/ButtonAdd";
-import CoreTable from "@csm/components/Table/CoreTable";
-import { useNavigate } from "react-router-dom";
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import useCommonGetList from "@crema/hooks/useCommonGetList";
+import ButtonAdd from "@csm/components/Button/ButtonAdd";
+import CardTableHeader from "@csm/components/CardHeaderWithSearch";
+import CoreTable from "@csm/components/Table/CoreTable";
+import { Hidden } from "@mui/material";
+import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
 
 interface SubCategory {
   id: number;
@@ -52,9 +52,6 @@ const IndustryPage = () => {
         name: item?.name || "",
         level: "1",
         code: item?.async_id || "",
-        value: item?.name || "",
-        parent: "",
-        note: "",
         suCategory: item?.sub_category || [],
         createBy: item?.sub_category.created_by || ""
       };
@@ -114,10 +111,7 @@ const IndustryPage = () => {
             defaultValue={{
               name: "",
               level: "",
-              code: "",
-              value: "",
-              parent: "",
-              note: ""
+              code: ""
             }}
           />
         </AppTableContainer>

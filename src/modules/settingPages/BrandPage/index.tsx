@@ -3,35 +3,35 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
-import CardTableHeader from "@csm/components/CardHeaderWithSearch";
-import { Hidden, Link } from "@mui/material";
-import { useIntl } from "react-intl";
-import useCommonGetList from "@crema/hooks/useCommonGetList";
 import {
-  RoutePermittedRoleWrite,
-  RoutePermittedRoleDelete
+  RoutePermittedRoleDelete,
+  RoutePermittedRoleWrite
 } from "@crema/constants/AppEnums";
+import useCommonGetList from "@crema/hooks/useCommonGetList";
 import ButtonAdd from "@csm/components/Button/ButtonAdd";
+import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
+import { Hidden } from "@mui/material";
+import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 
 const BrandPage = () => {
   const { messages } = useIntl();
   const navigate = useNavigate();
-  const { data, total, loading, page, handleSearch, handleRemove } = useCommonGetList<any>({
-    url: "/sub-category",
-    mapData: (item) => {
-      return {
-        id: item.id,
-        name: item?.name || "",
-        level: "2",
-        code: item?.async_id || "",
-        value: item?.name || "",
-        parent: item?.category.name || "",
-        categoryId: item?.category.id || "",
-      };
-    }
-  });
+  const { data, total, loading, page, handleSearch, handleRemove } =
+    useCommonGetList<any>({
+      url: "/sub-category",
+      mapData: (item) => {
+        return {
+          id: item.id,
+          name: item?.name || "",
+          level: "2",
+          code: item?.async_id || "",
+          parent: item?.category.name || "",
+          categoryId: item?.category.id || ""
+        };
+      }
+    });
 
   return (
     <AppsContainer title={messages["sidebar.setting.branding"] as string}>
@@ -80,9 +80,7 @@ const BrandPage = () => {
               name: "",
               level: "",
               code: "",
-              value: "",
-              parent: "",
-              note: ""
+              parent: ""
             }}
           />
         </AppTableContainer>
