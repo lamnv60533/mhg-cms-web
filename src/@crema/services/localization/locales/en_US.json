@@ -1255,5 +1255,12 @@
   "settings.industry.create": "Create New Industry",
   "settings.industry.edit": "Edit Industry",
   "validation.industryCode": "Please enter the hierarchy code!",
-  "validation.industryName": "Please enter the brand type name!"
+  "validation.industryName": "Please enter the brand type name!",
+  "settings.industry": "Category",
+  "table.brand.name": "Brand type name",
+  "table.brand.level": "Brand level",
+  "table.brand.code": "Brand code",
+  "table.brand.value": "Brand value",
+  "table.brand.parent": "Parent brand",
+  "table.brand.note": "Note"
 }

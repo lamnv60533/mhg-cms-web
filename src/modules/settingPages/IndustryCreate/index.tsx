@@ -17,17 +17,14 @@ const IndustryCreate = ({ isEdit }: { isEdit: boolean }) => {
   const { user } = useAuthUser();
   const infoViewActionsContext = useInfoViewActionsContext();
   const { IndustryProp } = location.state || {};
-
   const defaultValues = isEdit
     ? {
         categoryCode: IndustryProp.code,
         categoryName: IndustryProp.name,
-        created_by: IndustryProp.created_by
       }
     : {
         categoryCode: "",
         categoryName: "",
-        created_by: ""
       };
 
   const methods = useForm({ defaultValues });
@@ -39,10 +36,10 @@ const IndustryCreate = ({ isEdit }: { isEdit: boolean }) => {
   const onSubmit = async (data: any) => {
     try {
       await postDataApi("/category", infoViewActionsContext, {
-        id: isEdit ? data?.id : undefined,
+        id: isEdit ? IndustryProp?.id : undefined,
         async_id: data.categoryCode,
         name: data.categoryName,
-        created_by: user?.displayName ?? ""
+        created_by: isEdit ? IndustryProp?.createBy : user?.displayName
       });
       navigate("/industry");
     } catch (error) {
@@ -93,9 +90,7 @@ const IndustryCreate = ({ isEdit }: { isEdit: boolean }) => {
           <Controller
             name="categoryCode"
             control={methods.control}
-            rules={{
-              required: `${messages["validation.industryCode"] as string}`
-            }}
+            rules={{ required: "Trường này bắt buộc nhập" }}
             render={({ field, fieldState }) => (
               <UIInput
                 field={field}
@@ -103,16 +98,13 @@ const IndustryCreate = ({ isEdit }: { isEdit: boolean }) => {
                 isAsterisk
                 label={`${messages["settings.brand.code"] as string}`}
                 placeholder={messages["settings.brand.code"] as string}
-                {...field}
               />
             )}
           />
           <Controller
             name="categoryName"
             control={methods.control}
-            rules={{
-              required: `${messages["validation.industryName"] as string}`
-            }}
+            rules={{ required: "Trường này bắt buộc nhập" }}
             render={({ field, fieldState }) => (
               <UIInput
                 field={field}
@@ -120,7 +112,6 @@ const IndustryCreate = ({ isEdit }: { isEdit: boolean }) => {
                 label={`${messages["settings.brand.name"] as string}`}
                 isAsterisk
                 placeholder={messages["settings.brand.name"] as string}
-                {...field}
               />
             )}
           />

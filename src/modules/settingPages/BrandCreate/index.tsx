@@ -1,19 +1,67 @@
 import { Fonts } from "@crema/constants/AppEnums";
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import IntlMessages from "@crema/helpers/IntlMessages";
+import { postDataApi } from "@crema/hooks/APIHooks";
+import { useAuthUser } from "@crema/hooks/AuthHooks";
+import useCommonGetList from "@crema/hooks/useCommonGetList";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
 import { Box } from "@mui/material";
 import { FormProvider, Controller, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const BrandCreate = ({ isEdit }: { isEdit: boolean }) => {
   const { messages } = useIntl();
+  const location = useLocation();
+  const { BrandProp } = location.state || {};
   const navigate = useNavigate();
+  const { user } = useAuthUser();
+  const infoViewActionsContext = useInfoViewActionsContext();
 
-  const onSubmit = () => {};
+  const defaultValues = isEdit
+    ? {
+        subCategoryCode: BrandProp.code,
+        subCategoryName: BrandProp.name,
+        created_by: BrandProp.created_by,
+        category: BrandProp.categoryId,
+      }
+    : {
+        subCategoryCode: "",
+        subCategoryName: "",
+        created_by: "",
+        category: "",
+      };
 
-  const methods = useForm();
+  const { data: categoryData } = useCommonGetList<any>({
+    url: "/category",
+    mapData: (item) => {
+      return {
+        value: item.id,
+        label: item?.name || ""
+      };
+    }
+  });
+
+  const onSubmit = async (data: any) => {
+    try {
+      await postDataApi("/sub-category", infoViewActionsContext, {
+        id: isEdit ? BrandProp?.id : undefined,
+        async_id: data.subCategoryCode,
+        name: data.subCategoryName,
+        created_by: user?.displayName ?? "",
+        category: {
+          id: data.category
+        },
+      });
+      navigate("/brand");
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const methods = useForm({ defaultValues });
 
   const handleBack = () => {
     navigate(-1);
@@ -61,7 +109,7 @@ const BrandCreate = ({ isEdit }: { isEdit: boolean }) => {
         >
           <Controller
             name="subCategoryCode"
-            rules={{}}
+            rules={{ required: "Trường này bắt buộc nhập" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
@@ -75,7 +123,7 @@ const BrandCreate = ({ isEdit }: { isEdit: boolean }) => {
           />
           <Controller
             name="subCategoryName"
-            rules={{}}
+            rules={{ required: "Trường này bắt buộc nhập" }}
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
@@ -84,6 +132,21 @@ const BrandCreate = ({ isEdit }: { isEdit: boolean }) => {
                 fieldState={fieldState}
                 label={`${messages["settings.brand.name"] as string}`}
                 placeholder={messages["settings.brand.name"] as string}
+              />
+            )}
+          />
+          <Controller
+            rules={{ required: "Trường này bắt buộc nhập" }}
+            name="category"
+            control={methods.control}
+            render={({ field, fieldState }) => (
+              <UISelect
+                fieldState={fieldState}
+                isAsterisk
+                label={messages["settings.industry"] as string}
+                placeholder={messages["settings.industry"] as string}
+                options={categoryData}
+                {...field}
               />
             )}
           />

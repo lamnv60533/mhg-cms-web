@@ -27,8 +27,8 @@ const BrandPage = () => {
         level: "2",
         code: item?.async_id || "",
         value: item?.name || "",
-        parent: "",
-        note: ""
+        parent: item?.category.name || "",
+        categoryId: item?.category.id || "",
       };
     }
   });
@@ -67,6 +67,7 @@ const BrandPage = () => {
             permittedRole={[RoutePermittedRoleWrite.SubCategory]}
             permittedDeleteRole={RoutePermittedRoleDelete.SubCategory}
             showRemove
+            isStop={false}
             handleEdit={(item: any) => {
               navigate(`/brand/edit`, {
                 state: { BrandProp: item }

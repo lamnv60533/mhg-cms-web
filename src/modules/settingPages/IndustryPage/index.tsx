@@ -43,7 +43,7 @@ const IndustryPage = () => {
     page,
     handleSearch,
     handleRemove
-  } = useCommonGetList<Category, IndustryTableType>({
+  } = useCommonGetList<any>({
     url: "/category",
     mapData: (item) => {
       return {
@@ -54,7 +54,8 @@ const IndustryPage = () => {
         value: item?.name || "",
         parent: "",
         note: "",
-        suCategory: item?.sub_category || []
+        suCategory: item?.sub_category || [],
+        createBy: item?.sub_category.created_by || "",
       };
     }
   });
@@ -90,9 +91,10 @@ const IndustryPage = () => {
             tableName="industry"
             tableData={Array.isArray(categoryData) ? categoryData : []}
             isOrderAction
-            permittedRole={[RoutePermittedRoleWrite.SubCategory]}
-            permittedDeleteRole={RoutePermittedRoleDelete.SubCategory}
+            permittedRole={[RoutePermittedRoleWrite.Category]}
+            permittedDeleteRole={RoutePermittedRoleDelete.Category}
             showRemove
+            isStop={false}
             handleEdit={(item: Category) => {
               navigate(`/industry/edit`, {
                 state: { IndustryProp: item }

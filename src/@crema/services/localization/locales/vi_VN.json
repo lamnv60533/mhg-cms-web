@@ -1281,7 +1281,6 @@
   "multiselect.placeholder": "Chọn nhiều giá trị",
   "forgetPassword.phone": "Số điện thoại",
   "forgetPassword.placeholder": "Vui lòng nhập số điện thoại của bạn",
-
   "settings.brand.create": "Tạo mới thương hiệu",
   "settings.brand.edit": "Chỉnh sửa thương hiệu",
   "settings.brand.code": "Mã phân cấp",
@@ -1289,5 +1288,13 @@
   "settings.industry.create": "Tạo mới ngành hàng",
   "settings.industry.edit": "Chỉnh sửa ngành hàng",
   "validation.industryCode": "Vui lòng nhập mã phân cấp!",
-  "validation.industryName": "Vui lòng nhập tên loại thương hiệu!"
+  "validation.industryName": "Vui lòng nhập tên loại thương hiệu!",
+
+  "settings.industry": "Ngành hàng",
+  "table.brand.name": "Tên loại phân cấp",
+  "table.brand.level": "Mức phân cấp",
+  "table.brand.code": "Mã phân cấp",
+  "table.brand.value": "Giá trị phân cấp",
+  "table.brand.parent": "Phân cấp cha",
+  "table.brand.note": "Ghi chú"
 }
