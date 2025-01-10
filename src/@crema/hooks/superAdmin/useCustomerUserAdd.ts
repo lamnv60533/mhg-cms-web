@@ -23,6 +23,7 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { handleUploadImage } from "../../../utils/helper";
+import { useAuthUser } from "../AuthHooks";
 
 interface formData {
   roles?: RoleAssign[];
@@ -81,6 +82,7 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
   const subCategories = useSignal<CategoryAssign[]>([]);
   const imageFile = useSignal<Blob>();
   const loading = useSignal<boolean>(false);
+  const { user } = useAuthUser();
 
   const handleBack = () => {
     navigate(-1);
@@ -139,7 +141,8 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
           subCategories: methods
             .getValues()
             .categories.map((item) => ({ id: item.value })),
-          role: role.length ? role : undefined
+          role: role.length ? role : undefined,
+          created_by: user?.displayName ?? ""
         }
       );
       updateUserInfo(result.data);
@@ -173,7 +176,7 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
           };
         })
         .sort((a, b) => a.group.localeCompare(b.group));
-        
+
       customers.value = res[0].data.items.map((item) => {
         return {
           label: `${item.account_number} - ${item.account_name}`,
