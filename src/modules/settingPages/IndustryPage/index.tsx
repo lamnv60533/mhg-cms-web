@@ -14,7 +14,7 @@ import {
 import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { useNavigate } from "react-router-dom";
-import { IndustryTableType } from "@crema/types/models/setting/Industry";
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 
 interface SubCategory {
   id: number;
@@ -36,6 +36,7 @@ interface Category {
 const IndustryPage = () => {
   const { messages } = useIntl();
   const navigate = useNavigate();
+  const infoViewActionsContext = useInfoViewActionsContext();
   const {
     data: categoryData,
     total,
@@ -55,7 +56,7 @@ const IndustryPage = () => {
         parent: "",
         note: "",
         suCategory: item?.sub_category || [],
-        createBy: item?.sub_category.created_by || "",
+        createBy: item?.sub_category.created_by || ""
       };
     }
   });
@@ -101,7 +102,14 @@ const IndustryPage = () => {
               });
             }}
             handleRemove={(item: any) => {
-              handleRemove(item.id);
+              if (item.suCategory.length > 0) {
+                infoViewActionsContext.fetchError({
+                  message:
+                    "Bạn không thể xóa ngành hàng này vì đang chứa thương hiệu con"
+                });
+              } else {
+                handleRemove(item.id);
+              }
             }}
             defaultValue={{
               name: "",
