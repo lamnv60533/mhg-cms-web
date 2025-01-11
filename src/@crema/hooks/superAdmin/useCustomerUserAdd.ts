@@ -158,7 +158,10 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
       const promises = [
         getDataApi<BaseListResponse<CustomerItem>>(
           "/customer",
-          infoViewActionsContext
+          infoViewActionsContext,
+          {
+            without_user: true
+          }
         ),
         getDataApi<BaseListResponse<subCategories>>(
           "sub-category",
@@ -176,13 +179,20 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
           };
         })
         .sort((a, b) => a.group.localeCompare(b.group));
-
       customers.value = res[0].data.items.map((item) => {
         return {
           label: `${item.account_number} - ${item.account_name}`,
           value: item.id
         };
       });
+      if (
+        !customers.value.some((item) => item.value === state.item.customer.id)
+      )
+        customers.value.unshift({
+          label: `${state.item?.customer?.account_number} - ${state.item?.customer?.account_name}`,
+          value: state.item.id
+        });
+
       methods.setValue(
         "categories",
         !isEdit
