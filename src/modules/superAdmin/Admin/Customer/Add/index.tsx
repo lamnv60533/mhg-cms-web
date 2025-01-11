@@ -14,6 +14,7 @@ const AddCustomerUser = ({ isEdit }: { isEdit: boolean }) => {
     customers,
     subCategories,
     loading,
+    rankingList,
     onChanged,
     handleBack,
     onSubmit
@@ -80,6 +81,7 @@ const AddCustomerUser = ({ isEdit }: { isEdit: boolean }) => {
                     isEdit={isEdit}
                     customers={customers.value}
                     subCategories={subCategories.value}
+                    rankingList={rankingList.value}
                     onChanged={onChanged}
                   />
                 </form>

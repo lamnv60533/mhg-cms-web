@@ -151,6 +151,7 @@ export type UserDataType = {
     account_number?: string;
     account_name?: string;
   };
+  ranking_id: number;
   subCategories: subCategories[];
 };
 
@@ -232,6 +233,7 @@ export type UserInfoType = {
   passwordConfirm: string;
   status: string;
   is_force_password_change?: boolean;
+  ranking?: number;
 };
 
 export type BannerList = {

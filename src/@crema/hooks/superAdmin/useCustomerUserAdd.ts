@@ -13,6 +13,7 @@ import {
   RoleAssign,
   subCategories
 } from "@csm/constants/AppInterfaces.ts";
+import { RankingClassifyType } from "@csm/types/Ranking";
 import {
   RoleDataType,
   UserDataType,
@@ -67,7 +68,8 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
         status: isEdit ? state?.item?.status : Status.active,
         is_force_password_change: isEdit
           ? state?.item?.is_force_password_change
-          : true
+          : true,
+        ranking: isEdit ? state?.item?.ranking_id : undefined
       } as UserInfoType,
       moreInfo: {
         email: isEdit ? state?.item?.email : "",
@@ -80,6 +82,8 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
   });
   const customers = useSignal<Customer[]>([]);
   const subCategories = useSignal<CategoryAssign[]>([]);
+  const rankingList = useSignal<RankingClassifyType[]>([]);
+
   const imageFile = useSignal<Blob>();
   const loading = useSignal<boolean>(false);
   const { user } = useAuthUser();
@@ -108,25 +112,20 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
           isAssigned: true
         }));
       const customerId = data.customers?.value;
-      const notificationServices = [];
       if (imageFile.value) {
-        // TBD upload to imgur sever waiting BE
         const imageRes = (await handleUploadImage(
           imageFile.value,
           infoViewActionsContext
         )) as BaseResponse<{
           url: string;
         }>;
-        // TBD mock link image
         methods.setValue(
           "avatar",
           imageRes?.data?.url ??
             "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s"
         );
       }
-      const notifyRes = (await Promise.allSettled(
-        notificationServices
-      )) as PromiseFulfilledResult<BaseResponse<NotificationMasterItem>>[];
+
       const result = await postDataApi<BaseResponse<UserDataType>>(
         "/users",
         infoViewActionsContext,
@@ -166,6 +165,10 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
         getDataApi<BaseListResponse<subCategories>>(
           "sub-category",
           infoViewActionsContext
+        ),
+        getDataApi<BaseListResponse<RankingClassifyType>>(
+          "/ranking",
+          infoViewActionsContext
         )
       ];
       const res = await Promise.all(promises);
@@ -185,14 +188,21 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
           value: item.id
         };
       });
+      rankingList.value = (res[2]?.data?.items ?? []) as RankingClassifyType[];
       if (
-        !customers.value.some((item) => item.value === state.item.customer.id)
-      )
+        state?.item?.customer?.id &&
+        !customers.value.some(
+          (item) => item?.value === state?.item?.customer?.id
+        )
+      ) {
         customers.value.unshift({
-          label: `${state.item?.customer?.account_number} - ${state.item?.customer?.account_name}`,
-          value: state.item.id
+          label: `${state.item?.customer?.account_number} - ${state?.item?.customer?.account_name}`,
+          value: state?.item?.id
         });
-
+      }
+      if (!methods.getValues("userInfo.ranking")) {
+        methods.setValue("userInfo.ranking", rankingList.value[0].id);
+      }
       methods.setValue(
         "categories",
         !isEdit
@@ -204,6 +214,7 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
             })
       );
     } catch (error) {
+      console.log(error);
       loading.value = false;
     }
   };
@@ -216,6 +227,7 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
     customers,
     subCategories,
     loading,
+    rankingList,
     onChanged,
     handleBack,
     onSubmit

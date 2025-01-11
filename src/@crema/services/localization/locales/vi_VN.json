@@ -963,6 +963,7 @@
   "superAdmin.user.add.firstName": "Tên",
   "superAdmin.user.add.userName": "Tên người dùng",
   "superAdmin.user.add.phone": "Số điện thoại",
+  "superAdmin.user.ranking": "Xếp hạng",
   "superAdmin.user.add.password": "Mật khẩu",
   "superAdmin.user.add.passwordConfirm": "Xác nhận mật khẩu",
   "superAdmin.user.add.status": "Trạng thái",

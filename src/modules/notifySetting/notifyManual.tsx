@@ -100,7 +100,7 @@ const NotifyManual = () => {
                 return (
                   <p
                     style={{
-                      whiteSpace: "pre",
+                      whiteSpace: "nowrap",
                       textAlign: "end",
                       overflow: "hidden",
                       textOverflow: "ellipsis",

@@ -13,6 +13,7 @@ import { CategoryAssign, Customer } from "@csm/constants/AppInterfaces";
 import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
+import { RankingClassifyType } from "@csm/types/Ranking";
 import { Autocomplete, Box, Stack, TextField } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import { Controller, useFormContext } from "react-hook-form";
@@ -22,6 +23,7 @@ interface CustomerInfoProps {
   isEdit: boolean;
   customers: Customer[];
   subCategories: CategoryAssign[];
+  rankingList: RankingClassifyType[];
   onChanged?: (file: Blob) => void;
 }
 
@@ -29,6 +31,7 @@ export const CustomerInfo = ({
   isEdit,
   customers,
   subCategories,
+  rankingList,
   onChanged
 }: CustomerInfoProps) => {
   const { messages } = useIntl();
@@ -246,6 +249,7 @@ export const CustomerInfo = ({
               )}
             />
           </Grid>
+
           <Grid item xs={4}>
             <Controller
               name="moreInfo.website"
@@ -290,7 +294,28 @@ export const CustomerInfo = ({
               )}
             />
           </Grid>
-          <Grid item xs={4} />
+          <Grid item xs={4}>
+            <Controller
+              name="userInfo.ranking"
+              control={control}
+              rules={{
+                required: `${messages["superAdmin.user.ranking"] as string} ${messages["superAdmin.user.add.required"] as string}`
+              }}
+              render={({ field, fieldState }) => (
+                <UISelect
+                  {...field}
+                  fieldState={fieldState}
+                  options={rankingList.map((item) => {
+                    return {
+                      value: item.id,
+                      label: item?.name || ""
+                    };
+                  })}
+                  label={`${messages["superAdmin.user.ranking"] as string}`}
+                />
+              )}
+            />
+          </Grid>
           <Grid item xs={4}>
             <Stack flexDirection="row" style={{ paddingBottom: "8px" }}>
               <IntlMessages id="superAdmin.user.addRole.categoryLevel" />

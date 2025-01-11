@@ -1,5 +1,5 @@
 export type RankingClassifyType = {
-  id?: string;
+  id?: number;
   name?: string;
   desc?: string;
   revenueFrom?: string;
