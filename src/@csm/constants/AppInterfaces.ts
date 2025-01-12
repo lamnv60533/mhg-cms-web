@@ -1,3 +1,4 @@
+import { Category } from "@crema/hooks/useInit";
 import { SurveyInfoTable } from "@csm/types/survey/SurveyType";
 import { Dayjs } from "dayjs";
 import { Status } from "./AppEnums";
