@@ -83,8 +83,8 @@ const RankingClassify = () => {
                   revenue_from: stringToNumber(item.revenueFrom),
                   revenue_to: stringToNumber(item.revenueTo),
                   descriptions: item.desc,
-                  point_multiplier: stringToNumber(item.point_multiplier),
-                  discount: stringToNumber(item.discount),
+                  price: stringToNumber(item.price),
+                  point_amount: stringToNumber(item.point_amount),
                   up_ranked_point: stringToNumber(item.up_ranked_point)
                 },
                 mapStatus[item.status].oposite
@@ -95,8 +95,8 @@ const RankingClassify = () => {
               desc: "",
               revenueFrom: "",
               revenueTo: "",
-              discount: "",
-              point_multiplier: "",
+              point_amount: "",
+              price: "",
               up_ranked_point: "",
               status: Status.active
             }}

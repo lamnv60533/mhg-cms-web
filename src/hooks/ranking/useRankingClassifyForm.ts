@@ -20,13 +20,13 @@ export const useRankingClassifyForm = ({ isEdit = false, defaultValues }) => {
         descriptions: data.desc,
         revenue_from: stringToNumber(String(data.revenueFrom)),
         revenue_to: stringToNumber(String(data.revenueTo)),
-        discount: stringToNumber(String(data.discount)),
+        point_amount: stringToNumber(String(data.point_amount)),
         relagated_revenue: stringToNumber(String(data.relagatedRevenue)),
         status: data.status,
         ranking_rule: {
           id: data.rankingRule
         },
-        point_multiplier: stringToNumber(String(data.point_multiplier)),
+        price: stringToNumber(String(data.price)),
         up_ranked_point: stringToNumber(String(data.up_ranked_point))
       });
       navigate("/ranking-classify");

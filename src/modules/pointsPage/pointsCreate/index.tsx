@@ -22,7 +22,7 @@ enum PointAccumulationMethod {
   BY_CAMPAIGN = "BY_CAMPAIGN",
   BIRTH_DAY = "BIRTH_DAY"
 }
-const optionMethod = {
+export const optionMethod = {
   [PointAccumulationMethod.DISCOUNT_ON_TOTAL_ORDER]: {
     label: "Chiết khấu trên tổng đơn hàng",
     value: PointAccumulationMethod.DISCOUNT_ON_TOTAL_ORDER,
@@ -35,7 +35,8 @@ const optionMethod = {
   },
   [PointAccumulationMethod.BIRTH_DAY]: {
     label: "Sinh nhật",
-    value: PointAccumulationMethod.BIRTH_DAY
+    value: PointAccumulationMethod.BIRTH_DAY,
+    addDirect: true
   }
 };
 
@@ -202,6 +203,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
               <UIInput
                 isNumber
                 field={field}
+                isAsterisk
                 fieldState={fieldState}
                 label={`${messages["points.form.point"] as string}`}
                 placeholder={messages["points.form.point"] as string}
@@ -211,12 +213,16 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
           {optionMethod[currentMethod]?.applyMoney && (
             <Controller
               name="money"
-              rules={{ required: "Trường này bắt buộc nhập" }}
+              rules={{
+                required: "Trường này bắt buộc nhập",
+                min: { value: 1, message: "Số tiền phải lớn hơn 0" }
+              }}
               control={methods.control}
               render={({ field, fieldState }) => (
                 <UIInput
                   isNumber
                   field={field}
+                  isAsterisk
                   fieldState={fieldState}
                   label={`${messages["points.form.money"] as string}`}
                   placeholder={messages["points.form.money"] as string}
@@ -228,6 +234,9 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
             <Controller
               name="min_order_amount"
               control={methods.control}
+              rules={{
+                min: { value: 1, message: "Số tiền phải lớn hơn 0" }
+              }}
               render={({ field, fieldState }) => (
                 <UIInput
                   isNumber

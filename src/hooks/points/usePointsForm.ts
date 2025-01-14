@@ -3,6 +3,7 @@ import { postDataApi } from "@crema/hooks/APIHooks";
 import dayjs from "dayjs";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import { optionMethod } from "../../modules/pointsPage/pointsCreate";
 import { defaultPoints } from "../../utils/constant";
 import { stringToNumber } from "../../utils/helper";
 
@@ -44,12 +45,16 @@ export const usePointsForm = ({
         accumulation_method: data.method,
         start_date: data.dateFrom,
         end_date: data.dateTo,
-        price: stringToNumber(data.money),
+        price: optionMethod[data.method]?.applyMoney
+          ? stringToNumber(data.money)
+          : undefined,
         point_amount: stringToNumber(data.point),
         status: data.status,
         subCategoryId: data.subIndustry,
         descriptions: data.present,
-        min_order_amount: stringToNumber(data.min_order_amount),
+        min_order_amount: optionMethod[data.method]?.applyMoney
+          ? stringToNumber(data.min_order_amount)
+          : undefined,
         ranking_id: data.ranking_id
       });
       navigate("/points");
