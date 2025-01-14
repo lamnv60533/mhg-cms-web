@@ -1,4 +1,5 @@
 import AppGridContainer from "@crema/components/AppGridContainer";
+import LocationSelectedGroup from "@crema/components/LocationSelection/LocationSelectedGroup";
 import { Fonts } from "@crema/constants/AppEnums.ts";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import { useNotifyManualAdd } from "@crema/hooks/notifySetting/useNotifyManualAdd.ts";
@@ -23,7 +24,6 @@ import dayjs from "dayjs";
 import { Controller, FormProvider, useFieldArray } from "react-hook-form";
 import { FaMinus, FaPlus } from "react-icons/fa6";
 import { useIntl } from "react-intl";
-import LocationSelectedGroup from "./LocationSelectedGroup";
 
 const NotifyManualAdd = () => {
   const {

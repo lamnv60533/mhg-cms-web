@@ -1,8 +1,12 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
-import { postDataApi } from "@crema/hooks/APIHooks";
+import { getDataApi, postDataApi } from "@crema/hooks/APIHooks";
+import { BaseResponse } from "@csm/constants/AppInterfaces";
+import { useSignal } from "@preact/signals-react";
 import dayjs from "dayjs";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import { Area } from "recharts";
 import { optionMethod } from "../../modules/pointsPage/pointsCreate";
 import { defaultPoints } from "../../utils/constant";
 import { stringToNumber } from "../../utils/helper";
@@ -20,9 +24,22 @@ export const usePointsForm = ({
       dateFrom: dayjs(defaultValues.dateFrom)
     }
   });
-  const infoViewActionsContext = useInfoViewActionsContext();
 
+  const infoViewActionsContext = useInfoViewActionsContext();
+  const areas = useSignal<Area>();
+
+  const getAreas = async () => {
+    const res = await getDataApi<BaseResponse<Area>>(
+      "/utility/geo/group-district",
+      infoViewActionsContext
+    );
+    areas.value = res.data;
+  };
   const handleBack = () => navigate("/points", { replace: true });
+
+  useEffect(() => {
+    getAreas();
+  }, []);
 
   const onSubmit = async (data: {
     id?: string;
@@ -37,6 +54,8 @@ export const usePointsForm = ({
     status: string;
     min_order_amount: string;
     ranking_id: string;
+    product_category: string[];
+    location: string[];
   }) => {
     try {
       await postDataApi("points-master", infoViewActionsContext, {
@@ -55,7 +74,9 @@ export const usePointsForm = ({
         min_order_amount: optionMethod[data.method]?.applyMoney
           ? stringToNumber(data.min_order_amount)
           : undefined,
-        ranking_id: data.ranking_id
+        ranking_id: data.ranking_id,
+        product_category: data.product_category,
+        location: data.location
       });
       navigate("/points");
     } catch (error) {
@@ -65,6 +86,7 @@ export const usePointsForm = ({
 
   return {
     methods,
+    areas,
     handleBack,
     onSubmit
   };
