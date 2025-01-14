@@ -21,8 +21,8 @@ export const useRankingClassify = ({
         desc: item?.descriptions || "",
         revenueFrom: item?.revenue_from.formatWithCommas(),
         revenueTo: item?.revenue_to.formatWithCommas(),
-        discount: item?.discount.formatWithCommas(),
-        point_multiplier: item?.point_multiplier.formatWithCommas(),
+        point_amount: item?.point_amount?.formatWithCommas(),
+        price: item?.price?.formatWithCommas(),
         status: item?.status,
         rankingRule: item?.ranking_rule?.id,
         up_ranked_point: item?.up_ranked_point.formatWithCommas()

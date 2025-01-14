@@ -109,6 +109,7 @@ const AddEditRankingClassify = ({ isEdit }: AddEditRankingClassifyProps) => {
             render={({ field, fieldState }) => (
               <UIInput
                 field={field}
+                isAsterisk
                 fieldState={fieldState}
                 label={`${messages["table.ranking.name"] as string}`}
                 placeholder={messages["table.ranking.name"] as string}
@@ -136,6 +137,7 @@ const AddEditRankingClassify = ({ isEdit }: AddEditRankingClassifyProps) => {
               <UIInput
                 isNumber
                 field={field}
+                isAsterisk
                 fieldState={fieldState}
                 label={`${messages["table.ranking.revenueFrom"] as string}`}
                 placeholder={messages["table.ranking.revenueFrom"] as string}
@@ -150,6 +152,7 @@ const AddEditRankingClassify = ({ isEdit }: AddEditRankingClassifyProps) => {
               <UIInput
                 isNumber
                 field={field}
+                isAsterisk
                 fieldState={fieldState}
                 label={`${messages["table.ranking.revenueTo"] as string}`}
                 placeholder={messages["table.ranking.revenueTo"] as string}
@@ -158,31 +161,31 @@ const AddEditRankingClassify = ({ isEdit }: AddEditRankingClassifyProps) => {
           />
           <Controller
             rules={{ required: "Trường này bắt buộc nhập" }}
-            name="discount"
+            name="point_amount"
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
                 isNumber
                 field={field}
+                isAsterisk
                 fieldState={fieldState}
-                label={`${messages["table.ranking.discount"] as string}`}
-                placeholder={messages["table.ranking.discount"] as string}
+                label={`${messages["table.ranking.point_amount"] as string}`}
+                placeholder={messages["table.ranking.point_amount"] as string}
               />
             )}
           />
           <Controller
             rules={{ required: "Trường này bắt buộc nhập" }}
-            name="point_multiplier"
+            name="price"
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
                 isNumber
                 field={field}
                 fieldState={fieldState}
-                label={`${messages["table.ranking.point_multiplier"] as string}`}
-                placeholder={
-                  messages["table.ranking.point_multiplier"] as string
-                }
+                isAsterisk
+                label={`${messages["table.ranking.price"] as string}`}
+                placeholder={messages["table.ranking.price"] as string}
               />
             )}
           />
@@ -208,6 +211,7 @@ const AddEditRankingClassify = ({ isEdit }: AddEditRankingClassifyProps) => {
             render={({ field, fieldState }) => (
               <UISelect
                 fieldState={fieldState}
+                isAsterisk
                 label={`${messages["table.ranking.rankingRule"] as string}`}
                 placeholder={messages["table.ranking.rankingRule"] as string}
                 options={optionRule}

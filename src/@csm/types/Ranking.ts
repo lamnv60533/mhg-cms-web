@@ -4,12 +4,12 @@ export type RankingClassifyType = {
   desc?: string;
   revenueFrom?: string;
   revenueTo?: string;
-  discount?: string;
+  point_amount?: string;
   relagatedRevenue?: number;
   rankingRule?: string;
   status?: string;
   up_ranked_point?: string;
-  point_multiplier?: string;
+  price?: string;
 };
 
 export type RankingClassifyTable = {
@@ -18,8 +18,8 @@ export type RankingClassifyTable = {
   desc?: string;
   revenueFrom?: string;
   revenueTo?: string;
-  discount?: string;
-  point_multiplier?: string;
+  point_amount?: string;
+  price?: string;
   status?: string;
   rankingRule?: string;
   up_ranked_point?: string;
@@ -31,8 +31,8 @@ export type RankingClassifyRequest = {
   descriptions?: string;
   revenue_from?: number;
   revenue_to?: number;
-  discount?: number;
-  point_multiplier?: number;
+  point_amount?: number;
+  price?: number;
   status?: string;
   ranking_rule?: CharterRespond;
   up_ranked_point?: number;

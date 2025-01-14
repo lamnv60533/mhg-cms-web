@@ -1233,7 +1233,7 @@
   "table.ranking.desc": "Description",
   "table.ranking.revenueFrom": "Revenue From",
   "table.ranking.revenueTo": "Revenue To",
-  "table.ranking.discount": "% Discount",
+  "table.ranking.point_amount": "Point",
   "table.ranking.status": "Status",
   "ranking.create.title": "Create New Ranking Type",
   "ranking.edit.title": "Edit Ranking Type",

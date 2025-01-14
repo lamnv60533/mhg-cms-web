@@ -46,8 +46,9 @@ const PointsSetting = () => {
         point: parseFloat(item?.point_amount).formatWithCommas() || "",
         status: item?.status || Status.active,
         method: item?.accumulation_method || "",
-        min_order_amount:
-          parseFloat(item?.min_order_amount).formatWithCommas() || "",
+        min_order_amount: item?.min_order_amount
+          ? parseFloat(item?.min_order_amount ?? "").formatWithCommas()
+          : "",
         ranking_id: item?.ranking_id || "",
         ranking: item?.ranking?.name || ""
       };
