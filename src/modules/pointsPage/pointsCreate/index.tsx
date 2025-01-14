@@ -1,3 +1,4 @@
+import AppLoader from "@crema/components/AppLoader";
 import { Fonts } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import { subCategories } from "@crema/hooks/useInit";
@@ -10,22 +11,33 @@ import { Controller, FormProvider } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useLocation } from "react-router-dom";
 import { usePointsForm } from "../../../hooks/points/usePointsForm";
+import { useRankingClassify } from "../../../hooks/ranking/useRankingClassify";
 import { defaultPoints, optionStatus } from "../../../utils/constant";
 
 interface PointsTypeCreateProps {
   isEdit: boolean;
 }
-
-const optionMethod = [
-  {
+enum PointAccumulationMethod {
+  DISCOUNT_ON_TOTAL_ORDER = "DISCOUNT_ON_TOTAL_ORDER",
+  BY_CAMPAIGN = "BY_CAMPAIGN",
+  BIRTH_DAY = "BIRTH_DAY"
+}
+const optionMethod = {
+  [PointAccumulationMethod.DISCOUNT_ON_TOTAL_ORDER]: {
     label: "Chiết khấu trên tổng đơn hàng",
-    value: "DISCOUNT_ON_TOTAL_ORDER"
+    value: PointAccumulationMethod.DISCOUNT_ON_TOTAL_ORDER,
+    applyMoney: true
   },
-  {
+  [PointAccumulationMethod.BY_CAMPAIGN]: {
     label: "Chiết khấu theo chiến dịch",
-    value: "BY_CAMPAIGN"
+    value: PointAccumulationMethod.BY_CAMPAIGN,
+    applyMoney: true
+  },
+  [PointAccumulationMethod.BIRTH_DAY]: {
+    label: "Sinh nhật",
+    value: PointAccumulationMethod.BIRTH_DAY
   }
-];
+};
 
 const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
   const location = useLocation();
@@ -36,12 +48,21 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
     defaultValues,
     isEdit
   });
+  const currentMethod = methods.watch("method");
+  const { data: rankingList, loading } = useRankingClassify();
   const optionSubIndustry = subCategories.value.map((item) => ({
     label: item.name,
     value: item.id
   }));
 
-  return (
+  const optionRanking = rankingList.map((item) => ({
+    label: item.name,
+    value: item.id
+  }));
+
+  return loading ? (
+    <AppLoader />
+  ) : (
     <Box>
       <Box display={"flex"} justifyContent={"space-between"} mb={9}>
         <Box
@@ -115,7 +136,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
               <UISelect
                 fieldState={fieldState}
                 name="method"
-                options={optionMethod}
+                options={Object.values(optionMethod)}
                 label={`${messages["points.form.method"] as string}`}
                 {...field}
               />
@@ -160,19 +181,19 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
             )}
           />
           <Controller
-            name="money"
-            rules={{ required: "Trường này bắt buộc nhập" }}
+            name="ranking_id"
+            rules={{ required: "Trường này bắt buộc chọn" }}
             control={methods.control}
             render={({ field, fieldState }) => (
-              <UIInput
-                isNumber
-                field={field}
+              <UISelect
                 fieldState={fieldState}
-                label={`${messages["points.form.money"] as string}`}
-                placeholder={messages["points.form.money"] as string}
+                options={optionRanking}
+                label={"Loại xếp hạng"}
+                {...field}
               />
             )}
           />
+
           <Controller
             name="point"
             rules={{ required: "Trường này bắt buộc chọn" }}
@@ -187,19 +208,37 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
               />
             )}
           />
-          <Controller
-            name="min_order_amount"
-            control={methods.control}
-            render={({ field, fieldState }) => (
-              <UIInput
-                isNumber
-                field={field}
-                fieldState={fieldState}
-                label={`${messages["points.form.minimum_money"] as string}`}
-                placeholder={messages["points.form.minimum_money"] as string}
-              />
-            )}
-          />
+          {optionMethod[currentMethod]?.applyMoney && (
+            <Controller
+              name="money"
+              rules={{ required: "Trường này bắt buộc nhập" }}
+              control={methods.control}
+              render={({ field, fieldState }) => (
+                <UIInput
+                  isNumber
+                  field={field}
+                  fieldState={fieldState}
+                  label={`${messages["points.form.money"] as string}`}
+                  placeholder={messages["points.form.money"] as string}
+                />
+              )}
+            />
+          )}
+          {optionMethod[currentMethod]?.applyMoney && (
+            <Controller
+              name="min_order_amount"
+              control={methods.control}
+              render={({ field, fieldState }) => (
+                <UIInput
+                  isNumber
+                  field={field}
+                  fieldState={fieldState}
+                  label={`${messages["points.form.minimum_money"] as string}`}
+                  placeholder={messages["points.form.minimum_money"] as string}
+                />
+              )}
+            />
+          )}
           <Controller
             name="status"
             rules={{ required: "Trường này bắt buộc chọn" }}

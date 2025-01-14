@@ -47,7 +47,9 @@ const PointsSetting = () => {
         status: item?.status || Status.active,
         method: item?.accumulation_method || "",
         min_order_amount:
-          parseFloat(item?.min_order_amount).formatWithCommas() || ""
+          parseFloat(item?.min_order_amount).formatWithCommas() || "",
+        ranking_id: item?.ranking_id || "",
+        ranking: item?.ranking?.name || ""
       };
     },
     permittedRole: [RoutePermittedRoleWrite.PointsMaster]
@@ -105,6 +107,7 @@ const PointsSetting = () => {
               dateFrom: "",
               dateTo: "",
               subIndustry: "",
+              ranking: "",
               money: "",
               point: "",
               status: Status.active

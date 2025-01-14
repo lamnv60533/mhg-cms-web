@@ -66,7 +66,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
   }));
 
   const [surveyData, setSurveyData] = useState<Survey[]>(
-    isEdit ? questionDefault : [{ ...surveyTemplate }]
+    isEdit ? questionDefault : [{ ...surveyTemplate, id: uuidv4() }]
   );
 
   const handleBack = () => {

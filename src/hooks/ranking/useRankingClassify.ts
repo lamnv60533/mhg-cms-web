@@ -22,9 +22,10 @@ export const useRankingClassify = ({
         revenueFrom: item?.revenue_from.formatWithCommas(),
         revenueTo: item?.revenue_to.formatWithCommas(),
         discount: item?.discount.formatWithCommas(),
-        relagatedRevenue: item?.relagated_revenue.formatWithCommas(),
+        point_multiplier: item?.point_multiplier.formatWithCommas(),
         status: item?.status,
-        rankingRule: item?.ranking_rule?.id
+        rankingRule: item?.ranking_rule?.id,
+        up_ranked_point: item?.up_ranked_point.formatWithCommas()
       };
     },
     permittedRole

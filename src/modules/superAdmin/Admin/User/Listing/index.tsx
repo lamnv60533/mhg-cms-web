@@ -1,9 +1,9 @@
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsPagination from "@crema/components/AppsPagination";
 import {
+  RoutePermittedRoleDelete,
   RoutePermittedRoleExport,
-  RoutePermittedRoleWrite,
-  RoutePermittedRoleDelete
+  RoutePermittedRoleWrite
 } from "@crema/constants/AppEnums";
 import { useUserList } from "@crema/hooks/superAdmin/useUserList.ts";
 import AdminHeader from "@csm/components/AdminHeader";
@@ -39,7 +39,7 @@ const Users = () => {
 
   return (
     <Container
-      title={messages["sidebar.admin.users"] as string}
+      title={messages["sidebar.admin.user"] as string}
       titleStyle={{
         fontSize: 20
       }}
@@ -55,7 +55,7 @@ const Users = () => {
           RoutePermittedRoleWrite.MasterUser
         ]}
         exportData={{
-          name: `${messages["export.name.list"].toString()} ${messages["sidebar.admin.users"].toString()}`,
+          name: `${messages["export.name.list"].toString()} ${messages["sidebar.admin.user"].toString()}`,
           tableData: users.map((user) => ({
             [messages["table.userList.fullName"].toString()]: user.fullName,
             [messages["table.userList.userName"].toString()]: user.userName,

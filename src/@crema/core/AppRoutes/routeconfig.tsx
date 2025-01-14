@@ -64,6 +64,14 @@ const routesConfig = [
             url: "/admin/user"
           },
           {
+            id: "customer",
+            title: "Customer",
+            messageId: "sidebar.admin.customer",
+            type: "item",
+            permittedRole: [RoutePermittedRole.MasterUser],
+            url: "/admin/customer"
+          },
+          {
             id: "role",
             title: "Role",
             messageId: "sidebar.admin.role",
@@ -97,12 +105,19 @@ const routesConfig = [
             type: "item",
             permittedRole: [RoutePermittedRole.Category],
             url: "/industry"
+          },
+          {
+            id: "branding",
+            title: "Branding",
+            messageId: "sidebar.setting.branding",
+            type: "item",
+            permittedRole: [RoutePermittedRole.Category],
+            url: "/brand"
           }
         ]
       }
     ]
   },
-
   {
     id: "data",
     title: "Dữ liệu nền",

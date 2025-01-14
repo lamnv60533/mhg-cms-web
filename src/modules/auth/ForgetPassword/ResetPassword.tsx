@@ -11,21 +11,28 @@ import ButtonRound from "@csm/components/Button/ButtonRound";
 import UIInput from "@csm/form-components/UIInput";
 
 const ResetPassword = () => {
-
   const { messages } = useIntl();
   const { resetPassword } = useJWTAuthActions();
   const methods = useForm();
   const newPassword = methods.watch("newPassword");
   const location = useLocation();
-  const { isFirstLoginResetPassword, email, token } = location.state || {};
+  const { isFirstLoginResetPassword, username, token } = location.state || {};
 
   const onSubmit = (data: any) => {
     if (data.oldPassword) {
-      resetPassword({ email: email, newPassword: data.newPassword, oldPassword: data.oldPassword });
+      resetPassword({
+        username: username,
+        newPassword: data.newPassword,
+        oldPassword: data.oldPassword
+      });
     } else {
-      resetPassword({ email: email, newPassword: data.newPassword, token: token });
+      resetPassword({
+        username: username,
+        newPassword: data.newPassword,
+        token: token
+      });
     }
-  }
+  };
 
   return (
     <AuthWrapper>
@@ -54,7 +61,10 @@ const ResetPassword = () => {
                         label="Mật khẩu cũ"
                         placeholder=""
                         fieldState={fieldState}
-                        field={{ ...field, autoFocus: isFirstLoginResetPassword }}
+                        field={{
+                          ...field,
+                          autoFocus: isFirstLoginResetPassword
+                        }}
                         disabled={false}
                         isPassword={true}
                       />
@@ -74,7 +84,10 @@ const ResetPassword = () => {
                       label="Mật khẩu mới"
                       placeholder=""
                       fieldState={fieldState}
-                      field={{ ...field, autoFocus: !isFirstLoginResetPassword }}
+                      field={{
+                        ...field,
+                        autoFocus: !isFirstLoginResetPassword
+                      }}
                       disabled={false}
                       isPassword={true}
                     />
@@ -88,8 +101,7 @@ const ResetPassword = () => {
                 rules={{
                   required: String(messages["validation.passwordRequired"]),
                   validate: (value) =>
-                    value === newPassword ||
-                    "Mật khẩu không khớp",
+                    value === newPassword || "Mật khẩu không khớp"
                 }}
                 render={({ field, fieldState }) => (
                   <Box sx={{ mb: "20px" }}>
@@ -122,9 +134,7 @@ const ResetPassword = () => {
                   }
                 }}
               >
-                <Typography>
-                  Xác nhận
-                </Typography>
+                <Typography>Xác nhận</Typography>
               </ButtonRound>
             </Box>
           </FormProvider>

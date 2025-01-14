@@ -25,7 +25,9 @@ export const useRankingClassifyForm = ({ isEdit = false, defaultValues }) => {
         status: data.status,
         ranking_rule: {
           id: data.rankingRule
-        }
+        },
+        point_multiplier: stringToNumber(String(data.point_multiplier)),
+        up_ranked_point: stringToNumber(String(data.up_ranked_point))
       });
       navigate("/ranking-classify");
     } catch (error) {

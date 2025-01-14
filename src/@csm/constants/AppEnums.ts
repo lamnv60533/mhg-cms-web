@@ -146,6 +146,8 @@ export const TagTraining = [
 
 export enum NotificationType {
   OrderCreatedEvent = "OrderCreatedEvent",
+  BirthdayEvent = "BirthdayEvent",
+  RankingUpEvent = "RankingUpEvent",
   SystemEvent = "SystemEvent",
   CampaignEvent = "CampaignEvent",
   TrainingEvent = "TrainingEvent",
