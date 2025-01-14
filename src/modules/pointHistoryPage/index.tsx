@@ -81,13 +81,13 @@ const PointHistoryPage = () => {
             [messages["table.pointHistoryList.customerName"].toString()]:
               pointHistory.customerName,
             [messages["table.pointHistoryList.convertedValue"].toString()]:
-              pointHistory.convertedValue.toString(),
+              pointHistory.convertedValue,
             [messages["table.pointHistoryList.convertedPoints"].toString()]:
-              pointHistory.convertedPoints.toString(),
+              pointHistory.convertedPoints,
             [messages["table.pointHistoryList.recognizedValue"].toString()]:
-              pointHistory.recognizedValue.toString(),
+              pointHistory.recognizedValue,
             [messages["table.pointHistoryList.recognizedPoints"].toString()]:
-              pointHistory.recognizedPoints.toString()
+              pointHistory.recognizedPoints
           }))
         }}
       >

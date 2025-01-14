@@ -42,10 +42,10 @@ export const usePointHistoryList = ({
         subIndustry: subCategory?.name || "",
         customerCode: customer?.account_number || "",
         customerName: customer?.account_name || "",
-        convertedValue: Number(item.amount_converted).formatWithCommas(),
-        convertedPoints: Number(item.point).formatWithCommas(),
-        recognizedValue: Number(item.amount_credit).formatWithCommas(),
-        recognizedPoints: Number(item.point).formatWithCommas()
+        convertedValue: Number(item.amount_converted).formatWithCommas() || "",
+        convertedPoints: Number(item.point).formatWithCommas() || "",
+        recognizedValue: Number(item.amount_credit).formatWithCommas() || "",
+        recognizedPoints: Number(item.point).formatWithCommas() || ""
       };
       const isTraining = item?.campains?.[0]?.trainingId;
       switch (item.accumulation_method) {

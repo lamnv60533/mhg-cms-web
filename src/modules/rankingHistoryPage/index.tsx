@@ -76,9 +76,9 @@ const RankingHistoryPage = () => {
               rankingHistory.customerName,
             [messages[
               "table.rankingHistoryList.discountPercentage"
-            ].toString()]: rankingHistory.discountPercentage.toString(),
+            ].toString()]: rankingHistory.discountPercentage?.toString() || "",
             [messages["table.rankingHistoryList.downgradeMonths"].toString()]:
-              rankingHistory.downgradeMonths.toString(),
+              rankingHistory.downgradeMonths,
             [messages["table.rankingHistoryList.downgradeReason"].toString()]:
               rankingHistory.downgradeReason,
             [messages["table.rankingHistoryList.downgradeTime"].toString()]:
@@ -91,9 +91,9 @@ const RankingHistoryPage = () => {
               rankingHistory.recognitionDate,
             [messages[
               "table.rankingHistoryList.salesAtRecognition"
-            ].toString()]: rankingHistory.salesAtRecognition.toString(),
+            ].toString()]: rankingHistory.salesAtRecognition,
             [messages["table.rankingHistoryList.salesCalculation"].toString()]:
-              rankingHistory.salesCalculation.toString(),
+              rankingHistory.salesCalculation,
             [messages["table.rankingHistoryList.status"].toString()]:
               rankingHistory.status
           }))
@@ -117,7 +117,7 @@ const RankingHistoryPage = () => {
             recognitionDate: "",
             salesAtRecognition: "",
             lastOrderDate: "",
-            downgradeMonths: 0,
+            downgradeMonths: "",
             downgradeTime: "",
             downgradeReason: "",
             status: ""
