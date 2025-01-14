@@ -56,7 +56,7 @@ const OrderHistory = () => {
     if (sale_order_type) {
       sale_order_type = [data?.orderType[0], "partial"];
     }
- 
+
     queryParams.value = {
       start_date: data?.dateFrom
         ? dayjs(data?.dateFrom).format("YYYY-MM-DD")
@@ -107,14 +107,14 @@ const OrderHistory = () => {
             [messages["table.orderHistoryList.paymentStatus"].toString()]:
               order.paymentStatus,
             [messages["table.orderHistoryList.totalOrderAmount"].toString()]:
-              String(order?.totalOrderAmount || ""),
+              order.totalOrderAmount,
             [messages["table.orderHistoryList.orderDiscount"].toString()]:
-              String(order?.orderDiscount || ""),
+              order.orderDiscount,
             [messages["table.orderHistoryList.amountPaid"].toString()]: String(
-              order?.amountPaid || ""
+              order.amountPaid
             ),
             [messages["table.orderHistoryList.totalPayment"].toString()]:
-              String(order?.totalPayment || ""),
+              order.totalPayment,
             [messages["table.orderHistoryList.orderCreator"].toString()]:
               order.orderCreator
           }))

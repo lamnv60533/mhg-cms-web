@@ -33,9 +33,10 @@ export const useGiftHistoryList = ({
         customerName: item.user[0]?.customer?.account_name,
         productCode: product.product_code,
         productName: product.product_name,
-        convertedQuantity: (+item.redemption_quantity)?.formatWithCommas(),
+        convertedQuantity:
+          (+item.redemption_quantity)?.formatWithCommas() || "",
         convertedUnit: product.unit,
-        convertedPoints: (+item.redemption_points)?.formatWithCommas()
+        convertedPoints: (+item.redemption_points)?.formatWithCommas() || ""
       }))
   });
 

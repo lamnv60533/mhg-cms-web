@@ -80,7 +80,7 @@ const GiftHistoryPage = () => {
             [messages["table.giftHistoryList.convertedUnit"].toString()]:
               giftHistory.convertedUnit,
             [messages["table.giftHistoryList.convertedPoints"].toString()]:
-              giftHistory.convertedPoints?.toString()
+              giftHistory.convertedPoints
           }))
         }}
       >
@@ -100,9 +100,9 @@ const GiftHistoryPage = () => {
             customerName: "",
             productCode: "",
             productName: "",
-            convertedQuantity: 0,
+            convertedQuantity: "",
             convertedUnit: "",
-            convertedPoints: 0
+            convertedPoints: ""
           }}
           customColumns={{
             serialNumber: {
