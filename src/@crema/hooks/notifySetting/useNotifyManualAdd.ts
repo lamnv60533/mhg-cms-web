@@ -30,7 +30,7 @@ export const useNotifyManualAdd = () => {
       },
       sub_categories: item?.sub_categories.map((item) => item.id) ?? [],
       summaryContent: item?.summary_content ?? "",
-      content: item?.summary_content ?? "",
+      content: item?.content ?? "",
       status: item?.status ?? Status.active,
       imageIcon: item?.data?.image_url ?? uploadIcon,
       destination_url: item?.destination_url ?? "",

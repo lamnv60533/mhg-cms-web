@@ -277,7 +277,24 @@ const NotifyManualAdd = () => {
                       />
                     )}
                   />
-
+                  <Controller
+                    name="content"
+                    control={methods.control}
+                    rules={{
+                      required: `${messages["notify.notifyContent"] as string} ${messages["superAdmin.user.add.required"] as string}`
+                    }}
+                    render={({ field, fieldState }) => (
+                      <UITextArea
+                        label={messages["notify.notifyContent"].toString()}
+                        isAsterisk
+                        fieldState={fieldState}
+                        field={field}
+                        placeholder={messages[
+                          "notify.notifyContent"
+                        ].toString()}
+                      />
+                    )}
+                  />
                   <Controller
                     name="status"
                     control={methods.control}
