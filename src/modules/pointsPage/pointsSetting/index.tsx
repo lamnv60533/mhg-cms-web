@@ -51,7 +51,7 @@ const PointsSetting = () => {
           : "",
         ranking_id: item?.ranking_id || "",
         ranking: item?.ranking?.name || "",
-        product_category: item?.product_category || [],
+        product_category: item?.product_properties || [],
         location: item?.location || []
       };
     },

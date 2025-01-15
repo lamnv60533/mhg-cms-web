@@ -96,7 +96,7 @@ export const defaultPoints = {
   status: Status.active,
   min_order_amount: "",
   ranking_id: "",
-  product_category: undefined,
+  product_category: ["0"],
   location: undefined
 };
 

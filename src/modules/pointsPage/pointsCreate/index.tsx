@@ -48,10 +48,11 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
   const { pointsProp } = location.state || {};
   const defaultValues = isEdit ? pointsProp : defaultPoints;
   const { messages } = useIntl();
-  const { methods, handleBack, onSubmit, areas } = usePointsForm({
-    defaultValues,
-    isEdit
-  });
+  const { methods, handleBack, onSubmit, areas, productTypes, initLoading } =
+    usePointsForm({
+      defaultValues,
+      isEdit
+    });
   const currentMethod = methods.watch("method");
   const { data: rankingList, loading } = useRankingClassify();
   const optionSubIndustry = subCategories.value.map((item) => ({
@@ -73,7 +74,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
     }
     return [];
   }, [JSON.stringify(areas.value)]);
-  return loading ? (
+  return loading || initLoading ? (
     <AppLoader />
   ) : (
     <Box>
@@ -285,11 +286,10 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
                 multiple
                 options={[
                   { label: "Tất cả", value: "0" },
-                  { label: "Sản phẩm 1", value: "1" },
-                  { label: "Sản phẩm 2", value: "2" },
-                  { label: "Sản phẩm 3", value: "3" },
-                  { label: "Sản phẩm 4", value: "4" },
-                  { label: "Sản phẩm 5", value: "5" }
+                  ...(productTypes.value ?? []).map((item) => ({
+                    label: item.product_properties,
+                    value: item.product_properties
+                  }))
                 ]}
                 label={`${messages["product.type"] as string}`}
                 {...field}
@@ -300,6 +300,13 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
                   ) {
                     field.onChange(["0"]);
                   } else {
+                    if (
+                      ((e.target.value ?? []) as string[]).length ===
+                      productTypes.value?.length
+                    ) {
+                      field.onChange(["0"]);
+                      return;
+                    }
                     field.onChange(
                       ((e.target.value ?? []) as string[]).filter(
                         (item) => item !== "0"

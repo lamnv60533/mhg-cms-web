@@ -47,6 +47,6 @@ export type PointsTableRequest = {
   min_order_amount: string;
   ranking_id: string | number;
   ranking?: RankingClassifyType;
-  product_category?: string[];
+  product_properties?: string[];
   location?: string[];
 };
