@@ -34,7 +34,8 @@ export const optionMethod = {
   [PointAccumulationMethod.BY_CAMPAIGN]: {
     label: "Chiết khấu theo chiến dịch",
     value: PointAccumulationMethod.BY_CAMPAIGN,
-    applyMoney: true
+    applyMoney: true,
+    optionalMoney: true
   },
   [PointAccumulationMethod.BIRTH_DAY]: {
     label: "Sinh nhật",
@@ -214,7 +215,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
-                isNumber
+                isDouble
                 field={field}
                 isAsterisk
                 fieldState={fieldState}
@@ -227,7 +228,9 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
             <Controller
               name="money"
               rules={{
-                required: "Trường này bắt buộc nhập",
+                required: optionMethod[currentMethod].optionalMoney
+                  ? undefined
+                  : "Trường này bắt buộc nhập",
                 min: { value: 1, message: "Số tiền phải lớn hơn 0" }
               }}
               control={methods.control}
@@ -235,7 +238,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
                 <UIInput
                   isNumber
                   field={field}
-                  isAsterisk
+                  isAsterisk={!optionMethod[currentMethod].optionalMoney}
                   fieldState={fieldState}
                   label={`${messages["points.form.money"] as string}`}
                   placeholder={messages["points.form.money"] as string}
