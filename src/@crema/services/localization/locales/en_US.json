@@ -1262,5 +1262,6 @@
   "table.brand.code": "Brand code",
   "table.brand.value": "Brand value",
   "table.brand.parent": "Parent brand",
-  "table.brand.note": "Note"
+  "table.brand.note": "Note",
+  "common.selectAll": "Select All"
 }

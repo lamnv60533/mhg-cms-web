@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useIntl } from "react-intl";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
@@ -10,7 +10,7 @@ import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
 import { useFieldArray, Controller, FormProvider } from "react-hook-form";
 import Table from "@mui/material/Table";
-import { TableHead, TableCell, styled, Stack } from "@mui/material";
+import { TableHead, TableCell, styled, Stack, Typography } from "@mui/material";
 import TableHeader from "@crema/components/AppTable/TableHeader.tsx";
 import TableBody from "@mui/material/TableBody";
 import TableRow from "@mui/material/TableRow";
@@ -43,6 +43,29 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
     control: methods.control,
     name: "role_list"
   });
+
+  const [selectAll, setSelectAll] = useState(false);
+
+  const handleSelectAll = () => {
+    fields.forEach((field, index) => {
+      methods.setValue(`role_list.${index}.permission.read`, !selectAll);
+      methods.setValue(`role_list.${index}.permission.write`, !selectAll);
+      methods.setValue(`role_list.${index}.permission.export`, !selectAll);
+      methods.setValue(`role_list.${index}.permission.delete`, !selectAll);
+    });
+  };
+
+  useEffect(() => {
+    const allChecked = fields.every((field) => {
+      return (
+        field.permission.read &&
+        field.permission.write &&
+        field.permission.export &&
+        field.permission.delete
+      );
+    });
+    setSelectAll(allChecked);
+  }, [JSON.stringify(fields)]);
 
   return (
     <Box>
@@ -166,6 +189,20 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
                     )}
                   />
                 </Stack>
+                <Box
+                  display="flex"
+                  justifyContent="flex-end"
+                  fontSize={{ sm: "14px" }}
+                  paddingRight={20}
+                  padding={5}
+                >
+                  <Typography marginRight={2}>{messages["common.selectAll"] as string}</Typography>
+                  <CSMSwitch
+                    {...label}
+                    checked={selectAll}
+                    onChange={handleSelectAll}
+                  />
+                </Box>
                 <Table sx={{ width: "100%" }} stickyHeader className="table">
                   <TableHead>
                     <TableHeader>

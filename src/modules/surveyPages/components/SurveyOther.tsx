@@ -23,7 +23,7 @@ const SurveyOther = ({ type, isOther, onClick, onOther }) => {
         <Typography
           onClick={onClick}
           sx={{
-            color: "#BDBDBD",
+            color: "#367AE9",
             fontSize: "16px",
             cursor: "pointer"
           }}
