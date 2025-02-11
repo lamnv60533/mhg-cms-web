@@ -1,3 +1,4 @@
+import { dialogRef } from "@crema/components/AppConfirmDialog";
 import { Fonts } from "@crema/constants/AppEnums";
 import { Box, Card, Slide } from "@mui/material";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -131,6 +132,61 @@ export const AddEditCampaign = ({ isAddNew }: { isAddNew: boolean }) => {
       navigate("/campaign");
     });
   };
+
+  const saveDraft = () => {
+    const data = getValues();
+    if (
+      data.name ||
+      data.descriptions ||
+      data.sub_categories.length > 0 ||
+      data.surveyId
+    ) {
+      dialogRef.current.show({
+        title: "Thông báo",
+        message: "Bạn có muốn lưu lại bản nháp không?",
+        positive: {
+          text: "Có",
+          onClick: async () => {
+            localStorage.setItem("campaignDraft", JSON.stringify(data));
+          }
+        },
+        negative: {
+          text: "Không"
+        }
+      });
+    }
+  };
+
+  useEffect(() => {
+    if(!isAddNew) return;
+    const draft = localStorage.getItem("campaignDraft");
+    if (draft) {
+      dialogRef.current.show({
+        title: "Thông báo",
+        message: "Bạn có muốn tải lại bản nháp không?",
+        positive: {
+          text: "Có",
+          onClick: async () => {
+            const draftData = JSON.parse(draft);
+            Object.keys(draftData).forEach((key) => {
+              return setValue(key as keyof CampaignItem, draftData[key]);
+            });
+            localStorage.removeItem("campaignDraft");
+          }
+        },
+        negative: {
+          text: "Không",
+          onClick: async () => {
+            localStorage.removeItem("campaignDraft");
+          }
+        }
+      });
+    }
+
+    return () => {
+      saveDraft();
+    };
+  }, []);
 
   return (
     <Box height="100%" display="flex" flexDirection="column">
