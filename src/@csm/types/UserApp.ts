@@ -354,3 +354,7 @@ export type Area = {
     [key: string]: string[];
   };
 };
+
+export type ProductProperties = {
+  product_properties: string;
+};

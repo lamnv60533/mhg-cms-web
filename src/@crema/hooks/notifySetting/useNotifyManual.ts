@@ -22,7 +22,7 @@ export const useNotifyManual = ({
       return {
         id: item.id,
         title: item.title,
-        content: item.content,
+        content: item.summary_content,
         sub_categories: item.sub_categories
           ?.map((item) => item.name)
           .join(", "),

@@ -50,7 +50,9 @@ const PointsSetting = () => {
           ? parseFloat(item?.min_order_amount ?? "").formatWithCommas()
           : "",
         ranking_id: item?.ranking_id || "",
-        ranking: item?.ranking?.name || ""
+        ranking: item?.ranking?.name || "",
+        product_category: item?.product_properties || [],
+        location: item?.location || []
       };
     },
     permittedRole: [RoutePermittedRoleWrite.PointsMaster]

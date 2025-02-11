@@ -29,6 +29,8 @@ export type PointsTable = {
   status: Status;
   method?: string;
   ranking?: string;
+  product_category?: string[];
+  location?: string[];
 };
 export type PointsTableRequest = {
   id: string;
@@ -45,4 +47,6 @@ export type PointsTableRequest = {
   min_order_amount: string;
   ranking_id: string | number;
   ranking?: RankingClassifyType;
+  product_properties?: string[];
+  location?: string[];
 };

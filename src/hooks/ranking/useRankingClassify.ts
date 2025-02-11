@@ -19,13 +19,13 @@ export const useRankingClassify = ({
         id: item?.id || "",
         name: item?.name || "",
         desc: item?.descriptions || "",
-        revenueFrom: item?.revenue_from.formatWithCommas(),
-        revenueTo: item?.revenue_to.formatWithCommas(),
-        point_amount: item?.point_amount?.formatWithCommas(),
-        price: item?.price?.formatWithCommas(),
+        revenueFrom: Number(item?.revenue_from)?.formatWithCommas(),
+        revenueTo: Number(item?.revenue_to)?.formatWithCommas(),
+        point_amount: Number(item?.point_amount)?.formatWithCommas(),
+        price: Number(item?.price)?.formatWithCommas(),
         status: item?.status,
         rankingRule: item?.ranking_rule?.id,
-        up_ranked_point: item?.up_ranked_point.formatWithCommas()
+        up_ranked_point: Number(item?.up_ranked_point)?.formatWithCommas()
       };
     },
     permittedRole

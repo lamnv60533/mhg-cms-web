@@ -1,12 +1,15 @@
 import AppLoader from "@crema/components/AppLoader";
+import LocationSelectedGroup from "@crema/components/LocationSelection/LocationSelectedGroup";
 import { Fonts } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import { subCategories } from "@crema/hooks/useInit";
 import ButtonRound from "@csm/components/Button/ButtonRound";
+import { Label } from "@csm/form-components/UI.styles";
 import UIDatePicker from "@csm/form-components/UIDatePicker";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
 import { Box } from "@mui/material";
+import { useMemo } from "react";
 import { Controller, FormProvider } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useLocation } from "react-router-dom";
@@ -31,7 +34,8 @@ export const optionMethod = {
   [PointAccumulationMethod.BY_CAMPAIGN]: {
     label: "Chiết khấu theo chiến dịch",
     value: PointAccumulationMethod.BY_CAMPAIGN,
-    applyMoney: true
+    applyMoney: true,
+    optionalMoney: true
   },
   [PointAccumulationMethod.BIRTH_DAY]: {
     label: "Sinh nhật",
@@ -45,10 +49,11 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
   const { pointsProp } = location.state || {};
   const defaultValues = isEdit ? pointsProp : defaultPoints;
   const { messages } = useIntl();
-  const { methods, handleBack, onSubmit } = usePointsForm({
-    defaultValues,
-    isEdit
-  });
+  const { methods, handleBack, onSubmit, areas, productTypes, initLoading } =
+    usePointsForm({
+      defaultValues,
+      isEdit
+    });
   const currentMethod = methods.watch("method");
   const { data: rankingList, loading } = useRankingClassify();
   const optionSubIndustry = subCategories.value.map((item) => ({
@@ -61,7 +66,16 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
     value: item.id
   }));
 
-  return loading ? (
+  const defaultLocation = useMemo(() => {
+    //Get all district of each province
+    if (areas.value) {
+      return Object.values(areas.value ?? {}).reduce((acc, cur) => {
+        return [...acc, ...Object.values(cur ?? {}).flat()];
+      }, []);
+    }
+    return [];
+  }, [JSON.stringify(areas.value)]);
+  return loading || initLoading ? (
     <AppLoader />
   ) : (
     <Box>
@@ -201,7 +215,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
             control={methods.control}
             render={({ field, fieldState }) => (
               <UIInput
-                isNumber
+                isDouble
                 field={field}
                 isAsterisk
                 fieldState={fieldState}
@@ -214,7 +228,9 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
             <Controller
               name="money"
               rules={{
-                required: "Trường này bắt buộc nhập",
+                required: optionMethod[currentMethod].optionalMoney
+                  ? undefined
+                  : "Trường này bắt buộc nhập",
                 min: { value: 1, message: "Số tiền phải lớn hơn 0" }
               }}
               control={methods.control}
@@ -222,7 +238,7 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
                 <UIInput
                   isNumber
                   field={field}
-                  isAsterisk
+                  isAsterisk={!optionMethod[currentMethod].optionalMoney}
                   fieldState={fieldState}
                   label={`${messages["points.form.money"] as string}`}
                   placeholder={messages["points.form.money"] as string}
@@ -260,6 +276,78 @@ const PointsCreate = ({ isEdit }: PointsTypeCreateProps) => {
                 label={`${messages["points.form.status"] as string}`}
                 {...field}
               />
+            )}
+          />
+          <Controller
+            name="product_category"
+            rules={{ required: "Trường này bắt buộc chọn" }}
+            control={methods.control}
+            render={({ field, fieldState }) => (
+              <UISelect
+                fieldState={fieldState}
+                name="method"
+                multiple
+                options={[
+                  { label: "Tất cả", value: "0" },
+                  ...(productTypes.value ?? []).map((item) => ({
+                    label: item.product_properties,
+                    value: item.product_properties
+                  }))
+                ]}
+                label={`${messages["product.type"] as string}`}
+                {...field}
+                onChange={(e) => {
+                  if (
+                    (e.target.value as string[]).includes("0") &&
+                    !field.value.includes("0")
+                  ) {
+                    field.onChange(["0"]);
+                  } else {
+                    if (
+                      ((e.target.value ?? []) as string[]).length ===
+                      productTypes.value?.length
+                    ) {
+                      field.onChange(["0"]);
+                      return;
+                    }
+                    field.onChange(
+                      ((e.target.value ?? []) as string[]).filter(
+                        (item) => item !== "0"
+                      )
+                    );
+                  }
+                }}
+              />
+            )}
+          />
+          <Controller
+            name="location"
+            control={methods.control}
+            rules={{
+              required: `${messages["notify.areaApply"] as string} ${messages["superAdmin.user.add.required"] as string}`
+            }}
+            render={({ field, fieldState }) => (
+              <Box>
+                <Label>
+                  {messages["notify.areaApply"] as string}
+                  <span style={{ color: "var(--text-color4)" }}>(*)</span>
+                </Label>
+
+                {Object.keys(areas.value ?? {}).map((area, index) => (
+                  <LocationSelectedGroup
+                    key={`header-${area}`}
+                    group={area}
+                    value={field.value ?? defaultLocation}
+                    groupOptions={areas.value[area] ?? {}}
+                    onChange={field.onChange}
+                  />
+                ))}
+                {fieldState.error && (
+                  <span style={{ color: "red" }}>
+                    {fieldState.error.message}
+                  </span>
+                )}
+              </Box>
             )}
           />
         </Box>
