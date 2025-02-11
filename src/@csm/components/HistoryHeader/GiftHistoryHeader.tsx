@@ -1,61 +1,49 @@
 import UIDatePicker from "@csm/form-components/UIDatePicker";
 import { Box } from "@mui/material";
-import { Controller, FormProvider, useForm } from "react-hook-form";
+import { Controller } from "react-hook-form";
 import { useIntl } from "react-intl";
 
-const GiftHistoryHeader = () => {
+const GiftHistoryHeader = ({ control }) => {
   const { messages } = useIntl();
 
-  const onSubmit = (data: any) => {};
-
-  const methods = useForm({
-    defaultValues: {
-      dateFrom: null,
-      dateTo: null
-    }
-  });
-
   return (
-    <FormProvider {...methods}>
-      <Box
-        component="form"
-        onSubmit={methods.handleSubmit(onSubmit)}
-        bgcolor={"#fff"}
-        sx={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          gap: 5,
-          width: "100%",
-          justifyContent: "space-between"
-        }}
-        gap={5}
-      >
-        <Controller
-          name="dateFrom"
-          control={methods.control}
-          render={({ field, fieldState }) => (
-            <UIDatePicker
-              label={`${messages["notify.from"] as string}`}
-              fieldState={fieldState}
-              field={field}
-              format="DD/MM/YYYY"
-            />
-          )}
-        />
-        <Controller
-          name="dateTo"
-          control={methods.control}
-          render={({ field, fieldState }) => (
-            <UIDatePicker
-              label={`${messages["notify.to"] as string}`}
-              fieldState={fieldState}
-              field={field}
-              format="DD/MM/YYYY"
-            />
-          )}
-        />
-      </Box>
-    </FormProvider>
+    <Box
+      component="form"
+      bgcolor={"#fff"}
+      sx={{
+        display: "grid",
+        gridTemplateColumns: "repeat(3, 1fr)",
+        gap: 5,
+        width: "100%",
+        justifyContent: "space-between"
+      }}
+      gap={5}
+    >
+      <Controller
+        name="dateFrom"
+        control={control}
+        render={({ field, fieldState }) => (
+          <UIDatePicker
+            label={`${messages["notify.from"] as string}`}
+            fieldState={fieldState}
+            field={field}
+            format="DD/MM/YYYY"
+          />
+        )}
+      />
+      <Controller
+        name="dateTo"
+        control={control}
+        render={({ field, fieldState }) => (
+          <UIDatePicker
+            label={`${messages["notify.to"] as string}`}
+            fieldState={fieldState}
+            field={field}
+            format="DD/MM/YYYY"
+          />
+        )}
+      />
+    </Box>
   );
 };
 

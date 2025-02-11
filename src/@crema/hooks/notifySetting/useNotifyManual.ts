@@ -22,13 +22,11 @@ export const useNotifyManual = ({
       return {
         id: item.id,
         title: item.title,
-        content: item.content,
+        content: item.summary_content,
         sub_categories: item.sub_categories
           ?.map((item) => item.name)
           .join(", "),
         province: item.location?.province?.join(", "),
-        district: item.location?.district?.join(", "),
-        ward: item.location?.ward?.join(", "),
         timeSend: item?.start_date.map(
           (item) =>
             `${dayjs(item).format("hh:mm A")} ${dayjs(item).format("DD/MM/YYYY")}\n`

@@ -67,7 +67,7 @@ const useCommonGetList = <T, D = T>({
     JSON.stringify(additionalParams)
   ]);
 
-  const handleRemove = async (id: string | number) => {
+  const handleRemove = async (id: string | number, urlOther?: string) => {
     if (!hasPermission) {
       infoViewActionsContext?.fetchError({
         message: "Bạn không có quyền thực hiện chức năng này",
@@ -87,11 +87,11 @@ const useCommonGetList = <T, D = T>({
       message: messages["common.deleteConfirm"] as string
     });
     if (!resultConfirm) return;
-    await deleteDataApi(`${url}/${id}`, infoViewActionsContext);
+    await deleteDataApi(`${urlOther || url}/${id}`, infoViewActionsContext);
     getData();
   };
 
-  const handleUpdateStatus = async (data: T, status: Status) => {
+  const handleUpdateStatus = async (data: T, status: Status, urlOther?: string) => {
     if (!hasPermission) {
       infoViewActionsContext?.fetchError({
         message: "Bạn không có quyền thực hiện chức năng này",
@@ -99,7 +99,7 @@ const useCommonGetList = <T, D = T>({
       });
       return;
     }
-    await postDataApi(initialUrl, infoViewActionsContext, { ...data, status });
+    await postDataApi(urlOther || initialUrl, infoViewActionsContext, { ...data, status });
     infoViewActionsContext?.showMessage({
       message: messages["common.updateSuccess"] as string,
       title: messages["common.success"] as string

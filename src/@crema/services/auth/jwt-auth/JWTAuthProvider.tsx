@@ -28,14 +28,14 @@ interface SignInProps {
 }
 
 interface ResetPasswordProps {
-  email: string;
+  username: string;
   newPassword: string;
   oldPassword?: string;
   token?: string;
 }
 
 interface OTPVerifyProps {
-  email: string;
+  username: string;
   otp: string;
 }
 
@@ -44,7 +44,7 @@ interface JWTAuthActionsProps {
   logout: () => void;
   updateUserInfo: (userInfo: UserDataType) => void;
   resetPassword: (data: ResetPasswordProps) => void;
-  getEmailOTP: (email: string) => void;
+  getResetPasswordOTP: (username: string) => void;
   verifyOTP: (verifyOTPInfo: OTPVerifyProps) => void;
 }
 
@@ -58,7 +58,7 @@ const JWTAuthActionsContext = createContext<JWTAuthActionsProps>({
   logout: () => {},
   updateUserInfo: () => {},
   resetPassword: () => {},
-  getEmailOTP: () => {},
+  getResetPasswordOTP: () => {},
   verifyOTP: () => {}
 });
 
@@ -161,6 +161,9 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
       setAuthToken(accessToken, newRefreshToken);
       const { userInfo } = await afterLoginProcess({ email });
       if (!userInfo) {
+        infoViewActionsContext.fetchError({
+          message: "Đăng nhập thất bại"
+        });
         setAuthError();
         return;
       }
@@ -196,6 +199,13 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
 
       setAuthToken(accessToken, refreshToken, email);
       const { userInfo } = await afterLoginProcess({ email });
+      if (!userInfo) {
+        infoViewActionsContext.fetchError({
+          message: "Đăng nhập thất bại"
+        });
+        setAuthError();
+        return;
+      }
       setUserInfo(userInfo);
       infoViewActionsContext.fetchSuccess();
     } catch (error) {
@@ -213,7 +223,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
           message: "Bạn cần thay đổi mật khẩu do lần đầu tiên đăng nhập"
         });
         navigate("/reset-password", {
-          state: { isFirstLoginResetPassword: true, email: email }
+          state: { isFirstLoginResetPassword: true, username: email }
         });
       } else {
         infoViewActionsContext.fetchError({
@@ -224,7 +234,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
   };
 
   const resetPassword = async ({
-    email,
+    username,
     newPassword,
     oldPassword,
     token
@@ -232,7 +242,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     infoViewActionsContext.fetchStart();
     try {
       const payload: any = {
-        username: email,
+        username: username,
         new_password: newPassword
       };
       if (token) {
@@ -263,12 +273,16 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     }
   };
 
-  const getEmailOTP = async (email: string) => {
+  const getResetPasswordOTP = async (username: string) => {
     infoViewActionsContext.fetchStart();
     try {
-      await apiConfig.post("/users/otp", { search: email });
-      infoViewActionsContext.showMessage({ message: "Gửi email thành công" });
-      navigate("/verify-email", { state: { email: email } });
+      const res = await apiConfig.post("/users/otp", { search: username });
+      infoViewActionsContext.showMessage({
+        message: "Gửi mã xác nhận thành công"
+      });
+      navigate("/verify-email", {
+        state: { hiddenPhoneNumber: res.data.data.email, username: username }
+      });
     } catch (error) {
       infoViewActionsContext.fetchError({
         message: "Đã có lỗi xảy ra, vui lòng thử lại sau"
@@ -276,18 +290,18 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
     }
   };
 
-  const verifyOTP = async ({ email, otp }: OTPVerifyProps) => {
+  const verifyOTP = async ({ username, otp }: OTPVerifyProps) => {
     infoViewActionsContext.fetchStart();
     try {
       const res = await apiConfig.post("/users/verify-otp", {
-        search: email,
+        search: username,
         otp: otp
       });
       infoViewActionsContext.showMessage({
-        message: "Xác minh email thành công"
+        message: "Xác minh thành công"
       });
       navigate("/reset-password", {
-        state: { email: email, token: res.data.data.resetToken }
+        state: { username: username, token: res.data.data.resetToken }
       });
     } catch (error) {
       infoViewActionsContext.fetchError({
@@ -362,7 +376,7 @@ const JWTAuthAuthProvider: React.FC<JWTAuthAuthProviderProps> = ({
           logout,
           updateUserInfo,
           resetPassword,
-          getEmailOTP,
+          getResetPasswordOTP,
           verifyOTP
         }}
       >

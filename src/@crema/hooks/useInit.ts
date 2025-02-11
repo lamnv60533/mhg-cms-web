@@ -3,10 +3,10 @@ import { BaseListResponse } from "@csm/constants/AppInterfaces";
 import { UserDataType } from "@csm/types/UserApp";
 import { signal } from "@preact/signals-react";
 import { useCallback } from "react";
-import { getDataApi } from "./APIHooks";
 import { useNavigate } from "react-router-dom";
+import { getDataApi } from "./APIHooks";
 
-interface SubCategory {
+export interface SubCategory {
   id: number;
   async_id: string;
   name: string;
@@ -14,7 +14,7 @@ interface SubCategory {
   created_date: string;
 }
 
-interface Category {
+export interface Category {
   id: number;
   async_id: string;
   name: string;
@@ -30,40 +30,47 @@ const useInitMasterData = () => {
   const navigate = useNavigate();
   const infoViewActionsContext = useInfoViewActionsContext();
   const afterLoginProcess = useCallback(async (payload?: { email: string }) => {
-    const email = payload?.email ?? localStorage.getItem("email");
-    if (!email) return {};
-    const getSubCategory = getDataApi<BaseListResponse<SubCategory>>(
-      "/sub-category",
-      infoViewActionsContext,
-      {},
-      true
-    );
-    const getCategory = getDataApi<BaseListResponse<Category>>(
-      "/category",
-      infoViewActionsContext,
-      {},
-      true
-    );
-    const getUserInformation = getDataApi<BaseListResponse<UserDataType>>(
-      "/users",
-      infoViewActionsContext,
-      {
-        email: payload?.email
-      },
-      true
-    );
+    try {
+      const email = payload?.email ?? localStorage.getItem("email");
+      if (!email) return {};
+      const getSubCategory = getDataApi<BaseListResponse<SubCategory>>(
+        "/sub-category",
+        infoViewActionsContext,
+        {},
+        true
+      );
+      const getCategory = getDataApi<BaseListResponse<Category>>(
+        "/category",
+        infoViewActionsContext,
+        {},
+        true
+      );
+      const getUserInformation = getDataApi<BaseListResponse<UserDataType>>(
+        "/users",
+        infoViewActionsContext,
+        {
+          email: payload?.email.includes("@") ? payload?.email : undefined,
+          telephone_number: payload?.email.includes("@")
+            ? undefined
+            : payload?.email
+        },
+        true
+      );
 
-    const subCategoriesRes = await getSubCategory;
-    const categoriesRes = await getCategory;
-    const userInformationRes = await getUserInformation;
+      const subCategoriesRes = await getSubCategory;
+      const categoriesRes = await getCategory;
+      const userInformationRes = await getUserInformation;
 
-    subCategories.value = subCategoriesRes.data.items;
-    categories.value = categoriesRes.data.items;
-    userInformation.value = userInformationRes.data?.items?.[0];
+      subCategories.value = subCategoriesRes.data.items;
+      categories.value = categoriesRes.data.items;
+      userInformation.value = userInformationRes.data?.items?.[0];
 
-    return {
-      userInfo: userInformation.value
-    };
+      return {
+        userInfo: userInformation.value
+      };
+    } catch (error) {
+      return {};
+    }
   }, []);
   return { afterLoginProcess };
 };

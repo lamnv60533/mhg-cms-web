@@ -34,18 +34,18 @@ const useProductDetail = () => {
       id: item.id,
       name: item.product_name,
       SKU: item.product_code,
-      source: item.product_properties,
+      source: item.description,
       subCategory: item.subCategory?.name,
       category: item.category?.name,
       img: item.image_url,
       note: item.product_properties,
-      price: item.unit_price.formatWithCommas(),
+      price: item.unit_price?.formatWithCommas() ?? "",
       unitName: item.unit?.name,
       unitCode: item.unit?.code,
       unit: item.unit?.id,
-      stockNumber: item.quantity_instock.formatWithCommas(),
+      stockNumber: item.quantity_instock?.formatWithCommas() ?? "",
       imagesList: item.image,
-      type: item.label,
+      type: item.product_properties,
       description: item.description,
       warningInfo: item.warning_info,
       ingredients: item.ingredient,
@@ -54,7 +54,9 @@ const useProductDetail = () => {
       packaging: item.packing_info,
       expiryDate: item.expired_date,
       shippingInfo: item.shipping_info,
-      status: item.status
+      status: item.status,
+      tag: item.tag ?? [],
+      label: item.label
     };
   }, []);
   const init = useCallback(async () => {
@@ -103,9 +105,8 @@ const useProductDetail = () => {
       const requestData: ProductItem = {
         ...data.value.raw,
         product_name: updateData.name,
-        product_properties: updateData.source,
+        description: updateData.source,
         packing_info: updateData.packaging,
-        description: updateData.description,
         ingredient: updateData.ingredients,
         product_usage: updateData.usageInstructions,
         preservation_info: updateData.storageInstructions,
@@ -118,7 +119,9 @@ const useProductDetail = () => {
         status: updateData.status,
         images: images,
         image: undefined,
-        unit_price: stringToNumber(updateData.price)
+        unit_price: stringToNumber(updateData.price),
+        tag: updateData.tag,
+        label: updateData.label
       };
 
       postDataApi<BaseResponse<ProductItem>>(

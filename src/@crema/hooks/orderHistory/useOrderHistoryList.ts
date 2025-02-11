@@ -3,6 +3,7 @@ import {
   SaleOrderDataType,
   SaleOrderDataTypeInterface
 } from "@csm/types/OrderHistory";
+import { useSignal } from "@preact/signals-react";
 import useCommonGetList from "../useCommonGetList";
 
 export const useOrderHistoryList = ({
@@ -10,26 +11,41 @@ export const useOrderHistoryList = ({
 }: {
   permittedRole?: string[] | string;
 } = {}) => {
+  const queryParams = useSignal<{
+    start_date: string | null;
+    end_date: string | null;
+    sale_order_type: string | string[] | null;
+    pay_status: string | null;
+    delivery_status: string;
+  }>({
+    start_date: null,
+    end_date: null,
+    sale_order_type: null,
+    pay_status: null,
+    delivery_status: null
+  });
   const {
     loading,
     data: orderHistories,
     total: orderHistoriesCount,
-    setQueryParams,
     page
   } = useCommonGetList<SaleOrderDataType, SaleOrderDataTypeInterface>({
     url: "/sale-orders",
+    additionalParams: {
+      ...queryParams.value
+    },
     mapData: (item) => ({
-      orderDate: getFormattedDate(item.sale_order_date, "DD/MM/YYYY"),
+      orderDate: getFormattedDate(item.created_at, "DD/MM/YYYY"),
       transactionCode: item.id,
       orderCode: item.sale_order_no,
       customerCode: item.account_name,
       customerName: item.shipping_contact_name,
       customerPhone: item.phone,
-      deliveryAddress: `${item.shipping_ward} ${item.shipping_street} ${item.shipping_province} ${item.shipping_country}`,
+      deliveryAddress: item.description,
       orderType: item.currency_type,
       orderStatus: item.delivery_status,
       paymentStatus: item.pay_status,
-      totalOrderAmount: item.sale_order_amount.formatWithCommas(),
+      totalOrderAmount: item.sale_order_amount.formatWithCommas() ?? "",
       orderDiscount: item.discount_summary.formatWithCommas() ?? "",
       amountPaid: item.total_summary.formatWithCommas() ?? "",
       totalPayment: item.total_summary.formatWithCommas() ?? "",
@@ -41,7 +57,7 @@ export const useOrderHistoryList = ({
         unit: product.usage_unit,
         unitPrice: product.amount.formatWithCommas() ?? "",
         totalPrice: product.total.formatWithCommas() ?? "",
-        subCategory: product?.sub_category?.name || "h"
+        subCategory: product?.sub_category?.name || ""
       }))
     }),
     permittedRole
@@ -56,7 +72,7 @@ export const useOrderHistoryList = ({
     orderHistories,
     orderHistoriesCount,
     page,
-    setQueryParams,
-    onPageChange
+    onPageChange,
+    queryParams
   };
 };

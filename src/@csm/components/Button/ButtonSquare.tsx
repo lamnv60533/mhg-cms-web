@@ -6,18 +6,21 @@ const ButtonSquare = ({
   children,
   icon = <IoDocumentTextOutline color={textLight.primary} />,
   onClick,
+  ...props
 }: { icon?: JSX.Element } & ButtonProps) => {
   return (
     <Button
       color="inherit"
+      {...props}
       sx={{
         height: 40,
         padding: "8px 28px",
         border: defaultConfig.border,
         "& .MuiSvgIcon-root": {
-          fontSize: 26,
+          fontSize: 26
         },
         color: "grey.500",
+        ...props.sx
       }}
       startIcon={icon}
       onClick={onClick}
@@ -25,7 +28,7 @@ const ButtonSquare = ({
       {typeof children === "string" ? (
         <Typography
           sx={{
-            color: (theme) => theme.palette.text.primary,
+            color: (theme) => theme.palette.text.primary
           }}
         >
           {children}

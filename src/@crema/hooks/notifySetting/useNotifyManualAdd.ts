@@ -1,6 +1,5 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
 import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
-import { useDebounce } from "@crema/hooks/useDebounce.ts";
 import { NOTIFICATION_MANUAL } from "@csm/constants/AppConstant.ts";
 import { NotificationType, Status } from "@csm/constants/AppEnums.ts";
 import {
@@ -8,10 +7,9 @@ import {
   BaseResponse,
   CampaignItem
 } from "@csm/constants/AppInterfaces.ts";
-import { NotifyDataType, ProvinceType } from "@csm/types/UserApp.ts";
+import { Area, NotifyDataType } from "@csm/types/UserApp.ts";
 import { useSignal } from "@preact/signals-react";
 import dayjs from "dayjs";
-import { flatten, isNull } from "lodash";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -28,8 +26,6 @@ export const useNotifyManualAdd = () => {
       id: item?.id ?? null,
       title: item?.title ?? "",
       location: {
-        ward: item?.location?.ward ?? [],
-        district: item?.location?.district ?? [],
         province: item?.location?.province ?? []
       },
       sub_categories: item?.sub_categories.map((item) => item.id) ?? [],
@@ -52,32 +48,20 @@ export const useNotifyManualAdd = () => {
       ]
     }
   });
-  const selectedProvinces = useDebounce(
-    methods.watch("location.province") as string[],
-    400
-  ) as string[];
-  const selectedDistricts = useDebounce(
-    methods.watch("location.district") as string[],
-    400
-  ) as string[];
-  const selectedWard = methods.watch("location.ward");
+
   const infoViewActionsContext = useInfoViewActionsContext();
-  const provinces = useSignal<ProvinceType[]>([]);
-  const districts = useSignal<ProvinceType[]>([]);
-  const wards = useSignal<ProvinceType[]>([]);
+
+  const areas = useSignal<Area>();
   const campaignData = useSignal<CampaignItem[]>([]);
   const imageFile = useSignal<Blob>();
   const campaignId = methods.watch("campaignId");
   const notificationType = methods.watch("type");
-
-  const getProvince = async () => {
-    const province = await getDataApi<BaseResponse<ProvinceType[]>>(
-      "/utility/geo/provinces",
-      infoViewActionsContext,
-      {},
-      true
+  const getAreas = async () => {
+    const res = await getDataApi<BaseResponse<Area>>(
+      "/utility/geo/group-district",
+      infoViewActionsContext
     );
-    provinces.value = province.data;
+    areas.value = res.data;
   };
 
   const handleBack = () => {
@@ -125,81 +109,6 @@ export const useNotifyManualAdd = () => {
     navigate(NOTIFICATION_MANUAL);
   };
 
-  const handleReSelectLocation = (
-    data: ProvinceType[],
-    defaultData: string[]
-  ) => {
-    const _selectedLocation = [];
-    data.forEach((item) => {
-      if (defaultData.includes(item.name)) {
-        _selectedLocation.push(item.name);
-      }
-    });
-    if (_selectedLocation.length !== defaultData.length) {
-      return _selectedLocation;
-    }
-    return null;
-  };
-
-  const getDistrict = () => {
-    const promises = [];
-    selectedProvinces.forEach((item) => {
-      promises.push(
-        getDataApi<BaseResponse<ProvinceType[]>>(
-          "/utility/geo/districts",
-          infoViewActionsContext,
-          {
-            province_name: item
-          },
-          true
-        )
-      );
-    });
-
-    Promise.all(promises).then((res) => {
-      districts.value = flatten(
-        res.map((item) => {
-          return item.data;
-        })
-      );
-      const _selectedDistricts = handleReSelectLocation(
-        districts.value,
-        selectedDistricts
-      );
-      if (!isNull(_selectedDistricts)) {
-        methods.setValue("location.district", _selectedDistricts);
-      }
-    });
-  };
-
-  const getWard = () => {
-    const promises = [];
-    selectedDistricts.forEach((item) => {
-      promises.push(
-        getDataApi<BaseResponse<ProvinceType[]>>(
-          "/utility/geo/communes",
-          infoViewActionsContext,
-          {
-            districts_name: item
-          },
-          true
-        )
-      );
-    });
-
-    Promise.all(promises).then((res) => {
-      wards.value = flatten(
-        res.map((item) => {
-          return item.data;
-        })
-      );
-      const _selectedWards = handleReSelectLocation(wards.value, selectedWard);
-      if (!isNull(_selectedWards)) {
-        methods.setValue("location.ward", _selectedWards);
-      }
-    });
-  };
-
   const getTrainingASurvey = async () => {
     const res = await getDataApi<BaseListResponse<CampaignItem>>(
       "/campaigns",
@@ -244,31 +153,13 @@ export const useNotifyManualAdd = () => {
   }, [campaignId]);
 
   useEffect(() => {
-    if (selectedProvinces.length) {
-      getDistrict();
-    } else {
-      districts.value = [];
-      methods.setValue("location.district", []);
-    }
-
-    if (selectedDistricts.length) {
-      getWard();
-    } else {
-      wards.value = [];
-      methods.setValue("location.ward", []);
-    }
-  }, [selectedProvinces.length, selectedDistricts.length]);
-
-  useEffect(() => {
-    getProvince();
+    getAreas();
     getTrainingASurvey();
   }, []);
 
   return {
     methods,
-    provinces,
-    districts,
-    wards,
+    areas,
     imageFile,
     campaignData,
     notificationType,

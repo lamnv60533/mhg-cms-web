@@ -3,12 +3,18 @@ import AppsContent from "@crema/components/AppsContainer/AppsContent";
 import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
+import {
+  RoutePermittedRoleDelete,
+  RoutePermittedRoleWrite
+} from "@crema/constants/AppEnums";
+import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
-import { IndustryTableType } from "@crema/types/models/setting/Industry";
+import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
+import CoreTable from "@csm/components/Table/CoreTable";
 import { Hidden } from "@mui/material";
 import { useIntl } from "react-intl";
-import TableNested from "../components/TableNested";
+import { useNavigate } from "react-router-dom";
 
 interface SubCategory {
   id: number;
@@ -29,13 +35,16 @@ interface Category {
 
 const IndustryPage = () => {
   const { messages } = useIntl();
+  const navigate = useNavigate();
+  const infoViewActionsContext = useInfoViewActionsContext();
   const {
     data: categoryData,
     total,
     loading,
     page,
-    handleSearch
-  } = useCommonGetList<Category, IndustryTableType>({
+    handleSearch,
+    handleRemove
+  } = useCommonGetList<any>({
     url: "/category",
     mapData: (item) => {
       return {
@@ -43,10 +52,8 @@ const IndustryPage = () => {
         name: item?.name || "",
         level: "1",
         code: item?.async_id || "",
-        value: item?.name || "",
-        parent: "",
-        note: "",
-        suCategory: item?.sub_category || []
+        suCategory: item?.sub_category || [],
+        createBy: item?.sub_category.created_by || ""
       };
     }
   });
@@ -62,6 +69,12 @@ const IndustryPage = () => {
           listLength={categoryData?.length}
           totalProducts={total}
           page={0}
+          trailingButton={
+            <ButtonAdd
+              permittedRole={[RoutePermittedRoleWrite.SubCategory]}
+              onClick={() => navigate("/industry/create")}
+            />
+          }
         />
       </AppsHeader>
       <AppsContent
@@ -71,7 +84,36 @@ const IndustryPage = () => {
         }}
       >
         <AppTableContainer>
-          <TableNested loading={loading} dataTable={categoryData} />
+          <CoreTable
+            loading={loading}
+            tableName="industry"
+            tableData={Array.isArray(categoryData) ? categoryData : []}
+            isOrderAction
+            permittedRole={[RoutePermittedRoleWrite.Category]}
+            permittedDeleteRole={RoutePermittedRoleDelete.Category}
+            showRemove
+            isStop={false}
+            handleEdit={(item: Category) => {
+              navigate(`/industry/edit`, {
+                state: { IndustryProp: item }
+              });
+            }}
+            handleRemove={(item: any) => {
+              if (item.suCategory.length > 0) {
+                infoViewActionsContext.fetchError({
+                  message:
+                    "Bạn không thể xóa ngành hàng này vì đang chứa thương hiệu con"
+                });
+              } else {
+                handleRemove(item.id);
+              }
+            }}
+            defaultValue={{
+              name: "",
+              level: "",
+              code: ""
+            }}
+          />
         </AppTableContainer>
       </AppsContent>
 

@@ -1,4 +1,5 @@
 import AppGridContainer from "@crema/components/AppGridContainer";
+import LocationSelectedGroup from "@crema/components/LocationSelection/LocationSelectedGroup";
 import { Fonts } from "@crema/constants/AppEnums.ts";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import { useNotifyManualAdd } from "@crema/hooks/notifySetting/useNotifyManualAdd.ts";
@@ -10,9 +11,10 @@ import {
   NotificationType,
   Status
 } from "@csm/constants/AppEnums.ts";
-import ImageUpload from "@csm/containers/admin/ImageUpload.tsx";
+import { Label } from "@csm/form-components/UI.styles";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
+import UITextArea from "@csm/form-components/UITextArea";
 import { Box, Checkbox, Stack } from "@mui/material";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Grid from "@mui/material/Grid";
@@ -22,16 +24,11 @@ import dayjs from "dayjs";
 import { Controller, FormProvider, useFieldArray } from "react-hook-form";
 import { FaMinus, FaPlus } from "react-icons/fa6";
 import { useIntl } from "react-intl";
-import uploadIcon from "/assets/images/Image.svg";
-import UITextArea from "@csm/form-components/UITextArea";
 
 const NotifyManualAdd = () => {
   const {
     methods,
-    provinces,
-    districts,
-    wards,
-    imageFile,
+    areas,
     campaignData,
     notificationType,
     campaignId,
@@ -46,9 +43,7 @@ const NotifyManualAdd = () => {
   const { messages } = useIntl();
   const title = methods.watch("title");
   const summaryContent = methods.watch("summaryContent");
-  const imageIcon = methods.watch("imageIcon");
   const isStartNow = methods.watch("is_start_now");
-
   return (
     <Box>
       <Box display={"flex"} justifyContent={"space-between"} mb={9}>
@@ -201,6 +196,7 @@ const NotifyManualAdd = () => {
                       )}
                     />
                   )}
+
                   <Controller
                     name="location.province"
                     control={methods.control}
@@ -208,78 +204,32 @@ const NotifyManualAdd = () => {
                       required: `${messages["notify.areaApply"] as string} ${messages["superAdmin.user.add.required"] as string}`
                     }}
                     render={({ field, fieldState }) => (
-                      <UISelect
-                        fieldState={fieldState}
-                        displayEmpty
-                        name="location.province"
-                        isAsterisk
-                        options={provinces.value?.map((item) => ({
-                          value: item.name,
-                          label: item.name
-                        }))}
-                        renderValue={(value: string[]) =>
-                          value && value.length
-                            ? value.join(", ")
-                            : "Chọn Tỉnh/TP"
-                        }
-                        label={messages["notify.areaApply"] as string}
-                        multiple
-                        {...field}
-                      />
+                      <Box>
+                        <Label>
+                          {messages["notify.areaApply"] as string}
+                          <span style={{ color: "var(--text-color4)" }}>
+                            (*)
+                          </span>
+                        </Label>
+
+                        {Object.keys(areas.value ?? {}).map((area, index) => (
+                          <LocationSelectedGroup
+                            key={`header-${area}`}
+                            group={area}
+                            value={field.value}
+                            groupOptions={areas.value[area] ?? {}}
+                            onChange={field.onChange}
+                          />
+                        ))}
+                        {fieldState.error && (
+                          <span style={{ color: "red" }}>
+                            {fieldState.error.message}
+                          </span>
+                        )}
+                      </Box>
                     )}
                   />
-                  <Controller
-                    name="location.district"
-                    control={methods.control}
-                    rules={{
-                      required: `Quận/Huyện ${messages["superAdmin.user.add.required"] as string}`
-                    }}
-                    render={({ field, fieldState }) => (
-                      <UISelect
-                        fieldState={fieldState}
-                        name="location.district"
-                        displayEmpty
-                        renderValue={(value: string[]) =>
-                          value && value.length
-                            ? value.join(", ")
-                            : "Chọn Quận/Huyện"
-                        }
-                        options={districts.value?.map((item) => ({
-                          value: item.name,
-                          label: item.name
-                        }))}
-                        label={""}
-                        multiple
-                        {...field}
-                      />
-                    )}
-                  />
-                  <Controller
-                    name="location.ward"
-                    control={methods.control}
-                    rules={{
-                      required: `Phường/Xã ${messages["superAdmin.user.add.required"] as string}`
-                    }}
-                    render={({ field, fieldState }) => (
-                      <UISelect
-                        fieldState={fieldState}
-                        name="location.ward"
-                        displayEmpty
-                        renderValue={(value: string[]) =>
-                          value && value.length
-                            ? value.join(", ")
-                            : "Chọn Phường/Xã"
-                        }
-                        options={wards.value?.map((item) => ({
-                          value: item.name,
-                          label: item.name
-                        }))}
-                        label={""}
-                        multiple
-                        {...field}
-                      />
-                    )}
-                  />
+
                   <Controller
                     name="sub_categories"
                     control={methods.control}
@@ -345,38 +295,6 @@ const NotifyManualAdd = () => {
                       />
                     )}
                   />
-                  <Box>
-                    <IntlMessages id="notify.image" />
-                    <Controller
-                      name="imageIcon"
-                      control={methods.control}
-                      render={({ field }) => (
-                        <ImageUpload
-                          isCrop
-                          defaultSrc={
-                            methods.getValues().imageIcon ?? uploadIcon
-                          }
-                          width="100%"
-                          onChanged={(file) => {
-                            imageFile.value = file as Blob;
-                            field.onChange(URL.createObjectURL(file));
-                          }}
-                          note={
-                            <Box mt="24px" fontSize="14px" width="100%">
-                              <b>
-                                {messages["superAdmin.user.add.note"] as string}
-                              </b>
-                              {
-                                messages[
-                                  "superAdmin.user.add.imageNote"
-                                ] as string
-                              }
-                            </Box>
-                          }
-                        />
-                      )}
-                    />
-                  </Box>
                   <Controller
                     name="status"
                     control={methods.control}
@@ -606,14 +524,6 @@ const NotifyManualAdd = () => {
               </p>
               <Stack flexDirection="row" justifyContent="space-between">
                 <p>{summaryContent}</p>
-                <img
-                  src={imageIcon}
-                  alt="icon"
-                  style={{
-                    width: "40px",
-                    height: "27px"
-                  }}
-                />
               </Stack>
             </Stack>
           </Stack>

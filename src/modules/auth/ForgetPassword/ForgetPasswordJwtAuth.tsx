@@ -1,6 +1,6 @@
 import AppInfoView from "@crema/components/AppInfoView";
 import { Fonts } from "@crema/constants/AppEnums";
-import IntlMessages from "@crema/helpers/IntlMessages";
+import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 import ButtonRound from "@csm/components/Button/ButtonRound";
 import UIInput from "@csm/form-components/UIInput";
 import Box from "@mui/material/Box";
@@ -10,15 +10,14 @@ import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 import AuthWrapper from "../AuthWrapper";
 import ArrowRight from "/src/assets/login/Vector.svg";
-import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
 
 const ForgetPasswordJwtAuth = () => {
   const { messages } = useIntl();
   const navigate = useNavigate();
-  const { getEmailOTP } = useJWTAuthActions();
+  const { getResetPasswordOTP } = useJWTAuthActions();
 
   const onSubmit = (data: any) => {
-    getEmailOTP(data.email)
+    getResetPasswordOTP(data.username);
   };
 
   const methods = useForm();
@@ -42,20 +41,20 @@ const ForgetPasswordJwtAuth = () => {
               bgcolor={"#fff"}
             >
               <Controller
-                name="email"
+                name="username"
                 control={methods.control}
                 rules={{
                   required: String(messages["validation.emailRequired"]),
                   pattern: {
-                    value: /^[\w-\\.]+@([\w-]+\.)+[\w-]{2,4}$/,
+                    value: /^(?:\d{10}|[\w-.]+@([\w-]+\.)+[\w-]{2,4})$/i,
                     message: String(messages["validation.emailFormat"])
                   }
                 }}
                 render={({ field, fieldState }) => (
                   <Box sx={{ mb: "40px" }}>
                     <UIInput
-                      label={`${messages["common.emailAddress"] as string}`}
-                      placeholder={`${messages["login.username.placeholder"]}`}
+                      label={`${messages["forgetPassword.phone"] as string}`}
+                      placeholder={`${messages["forgetPassword.placeholder"]}`}
                       fieldState={fieldState}
                       field={{ ...field, autoFocus: true }}
                       disabled={false}
@@ -85,7 +84,7 @@ const ForgetPasswordJwtAuth = () => {
                     textTransform: "uppercase"
                   }}
                 >
-                  {messages["forgetPassword.button"] as string}
+                  {messages["common.next"] as string}
                 </Typography>
                 <img
                   src={ArrowRight}

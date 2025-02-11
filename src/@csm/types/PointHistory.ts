@@ -17,6 +17,7 @@ export enum AccumulationMethod {
   BY_CAMPAIGN = "BY_CAMPAIGN",
   REDEEM = "REDEEM"
 }
+
 export const accumulationMethodOption = [
   {
     label: "Đơn hàng",

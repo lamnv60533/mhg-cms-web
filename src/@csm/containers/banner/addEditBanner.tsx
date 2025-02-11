@@ -187,7 +187,7 @@ const AddEditBanner = ({
                         }
                       ]}
                       label={`${messages["settings.bank.status"].toString()}`}
-                      renderValue={(value) => mapStatus[value as Status].text}
+                      renderValue={(value) => mapStatus[value as Status]?.text}
                     />
                   )}
                 />

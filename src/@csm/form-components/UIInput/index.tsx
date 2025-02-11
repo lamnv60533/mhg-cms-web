@@ -5,6 +5,7 @@ import { Box, InputProps, styled } from "@mui/material";
 import { SxProps } from "@mui/system";
 import { useState } from "react";
 import { FieldError } from "react-hook-form";
+import { formatNumberWithCommas } from "../../../extention";
 import { Label } from "../UI.styles";
 
 interface UIInputProps {
@@ -19,6 +20,7 @@ interface UIInputProps {
   };
   type?: string;
   isNumber?: boolean;
+  isDouble?: boolean;
   isPassword?: boolean;
 }
 
@@ -52,6 +54,7 @@ const UIInput = ({
   isAsterisk,
   disabled,
   isNumber,
+  isDouble,
   isPassword = false,
   ...rest
 }: UIInputProps & SxProps) => {
@@ -81,7 +84,19 @@ const UIInput = ({
             if (isNumber) {
               e.target.value = Number(
                 e.target.value.replace(/\D/g, "")
-              ).formatWithCommas();
+              )?.formatWithCommas();
+            }
+            if (isDouble) {
+              if (e.target.value.endsWith(".")) {
+                e.target.value = formatNumberWithCommas(
+                  e.target.value.replace(/[^0-9.]/g, "")
+                );
+                if (!e.target.value.includes(".")) e.target.value += ".";
+              } else {
+                e.target.value = formatNumberWithCommas(
+                  e.target.value.replace(/[^0-9.]/g, "")
+                );
+              }
             }
             field.onChange(e);
           }}

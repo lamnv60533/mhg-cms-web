@@ -9,18 +9,44 @@ import HistoryHeader from "@csm/components/HistoryHeader";
 import GiftHistoryHeader from "@csm/components/HistoryHeader/GiftHistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Link, Typography } from "@mui/material";
+import dayjs from "dayjs";
+import { useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 
 const GiftHistoryPage = () => {
   const { messages } = useIntl();
+  const {
+    giftHistories,
+    page,
+    loading,
+    queryParams,
+    giftHistoriesCount,
+    onPageChange
+  } = useGiftHistoryList({
+    permittedRole: [
+      RoutePermittedRoleExport.MasterUser,
+      RoutePermittedRoleWrite.MasterUser
+    ]
+  });
 
-  const { giftHistories, page, loading, giftHistoriesCount, onPageChange } =
-    useGiftHistoryList({
-      permittedRole: [
-        RoutePermittedRoleExport.MasterUser,
-        RoutePermittedRoleWrite.MasterUser
-      ]
-    });
+  const methods = useForm({
+    defaultValues: {
+      dateFrom: null,
+      dateTo: null
+    }
+  });
+
+  const handleFormSubmit = (data) => {
+    queryParams.value = {
+      from_date: data?.dateFrom
+        ? dayjs(data?.dateFrom).format("YYYY-MM-DD")
+        : null,
+      to_date: data?.dateTo
+        ? dayjs(data?.dateTo).add(1, "day").format("YYYY-MM-DD")
+        : null
+    };
+    page.value = 0;
+  };
 
   return (
     <Container
@@ -33,6 +59,7 @@ const GiftHistoryPage = () => {
         page={page.value}
         pageCount={giftHistoriesCount}
         handlePageChange={onPageChange}
+        onFilter={methods.handleSubmit(handleFormSubmit)}
         exportData={{
           name: `${messages["export.name.list"].toString()} ${messages["sidebar.giftHistories"].toString()}`,
           tableData: giftHistories.map((giftHistory) => ({
@@ -49,15 +76,15 @@ const GiftHistoryPage = () => {
             [messages["table.giftHistoryList.productName"].toString()]:
               giftHistory.productName,
             [messages["table.giftHistoryList.convertedQuantity"].toString()]:
-              giftHistory.convertedQuantity.toString(),
+              giftHistory.convertedQuantity?.toString(),
             [messages["table.giftHistoryList.convertedUnit"].toString()]:
               giftHistory.convertedUnit,
             [messages["table.giftHistoryList.convertedPoints"].toString()]:
-              giftHistory.convertedPoints.toString()
+              giftHistory.convertedPoints
           }))
         }}
       >
-        <GiftHistoryHeader />
+        <GiftHistoryHeader control={methods.control} />
       </HistoryHeader>
       <AppTableContainer>
         <CoreTable
@@ -73,9 +100,9 @@ const GiftHistoryPage = () => {
             customerName: "",
             productCode: "",
             productName: "",
-            convertedQuantity: 0,
+            convertedQuantity: "",
             convertedUnit: "",
-            convertedPoints: 0
+            convertedPoints: ""
           }}
           customColumns={{
             serialNumber: {

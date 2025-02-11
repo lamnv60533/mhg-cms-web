@@ -8,17 +8,13 @@ import Container from "@csm/components/Container";
 import HistoryHeader from "@csm/components/HistoryHeader";
 import OrderHistoryHeader from "@csm/components/HistoryHeader/OrderHistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
-import {
-  orderStatusOption,
-  orderTypeData,
-  paymentStatusOption,
-  SaleOrderDataTypeInterface
-} from "@csm/types/OrderHistory";
-import { Hidden, Link, Typography } from "@mui/material";
+import { SaleOrderDataTypeInterface } from "@csm/types/OrderHistory";
+import { Link, Typography } from "@mui/material";
+import dayjs from "dayjs";
 import { useState } from "react";
+import { useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import DetailModal from "./OrderHistoryDetail/DetailModal";
-import { useForm } from "react-hook-form";
 
 const OrderHistory = () => {
   const { messages } = useIntl();
@@ -31,8 +27,8 @@ const OrderHistory = () => {
     orderHistories,
     orderHistoriesCount,
     page,
-    setQueryParams,
-    onPageChange
+    onPageChange,
+    queryParams
   } = useOrderHistoryList({
     permittedRole: [
       RoutePermittedRoleExport.MasterUser,
@@ -49,24 +45,30 @@ const OrderHistory = () => {
     defaultValues: {
       dateFrom: null,
       dateTo: null,
-      orderType: orderTypeData[0].value,
-      orderStatus: orderStatusOption[0].value,
-      paymentStatus: paymentStatusOption[0].value
+      orderType: [],
+      orderStatus: [],
+      paymentStatus: []
     }
   });
-
   const handleFormSubmit = (data) => {
-    const queryParams = {
-      start_date: data.dateFrom
-        ? data.dateFrom.format("YYYY-MM-DD")
-        : undefined,
-      end_date: data.dateTo ? data.dateTo.format("YYYY-MM-DD") : undefined,
-      status: data.orderType,
-      pay_status: data.paymentStatus,
-      delivery_status: data.orderStatus
-    };
+    let sale_order_type: string | string[] | null =
+      data?.orderType?.length === 1 ? data?.orderType[0] : null;
+    if (sale_order_type) {
+      sale_order_type = [data?.orderType[0], "partial"];
+    }
 
-    setQueryParams(queryParams);
+    queryParams.value = {
+      start_date: data?.dateFrom
+        ? dayjs(data?.dateFrom).format("YYYY-MM-DD")
+        : null,
+      end_date: data?.dateTo
+        ? dayjs(data?.dateTo).add(1, "day").format("YYYY-MM-DD")
+        : null,
+      sale_order_type: sale_order_type,
+      pay_status: data?.paymentStatus,
+      delivery_status: data?.orderStatus
+    };
+    page.value = 0;
   };
 
   return (
@@ -105,14 +107,14 @@ const OrderHistory = () => {
             [messages["table.orderHistoryList.paymentStatus"].toString()]:
               order.paymentStatus,
             [messages["table.orderHistoryList.totalOrderAmount"].toString()]:
-              String(order?.totalOrderAmount || ""),
+              order.totalOrderAmount,
             [messages["table.orderHistoryList.orderDiscount"].toString()]:
-              String(order?.orderDiscount || ""),
+              order.orderDiscount,
             [messages["table.orderHistoryList.amountPaid"].toString()]: String(
-              order?.amountPaid || ""
+              order.amountPaid
             ),
             [messages["table.orderHistoryList.totalPayment"].toString()]:
-              String(order?.totalPayment || ""),
+              order.totalPayment,
             [messages["table.orderHistoryList.orderCreator"].toString()]:
               order.orderCreator
           }))

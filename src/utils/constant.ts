@@ -45,7 +45,9 @@ export const defaultRankingClassifyType = {
   revenueTo: "",
   discount: "",
   relagatedRevenue: 0,
-  status: Status.active
+  status: Status.active,
+  up_ranked_point: "",
+  point_multiplier: ""
 };
 
 export const defaultRankingCharterType = {
@@ -91,7 +93,11 @@ export const defaultPoints = {
   subIndustry: "",
   money: "",
   point: "",
-  status: Status.active
+  status: Status.active,
+  min_order_amount: "",
+  ranking_id: "",
+  product_category: ["0"],
+  location: undefined
 };
 
 export const defaultGifts = {
@@ -107,4 +113,5 @@ export const defaultGifts = {
 
 export const maxSizeImage = 500 * 1024; // 500KB
 
-export const defaultImg = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s";
+export const defaultImg =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s";

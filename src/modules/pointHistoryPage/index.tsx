@@ -9,6 +9,7 @@ import HistoryHeader from "@csm/components/HistoryHeader";
 import PointHistoryHeader from "@csm/components/HistoryHeader/PointHistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Link, Typography } from "@mui/material";
+import dayjs from "dayjs";
 import { useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 
@@ -16,7 +17,7 @@ const PointHistoryPage = () => {
   const { messages } = useIntl();
 
   const {
-    query,
+    queryParams,
     loading,
     pointHistories,
     pointHistoriesCount,
@@ -39,13 +40,17 @@ const PointHistoryPage = () => {
   });
 
   const handleFormSubmit = (data) => {
-    const queryParams = {
-      start_date: data.dateFrom ? data.dateFrom.format("YYYY-MM-DD") : null,
-      end_date: data.dateTo ? data.dateTo.format("YYYY-MM-DD") : null,
+    queryParams.value = {
+      from_date: data?.dateFrom
+        ? dayjs(data?.dateFrom).format("YYYY-MM-DD")
+        : null,
+      to_date: data?.dateTo
+        ? dayjs(data?.dateTo).add(1, "day").format("YYYY-MM-DD")
+        : null,
       method: data.pointRedemptionType,
       sub_category_id: data.subCategory
     };
-    query.value = queryParams;
+    page.value = 0;
   };
 
   return (
@@ -76,13 +81,13 @@ const PointHistoryPage = () => {
             [messages["table.pointHistoryList.customerName"].toString()]:
               pointHistory.customerName,
             [messages["table.pointHistoryList.convertedValue"].toString()]:
-              pointHistory.convertedValue.toString(),
+              pointHistory.convertedValue,
             [messages["table.pointHistoryList.convertedPoints"].toString()]:
-              pointHistory.convertedPoints.toString(),
+              pointHistory.convertedPoints,
             [messages["table.pointHistoryList.recognizedValue"].toString()]:
-              pointHistory.recognizedValue.toString(),
+              pointHistory.recognizedValue,
             [messages["table.pointHistoryList.recognizedPoints"].toString()]:
-              pointHistory.recognizedPoints.toString()
+              pointHistory.recognizedPoints
           }))
         }}
       >

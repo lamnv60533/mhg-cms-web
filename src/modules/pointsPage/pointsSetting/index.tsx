@@ -4,8 +4,8 @@ import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
 import {
-  RoutePermittedRoleWrite,
-  RoutePermittedRoleDelete
+  RoutePermittedRoleDelete,
+  RoutePermittedRoleWrite
 } from "@crema/constants/AppEnums";
 import { getFormattedDate } from "@crema/helpers/DateHelper";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
@@ -45,7 +45,14 @@ const PointsSetting = () => {
         money: parseFloat(item?.price).formatWithCommas() || "",
         point: parseFloat(item?.point_amount).formatWithCommas() || "",
         status: item?.status || Status.active,
-        method: item?.accumulation_method || ""
+        method: item?.accumulation_method || "",
+        min_order_amount: item?.min_order_amount
+          ? parseFloat(item?.min_order_amount ?? "").formatWithCommas()
+          : "",
+        ranking_id: item?.ranking_id || "",
+        ranking: item?.ranking?.name || "",
+        product_category: item?.product_properties || [],
+        location: item?.location || []
       };
     },
     permittedRole: [RoutePermittedRoleWrite.PointsMaster]
@@ -103,6 +110,7 @@ const PointsSetting = () => {
               dateFrom: "",
               dateTo: "",
               subIndustry: "",
+              ranking: "",
               money: "",
               point: "",
               status: Status.active

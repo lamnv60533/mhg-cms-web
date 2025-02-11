@@ -1,15 +1,14 @@
-import { Box, Stack } from "@mui/material";
-import React from "react";
-import Grid from "@mui/material/Grid";
-import { Controller, useFormContext } from "react-hook-form";
 import AppGridContainer from "@crema/components/AppGridContainer";
-import { useIntl } from "react-intl";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
-import TextField from "@mui/material/TextField";
-import UIInput from "@csm/form-components/UIInput";
-import UIDatePicker from "../../../components/DatePicker";
-import UISelect from "@csm/form-components/UISelect";
 import { Gender, GenderStatus } from "@csm/constants/AppEnums.ts";
+import UIInput from "@csm/form-components/UIInput";
+import UISelect from "@csm/form-components/UISelect";
+import { Box, Stack } from "@mui/material";
+import Grid from "@mui/material/Grid";
+import TextField from "@mui/material/TextField";
+import { Controller, useFormContext } from "react-hook-form";
+import { useIntl } from "react-intl";
+import UIDatePicker from "../../../components/DatePicker";
 
 export const MoreInfoTab = () => {
   const { control } = useFormContext();
@@ -69,11 +68,25 @@ export const MoreInfoTab = () => {
         <Grid item xs={3}>
           <Controller
             name="moreInfo.date_of_birth"
+            rules={{
+              required: `${messages["superAdmin.user.moreInfo.birthday"].toString()} ${messages["superAdmin.user.add.required"].toString()}`
+            }}
             control={control}
-            render={({ field }) => (
+            render={({ field, fieldState }) => (
               <Stack>
-                <IntlMessages id="superAdmin.user.moreInfo.birthday" />
+                <Box display="flex">
+                  <IntlMessages id="superAdmin.user.moreInfo.birthday" />
+                  <span style={{ color: "var(--text-color4)" }}>{` (*)`}</span>
+                </Box>
                 <UIDatePicker field={field} value={field.value} />
+                {fieldState?.error && (
+                  <Box
+                    component={"span"}
+                    style={{ color: "red", fontSize: "12px" }}
+                  >
+                    {fieldState?.error.message}
+                  </Box>
+                )}
               </Stack>
             )}
           />

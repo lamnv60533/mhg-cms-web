@@ -1,3 +1,4 @@
+import { Category } from "@crema/hooks/useInit";
 import { SurveyInfoTable } from "@csm/types/survey/SurveyType";
 import { Dayjs } from "dayjs";
 import { Status } from "./AppEnums";
@@ -54,13 +55,6 @@ export interface SubCategory {
   created_date?: string;
 }
 
-export interface Category {
-  id: number;
-  async_id: string;
-  name: string;
-  created_by: string;
-  created_date: string;
-}
 export interface TrainingItem {
   id: string;
   name?: string;
@@ -133,6 +127,8 @@ export interface ProductItem {
   product_usage?: string;
   ingredient?: string;
   images: any[];
+  product_category?: string;
+  tag?: string[];
 }
 
 export interface UnitItem {
@@ -216,7 +212,7 @@ export interface CampaignItemRequest {
 
 export interface CustomerItem {
   id: string;
-  IsDeleted: boolean;
+  is_deleted: boolean;
   account_name: string;
   account_number: string;
   account_type_name: string;

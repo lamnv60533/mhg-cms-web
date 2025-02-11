@@ -11,11 +11,10 @@ import {
 
 const OrderHistoryHeader = ({ control }) => {
   const { messages } = useIntl();
-
   return (
     <Box
       component="form"
-      bgcolor={"#fff"}
+      bgcolor={"#fff"}  
       sx={{
         display: "grid",
         gridTemplateColumns: "repeat(5, 1fr)",
@@ -51,40 +50,43 @@ const OrderHistoryHeader = ({ control }) => {
       />
       <Controller
         name="orderType"
-        rules={{ required: "Trường này bắt buộc chọn" }}
         control={control}
         render={({ field, fieldState }) => (
           <UISelect
+            multiple
             fieldState={fieldState}
             options={orderTypeData}
             label={`${messages["table.orderHistoryList.orderType"] as string}`}
             {...field}
+            placeholder={messages["multiselect.placeholder"] as string}
           />
         )}
       />
       <Controller
         name="orderStatus"
-        rules={{ required: "Trường này bắt buộc chọn" }}
         control={control}
         render={({ field, fieldState }) => (
           <UISelect
+            multiple
             fieldState={fieldState}
             options={orderStatusOption}
             label={`${messages["table.orderHistoryList.orderStatus"] as string}`}
             {...field}
+            placeholder={messages["multiselect.placeholder"] as string}
           />
         )}
       />
       <Controller
         name="paymentStatus"
-        rules={{ required: "Trường này bắt buộc chọn" }}
         control={control}
         render={({ field, fieldState }) => (
           <UISelect
+            multiple
             fieldState={fieldState}
             options={paymentStatusOption}
             label={`${messages["table.orderHistoryList.paymentsStatus"] as string}`}
             {...field}
+            placeholder={messages["multiselect.placeholder"] as string}
           />
         )}
       />

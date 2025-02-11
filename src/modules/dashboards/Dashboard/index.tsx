@@ -1,18 +1,9 @@
 import AppAnimate from "@crema/components/AppAnimate";
 import AppGridContainer from "@crema/components/AppGridContainer";
 import AppLoader from "@crema/components/AppLoader";
-import { BarChartRounded } from "@mui/icons-material";
-import { Box } from "@mui/material";
 import Grid from "@mui/material/Grid";
-import { BsTagFill } from "react-icons/bs";
-import { HiDocument } from "react-icons/hi";
-import { IoPeopleCircleSharp } from "react-icons/io5";
-import CartValue from "../../../@csm/components/Card/CartValue";
-import HorizontalBarChart from "./Chart/BarChart";
-import FoodChart from "./Chart/FoodChart";
-import PaidChart from "./Chart/PaidChart";
-import MyStackedBarChart from "./Chart/StackBarChart";
-import CircularProgressValue from "./CircularProgressValue/CircularProgressValue";
+import ComposedBarLineChart from "./Chart/ComposedBarLineChart";
+import ComposedStackBarLineChart from "./Chart/ComposedStackBarLineChart";
 import ContainerBox from "./ContainerBox";
 
 const Dashboard = () => {
@@ -24,7 +15,7 @@ const Dashboard = () => {
       ) : (
         <AppAnimate animation="transition.slideUpIn" delay={200}>
           <AppGridContainer>
-            <Grid item xs={12}>
+            {/* <Grid item xs={12}>
               <ContainerBox title="dashboard.salesDashboard">
                 <Box
                   display="flex"
@@ -158,10 +149,229 @@ const Dashboard = () => {
                   <PaidChart />
                 </Box>
               </ContainerBox>
-            </Grid>
-            <Grid item xs={12} lg={6}>
+            </Grid> */}
+            {/* <Grid item xs={12} lg={6}>
               <ContainerBox showFilter={false} title="Độ phủ Thương hiệu">
                 <MyStackedBarChart />
+              </ContainerBox>
+            </Grid> */}
+            <Grid item xs={12} lg={6}>
+              <ContainerBox
+                title="Tần suất mua hàng"
+                filterData={[
+                  { value: 1, label: "Sản phẩm" },
+                  { value: 2, label: "Khách hàng" },
+                  { value: 3, label: "Địa lí" }
+                ]}
+              >
+                <ComposedBarLineChart
+                  data={[
+                    {
+                      week: "1",
+                      barValue: 200,
+                      barValue1: 500,
+                      barValue2: 50,
+                      lineValue: 100
+                    },
+                    {
+                      week: "2",
+                      barValue: 250,
+                      barValue1: 250,
+                      barValue2: 150,
+                      lineValue: 200
+                    },
+                    {
+                      week: "3",
+                      barValue: 500,
+                      barValue1: 300,
+                      barValue2: 200,
+                      lineValue: 400
+                    },
+                    {
+                      week: "4",
+                      barValue: 100,
+                      barValue1: 400,
+                      barValue2: 300,
+                      lineValue: 50
+                    }
+                  ]}
+                />
+              </ContainerBox>
+            </Grid>
+            <Grid item xs={12} lg={6}>
+              <ContainerBox
+                title="Biểu đồ doanh số khách hàng trọn đời"
+                filterData={[
+                  { value: 1, label: "Sản phẩm" },
+                  { value: 2, label: "Khách hàng" },
+                  { value: 3, label: "Địa lí" }
+                ]}
+              >
+                <ComposedBarLineChart
+                  data={[
+                    {
+                      week: "1",
+                      barValue: 200,
+                      barValue1: 500,
+                      barValue2: 50,
+                      lineValue: 100
+                    },
+                    {
+                      week: "2",
+                      barValue: 250,
+                      barValue1: 250,
+                      barValue2: 150,
+                      lineValue: 200
+                    },
+                    {
+                      week: "3",
+                      barValue: 500,
+                      barValue1: 300,
+                      barValue2: 200,
+                      lineValue: 400
+                    },
+                    {
+                      week: "4",
+                      barValue: 100,
+                      barValue1: 400,
+                      barValue2: 300,
+                      lineValue: 50
+                    }
+                  ]}
+                />
+              </ContainerBox>
+            </Grid>
+            <Grid item xs={12} lg={6}>
+              <ContainerBox
+                title="Biểu đồ phân khúc khách hàng trung thành"
+                filterData={[
+                  { value: 1, label: "Sản phẩm" },
+                  { value: 2, label: "Khách hàng" },
+                  { value: 3, label: "Địa lí" }
+                ]}
+              >
+                <ComposedStackBarLineChart
+                  data={[
+                    {
+                      time: "1",
+                      newCustomer: 200,
+                      oldCustomer: 500,
+                      newLeavePercent: 10,
+                      oldLeavePercent: 20,
+                      trend: 10
+                    },
+                    {
+                      time: "2",
+                      newCustomer: 300,
+                      oldCustomer: 400,
+                      newLeavePercent: 20,
+                      oldLeavePercent: 0,
+                      trend: 100
+                    },
+                    {
+                      time: "3",
+                      newCustomer: 400,
+                      oldCustomer: 300,
+                      newLeavePercent: 15,
+                      oldLeavePercent: 1,
+                      trend: 50
+                    },
+                    {
+                      time: "4",
+                      newCustomer: 500,
+                      oldCustomer: 200,
+                      newLeavePercent: 10,
+                      oldLeavePercent: 5,
+                      trend: 150
+                    }
+                  ]}
+                />
+              </ContainerBox>
+            </Grid>
+            <Grid item xs={12} lg={6}>
+              <ContainerBox
+                title="Biểu đồ ROI từ chương trình Marketing"
+                filterData={[
+                  { value: 1, label: "Sản phẩm" },
+                  { value: 2, label: "Khách hàng" },
+                  { value: 3, label: "Địa lí" }
+                ]}
+              >
+                <ComposedBarLineChart
+                  data={[
+                    {
+                      week: "1",
+                      barValue: 200,
+                      barValue1: 500,
+                      barValue2: 50,
+                      lineValue: 100
+                    },
+                    {
+                      week: "2",
+                      barValue: 250,
+                      barValue1: 250,
+                      barValue2: 150,
+                      lineValue: 200
+                    },
+                    {
+                      week: "3",
+                      barValue: 500,
+                      barValue1: 300,
+                      barValue2: 200,
+                      lineValue: 400
+                    },
+                    {
+                      week: "4",
+                      barValue: 100,
+                      barValue1: 400,
+                      barValue2: 300,
+                      lineValue: 50
+                    }
+                  ]}
+                />
+              </ContainerBox>
+            </Grid>
+            <Grid item xs={12} lg={6}>
+              <ContainerBox
+                title="Biểu đồ chi phí chuyển đổi khách hàng mới"
+                filterData={[
+                  { value: 1, label: "Sản phẩm" },
+                  { value: 2, label: "Khách hàng" },
+                  { value: 3, label: "Địa lí" }
+                ]}
+              >
+                <ComposedBarLineChart
+                  data={[
+                    {
+                      week: "1",
+                      barValue: 200,
+                      barValue1: 500,
+                      barValue2: 50,
+                      lineValue: 100
+                    },
+                    {
+                      week: "2",
+                      barValue: 250,
+                      barValue1: 250,
+                      barValue2: 150,
+                      lineValue: 200
+                    },
+                    {
+                      week: "3",
+                      barValue: 500,
+                      barValue1: 300,
+                      barValue2: 200,
+                      lineValue: 400
+                    },
+                    {
+                      week: "4",
+                      barValue: 100,
+                      barValue1: 400,
+                      barValue2: 300,
+                      lineValue: 50
+                    }
+                  ]}
+                />
               </ContainerBox>
             </Grid>
           </AppGridContainer>

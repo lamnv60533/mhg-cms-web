@@ -24,6 +24,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { handleUploadImage } from "../../../utils/helper";
+import { useAuthUser } from "../AuthHooks";
 
 interface formData {
   roles?: RoleAssign[];
@@ -48,6 +49,8 @@ export const useUserAdd = (isEdit: boolean) => {
   const { state }: { state: { item: UserDataType } } = location;
   const [value, setValue] = useState<UserTab>(UserTab.User);
   const navigate = useNavigate();
+  const { user } = useAuthUser();
+
   const methods = useForm({
     defaultValues: {
       roles: isEdit
@@ -194,6 +197,7 @@ export const useUserAdd = (isEdit: boolean) => {
           subCategories: methods
             .getValues()
             .categories.map((item) => ({ id: item.value })),
+          created_by: user?.displayName ?? "",
           ...(role.length ? { role } : undefined)
         }
       );
@@ -266,7 +270,10 @@ export const useUserAdd = (isEdit: boolean) => {
       const promises = [
         getDataApi<BaseListResponse<CustomerItem>>(
           "/customer",
-          infoViewActionsContext
+          infoViewActionsContext,
+          {
+            without_user: true
+          }
         ),
         getDataApi<BaseListResponse<subCategories>>(
           "sub-category",
@@ -301,6 +308,13 @@ export const useUserAdd = (isEdit: boolean) => {
           value: item.id
         };
       });
+      if (
+        !customers.value.some((item) => item.value === state.item.customer.id)
+      )
+        customers.value.unshift({
+          label: `${state.item?.customer?.account_number} - ${state.item?.customer?.account_name}`,
+          value: state.item.id
+        });
     } catch (error) {
       loading.value = false;
     }
