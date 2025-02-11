@@ -1296,5 +1296,6 @@
   "table.brand.level": "Mức phân cấp",
   "table.brand.code": "Mã phân cấp",
   "table.brand.parent": "Phân cấp cha",
-  "table.brand.note": "Ghi chú"
+  "table.brand.note": "Ghi chú",
+  "common.selectAll": "Chọn tất cả"
 }

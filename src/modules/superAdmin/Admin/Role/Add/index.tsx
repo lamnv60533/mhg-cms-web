@@ -65,7 +65,7 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
       );
     });
     setSelectAll(allChecked);
-  });
+  }, [JSON.stringify(fields)]);
 
   return (
     <Box>
@@ -196,7 +196,7 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
                   paddingRight={20}
                   padding={5}
                 >
-                  <Typography marginRight={2}>Chọn tất cả</Typography>
+                  <Typography marginRight={2}>{messages["common.selectAll"] as string}</Typography>
                   <CSMSwitch
                     {...label}
                     checked={selectAll}
