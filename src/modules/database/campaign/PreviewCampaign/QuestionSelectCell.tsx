@@ -1,19 +1,21 @@
 import { QuestionEnum } from "@csm/constants/AppEnums";
 import { Question } from "@csm/types/survey/SurveyType";
-import { Box, Typography } from "@mui/material";
+import { CameraAlt } from "@mui/icons-material";
+import { Box, TextField, Typography } from "@mui/material";
 import { useSignal } from "@preact/signals-react";
 import ReactPlayer from "react-player";
 import { getThumbnailImg } from "../../../../utils/helper";
 
 const QuestionSelectCell = ({
   type,
-  question,
+  question
 }: {
   type: QuestionEnum;
   question: Question;
 }) => {
   const selectedValue = useSignal<string[]>();
   const isTypeImage = type === QuestionEnum.SINGLE_CHOICE_IMAGE;
+  const isCaptureImage = type === QuestionEnum.GET_PICTURE;
   const handleClickOption = (value: string) => {
     if (type === QuestionEnum.MULTIPLE_CHOICE) {
       if (selectedValue.value?.includes(value)) {
@@ -60,7 +62,8 @@ const QuestionSelectCell = ({
             width={445}
             height={241}
             light={
-              question?.video_thumnail_url ?? getThumbnailImg(question.video_url)
+              question?.video_thumnail_url ??
+              getThumbnailImg(question.video_url)
             }
             url={question.video_url}
           />
@@ -76,7 +79,9 @@ const QuestionSelectCell = ({
       >
         {question.answers?.map((answer, index) => {
           const isSelected = selectedValue.value?.includes(answer);
-          return (
+          return type === QuestionEnum.SHORT_ANSWER ? (
+            <TextField minRows={2} multiline fullWidth />
+          ) : (
             <Box
               key={index}
               sx={{
@@ -104,6 +109,14 @@ const QuestionSelectCell = ({
                   loading="lazy"
                   className="question-img"
                 />
+              ) : isCaptureImage ? (
+                <Box
+                  display="flex"
+                  justifyContent={"center"}
+                  alignItems="center"
+                >
+                  <CameraAlt />
+                </Box>
               ) : (
                 <Typography fontSize={16} fontWeight={500}>
                   {answer}
