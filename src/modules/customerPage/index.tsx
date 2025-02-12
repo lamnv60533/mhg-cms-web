@@ -17,7 +17,7 @@ const CustomerPage = () => {
   const { data, page, total, loading } = useCommonGetList<any>({
     url: "/customer",
     additionalParams: {
-        account_name: accountName.value
+      account_name: accountName.value
     },
     mapData: (item) => {
       return {
@@ -57,7 +57,7 @@ const CustomerPage = () => {
           }}
           listLength={data?.length}
           totalProducts={total}
-          page={0}
+          page={page.value}
         />
       </AppsHeader>
       <AppsContent
@@ -100,8 +100,8 @@ const CustomerPage = () => {
       <Hidden smUp>
         <AppsPagination
           rowsPerPage={10}
-          count={1}
-          page={0}
+          count={total}
+          page={page.value}
           onPageChange={(event: any, value: number) => {
             page.value = value;
           }}
