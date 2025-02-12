@@ -40,7 +40,7 @@ export const CustomerCategoryAssignTab = ({
             render={({ field }) => (
               <SubCategorySelect
                 options={subCategories}
-                value={selectedSubCategories}
+                value={selectedSubCategories || []}
                 onChanged={field.onChange}
               />
             )}
