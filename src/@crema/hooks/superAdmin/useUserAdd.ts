@@ -313,7 +313,7 @@ export const useUserAdd = (isEdit: boolean) => {
       )
         customers.value.unshift({
           label: `${state.item?.customer?.account_number} - ${state.item?.customer?.account_name}`,
-          value: state.item.id
+          value: state.item?.customer?.id
         });
     } catch (error) {
       loading.value = false;
