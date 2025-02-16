@@ -197,7 +197,7 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
       ) {
         customers.value.unshift({
           label: `${state.item?.customer?.account_number} - ${state?.item?.customer?.account_name}`,
-          value: state?.item?.id
+          value: state?.item?.customer?.id
         });
       }
       if (!methods.getValues("userInfo.ranking")) {
