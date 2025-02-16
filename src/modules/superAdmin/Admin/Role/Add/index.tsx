@@ -1,24 +1,24 @@
-import React, { useEffect, useState } from "react";
-import { useIntl } from "react-intl";
-import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import AppLoader from "@crema/components/AppLoader";
 import AppsContent from "@crema/components/AppsContainer/AppsContent";
-import Box from "@mui/material/Box";
-import { CSMSwitch } from "@csm/components/CSMSwitch";
-import { useRoleAdd } from "@crema/hooks/superAdmin/useRoleAdd.ts";
+import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
+import TableHeader from "@crema/components/AppTable/TableHeader.tsx";
 import { Fonts } from "@crema/constants/AppEnums.ts";
 import IntlMessages from "@crema/helpers/IntlMessages.tsx";
+import { useRoleAdd } from "@crema/hooks/superAdmin/useRoleAdd.ts";
 import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
-import { useFieldArray, Controller, FormProvider } from "react-hook-form";
+import { CSMSwitch } from "@csm/components/CSMSwitch";
+import SearchBar from "@csm/components/SearchBar";
+import { ScreenNameMap } from "@csm/constants/AppEnums.ts";
+import UIInput from "@csm/form-components/UIInput";
+import { Stack, TableCell, TableHead, Typography, styled } from "@mui/material";
+import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
-import { TableHead, TableCell, styled, Stack, Typography } from "@mui/material";
-import TableHeader from "@crema/components/AppTable/TableHeader.tsx";
 import TableBody from "@mui/material/TableBody";
 import TableRow from "@mui/material/TableRow";
-import AppLoader from "@crema/components/AppLoader";
-import UIInput from "@csm/form-components/UIInput";
-import { ScreenNameMap } from "@csm/constants/AppEnums.ts";
-import SearchBar from "@csm/components/SearchBar";
 import { isEmpty } from "lodash";
+import React, { useEffect, useState } from "react";
+import { Controller, FormProvider, useFieldArray } from "react-hook-form";
+import { useIntl } from "react-intl";
 
 const StyledTableCell = styled(TableCell)(() => ({
   fontSize: 14,
@@ -43,6 +43,7 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
     control: methods.control,
     name: "role_list"
   });
+  const roleList = methods.getValues("role_list");
 
   const [selectAll, setSelectAll] = useState(false);
 
@@ -53,10 +54,11 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
       methods.setValue(`role_list.${index}.permission.export`, !selectAll);
       methods.setValue(`role_list.${index}.permission.delete`, !selectAll);
     });
+    setSelectAll(!selectAll);
   };
 
   useEffect(() => {
-    const allChecked = fields.every((field) => {
+    const allChecked = roleList.every((field) => {
       return (
         field.permission.read &&
         field.permission.write &&
@@ -64,8 +66,9 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
         field.permission.delete
       );
     });
+
     setSelectAll(allChecked);
-  }, [JSON.stringify(fields)]);
+  }, [JSON.stringify(roleList)]);
 
   return (
     <Box>
@@ -196,7 +199,9 @@ const AddRole = ({ isEdit }: { isEdit: boolean }) => {
                   paddingRight={20}
                   padding={5}
                 >
-                  <Typography marginRight={2}>{messages["common.selectAll"] as string}</Typography>
+                  <Typography marginRight={2}>
+                    {messages["common.selectAll"] as string}
+                  </Typography>
                   <CSMSwitch
                     {...label}
                     checked={selectAll}
