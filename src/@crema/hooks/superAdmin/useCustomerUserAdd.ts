@@ -1,7 +1,7 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
 import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
 import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
-import { CUSTOMER_USER } from "@csm/constants/AppConstant.ts";
+import { CUSTOMER_USER, FRANCHISE_USER } from "@csm/constants/AppConstant.ts";
 import { Status } from "@csm/constants/AppEnums.ts";
 import {
   BaseListResponse,
@@ -104,7 +104,7 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
         infoViewActionsContext
       );
       const role = roleRes.data?.items
-        ?.filter((item) => item.name === "FRANCHISE_USER")
+        ?.filter((item) => item.name === FRANCHISE_USER)
         ?.map((item) => ({
           id: item.id,
           role: item.name,

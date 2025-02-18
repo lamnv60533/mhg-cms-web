@@ -4,7 +4,6 @@ import IntlMessages from "@crema/helpers/IntlMessages.tsx";
 import { useUserAdd } from "@crema/hooks/superAdmin/useUserAdd.ts";
 import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
 import { UserTab } from "@csm/constants/AppEnums.ts";
-import { CustomerCategoryAssignTab } from "@csm/containers/admin/CustomerCategoryAssignTab";
 import { MoreInfoTab } from "@csm/containers/admin/moreInfoTab";
 import { NotifyTab } from "@csm/containers/admin/notifyTab";
 import { RoleAssignTab } from "@csm/containers/admin/roleAssignTab";
@@ -18,8 +17,7 @@ const AddUser = ({ isEdit }: { isEdit: boolean }) => {
   const {
     value,
     methods,
-    customers,
-    subCategories,
+
     loading,
     onChanged,
     setValue,
@@ -70,7 +68,7 @@ const AddUser = ({ isEdit }: { isEdit: boolean }) => {
                   flexDirection: "row",
                   minHeight: "450px",
                   height: "100%",
-                  flex: 1,  
+                  flex: 1,
                   display: "flex",
                   p: 5,
                   justifyContent: "center",
@@ -90,14 +88,7 @@ const AddUser = ({ isEdit }: { isEdit: boolean }) => {
                   )}
                   {value === UserTab.MoreInfo && <MoreInfoTab />}
                   {value === UserTab.RoleAssign && <RoleAssignTab />}
-                  {value === UserTab.CustomerCategoryAssign &&
-                  customers.value &&
-                  subCategories.value ? (
-                    <CustomerCategoryAssignTab
-                      customers={customers.value}
-                      subCategories={subCategories.value}
-                    />
-                  ) : null}
+
                   {value === UserTab.Notify && <NotifyTab />}
                 </form>
               </FormProvider>

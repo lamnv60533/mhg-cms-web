@@ -1,17 +1,15 @@
-import { Box } from "@mui/material";
-import Tabs from "@mui/material/Tabs";
-import Tab from "@mui/material/Tab";
-import { useIntl } from "react-intl";
 import { Fonts } from "@crema/constants/AppEnums.ts";
-import userIcon from "/assets/images/user.svg";
-import userIconSelect from "/assets/images/user-select.svg";
-import moreInfoIcon from "/assets/images/dashboardSquare.svg";
-import moreInfoIconSelect from "/assets/images/dashboardSquare-select.svg";
-import roleAssignIcon from "/assets/images/puzzlePiece.svg";
-import roleAssignIconSelect from "/assets/images/puzzlePiece-select.svg";
-import customerAssignIcon from "/assets/images/manageAccounts.svg";
-import customerAssignIconSelect from "/assets/images/manageAccounts-select.svg";
+import { Box } from "@mui/material";
+import Tab from "@mui/material/Tab";
+import Tabs from "@mui/material/Tabs";
 import React, { useCallback } from "react";
+import { useIntl } from "react-intl";
+import moreInfoIconSelect from "/assets/images/dashboardSquare-select.svg";
+import moreInfoIcon from "/assets/images/dashboardSquare.svg";
+import roleAssignIconSelect from "/assets/images/puzzlePiece-select.svg";
+import roleAssignIcon from "/assets/images/puzzlePiece.svg";
+import userIconSelect from "/assets/images/user-select.svg";
+import userIcon from "/assets/images/user.svg";
 
 function a11yProps(index: number) {
   return {
@@ -105,19 +103,7 @@ export const AdminTab = ({ value, setValue }: AdminTabProps) => {
           label={messages["superAdmin.user.add.roleAssign"] as string}
           {...a11yProps(2)}
         />
-        <Tab
-          iconPosition="start"
-          icon={
-            <img
-              src={getImageSrc(3, customerAssignIcon, customerAssignIconSelect)}
-              alt="customerAssignIcon icon"
-            />
-          }
-          label={
-            messages["superAdmin.user.add.customerACategoryAssign"] as string
-          }
-          {...a11yProps(2)}
-        />
+
         {/*<Tab*/}
         {/*  iconPosition="start"*/}
         {/*  icon={*/}

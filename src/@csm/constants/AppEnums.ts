@@ -96,7 +96,6 @@ export enum UserTab {
   User,
   MoreInfo,
   RoleAssign,
-  CustomerCategoryAssign,
   Notify
 }
 

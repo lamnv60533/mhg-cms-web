@@ -12,3 +12,4 @@ export const NOTIFICATION_MANUAL = "/notification-manual";
 
 export const PER_PAGE = 10;
 export const PER_PAGE_ALL = 1000000;
+export const FRANCHISE_USER = "FRANCHISE_USER";

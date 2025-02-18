@@ -1,17 +1,15 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider.tsx";
 import { getDataApi, postDataApi } from "@crema/hooks/APIHooks.tsx";
 import { useJWTAuthActions } from "@crema/services/auth/jwt-auth/JWTAuthProvider";
-import { USER } from "@csm/constants/AppConstant.ts";
+import { FRANCHISE_USER, USER } from "@csm/constants/AppConstant.ts";
 import { Status, UserTab } from "@csm/constants/AppEnums.ts";
 import {
   BaseListResponse,
   BaseResponse,
   CategoryAssign,
   Customer,
-  CustomerItem,
   NotificationMasterItem,
-  RoleAssign,
-  subCategories
+  RoleAssign
 } from "@csm/constants/AppInterfaces.ts";
 import {
   RoleDataType,
@@ -218,16 +216,20 @@ export const useUserAdd = (isEdit: boolean) => {
       loading.value = false;
       methods.setValue(
         "roles",
-        roleRes.data?.items?.map((item) => {
-          return {
-            id: item.id,
-            role: item.name,
-            description: item.description,
-            isAssigned:
-              methods.getValues().roles.find((role) => role?.role === item.name)
-                ?.isAssigned ?? false
-          };
-        })
+        roleRes.data?.items
+          ?.filter((item) => item.name !== FRANCHISE_USER)
+          .map((item) => {
+            return {
+              id: item.id,
+              role: item.name,
+              description: item.description,
+              isAssigned:
+                methods
+                  .getValues()
+                  .roles.find((role) => role?.role === item.name)?.isAssigned ??
+                false
+            };
+          })
       );
     } catch (error) {
       loading.value = false;
@@ -264,73 +266,14 @@ export const useUserAdd = (isEdit: boolean) => {
     }
   };
 
-  const getCustomers = async () => {
-    loading.value = true;
-    try {
-      const promises = [
-        getDataApi<BaseListResponse<CustomerItem>>(
-          "/customer",
-          infoViewActionsContext,
-          {
-            without_user: true
-          }
-        ),
-        getDataApi<BaseListResponse<subCategories>>(
-          "sub-category",
-          infoViewActionsContext
-        )
-      ];
-      const res = await Promise.all(promises);
-      loading.value = false;
-      subCategories.value = (res[1].data.items as subCategories[])
-        .map((item) => {
-          return {
-            group: `${item.category.async_id} - ${item.category.name}`,
-            label: `${item.async_id} - ${item.name}`,
-            value: item.id
-          };
-        })
-        .sort((a, b) => a.group.localeCompare(b.group));
-
-      methods.setValue(
-        "categories",
-        methods?.getValues("categories").length
-          ? methods?.getValues("categories")
-          : state?.item?.subCategories.map((item) => {
-              return subCategories.value.find(
-                (subItem) => subItem.value === item.id
-              );
-            })
-      );
-      customers.value = res[0].data.items.map((item) => {
-        return {
-          label: `${item.account_number} - ${item.account_name}`,
-          value: item.id
-        };
-      });
-      if (
-        !customers.value.some((item) => item.value === state.item.customer.id)
-      )
-        customers.value.unshift({
-          label: `${state.item?.customer?.account_number} - ${state.item?.customer?.account_name}`,
-          value: state.item?.customer?.id
-        });
-    } catch (error) {
-      loading.value = false;
-    }
-  };
-
   useEffect(() => {
     if (value === UserTab.RoleAssign) getRoleData();
-    if (value === UserTab.CustomerCategoryAssign) getCustomers();
     if (value === UserTab.Notify) getNotificationMaster();
   }, [value]);
 
   return {
     value,
     methods,
-    customers,
-    subCategories,
     loading,
     onChanged,
     setValue,
