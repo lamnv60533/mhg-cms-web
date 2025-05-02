@@ -111,7 +111,7 @@ export const defaultGifts = {
   status: Status.active
 };
 
-export const maxSizeImage = 500 * 1024; // 500KB
+export const maxSizeImage = 5000 * 1024; // 500KB
 
 export const defaultImg =
   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s";
