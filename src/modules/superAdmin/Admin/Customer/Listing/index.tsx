@@ -51,7 +51,8 @@ const UserCustomers = () => {
         birthDay: getFormattedDate(item.date_of_birth, "DD/MM/YYYY"),
         status: item.status,
         creator: item.created_by,
-        creationDate: getFormattedDate(item.created_at, "DD/MM/YYYY")
+        creationDate: getFormattedDate(item.created_at, "DD/MM/YYYY"),
+        customer: item?.customer?.account_name
       };
     },
     permittedRole: [
@@ -91,6 +92,7 @@ const UserCustomers = () => {
           tableData: users.map((user) => ({
             [messages["table.userList.fullName"].toString()]: user.fullName,
             [messages["table.userList.userName"].toString()]: user.userName,
+            [messages["table.userList.customer"].toString()]: user.customer,
             [messages["table.userList.email"].toString()]: user.email,
             [messages["table.userList.phoneNumber"].toString()]:
               user.phoneNumber,
@@ -132,6 +134,7 @@ const UserCustomers = () => {
           defaultValue={{
             fullName: "",
             userName: "",
+            customer: "",
             email: "",
             phoneNumber: "",
             birthDay: "",

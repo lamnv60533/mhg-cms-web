@@ -86,7 +86,7 @@ const ImageUpload = ({
       });
     }
 
-    onChanged?.(file);
+    // onChanged?.(file);
   };
 
   useEffect(() => {

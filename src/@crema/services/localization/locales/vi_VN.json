@@ -937,6 +937,7 @@
   "table.roleList.creationDate": "Ngày tạo",
   "table.roleList.creator": "Người tạo",
   "table.userList.fullName": "Họ và tên",
+  "table.userList.customer": "Khách hàng",
   "table.userList.userName": "Tên đăng nhập",
   "table.userList.email": "Địa chỉ email",
   "table.userList.phoneNumber": "Số điện thoại",

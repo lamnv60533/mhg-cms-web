@@ -123,6 +123,7 @@ export type UserDataTypeInterface = {
   status: string;
   creator: string;
   creationDate: string;
+  customer?: string;
 };
 
 export type UserDataType = {

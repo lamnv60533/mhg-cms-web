@@ -962,6 +962,7 @@
   "table.roleList.creationDate": "creation date",
   "table.userList.fullName": "Full name",
   "table.userList.userName": "Username",
+  "table.userList.customer": "Customer",
   "table.userList.email": "Email address",
   "table.userList.phoneNumber": "Phone number",
   "table.userList.birthDay": "Birthday",
