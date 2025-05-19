@@ -969,6 +969,7 @@
   "superAdmin.user.add.passwordConfirm": "Xác nhận mật khẩu",
   "superAdmin.user.add.status": "Trạng thái",
   "superAdmin.user.add.required": "không được để trống",
+  "superAdmin.user.add.rolesRequired": "Vui lòng chọn vai trò",
   "superAdmin.user.add.isMatch": "phải giống với",
   "superAdmin.user.moreInfo.email": "Email",
   "superAdmin.user.moreInfo.gender": "Giới tính",

@@ -137,6 +137,17 @@ export const useUserAdd = (isEdit: boolean) => {
 
       return false;
     }
+    const assignedRoles = data?.roles?.filter((item) => item.isAssigned);
+    if (isNull(assignedRoles) || assignedRoles.length === 0) {
+      setValue(UserTab.RoleAssign);
+      setTimeout(() => {
+        methods.setError(`roles`, {
+          type: "required"
+        });
+        methods.trigger(`roles`);
+      });
+      return false;
+    }
 
     return true;
   };

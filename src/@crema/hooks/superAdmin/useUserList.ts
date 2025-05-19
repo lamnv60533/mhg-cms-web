@@ -18,10 +18,11 @@ export const useUserList = ({
     handleRemove,
     handleUpdateStatus
   } = useCommonGetList<UserDataType, UserDataTypeInterface>({
-    url: "/users?isStaff=true",
+    url: "/users",
     additionalParams: {
       email: queryParam.value,
-      telephone_number: queryParam.value
+      telephone_number: queryParam.value,
+      isStaff: true
     },
     mapData: (item) => {
       return {
