@@ -17,13 +17,15 @@ const useCommonGetList = <T, D = T>({
   mapData,
   additionalParams = {},
   permittedRole,
-  isGetAll
+  isGetAll,
+  perPage
 }: {
   url: string;
   mapData?: (item: T) => D;
   additionalParams?: Record<string, any>;
   permittedRole?: string[] | string;
   isGetAll?: boolean;
+  perPage?: number;
 }) => {
   const cancelToken = useRef<CancelTokenSource>();
   const { messages } = useIntl();
@@ -44,7 +46,7 @@ const useCommonGetList = <T, D = T>({
     cancelToken.current = axios.CancelToken.source();
     setQueryParams({
       page: page.value + 1,
-      perPage: isGetAll ? PER_PAGE_ALL : PER_PAGE,
+      perPage: isGetAll ? PER_PAGE_ALL : (perPage ?? PER_PAGE),
       name: name.value,
       category_id: category.value >= 0 ? category.value : undefined,
       tag: tag.value || undefined,
@@ -91,7 +93,11 @@ const useCommonGetList = <T, D = T>({
     getData();
   };
 
-  const handleUpdateStatus = async (data: T, status: Status, urlOther?: string) => {
+  const handleUpdateStatus = async (
+    data: T,
+    status: Status,
+    urlOther?: string
+  ) => {
     if (!hasPermission) {
       infoViewActionsContext?.fetchError({
         message: "Bạn không có quyền thực hiện chức năng này",
@@ -99,7 +105,10 @@ const useCommonGetList = <T, D = T>({
       });
       return;
     }
-    await postDataApi(urlOther || initialUrl, infoViewActionsContext, { ...data, status });
+    await postDataApi(urlOther || initialUrl, infoViewActionsContext, {
+      ...data,
+      status
+    });
     infoViewActionsContext?.showMessage({
       message: messages["common.updateSuccess"] as string,
       title: messages["common.success"] as string

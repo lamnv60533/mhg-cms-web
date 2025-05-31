@@ -250,6 +250,19 @@ export interface CustomerItem {
   points: string;
 }
 
+export interface LocationItem {
+  country_code?: string;
+  grand_placeName?: string;
+  id?: number;
+  location_code?: string;
+  name?: string;
+  name_en?: string;
+  parent_placeName?: string;
+  place_address?: string;
+  postal_code?: string;
+  region_type?: number;
+}
+
 export interface NotificationMasterItem {
   id?: string;
   notificationMasterId?: string;

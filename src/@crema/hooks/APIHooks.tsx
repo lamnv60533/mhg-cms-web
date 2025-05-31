@@ -400,7 +400,7 @@ export const uploadDataApi = <T,>(
   payload = {},
   isHideLoader = false,
   onUploadProgress = () => {
-    console.log("");
+    // console.log("");
   },
   headers = {}
 ): Promise<T> => {

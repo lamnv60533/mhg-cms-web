@@ -11,7 +11,8 @@ type CardTableHeaderProps = {
   totalProducts: number;
   page: number;
   trailingButton?: React.ReactNode;
-  isDisplaySearch?: boolean
+  isDisplaySearch?: boolean;
+  perPage?: number;
 };
 
 const CardTableHeader: React.FC<CardTableHeaderProps> = ({
@@ -21,7 +22,8 @@ const CardTableHeader: React.FC<CardTableHeaderProps> = ({
   totalProducts,
   onPageChange,
   trailingButton,
-  isDisplaySearch = true,
+  perPage,
+  isDisplaySearch = true
 }) => {
   const { messages } = useIntl();
   return (
@@ -29,7 +31,7 @@ const CardTableHeader: React.FC<CardTableHeaderProps> = ({
       sx={{
         display: "flex",
         flex: 1,
-        alignItems: "center",
+        alignItems: "center"
       }}
     >
       {isDisplaySearch && (
@@ -49,7 +51,7 @@ const CardTableHeader: React.FC<CardTableHeaderProps> = ({
         minHeight={52}
         sx={{
           alignItems: "center",
-          ml: { sm: "auto" },
+          ml: { sm: "auto" }
         }}
       >
         {trailingButton}
@@ -59,11 +61,11 @@ const CardTableHeader: React.FC<CardTableHeaderProps> = ({
               component="span"
               sx={{
                 minWidth: 164,
-                ml: { sm: "auto" },
+                ml: { sm: "auto" }
               }}
             >
               <AppsPagination
-                rowsPerPage={PER_PAGE}
+                rowsPerPage={perPage ?? PER_PAGE}
                 count={totalProducts}
                 page={page}
                 onPageChange={(e: any, page: number) => onPageChange(e, page)}
@@ -72,7 +74,7 @@ const CardTableHeader: React.FC<CardTableHeaderProps> = ({
           ) : null}
         </Hidden>
       </Box>
-    </Box >
+    </Box>
   );
 };
 

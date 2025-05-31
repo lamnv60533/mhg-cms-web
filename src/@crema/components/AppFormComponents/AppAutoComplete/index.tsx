@@ -1,8 +1,8 @@
-import React from "react";
-import TextField from "@mui/material/TextField";
+import { Chip } from "@mui/material";
 import Autocomplete from "@mui/material/Autocomplete";
 import CircularProgress from "@mui/material/CircularProgress";
-import { Chip } from "@mui/material";
+import TextField from "@mui/material/TextField";
+import React from "react";
 
 export type AppAutoCompleteProps = {
   onType: (e: string) => void;
@@ -36,19 +36,18 @@ const AppAutoComplete: React.FC<AppAutoCompleteProps> = ({
   value,
   helperText = "",
   error,
-  multiple = false,
+  multiple = false
 }) => {
   const loading = !disabled && dataLoading;
 
   const onSelectValue = (e: any, value: any[] | any) => {
-    console.log(e);
     const event = {
       target: {
         name,
         value: multiple
           ? value.map((data: any) => data?.[idField])
-          : value?.[idField],
-      },
+          : value?.[idField]
+      }
     };
     if (handleChange) handleChange(event);
   };
@@ -107,7 +106,7 @@ const AppAutoComplete: React.FC<AppAutoCompleteProps> = ({
                 ) : null}
                 {params.InputProps.endAdornment}
               </React.Fragment>
-            ),
+            )
           }}
           helperText={helperText}
           error={error}

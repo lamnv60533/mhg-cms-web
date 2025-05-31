@@ -5,17 +5,20 @@ import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
 import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
+import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Hidden } from "@mui/material";
 import { useSignal } from "@preact/signals-react";
 import { useIntl } from "react-intl";
+import { useNavigate } from "react-router-dom";
 
 const CustomerPage = () => {
   const { messages } = useIntl();
   const accountName = useSignal<string>();
   const { data, page, total, loading } = useCommonGetList<any>({
     url: "/customer",
+    perPage: 100,
     additionalParams: {
       account_name: accountName.value
     },
@@ -39,7 +42,9 @@ const CustomerPage = () => {
         district: item?.shipping_district,
         ward: item?.shipping_ward,
         street: item?.shipping_street,
-        address: item?.shipping_address
+        address: item?.shipping_address,
+        id: item?.id,
+        rawData: item
       };
     },
     permittedRole: [RoutePermittedRoleWrite.GiftRedemption]
@@ -47,14 +52,22 @@ const CustomerPage = () => {
   const handleSearch = (value: string) => {
     accountName.value = value;
   };
+  const navigate = useNavigate();
   return (
     <AppsContainer title={messages["sidebar.data.customer"] as string}>
       <AppsHeader>
         <CardTableHeader
+          perPage={100}
           onSearch={handleSearch}
           onPageChange={(_, value: number) => {
             page.value = value;
           }}
+          trailingButton={
+            <ButtonAdd
+              onClick={() => navigate("/customer/add")}
+              permittedRole={RoutePermittedRoleWrite.Customer}
+            />
+          }
           listLength={data?.length}
           totalProducts={total}
           page={page.value}
@@ -68,30 +81,36 @@ const CustomerPage = () => {
       >
         <AppTableContainer>
           <CoreTable
+            isOrderAction
             loading={loading}
             tableName="customer"
+            showEdit={true}
+            isStop={false}
+            handleEdit={(row: any) => {
+              navigate(`/customer/edit`, {
+                state: { customerProps: row.rawData }
+              });
+            }}
+            showRemove={true}
             permittedRole={RoutePermittedRoleWrite.Customer}
             tableData={Array.isArray(data) ? data : []}
             defaultValue={{
               name: "",
               code: "",
-              sortName: "",
               owner: "",
               unit: "",
-              kind: "",
-              category: "",
               phone: "",
-              email: "",
-              taxcode: "",
-              type: "",
-              industry: "",
-              field: "",
               country: "",
               province: "",
               district: "",
               ward: "",
               street: "",
-              address: ""
+              address: "",
+              email: "",
+              field: "",
+              taxcode: "",
+              type: "",
+              industry: ""
             }}
           />
         </AppTableContainer>

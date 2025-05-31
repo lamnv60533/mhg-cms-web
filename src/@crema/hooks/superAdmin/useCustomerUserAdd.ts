@@ -214,7 +214,6 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
             })
       );
     } catch (error) {
-      console.log(error);
       loading.value = false;
     }
   };

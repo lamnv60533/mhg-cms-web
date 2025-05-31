@@ -3,6 +3,7 @@ import { Fonts, RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
 import IntlMessages from "@crema/helpers/IntlMessages";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
 import MenuAction from "@csm/components/MenuAction";
+import { mapStatus, Status } from "@csm/constants/AppEnums";
 import { BankData, BankInfoRequest } from "@csm/types/BankSetting";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import { Box, Typography } from "@mui/material";
@@ -10,7 +11,6 @@ import { useNavigate } from "react-router-dom";
 import BgBank from "/src/assets/bank/bg-bank.jpeg";
 import ChipIcon from "/src/assets/icon/chip.svg";
 import SubTractIcon from "/src/assets/icon/subtract.svg";
-import { mapStatus, Status } from "@csm/constants/AppEnums";
 
 const BankInfo = () => {
   const navigate = useNavigate();
@@ -30,7 +30,7 @@ const BankInfo = () => {
         status: item?.status || "",
         note: item?.descriptions || "",
         name: item?.name || "",
-        descriptions: item?.descriptions || "",
+        descriptions: item?.descriptions || ""
       };
     },
     permittedRole: [RoutePermittedRoleWrite.Bank]
@@ -38,10 +38,6 @@ const BankInfo = () => {
 
   const handleClick = () => {
     navigate("/bank-info/create");
-  };
-
-  const handleStop = () => {
-    console.log("Stop");
   };
 
   return loading ? (
@@ -172,13 +168,18 @@ const BankInfo = () => {
               onDelete={() => {
                 handleRemove(item.id);
               }}
-              onStop={()=> handleUpdateStatus({
-                ...item,
-                account_name: item.accountName,
-                account_number: item.accountNumber,
-                logo_url: "",
-                status: mapStatus[item.status].oposite as Status
-              }, mapStatus[item.status].oposite as Status)}
+              onStop={() =>
+                handleUpdateStatus(
+                  {
+                    ...item,
+                    account_name: item.accountName,
+                    account_number: item.accountNumber,
+                    logo_url: "",
+                    status: mapStatus[item.status].oposite as Status
+                  },
+                  mapStatus[item.status].oposite as Status
+                )
+              }
               style={{
                 color: "#fff",
                 position: "absolute",

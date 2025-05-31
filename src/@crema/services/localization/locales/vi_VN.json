@@ -1299,5 +1299,7 @@
   "table.brand.code": "Mã phân cấp",
   "table.brand.parent": "Phân cấp cha",
   "table.brand.note": "Ghi chú",
-  "common.selectAll": "Chọn tất cả"
+  "common.selectAll": "Chọn tất cả",
+  "customer.create.title": "Tạo mới khách hàng",
+  "customer.edit.title": "Chỉnh sửa khách hàng"
 }
