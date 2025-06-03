@@ -28,7 +28,6 @@ const AddEditCustomer = ({ isEdit }: { isEdit: boolean }) => {
       console.error(error);
     }
   };
-
   return (
     <Box>
       <Box display={"flex"} justifyContent={"space-between"} mb={9}>
@@ -101,15 +100,18 @@ const AddEditCustomer = ({ isEdit }: { isEdit: boolean }) => {
 
             <Controller
               rules={{ required: "Trường này bắt buộc nhập" }}
-              name="organization_unit_name"
+              name="misa_tenant"
               control={methods.control}
               render={({ field, fieldState }) => (
-                <UIInput
-                  field={field}
+                <UISelect
+                  {...field}
                   isAsterisk
                   fieldState={fieldState}
-                  label={`${messages["table.customer.unit"] as string}`}
-                  placeholder={messages["table.customer.unit"] as string}
+                  options={[
+                    { value: "BMMHVN", label: "BMMHVN" },
+                    { value: "Đức Trí", label: "Đức Trí" }
+                  ]}
+                  label={`Misa Tenant`}
                 />
               )}
             />

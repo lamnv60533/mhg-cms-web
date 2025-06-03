@@ -44,6 +44,7 @@ const CustomerPage = () => {
         street: item?.shipping_street,
         address: item?.shipping_address,
         id: item?.id,
+        misa_tenant: item?.misa_tenant,
         rawData: item
       };
     },

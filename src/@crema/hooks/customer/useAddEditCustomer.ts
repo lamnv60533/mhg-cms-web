@@ -128,21 +128,21 @@ export const useAddEditCustomer = () => {
   };
 
   const addEditCustomer = useCallback((data: CustomerItem) => {
-    if (!data.shipping_province) {
-      data.shipping_province = data.billing_province;
-    }
-    if (!data.shipping_district) {
-      data.shipping_district = data.billing_district;
-    }
-    if (!data.shipping_ward) {
-      data.shipping_ward = data.billing_ward;
-    }
-    if (!data.shipping_street) {
-      data.shipping_street = data.billing_street;
-    }
-    if (!data.shipping_address) {
-      data.shipping_address = data.billing_address;
-    }
+    // if (!data.shipping_province) {
+    //   data.shipping_province = data.billing_province;
+    // }
+    // if (!data.shipping_district) {
+    //   data.shipping_district = data.billing_district;
+    // }
+    // if (!data.shipping_ward) {
+    //   data.shipping_ward = data.billing_ward;
+    // }
+    // if (!data.shipping_street) {
+    //   data.shipping_street = data.billing_street;
+    // }
+    // if (!data.shipping_address) {
+    //   data.shipping_address = data.billing_address;
+    // }
 
     return postDataApi("/customer", infoViewActionsContext, data);
   }, []);
