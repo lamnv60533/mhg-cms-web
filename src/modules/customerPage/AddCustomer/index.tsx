@@ -109,7 +109,7 @@ const AddEditCustomer = ({ isEdit }: { isEdit: boolean }) => {
                   fieldState={fieldState}
                   options={[
                     { value: "BMMHVN", label: "BMMHVN" },
-                    { value: "Đức Trí", label: "Đức Trí" }
+                    { value: "DUCTRI", label: "Đức Trí" }
                   ]}
                   label={`Misa Tenant`}
                 />
