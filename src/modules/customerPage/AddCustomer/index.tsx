@@ -5,7 +5,12 @@ import ButtonRound from "@csm/components/Button/ButtonRound";
 import { CustomerItem } from "@csm/constants/AppInterfaces";
 import UIInput from "@csm/form-components/UIInput";
 import UISelect from "@csm/form-components/UISelect";
-import { Box, SelectChangeEvent } from "@mui/material";
+import {
+  Box,
+  Checkbox,
+  FormControlLabel,
+  SelectChangeEvent
+} from "@mui/material";
 import { Controller, FormProvider } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
@@ -231,6 +236,16 @@ const AddEditCustomer = ({ isEdit }: { isEdit: boolean }) => {
                     };
                   }}
                   label={`${messages["table.customer.ward"].toString()}`}
+                />
+              )}
+            />
+            <Controller
+              name="is_deleted"
+              control={methods.control}
+              render={({ field, fieldState }) => (
+                <FormControlLabel
+                  control={<Checkbox {...field} checked={field.value} />}
+                  label={"Ngưng hoạt động"}
                 />
               )}
             />

@@ -8,19 +8,35 @@ import useCommonGetList from "@crema/hooks/useCommonGetList";
 import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
-import { Hidden } from "@mui/material";
-import { useSignal } from "@preact/signals-react";
+import { Box, Hidden, Tab, Tabs } from "@mui/material";
+import { signal, useSignal } from "@preact/signals-react";
+import React, { useMemo } from "react";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
+export const activeTab = signal(0);
 
 const CustomerPage = () => {
   const { messages } = useIntl();
   const accountName = useSignal<string>();
+  const tennant = useMemo(() => {
+    return activeTab.value === 0
+      ? "DUCTRI"
+      : activeTab.value === 1
+        ? "BMMHVN"
+        : undefined;
+  }, [activeTab.value]);
+
+  const handleChangeTab = (event: React.SyntheticEvent, newValue: number) => {
+    activeTab.value = newValue;
+  };
+
   const { data, page, total, loading } = useCommonGetList<any>({
     url: "/customer",
     perPage: 100,
     additionalParams: {
-      account_name: accountName.value
+      account_name: accountName.value,
+      misa_tenant: tennant,
+      is_deleted: activeTab.value === 2 ? true : undefined
     },
     mapData: (item) => {
       return {
@@ -80,41 +96,54 @@ const CustomerPage = () => {
           paddingBottom: 2.5
         }}
       >
-        <AppTableContainer>
-          <CoreTable
-            isOrderAction
-            loading={loading}
-            tableName="customer"
-            showEdit={true}
-            isStop={false}
-            handleEdit={(row: any) => {
-              navigate(`/customer/edit`, {
-                state: { customerProps: row.rawData }
-              });
-            }}
-            showRemove={true}
-            permittedRole={RoutePermittedRoleWrite.Customer}
-            tableData={Array.isArray(data) ? data : []}
-            defaultValue={{
-              name: "",
-              code: "",
-              owner: "",
-              unit: "",
-              phone: "",
-              country: "",
-              province: "",
-              district: "",
-              ward: "",
-              street: "",
-              address: "",
-              email: "",
-              field: "",
-              taxcode: "",
-              type: "",
-              industry: ""
-            }}
-          />
-        </AppTableContainer>
+        <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+          <Tabs
+            value={activeTab.value}
+            onChange={handleChangeTab}
+            aria-label="customer tabs"
+          >
+            <Tab label="Đức Trí" />
+            <Tab label="BMMHVN" />
+            <Tab label="Ngưng hoạt động" />
+          </Tabs>
+        </Box>
+        <Box sx={{ paddingTop: 2.5 }}>
+          <AppTableContainer>
+            <CoreTable
+              isOrderAction
+              loading={loading}
+              tableName="customer"
+              showEdit={true}
+              isStop={false}
+              handleEdit={(row: any) => {
+                navigate(`/customer/edit`, {
+                  state: { customerProps: row.rawData }
+                });
+              }}
+              showRemove={false}
+              permittedRole={RoutePermittedRoleWrite.Customer}
+              tableData={Array.isArray(data) ? data : []}
+              defaultValue={{
+                name: "",
+                code: "",
+                owner: "",
+                unit: "",
+                phone: "",
+                country: "",
+                province: "",
+                district: "",
+                ward: "",
+                street: "",
+                address: "",
+                email: "",
+                field: "",
+                taxcode: "",
+                type: "",
+                industry: ""
+              }}
+            />
+          </AppTableContainer>
+        </Box>
       </AppsContent>
 
       <Hidden smUp>
