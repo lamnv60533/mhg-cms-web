@@ -119,11 +119,7 @@ export const useCustomerUserAdd = (isEdit: boolean) => {
         )) as BaseResponse<{
           url: string;
         }>;
-        methods.setValue(
-          "avatar",
-          imageRes?.data?.url ??
-            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s"
-        );
+        methods.setValue("avatar", imageRes?.data?.url);
       }
 
       const result = await postDataApi<BaseResponse<UserDataType>>(

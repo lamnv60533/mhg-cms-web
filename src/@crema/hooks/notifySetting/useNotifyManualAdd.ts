@@ -69,8 +69,7 @@ export const useNotifyManualAdd = () => {
   };
 
   const onSubmit = async (data) => {
-    let imageUrl =
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s";
+    let imageUrl = "";
     if (imageFile.value) {
       // TBD upload to imgur sever waiting BE
       const imageRes = (await handleUploadImage(

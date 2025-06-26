@@ -53,11 +53,7 @@ export const useAddEditBanner = (
         url: string;
       }>;
       // TBD mock link image
-      methods.setValue(
-        "image_url",
-        imageRes?.data?.url ??
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s"
-      );
+      methods.setValue("image_url", imageRes?.data?.url);
     }
 
     await postDataApi<BaseResponse<UserDataType>>(
