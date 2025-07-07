@@ -432,6 +432,44 @@ export const uploadDataApi = <T,>(
   });
 };
 
+export const uploadFileApi = <T,>(
+  url: string,
+  infoViewContext: InfoViewActions,
+  payload = {},
+  isHideLoader = false,
+  onUploadProgress = () => {
+    // console.log("");
+  },
+  headers = {}
+): Promise<T> => {
+  const { fetchStart, fetchSuccess, fetchError } = infoViewContext;
+  return new Promise((resolve, reject) => {
+    if (!isHideLoader) fetchStart();
+    jwtAxios
+      .post(url, payload, {
+        onUploadProgress,
+        headers: {
+          "content-type": "multipart/form-data",
+          ...headers
+        }
+      })
+      .then((data: AxiosResponse) => {
+        return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
+      })
+      .catch((error: APIErrorProps) => {
+        return handleAPIError(
+          url,
+          fetchSuccess,
+          fetchError,
+          error,
+          reject,
+          resolve
+        );
+      });
+    return Promise.resolve();
+  });
+};
+
 export const uploadPutDataApi = <T,>(
   url: string,
   infoViewContext: InfoViewActions,

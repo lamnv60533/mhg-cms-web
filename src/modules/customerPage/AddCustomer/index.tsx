@@ -137,11 +137,9 @@ const AddEditCustomer = ({ isEdit }: { isEdit: boolean }) => {
             <Controller
               name="billing_province"
               control={methods.control}
-              rules={{ required: "Trường này bắt buộc nhập" }}
               render={({ field, fieldState }) => (
                 <UISelect
                   {...field}
-                  isAsterisk
                   fieldState={fieldState}
                   options={
                     locationInfo.value.provinces?.map((district) => ({
@@ -176,12 +174,10 @@ const AddEditCustomer = ({ isEdit }: { isEdit: boolean }) => {
             <Controller
               name="billing_district"
               control={methods.control}
-              rules={{ required: "Trường này bắt buộc nhập" }}
               render={({ field, fieldState }) => (
                 <UISelect
                   {...field}
                   disabled={!selectedLocation.value.province}
-                  isAsterisk
                   fieldState={fieldState}
                   options={
                     locationInfo.value.districts?.map((district) => ({
@@ -212,11 +208,9 @@ const AddEditCustomer = ({ isEdit }: { isEdit: boolean }) => {
             <Controller
               name="billing_ward"
               control={methods.control}
-              rules={{ required: "Trường này bắt buộc nhập" }}
               render={({ field, fieldState }) => (
                 <UISelect
                   {...field}
-                  isAsterisk
                   disabled={!selectedLocation.value.district}
                   fieldState={fieldState}
                   options={

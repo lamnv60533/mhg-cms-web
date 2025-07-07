@@ -4,13 +4,14 @@ import AppsHeader from "@crema/components/AppsContainer/AppsHeader";
 import AppsPagination from "@crema/components/AppsPagination";
 import AppTableContainer from "@crema/components/AppTableContainer";
 import { RoutePermittedRoleWrite } from "@crema/constants/AppEnums";
+import useCustomerZalo from "@crema/hooks/customer/useCustomerZalo";
 import useCommonGetList from "@crema/hooks/useCommonGetList";
 import ButtonAdd from "@csm/components/Button/ButtonAdd";
 import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Box, Hidden, Tab, Tabs } from "@mui/material";
 import { signal, useSignal } from "@preact/signals-react";
-import React, { useMemo } from "react";
+import React, { useMemo, useRef } from "react";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 export const activeTab = signal(0);
@@ -18,6 +19,8 @@ export const activeTab = signal(0);
 const CustomerPage = () => {
   const { messages } = useIntl();
   const accountName = useSignal<string>();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const { importData, loading: importLoading } = useCustomerZalo();
   const tennant = useMemo(() => {
     return activeTab.value === 0
       ? "DUCTRI"
@@ -38,6 +41,7 @@ const CustomerPage = () => {
       misa_tenant: tennant,
       is_deleted: activeTab.value === 2 ? true : undefined
     },
+
     mapData: (item) => {
       return {
         name: item?.account_name,
@@ -53,12 +57,12 @@ const CustomerPage = () => {
         type: item?.business_type,
         industry: item?.sector_name,
         field: item?.industry,
-        country: item?.shipping_country,
-        province: item?.shipping_province,
-        district: item?.shipping_district,
-        ward: item?.shipping_ward,
-        street: item?.shipping_street,
-        address: item?.shipping_address,
+        country: item?.billing_country,
+        province: item?.billing_province,
+        district: item?.billing_district,
+        ward: item?.billing_ward,
+        street: item?.billing_street,
+        address: item?.billing_address,
         id: item?.id,
         misa_tenant: item?.misa_tenant,
         rawData: item
@@ -69,6 +73,25 @@ const CustomerPage = () => {
   const handleSearch = (value: string) => {
     accountName.value = value;
   };
+
+  const handleFileChange = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = event.target.files?.[0];
+
+    if (file) {
+      try {
+        await importData(file);
+        //clear reference to the file input
+        if (fileInputRef.current) {
+          fileInputRef.current.value = "";
+        }
+      } catch (error) {
+        console.error("Import failed:", error);
+      }
+    }
+  };
+
   const navigate = useNavigate();
   return (
     <AppsContainer title={messages["sidebar.data.customer"] as string}>
@@ -80,10 +103,30 @@ const CustomerPage = () => {
             page.value = value;
           }}
           trailingButton={
-            <ButtonAdd
-              onClick={() => navigate("/customer/add")}
-              permittedRole={RoutePermittedRoleWrite.Customer}
-            />
+            <Box>
+              <input
+                type="file"
+                ref={fileInputRef}
+                style={{ display: "none" }}
+                accept=".xlsx,.xls"
+                onChange={handleFileChange}
+              />
+              <ButtonAdd
+                style={{
+                  marginRight: 8,
+                  backgroundColor: "#4CAF50",
+                  borderColor: "#4CAF50"
+                }}
+                title="Import"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={importLoading}
+                permittedRole={RoutePermittedRoleWrite.Customer}
+              />
+              <ButtonAdd
+                onClick={() => navigate("/customer/add")}
+                permittedRole={RoutePermittedRoleWrite.Customer}
+              />
+            </Box>
           }
           listLength={data?.length}
           totalProducts={total}
