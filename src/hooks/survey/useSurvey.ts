@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { v4 as uuidv4 } from "uuid";
-import { defaultImg, defaultSurveyInfo } from "../../utils/constant";
+import { defaultSurveyInfo } from "../../utils/constant";
 import { handleUploadImage } from "../../utils/helper";
 
 interface Survey {
@@ -241,7 +241,7 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
     )) as BaseResponse<{
       url: string;
     }>;
-    return imageResponse.data ? imageResponse.data.url : defaultImg;
+    return imageResponse.data ? imageResponse.data.url : "";
   };
 
   const handleSubmit = async (data) => {

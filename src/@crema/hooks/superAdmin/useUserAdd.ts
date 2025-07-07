@@ -168,11 +168,7 @@ export const useUserAdd = (isEdit: boolean) => {
           url: string;
         }>;
         // TBD mock link image
-        methods.setValue(
-          "avatar",
-          imageRes?.data?.url ??
-            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-D_rHQbbI41ppqh0ZzXjpTOstHxP4G5rkQ&s"
-        );
+        methods.setValue("avatar", imageRes?.data?.url);
       }
 
       data.notify?.forEach((item) => {

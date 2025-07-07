@@ -5,7 +5,6 @@ import { useCustomerUserAdd } from "@crema/hooks/superAdmin/useCustomerUserAdd";
 import ButtonRound from "@csm/components/Button/ButtonRound.tsx";
 import { CustomerInfo } from "@csm/containers/admin/customerInfo";
 import { Box } from "@mui/material";
-import { isEmpty } from "lodash";
 import { FormProvider } from "react-hook-form";
 
 const AddCustomerUser = ({ isEdit }: { isEdit: boolean }) => {
@@ -50,45 +49,42 @@ const AddCustomerUser = ({ isEdit }: { isEdit: boolean }) => {
         </Box>
       </Box>
       <Box marginTop="36px" width="100%">
-        {(!isEdit ||
-          (isEdit && !isEmpty(methods.getValues().userInfo.surname))) && (
-          <Box
-            borderTop="1px solid var(--border-color)"
-            bgcolor="var(--bg-color5)"
-          >
-            {loading.value ? (
-              <Box
-                sx={{
-                  flexDirection: "row",
-                  minHeight: "450px",
-                  height: "100%",
-                  flex: 1,
-                  display: "flex",
-                  p: 5,
-                  justifyContent: "center",
-                  alignItems: "center",
-                  borderColor: "transparent",
-                  borderRadius: "4px",
-                  textAlign: "center"
-                }}
-              >
-                <AppLoader />
-              </Box>
-            ) : (
-              <FormProvider {...methods}>
-                <form onSubmit={methods.handleSubmit(onSubmit)}>
-                  <CustomerInfo
-                    isEdit={isEdit}
-                    customers={customers.value}
-                    subCategories={subCategories.value}
-                    rankingList={rankingList.value}
-                    onChanged={onChanged}
-                  />
-                </form>
-              </FormProvider>
-            )}
-          </Box>
-        )}
+        <Box
+          borderTop="1px solid var(--border-color)"
+          bgcolor="var(--bg-color5)"
+        >
+          {loading.value ? (
+            <Box
+              sx={{
+                flexDirection: "row",
+                minHeight: "450px",
+                height: "100%",
+                flex: 1,
+                display: "flex",
+                p: 5,
+                justifyContent: "center",
+                alignItems: "center",
+                borderColor: "transparent",
+                borderRadius: "4px",
+                textAlign: "center"
+              }}
+            >
+              <AppLoader />
+            </Box>
+          ) : (
+            <FormProvider {...methods}>
+              <form onSubmit={methods.handleSubmit(onSubmit)}>
+                <CustomerInfo
+                  isEdit={isEdit}
+                  customers={customers.value}
+                  subCategories={subCategories.value}
+                  rankingList={rankingList.value}
+                  onChanged={onChanged}
+                />
+              </form>
+            </FormProvider>
+          )}
+        </Box>
       </Box>
     </Box>
   );
