@@ -119,10 +119,10 @@ export const useGetDataApi = <T,>(
             await handle401Error();
             return;
           }
-          if (error.response.data.message) {
-            if (callbackFun) callbackFun(error.response.data as T);
+          if (error.response?.data?.message) {
+            if (callbackFun) callbackFun(error?.response?.data as T);
             fetchError({
-              message: error.response.data.message
+              message: error.response?.data?.message
             });
           } else {
             fetchError({
@@ -483,6 +483,40 @@ export const uploadPutDataApi = <T,>(
       .put(url, payload, {
         headers: {
           "content-type": "multipart/form-data"
+        }
+      })
+      .then((data: AxiosResponse) => {
+        return handleApiResponse<T>(url, fetchSuccess, data, resolve, reject);
+      })
+      .catch((error: APIErrorProps) => {
+        return handleAPIError(
+          url,
+          fetchSuccess,
+          fetchError,
+          error,
+          reject,
+          resolve
+        );
+      });
+    return Promise.resolve();
+  });
+};
+
+export const uploadFileAsyncApi = <T,>(
+  url: string,
+  infoViewContext: InfoViewActions,
+  payload = {},
+  isHideLoader = false,
+  headers = {}
+): Promise<T> => {
+  const { fetchStart, fetchSuccess, fetchError } = infoViewContext;
+  return new Promise((resolve, reject) => {
+    if (!isHideLoader) fetchStart();
+    jwtAxios
+      .post(url, payload, {
+        headers: {
+          "content-type": "multipart/form-data",
+          ...headers
         }
       })
       .then((data: AxiosResponse) => {

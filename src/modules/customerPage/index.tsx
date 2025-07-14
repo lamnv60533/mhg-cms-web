@@ -20,7 +20,7 @@ const CustomerPage = () => {
   const { messages } = useIntl();
   const accountName = useSignal<string>();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { importData, loading: importLoading } = useCustomerZalo();
+  const { importDataAsync, loading: importLoading } = useCustomerZalo();
   const tennant = useMemo(() => {
     return activeTab.value === 0
       ? "DUCTRI"
@@ -33,7 +33,7 @@ const CustomerPage = () => {
     activeTab.value = newValue;
   };
 
-  const { data, page, total, loading } = useCommonGetList<any>({
+  const { data, page, total, loading, getData } = useCommonGetList<any>({
     url: "/customer",
     perPage: 100,
     additionalParams: {
@@ -81,13 +81,15 @@ const CustomerPage = () => {
 
     if (file) {
       try {
-        await importData(file);
-        //clear reference to the file input
+        await importDataAsync(file);
+
+        // Clear reference to the file input
         if (fileInputRef.current) {
           fileInputRef.current.value = "";
         }
       } catch (error) {
         console.error("Import failed:", error);
+        // Modal will show the error
       }
     }
   };
