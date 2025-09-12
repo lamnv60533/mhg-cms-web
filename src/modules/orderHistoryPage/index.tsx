@@ -4,12 +4,14 @@ import {
   RoutePermittedRoleWrite
 } from "@crema/constants/AppEnums";
 import { useOrderHistoryList } from "@crema/hooks/orderHistory/useOrderHistoryList";
+import ButtonRound from "@csm/components/Button/ButtonRound";
 import Container from "@csm/components/Container";
 import HistoryHeader from "@csm/components/HistoryHeader";
 import OrderHistoryHeader from "@csm/components/HistoryHeader/OrderHistoryHeader";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { SaleOrderDataTypeInterface } from "@csm/types/OrderHistory";
-import { Link, Typography } from "@mui/material";
+import { Box, Link, Modal, Typography } from "@mui/material";
+import { Image } from "@phosphor-icons/react";
 import dayjs from "dayjs";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -21,6 +23,8 @@ const OrderHistory = () => {
   const [open, setOpen] = useState(false);
   const [selectedItem, setSelectedItem] =
     useState<SaleOrderDataTypeInterface | null>(null);
+  const [openBillImage, setOpenBillImage] = useState(false);
+  const [selectedBillImage, setSelectedBillImage] = useState<string>("");
 
   const {
     loading,
@@ -39,6 +43,16 @@ const OrderHistory = () => {
   const handleViewDetail = (item: SaleOrderDataTypeInterface) => {
     setSelectedItem(item);
     setOpen(true);
+  };
+
+  const handleOpenBillImage = (imageUrl: string) => {
+    setSelectedBillImage(imageUrl);
+    setOpenBillImage(true);
+  };
+
+  const handleCloseBillImage = () => {
+    setOpenBillImage(false);
+    setSelectedBillImage("");
   };
 
   const methods = useForm({
@@ -88,8 +102,8 @@ const OrderHistory = () => {
           tableData: orderHistories.map((order) => ({
             [messages["table.orderHistoryList.orderDate"].toString()]:
               order.orderDate,
-            [messages["table.orderHistoryList.transactionCode"].toString()]:
-              order.transactionCode,
+            [messages["table.orderHistoryList.billImage"].toString()]:
+              order.billImage,
             [messages["table.orderHistoryList.orderCode"].toString()]:
               order.orderCode,
             [messages["table.orderHistoryList.customerCode"].toString()]:
@@ -138,7 +152,7 @@ const OrderHistory = () => {
           defaultValue={{
             serialNumber: 0,
             orderDate: "",
-            transactionCode: "",
+            billImage: "",
             orderCode: "",
             customerCode: "",
             customerName: "",
@@ -166,6 +180,40 @@ const OrderHistory = () => {
                   >
                     {index}
                   </Link>
+                );
+              }
+            },
+            billImage: {
+              cell: (info) => {
+                const imageUrl = info.row.original.billImage;
+                if (!imageUrl) {
+                  return <Typography>-</Typography>;
+                }
+                return (
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 0.5
+                    }}
+                  >
+                    <Image size={16} color="#626C70" />
+                    <Link
+                      component="button"
+                      onClick={() => handleOpenBillImage(imageUrl)}
+                      sx={{
+                        color: "#1976d2",
+                        textDecoration: "underline",
+                        cursor: "pointer",
+                        fontSize: "13px",
+                        "&:hover": {
+                          color: "#1565c0"
+                        }
+                      }}
+                    >
+                      Xem
+                    </Link>
+                  </Box>
                 );
               }
             },
@@ -213,6 +261,67 @@ const OrderHistory = () => {
         handleClose={() => setOpen(false)}
         open={open}
       />
+
+      {/* Modal hiển thị bill image */}
+      <Modal
+        open={openBillImage}
+        onClose={handleCloseBillImage}
+        aria-labelledby="bill-image-modal"
+        aria-describedby="bill-image-description"
+      >
+        <Box
+          sx={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            width: "auto",
+            maxWidth: "90vw",
+            maxHeight: "90vh",
+            bgcolor: "background.paper",
+            boxShadow: 24,
+            borderRadius: "10px",
+            p: 2,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center"
+          }}
+        >
+          <Typography variant="h6" sx={{ mb: 2 }}>
+            Hình ảnh hóa đơn
+          </Typography>
+          <Box
+            sx={{
+              overflowY: "auto",
+              maxHeight: "calc(90vh - 120px)",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center"
+            }}
+          >
+            <img
+              src={selectedBillImage}
+              alt="Bill"
+              style={{
+                maxWidth: "100%",
+                height: "auto",
+                objectFit: "contain"
+              }}
+            />
+          </Box>
+          <ButtonRound
+            style={{
+              marginTop: "20px",
+              width: 120,
+              height: 40
+            }}
+            onClick={handleCloseBillImage}
+            customVariant="secondary"
+          >
+            Đóng
+          </ButtonRound>
+        </Box>
+      </Modal>
     </Container>
   );
 };

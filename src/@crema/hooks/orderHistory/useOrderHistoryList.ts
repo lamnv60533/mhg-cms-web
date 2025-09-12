@@ -50,6 +50,7 @@ export const useOrderHistoryList = ({
       amountPaid: item.total_summary.formatWithCommas() ?? "",
       totalPayment: item.total_summary.formatWithCommas() ?? "",
       orderCreator: item.sale_order_name,
+      billImage: item?.bill_image?.image_url,
       products: item.sale_order_product_mappings.map((product) => ({
         productImage: product.product_image,
         productName: product.product_name,

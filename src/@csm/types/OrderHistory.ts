@@ -34,6 +34,7 @@ export type SaleOrderDataType = {
   account_name: string;
   amount_summary: number;
   async_id: string;
+  bill_image?: { image_url: string } | null;
   billing_account: string | null;
   billing_account_id: string | null;
   billing_address: string;
@@ -106,7 +107,7 @@ export type SaleOrderDataType = {
 export type SaleOrderDataTypeInterface = {
   serialNumber?: number;
   orderDate: string;
-  transactionCode: string;
+  transactionCode?: string;
   orderCode: string;
   customerCode: string;
   customerName: string;
@@ -121,6 +122,7 @@ export type SaleOrderDataTypeInterface = {
   totalPayment?: string;
   orderCreator: string;
   products?: Product[];
+  billImage?: string;
 };
 
 export type SaleOrderProductMappingDataType = {

@@ -1151,6 +1151,7 @@
   "table.orderHistoryList.serialNumber": "STT",
   "table.orderHistoryList.orderDate": "Ngày đặt hàng",
   "table.orderHistoryList.transactionCode": "Mã giao dịch",
+  "table.orderHistoryList.billImage": "Hình ảnh hóa đơn",
   "table.orderHistoryList.orderCode": "Mã đơn hàng",
   "table.orderHistoryList.customerCode": "Mã khách hàng",
   "table.orderHistoryList.customerName": "Tên khách hàng",
