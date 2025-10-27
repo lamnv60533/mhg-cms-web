@@ -20,7 +20,12 @@ const CustomerPage = () => {
   const { messages } = useIntl();
   const accountName = useSignal<string>();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { importDataAsync, loading: importLoading } = useCustomerZalo();
+  const {
+    importDataAsync,
+    loading: importLoading,
+    downloadLoading,
+    handleDownload
+  } = useCustomerZalo();
   const tennant = useMemo(() => {
     return activeTab.value === 0
       ? "DUCTRI"
@@ -112,6 +117,16 @@ const CustomerPage = () => {
                 style={{ display: "none" }}
                 accept=".xlsx,.xls"
                 onChange={handleFileChange}
+              />
+              <ButtonAdd
+                style={{
+                  marginRight: 8
+                }}
+                isIcon={false}
+                title="Download"
+                onClick={handleDownload}
+                disabled={downloadLoading}
+                permittedRole={RoutePermittedRoleWrite.Customer}
               />
               <ButtonAdd
                 style={{

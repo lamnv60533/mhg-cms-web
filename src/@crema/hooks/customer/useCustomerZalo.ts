@@ -1,6 +1,8 @@
 import { useInfoViewActionsContext } from "@crema/context/AppContextProvider/InfoViewContextProvider";
+import apiConfig from "@crema/services/axios";
 import sseService, { ImportProgressData } from "@crema/services/sseService";
 import { useCallback, useEffect, useState } from "react";
+import { activeTab } from "../../../modules/customerPage";
 import { uploadFileApi, uploadFileAsyncApi } from "../APIHooks";
 
 export interface ImportStats {
@@ -33,6 +35,8 @@ const useCustomerZalo = () => {
     successCount: 0,
     failureCount: 0
   });
+  const [downloadLoading, setDownloadLoading] = useState(false);
+
   const [status, setStatus] = useState<ImportStatus>("idle");
   const infoContextView = useInfoViewActionsContext();
 
@@ -168,11 +172,71 @@ const useCustomerZalo = () => {
     sseService.closeConnection();
   }, []);
 
+  const handleDownload = async () => {
+    try {
+      setDownloadLoading(true);
+
+      // Build query params based on active tab
+      const params = new URLSearchParams();
+
+      // Tab 0: Đức Trí - active customers
+      // Tab 1: BMMHVN - active customers
+      // Tab 2: Deleted customers (no tenant filter)
+      if (activeTab.value === 0) {
+        params.append("misa_tenant", "DUCTRI");
+        params.append("is_deleted", "false");
+      } else if (activeTab.value === 1) {
+        params.append("misa_tenant", "BMMHVN");
+        params.append("is_deleted", "false");
+      } else if (activeTab.value === 2) {
+        params.append("is_deleted", "true");
+      }
+
+      const response = await apiConfig.get(
+        `/customer/export/excel?${params.toString()}`,
+        {
+          responseType: "blob"
+        }
+      );
+
+      // Create download link
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement("a");
+      link.href = url;
+
+      // Set filename based on active tab
+      const timestamp = new Date().toISOString().split("T")[0];
+      let filename = `customers_${timestamp}.xlsx`;
+      if (activeTab.value === 0) {
+        filename = `customers_DUCTRI_${timestamp}.xlsx`;
+      } else if (activeTab.value === 1) {
+        filename = `customers_BMMHVN_${timestamp}.xlsx`;
+      } else if (activeTab.value === 2) {
+        filename = `customers_deleted_${timestamp}.xlsx`;
+      }
+
+      link.setAttribute("download", filename);
+      document.body.appendChild(link);
+      link.click();
+
+      // Cleanup
+      link.parentNode?.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Download failed:", error);
+      // You can add error notification here
+    } finally {
+      setDownloadLoading(false);
+    }
+  };
+
   return {
     // Original sync import
     importData,
     loading,
     error,
+    downloadLoading,
+    handleDownload,
 
     // New async import
     importDataAsync,
