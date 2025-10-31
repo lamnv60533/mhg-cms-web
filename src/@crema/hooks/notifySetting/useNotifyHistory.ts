@@ -7,6 +7,7 @@ import { BaseListResponse, SubCategory } from "@csm/constants/AppInterfaces.ts";
 import { NotificationHistoryItem, UserDataType } from "@csm/types/UserApp.ts";
 import { useSignal } from "@preact/signals-react";
 import { useEffect } from "react";
+import { joinStringOrArray } from "../../../utils/helper";
 
 export const useNotifyHistory = ({
   permittedRole
@@ -32,9 +33,9 @@ export const useNotifyHistory = ({
             .join(", ")
         )
         .join(", "),
-      province: item.location?.province?.join(", "),
-      district: item.location?.district?.join(", "),
-      ward: item.location?.ward?.join(", "),
+      province: joinStringOrArray(item.location?.province),
+      district: joinStringOrArray(item.location?.district),
+      ward: joinStringOrArray(item.location?.ward),
       timeSend: getFormattedDate(
         item?.start_date as string,
         "hh:mm A DD/MM/YYYY"
@@ -79,9 +80,9 @@ export const useNotifyHistory = ({
             ?.join(", ")
         )
         ?.join(", "),
-      province: item.location?.province?.join(", "),
-      district: item.location?.district?.join(", "),
-      ward: item.location?.ward?.join(", "),
+      province: joinStringOrArray(item.location?.province),
+      district: joinStringOrArray(item.location?.district),
+      ward: joinStringOrArray(item.location?.ward),
       timeSend: getFormattedDate(
         item?.start_date as string,
         "hh:mm A DD/MM/YYYY"

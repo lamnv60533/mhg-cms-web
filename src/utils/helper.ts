@@ -66,3 +66,14 @@ export const getFileSize = (size: number) => {
   const i = Math.floor(Math.log(size) / Math.log(k));
   return parseFloat((size / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
 };
+
+export const joinStringOrArray = (
+  value?: string | string[],
+  separator = ", "
+) => {
+  if (!value) return "";
+  if (Array.isArray(value)) {
+    return value.join(separator);
+  }
+  return value;
+};

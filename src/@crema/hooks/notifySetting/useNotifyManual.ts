@@ -1,6 +1,7 @@
 import useCommonGetList from "@crema/hooks/useCommonGetList.ts";
 import { NotifyDataType, NotifyDataTypeInterface } from "@csm/types/UserApp.ts";
 import dayjs from "dayjs";
+import { joinStringOrArray } from "../../../utils/helper";
 
 export const useNotifyManual = ({
   permittedRole
@@ -26,7 +27,7 @@ export const useNotifyManual = ({
         sub_categories: item.sub_categories
           ?.map((item) => item.name)
           .join(", "),
-        province: item.location?.province?.join(", "),
+        province: joinStringOrArray(item.location?.province),
         timeSend: item?.start_date.map(
           (item) =>
             `${dayjs(item).format("hh:mm A")} ${dayjs(item).format("DD/MM/YYYY")}\n`
