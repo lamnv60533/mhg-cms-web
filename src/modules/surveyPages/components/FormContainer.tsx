@@ -26,7 +26,6 @@ import SurveyOther from "./SurveyOther";
 import SurveyRadio from "./SurveyRadio";
 import SurveySingleImage from "./SurveySingleImage";
 import AnswerIcon from "/src/assets/icon/answer_icon.svg";
-import CameraIcon from "/src/assets/icon/camera_icon.svg";
 import CheckBoxIcon from "/src/assets/icon/checkbox_icon.svg";
 import DragIcon from "/src/assets/icon/drag.svg";
 import PictureIcon from "/src/assets/icon/image.svg";
@@ -48,7 +47,7 @@ const optionSelect = [
     label: "Trả lời ngắn",
     icon: AnswerIcon
   },
-  { value: QuestionEnum["GET_PICTURE"], label: "Chụp hình", icon: CameraIcon },
+  // { value: QuestionEnum["GET_PICTURE"], label: "Chụp hình", icon: CameraIcon },
   {
     value: QuestionEnum["SINGLE_CHOICE_IMAGE"],
     label: "Lựa chọn hình ảnh",

@@ -24,6 +24,7 @@ interface MenuActionProps {
   showRemove?: boolean;
   permittedRole?: string[] | string;
   showEdit?: boolean;
+  editLabel?: string;
 }
 
 const StyledMenu = styled((props: MenuProps) => (
@@ -78,6 +79,7 @@ const MenuAction = ({
   options,
   isStop = true,
   showEdit = true,
+  editLabel
 }: MenuActionProps) => {
   const { user } = useAuthUser();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -130,23 +132,21 @@ const MenuAction = ({
         {options ?? []}
         {hasPermission && (
           <Box>
-            {
-              showEdit && (
-                <MenuItem
-                  key="edit"
-                  sx={{
-                    color: "#328EB2"
-                  }}
-                  onClick={() => {
-                    handleAction(onEdit);
-                  }}
-                  disableRipple
-                >
-                  <img src={EditIcon} alt="" />
-                  Chỉnh sửa
-                </MenuItem>
-              )
-            }
+            {showEdit && (
+              <MenuItem
+                key="edit"
+                sx={{
+                  color: "#328EB2"
+                }}
+                onClick={() => {
+                  handleAction(onEdit);
+                }}
+                disableRipple
+              >
+                <img src={EditIcon} alt="" />
+                {editLabel ? editLabel : "Chỉnh sửa"}
+              </MenuItem>
+            )}
 
             {showRemove && (
               <MenuItem

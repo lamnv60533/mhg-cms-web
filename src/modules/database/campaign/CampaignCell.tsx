@@ -164,6 +164,7 @@ const CampaignCell = ({
                 onEdit={function (): void {
                   navigate(`/campaign/edit`, { state: { selectedProd: item } });
                 }}
+                editLabel="Chi tiết"
                 permittedRole={RoutePermittedRoleWrite.Campaign}
                 status={item.status}
                 onDelete={() => onDelete(item.id)}

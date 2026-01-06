@@ -296,3 +296,29 @@ export interface subCategories {
     created_date: string;
   };
 }
+
+// Campaign Attempts interfaces
+export interface CampaignAttemptAnswer {
+  id: string;
+  name: string;
+  answers: string[];
+  correct_answers: string[];
+}
+
+export interface CampaignAttemptItem {
+  user_id: string;
+  user_name: string;
+  user_telephone: string;
+  attempt_type: string;
+  attempt_date: string;
+  points_earned: number | null;
+  survey_result_id: string;
+  answers: CampaignAttemptAnswer[];
+}
+
+export interface CampaignAttemptsResponse {
+  items: CampaignAttemptItem[];
+  total: number;
+  campaign_id: string;
+  campaign_name: string;
+}
