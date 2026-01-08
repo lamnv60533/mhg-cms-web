@@ -80,7 +80,8 @@ export const defaultSurveyInfo = {
   note: "",
   status: Status.active,
   typeSurvey: "",
-  question_ids: []
+  question_ids: [],
+  link_thumbnail: ""
 };
 
 export const defaultPoints = {

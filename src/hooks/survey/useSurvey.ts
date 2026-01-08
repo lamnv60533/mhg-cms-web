@@ -46,7 +46,8 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       describe: valueSurveys.describe,
       note: valueSurveys.note,
       status: valueSurveys.status,
-      typeSurvey: valueSurveys.typeSurvey
+      typeSurvey: valueSurveys.typeSurvey,
+      link_thumbnail: valueSurveys.link_thumbnail ?? ""
     }
   });
 
@@ -283,7 +284,8 @@ const useSurvey = ({ valueSurveys = defaultSurveyInfo, isEdit = false }) => {
       note: data.note,
       status: data.status,
       kind_survey: { id: data.typeSurvey },
-      questionIds: formattedQuestions
+      questionIds: formattedQuestions,
+      link_thumbnail: data.link_thumbnail ?? ""
     };
 
     await postDataApi("surveys", infoViewActionsContext, totalData);

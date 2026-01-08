@@ -18,7 +18,8 @@ export const useSurveyInfo = ({
         question_ids: item.question_ids || [],
         typeSurvey: item.kind_surveyId || {},
         kind_survey: item.kind_survey || {},
-        kind: item.kind_survey.name
+        kind: item.kind_survey.name,
+        link_thumbnail: item.link_thumbnail || ""
       };
     },
     permittedRole

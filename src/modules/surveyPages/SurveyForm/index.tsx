@@ -171,6 +171,18 @@ const SurveyForm = ({ isEdit, permittedRole }: SurveyFormProps) => {
               />
             )}
           />
+          <Controller
+            name="link_thumbnail"
+            control={methods.control}
+            render={({ field, fieldState }) => (
+              <UIInput
+                field={field}
+                fieldState={fieldState}
+                label="Link thumbnail"
+                placeholder="Nhập link thumbnail"
+              />
+            )}
+          />
         </Box>
       </FormProvider>
       <FormContainer

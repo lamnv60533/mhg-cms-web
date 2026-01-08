@@ -1,10 +1,10 @@
-import { useIntl } from "react-intl"
-import { InputAnswer } from "./Survey.styles"
+import { useIntl } from "react-intl";
+import { InputAnswer } from "./Survey.styles";
 interface SurveyInputProps {
-    value: string
-    onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
-  placeholder?: string
-  disabled?: boolean
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  placeholder?: string;
+  disabled?: boolean;
 }
 
 const SurveyInput = ({
@@ -13,8 +13,8 @@ const SurveyInput = ({
   placeholder = "survey.answer.placeholder",
   disabled = false,
   ...rest
-}:SurveyInputProps) => {
-    const message = useIntl()
+}: SurveyInputProps) => {
+  const message = useIntl();
   return (
     <InputAnswer
       placeholder={message.formatMessage({ id: placeholder })}
@@ -25,6 +25,6 @@ const SurveyInput = ({
       disabled={disabled}
       {...rest}
     />
-  )
-}
-export default SurveyInput
+  );
+};
+export default SurveyInput;
