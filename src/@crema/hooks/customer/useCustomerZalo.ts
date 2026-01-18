@@ -179,16 +179,11 @@ const useCustomerZalo = () => {
       // Build query params based on active tab
       const params = new URLSearchParams();
 
-      // Tab 0: Đức Trí - active customers
-      // Tab 1: BMMHVN - active customers
-      // Tab 2: Deleted customers (no tenant filter)
+      // Tab 0: All active customers
+      // Tab 1: Deleted customers
       if (activeTab.value === 0) {
-        params.append("misa_tenant", "DUCTRI");
         params.append("is_deleted", "false");
       } else if (activeTab.value === 1) {
-        params.append("misa_tenant", "BMMHVN");
-        params.append("is_deleted", "false");
-      } else if (activeTab.value === 2) {
         params.append("is_deleted", "true");
       }
 
@@ -206,14 +201,10 @@ const useCustomerZalo = () => {
 
       // Set filename based on active tab
       const timestamp = new Date().toISOString().split("T")[0];
-      let filename = `customers_${timestamp}.xlsx`;
-      if (activeTab.value === 0) {
-        filename = `customers_DUCTRI_${timestamp}.xlsx`;
-      } else if (activeTab.value === 1) {
-        filename = `customers_BMMHVN_${timestamp}.xlsx`;
-      } else if (activeTab.value === 2) {
-        filename = `customers_deleted_${timestamp}.xlsx`;
-      }
+      let filename =
+        activeTab.value === 0
+          ? `customers_all_${timestamp}.xlsx`
+          : `customers_deleted_${timestamp}.xlsx`;
 
       link.setAttribute("download", filename);
       document.body.appendChild(link);

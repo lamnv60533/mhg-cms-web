@@ -33,6 +33,9 @@ const Training = () => {
     handleSearch
   } = useCommonGetList<TrainingItem>({
     url: "/training",
+    additionalParams: {
+      status: ["ACTIVE", "INACTIVE"]
+    },
     permittedRole: [RoutePermittedRoleWrite.Training]
   });
 

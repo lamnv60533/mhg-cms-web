@@ -31,7 +31,8 @@ const Campaign = () => {
         type:
           campaignProcessStatus.value === CampaignProcessStatus.ALL
             ? undefined
-            : campaignProcessStatus.value
+            : campaignProcessStatus.value,
+        status: ["ACTIVE", "INACTIVE"]
       },
       permittedRole: [RoutePermittedRoleWrite.Campaign]
     });

@@ -15,8 +15,10 @@ import ReactPlayer from "react-player";
 import { useNavigate } from "react-router-dom";
 import Slider from "react-slick";
 import dbIcon from "../../../assets/icon/db.png";
-import logo from "../../../assets/icon/mahai_logo.png";
 import { getThumbnailImg } from "../../../utils/helper";
+
+const DEFAULT_SURVEY_THUMBNAIL =
+  "https://scontent.fsgn5-13.fna.fbcdn.net/v/t39.30808-6/615236294_1381736173982161_2202487080684843763_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_ohc=t59r5fVUcgQQ7kNvwHCs8u0&_nc_oc=Adm-ekGbR5fyUH3bViUNCF8atfOKYqRejUSfaIzHBLGNuFKtXuq9A-8_ROEcEKqkjEo&_nc_zt=23&_nc_ht=scontent.fsgn5-13.fna&_nc_gid=KPDCtDbMsa0jzHof0TefGw&oh=00_Afrbg0XOX9ljOlrsJ6eLBY1lW24B4bU7lre031K6r60feA&oe=6972CF7A";
 import PreviewModal from "./PreviewCampaign/PreviewModal";
 const CampaignCell = ({
   item,
@@ -41,40 +43,44 @@ const CampaignCell = ({
           "0px 2px 4px rgba(0, 0, 0, 0.05), 0px 4px 8px rgba(0, 0, 0, 0.05)"
         }
       >
-        {item.training ? (
-          item.training?.link_URL && (
-            <MediaSliderContainer
-              sx={{
-                width: "100%",
-                mx: "auto",
-                overflow: "hidden"
-              }}
-            >
-              <Slider {...mediaSliderConfig}>
-                {[item?.training?.link_URL].map((url, index) => (
-                  <ReactPlayer
-                    key={"video" + index}
-                    controls={false}
-                    width={"100%"}
-                    height={246}
-                    light={
-                      item?.training?.link_thumbnail ?? getThumbnailImg(url)
-                    }
-                    url={url}
-                  />
-                ))}
-              </Slider>
-            </MediaSliderContainer>
-          )
+        {item.training?.link_URL ? (
+          <MediaSliderContainer
+            sx={{
+              width: "100%",
+              mx: "auto",
+              overflow: "hidden",
+              height: 200
+            }}
+          >
+            <Slider {...mediaSliderConfig}>
+              {[item?.training?.link_URL].map((url, index) => (
+                <ReactPlayer
+                  key={"video" + index}
+                  controls={false}
+                  width={"100%"}
+                  height={200}
+                  light={
+                    item?.training?.link_thumbnail ?? getThumbnailImg(url)
+                  }
+                  url={url}
+                />
+              ))}
+            </Slider>
+          </MediaSliderContainer>
         ) : (
           <Box
             component="img"
-            src={logo}
+            src={
+              (item.survey as any)?.link_thumbnail ||
+              item.training?.link_thumbnail ||
+              DEFAULT_SURVEY_THUMBNAIL
+            }
             sx={{
               width: "100%",
-              height: 266
+              height: 200,
+              objectFit: "cover"
             }}
-          ></Box>
+          />
         )}
         <Box display="flex" flexDirection="column" px={5}>
           <Typography

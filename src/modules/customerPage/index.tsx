@@ -11,7 +11,7 @@ import CardTableHeader from "@csm/components/CardHeaderWithSearch";
 import CoreTable from "@csm/components/Table/CoreTable";
 import { Box, Hidden, Tab, Tabs } from "@mui/material";
 import { signal, useSignal } from "@preact/signals-react";
-import React, { useMemo, useRef } from "react";
+import React, { useRef } from "react";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router-dom";
 export const activeTab = signal(0);
@@ -26,13 +26,6 @@ const CustomerPage = () => {
     downloadLoading,
     handleDownload
   } = useCustomerZalo();
-  const tennant = useMemo(() => {
-    return activeTab.value === 0
-      ? "DUCTRI"
-      : activeTab.value === 1
-        ? "BMMHVN"
-        : undefined;
-  }, [activeTab.value]);
 
   const handleChangeTab = (event: React.SyntheticEvent, newValue: number) => {
     activeTab.value = newValue;
@@ -43,8 +36,7 @@ const CustomerPage = () => {
     perPage: 100,
     additionalParams: {
       account_name: accountName.value,
-      misa_tenant: tennant,
-      is_deleted: activeTab.value === 2 ? true : undefined
+      is_deleted: activeTab.value === 1 ? true : undefined
     },
 
     mapData: (item) => {
@@ -162,8 +154,7 @@ const CustomerPage = () => {
             onChange={handleChangeTab}
             aria-label="customer tabs"
           >
-            <Tab label="Đức Trí" />
-            <Tab label="BMMHVN" />
+            <Tab label="Khách hàng" />
             <Tab label="Ngưng hoạt động" />
           </Tabs>
         </Box>
@@ -199,7 +190,8 @@ const CustomerPage = () => {
                 field: "",
                 taxcode: "",
                 type: "",
-                industry: ""
+                industry: "",
+                misa_tenant: ""
               }}
             />
           </AppTableContainer>

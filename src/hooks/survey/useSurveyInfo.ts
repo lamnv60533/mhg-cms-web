@@ -7,6 +7,9 @@ export const useSurveyInfo = ({
 } = {}) => {
   const { data: surveyData, ...props } = useCommonGetList<any>({
     url: "/surveys",
+    additionalParams: {
+      status: ["ACTIVE", "INACTIVE"]
+    },
     mapData: (item) => {
       return {
         id: item.id || "",
